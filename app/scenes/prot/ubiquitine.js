@@ -238,7 +238,7 @@ export default {
         if (step === 2 && p < .35) e1 += ub(E1[0] + 70, E1[1] + 10, 26);
         $('ub-e1').innerHTML = step <= 2 ? e1 : '';
         // stap 2–3 (E1 → E2): het proteasoom zou rechts half in beeld hangen → even weg, keert terug bij E3
-        $('ub-prot').setAttribute('opacity', f1(step === 1 ? 1 - sub(p, 0, .25) : step === 2 ? 0 : step === 3 ? .3 * sub(p, 0, .25) : step === 4 ? .3 : 1));   // bij E1–E3 enkel als achtergrond (half buiten beeld)
+        $('ub-prot').setAttribute('opacity', f1(step === 1 ? 1 - sub(p, 0, .06) : step === 2 ? 0 : step === 3 ? .3 * sub(p, 0, .25) : step === 4 ? .3 : 1));   // bij E1–E3 enkel als achtergrond (half buiten beeld)
 
         /* E2 */
         let e2 = '', e2x = E2DOCK[0], e2y = E2DOCK[1], e2ub = false;
