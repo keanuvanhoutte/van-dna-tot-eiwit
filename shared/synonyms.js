@@ -9,6 +9,7 @@ const GROUPS = [
   ['groefbinder', 'groefbinders', 'groovebinder', 'groovebinders'],
   ['medicijn', 'medicijnen', 'geneesmiddel', 'geneesmiddelen', 'drug', 'drugs', 'medicine', 'medicines'],
   ['antibioticum', 'antibiotica', 'antibiotic', 'antibiotics'],
+  ['collageen', 'collagen', 'collagenase', 'collagenasen', 'collagenases', 'mmp1', 'mmp-1'],
   ['secretie', 'secretion', 'secreteren', 'secrete', 'secreted', 'uitscheiden', 'uitscheiding', 'eiwitexport'],
   ['signaalpeptide', 'signaalpeptiden', 'signaalsequentie', 'signalpeptide', 'signalpeptides', 'signalsequence'],
   ['secretine', 'secretin', 'secretins'],

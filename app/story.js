@@ -95,7 +95,9 @@ const SIGNAAL = [
   { id: 'er', waar: ER,
     bridge: { nl: 'Vanuit het ER reist MMP-1 in blaasjes via het Golgi-apparaat naar buiten, waar het collageen afbreekt.', en: 'From the ER, MMP-1 travels in vesicles via the Golgi apparatus to the outside, where it breaks down collagen.' } },
   { id: 'golgi', waar: GOLGI,
-    bridge: { nl: 'Einde van verhaal 2: het signaal heeft geleid tot een eiwit dat de cel verlaat. Verken nu de zijtakken of verhaal 1 via de kaart.', en: 'End of story 2: the signal has led to a protein that leaves the cell. Now explore the side paths or story 1 via the map.' } },
+    bridge: { nl: 'Buiten de cel: wat doet MMP-1 daar?', en: 'Outside the cell: what does MMP-1 do there?' } },
+  { id: 'mmp1', waar: BUITEN,
+    bridge: { nl: 'Einde van verhaal 2: het signaal heeft geleid tot een eiwit dat buiten de cel werkt. Verken nu de zijtakken of verhaal 1 via de kaart.', en: 'End of story 2: the signal has led to a protein that works outside the cell. Now explore the side paths or story 1 via the map.' } },
 ];
 
 /* Verhaallijn 3 (POC 04-11-2026): een bacteriecel (E. coli) als tweede leermodel. Zie docs/bacterie-schema.md.

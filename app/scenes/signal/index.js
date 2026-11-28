@@ -5,4 +5,5 @@ import steroid from './steroid.js';
 import rtk from './rtk.js';
 import mapk from './mapk.js';
 import srf from './srf.js';
-export default [signaal, gpcr, steroid, rtk, mapk, srf];
+import mmp1 from './mmp1.js';
+export default [signaal, gpcr, steroid, rtk, mapk, srf, mmp1];

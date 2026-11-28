@@ -531,4 +531,37 @@ export default {
       },
     },
   },
+  /* 28-11-2026: MMP-1, slot van verhaal 2 */
+  'mmp1': {
+    hobby: {
+      kort: { nl: 'Het signaal zet een gen aan voor een knip-eiwit dat buiten de cel werkt. Het eiwit gaat naar buiten, eerst nog op slot. Daarna knipt het de stevige vezels tussen de cellen door.', en: 'The signal switches on a gene for a cutting protein that works outside the cell. The protein goes outside, still locked at first. Then it cuts through the tough fibres between the cells.' },
+      steps: {
+        0: { tag: ['overzicht', 'overview'], title: { nl: 'Een eiwit dat buiten werkt', en: 'A protein that works outside' }, text: { nl: 'Het signaal zet nog een gen aan. Het eiwit dat ervan gemaakt wordt, gaat de cel uit en knipt daar vezels.', en: 'The signal switches on one more gene. The protein made from it leaves the cell and cuts fibres there.' } },
+        1: { tag: ['gen aan', 'gene on'], title: { nl: 'Het eiwitpaar zet een gen aan', en: 'The protein pair switches on a gene' }, text: { nl: 'Het eiwitpaar uit het vorige deel gaat vlak vóór een gen zitten. Daardoor wordt dat gen afgelezen.', en: 'The protein pair from before sits just in front of a gene. That makes the gene get read.' } },
+        3: { tag: ['naar buiten', 'outside'], title: { nl: 'In blaasjes naar buiten', en: 'Outside in little bubbles' }, text: { nl: 'Een adreslabel stuurt het eiwit de fabriek in. Blaasjes brengen het naar de rand van de cel en laten het los.', en: 'An address label sends the protein into the factory. Little bubbles take it to the edge of the cell and let it go.' } },
+        4: { tag: ['op slot', 'locked'], title: { nl: 'Buiten, maar nog op slot', en: 'Outside, but still locked' }, text: { nl: 'Een klein stukje zit nog op de schaar. Zo kan het eiwit binnen in de cel niets kapotknippen.', en: 'A small piece still sits on the scissors. That way the protein cannot cut anything inside the cell.' } },
+        5: { tag: ['slot eraf', 'lock off'], title: { nl: 'Het slot gaat eraf', en: 'The lock comes off' }, text: { nl: 'Een ander eiwit knipt het slot weg. Nu kan de schaar werken.', en: 'Another protein cuts the lock away. Now the scissors can work.' } },
+        6: { tag: ['knippen', 'cutting'], title: { nl: 'Het knipt de vezels', en: 'It cuts the fibres' }, text: { nl: 'De vezels tussen de cellen zijn als touwen van drie draden. Het eiwit knipt zo’n touw op één plek door.', en: 'The fibres between cells are like ropes of three threads. The protein cuts such a rope at one spot.' } },
+        7: { tag: ['rem', 'brake'], title: { nl: 'Een rem, en het einde', en: 'A brake, and the end' }, text: { nl: 'Rem-eiwitten zorgen dat het niet te veel knipt. Zo werd een signaal van buiten een eiwit dat buiten werkt.', en: 'Brake proteins make sure it does not cut too much. So a signal from outside became a protein that works outside.' } },
+      },
+    },
+    secundair: {
+      kort: { nl: 'AP-1 (c-Fos + c-Jun) zet het gen MMP1 aan. MMP-1 heeft een signaalpeptide, gaat via ER en Golgi naar buiten als inactief pro-enzym en wordt daar geactiveerd. Dan knipt het collageen.', en: 'AP-1 (c-Fos + c-Jun) switches on the MMP1 gene. MMP-1 has a signal peptide, leaves via the ER and Golgi as an inactive proenzyme and is activated outside. Then it cuts collagen.' },
+      terms: [
+        [{ nl: 'AP-1', en: 'AP-1' }, { nl: 'Paar van c-Fos en c-Jun dat genen aanzet.', en: 'Pair of c-Fos and c-Jun that switches genes on.' }],
+        [{ nl: 'pro-enzym', en: 'proenzyme' }, { nl: 'Inactieve vorm van een enzym, met een stuk dat eerst weg moet.', en: 'Inactive form of an enzyme, with a piece that must be removed first.' }],
+        [{ nl: 'collageen', en: 'collagen' }, { nl: 'Eiwit van drie in elkaar gedraaide ketens; stevige vezels in bindweefsel.', en: 'Protein of three twisted chains; tough fibres in connective tissue.' }],
+        [{ nl: 'TIMP', en: 'TIMP' }, { nl: 'Remmer van MMP-enzymen.', en: 'Inhibitor of MMP enzymes.' }],
+      ],
+      steps: {
+        0: { tag: ['overzicht', 'overview'], title: { nl: 'Van signaal naar een eiwit voor buiten', en: 'From signal to a protein for outside' }, text: { nl: 'c-Fos en c-Jun zetten het gen MMP1 aan. Het enzym MMP-1 werkt buiten de cel en knipt collageen.', en: 'c-Fos and c-Jun switch on the MMP1 gene. The enzyme MMP-1 works outside the cell and cuts collagen.' } },
+        1: { tag: ['AP-1', 'AP-1'], title: { nl: 'AP-1 zet het MMP1-gen aan', en: 'AP-1 switches on the MMP1 gene' }, text: { nl: 'c-Fos en c-Jun binden als AP-1 vlak vóór de promoter van MMP1. Het gen wordt afgeschreven.', en: 'c-Fos and c-Jun bind as AP-1 just upstream of the MMP1 promoter. The gene is transcribed.' } },
+        3: { tag: ['secretie', 'secretion'], title: { nl: 'Via ER en Golgi naar buiten', en: 'Via the ER and Golgi to the outside' }, text: { nl: 'Het signaalpeptide brengt de keten het ER in en wordt afgeknipt. Blaasjes brengen MMP-1 via het Golgi naar buiten.', en: 'The signal peptide brings the chain into the ER and is cut off. Vesicles carry MMP-1 via the Golgi outside.' } },
+        4: { tag: ['pro-enzym', 'proenzyme'], title: { nl: 'Buiten, maar nog inactief', en: 'Outside, but still inactive' }, text: { nl: 'MMP-1 komt naar buiten als pro-enzym: het propeptide blokkeert het zink in het actieve centrum.', en: 'MMP-1 leaves as a proenzyme: the propeptide blocks the zinc in the active site.' } },
+        5: { tag: ['activatie', 'activation'], title: { nl: 'Het propeptide gaat eraf', en: 'The propeptide comes off' }, text: { nl: 'Een ander enzym, zoals MMP-3, knipt het propeptide weg. Nu is MMP-1 actief.', en: 'Another enzyme, such as MMP-3, cuts the propeptide away. Now MMP-1 is active.' } },
+        6: { tag: ['collageen', 'collagen'], title: { nl: 'MMP-1 knipt collageen', en: 'MMP-1 cuts collagen' }, text: { nl: 'Collageen is een triplehelix van drie ketens. MMP-1 knipt die op ongeveer driekwart van de lengte.', en: 'Collagen is a triple helix of three chains. MMP-1 cuts it at about three quarters of its length.' } },
+        7: { tag: ['TIMP', 'TIMP'], title: { nl: 'Een rem, en het einde', en: 'A brake, and the end' }, text: { nl: 'TIMP’s remmen MMP-1. Zo leidde een signaal van buiten tot een eiwit dat buiten de cel werkt.', en: 'TIMPs inhibit MMP-1. So a signal from outside led to a protein that works outside the cell.' } },
+      },
+    },
+  },
 };

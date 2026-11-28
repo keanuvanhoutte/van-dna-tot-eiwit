@@ -68,6 +68,7 @@ export const LINKS = {
   membraan: ['er', 'golgi', 'sortering'],
   misvouwing: ['chaperones', 'er', 'idp', 'ubiquitine', 'vouwing'],
   mito: ['perox', 'sortering'],
+  mmp1: ['er', 'golgi', 'srf'],
   mmr: ['ber', 'herstel', 'mutaties', 'replisoom'],
   mrnaafbraak: ['initiatie', 'korrels', 'nmd', 'ribosoom', 'rnai'],
   mutaties: ['aminozuren', 'codon', 'herstel', 'nmd', 'quaternair', 'replisoom', 'ribosoom'],

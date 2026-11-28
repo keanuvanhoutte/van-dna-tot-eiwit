@@ -125,5 +125,6 @@ export const STEP_LEVEL = {
   "ribosoomremmers": "112231",
   "gyraseremmers": "112123",
   "resistentie": "111321",
-  "bsecretie": "11112131"
+  "bsecretie": "11112131",
+  "mmp1": "11211111"
 };
