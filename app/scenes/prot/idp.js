@@ -59,8 +59,8 @@ function foldedDomain() {
   s += helixRibbon(cx - 120, cy - 75, cx + 70, cy - 75, 3.5, 22);
   // uiteinden + korte labels buiten het domein
   s += T(cx - 262, cy + 136, 'N', { size: 24, w: 800 });
-  s += T(cx - 175, cy - 118, T2('spiraal', 'helix'), { size: 20, col: '#c9b8ff', w: 700, anchor: 'end' }) + `<line x1="${cx - 170}" y1="${cy - 112}" x2="${cx - 120}" y2="${cy - 90}" stroke="#c9b8ff" stroke-width="2"/>`;
-  s += T(cx - 175, cy + 70, T2('strengen', 'strands'), { size: 20, col: STRANDC, w: 700, anchor: 'end' }) + `<line x1="${cx - 170}" y1="${cy + 58}" x2="${cx - 128}" y2="${cy + 50}" stroke="${STRANDC}" stroke-width="2"/>`;
+  s += T(cx - 175, cy - 118, T2('spiraal', 'helix'), { size: 23, col: '#c9b8ff', w: 700, anchor: 'end' }) + `<line x1="${cx - 170}" y1="${cy - 112}" x2="${cx - 120}" y2="${cy - 90}" stroke="#c9b8ff" stroke-width="2"/>`;
+  s += T(cx - 175, cy + 70, T2('strengen', 'strands'), { size: 23, col: STRANDC, w: 700, anchor: 'end' }) + `<line x1="${cx - 170}" y1="${cy + 58}" x2="${cx - 128}" y2="${cy + 50}" stroke="${STRANDC}" stroke-width="2"/>`;
   return s;
 }
 /* n punten op gelijke afstand langs een polylijn (kralen = residuen) */
