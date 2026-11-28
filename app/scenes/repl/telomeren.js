@@ -193,7 +193,7 @@ const scene = {
             const xl = xOf(jStart) - 12, xr = xOf(jStart + 10) + 12, yb = yR + BH + 8;
             r += `<path d="M${f1(xl)},${f1(yb)} C${f1(xl - 90)},${f1(yb + 20)} ${f1(xl - 70)},${f1(yb + 110)} ${f1(xl + 60)},${f1(yb + 105)} S${f1(xr + 60)},${f1(yb + 120)} ${f1(xr)},${f1(yb)}" stroke="${PRIMER}" stroke-width="5" fill="none" stroke-dasharray="4 7"/>`;
             r += endl(xOf(jStart) - 32, yR + 17, "3′", PRIMER, 16) + endl(xOf(jStart + 10) + 32, yR + 17, "5′", PRIMER, 16);
-            r += txt(xl - 95, yb + 60, T2('hTR (451 nt)', 'hTR (451 nt)'), PRIMER, 18, 'end', 700);
+            r += txt(xl + 40, yb + 134, T2('hTR (451 nt)', 'hTR (451 nt)'), PRIMER, 18, 'start', 700);   // binnen TERT, onder de gestippelde hTR (audit 28-11: viel links buiten beeld)
             m += `<g opacity="${f1(kIn)}">${r}</g>`;
             // paringsstreepjes
             const nTop = top.length;
