@@ -89,7 +89,7 @@ export default {
     ST(6500, cam(690, 400, 1220), 'Een kinase komt binden', 'A kinase binds',
       'Een kinase is een enzym dat fosfaat aanhangt. Het herkent een serine en heeft ATP bij zich.',
       'A kinase is an enzyme that attaches phosphate. It recognises a serine and brings ATP along.'),
-    ST(8000, cam(930, 390, 1400), 'Fosfaat op serine', 'Phosphate onto serine',
+    ST(8000, cam(900, 390, 1400), 'Fosfaat op serine', 'Phosphate onto serine',
       'Het kinase zet een fosfaatgroep van ATP op de serine; ATP wordt ADP. Die plek is nu negatief geladen.',
       'The kinase moves a phosphate group from ATP onto the serine; ATP becomes ADP. That spot is now negatively charged.'),
     ST(7500, cam(710, 405, 1220), 'Schakelaar AAN', 'Switch ON',
