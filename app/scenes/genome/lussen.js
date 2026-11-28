@@ -63,7 +63,8 @@ function single(g, op, ringOp) {
   let o = `<g opacity="${f1(op)}"><path d="${pathOf(pts)}" stroke="${C.dna}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   for (let s = -1140; s <= 1140; s += 60) { const q = pos(s, g); o += `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="5" fill="${C.dna2}"/>`; }
   const a = pos(-SITE, g), b = pos(SITE, g);
-  o += stop(a[0] - 34, a[1], 1) + stop(b[0] + 34, b[1], -1);
+  // stop-eiwit loopt niet over de ringarmen: het eindigt tegen de ATPase-koppen (CTCF raakt de kopkant, STAG1) — audit 28-11
+  o += stop(Math.min(a[0] - 34, X0 - 100), Y, 1) + stop(Math.max(b[0] + 34, X0 + 100), Y, -1);
   o += ring(X0, Y - 4, ringOp) + '</g>';
   return o;
 }
@@ -180,7 +181,7 @@ export default {
         if (step === 0) fx += T(X0, Y - 120, T2('?', '?'), { size: 60, col: C.trna, w: 800, op: ease(sub(p, .3, .6)) });
         if (step === 1 || step === 2) {
           const o = step === 1 ? ease(sub(p, .3, .5)) : 1;
-          fx += T(X0, Y - 2 * g * .5 - 30, T2('lus', 'loop'), { size: 30, col: C.dna2, w: 700, op: o }) + T(X0, Y + 112, T2('ring', 'ring'), { size: 26, col: RING, w: 700, op: o });
+          fx += T(X0, Math.min(Y - 2 * g * .5 - 30, Y - 132), T2('lus', 'loop'), { size: 30, col: C.dna2, w: 700, op: o }) + T(X0, Y + 112, T2('ring', 'ring'), { size: 26, col: RING, w: 700, op: o });
         }
         if (step >= 1 && step <= 4) {
           const a = pos(-SITE, g), b = pos(SITE, g), o = step === 1 ? ease(sub(p, .1, .3)) : 1;
