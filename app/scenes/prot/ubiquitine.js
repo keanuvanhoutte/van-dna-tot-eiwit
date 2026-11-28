@@ -1,6 +1,6 @@
 import { C, L, T2, svgOpen, cam, sub, ease, lerp, clamp, f1, CLASSCOL } from '../../kit.js';
 import { T, TL, smooth, chain, enz, tag, arrowDefs, arr, ub, panel, spark, ATPC, UB } from './_b_kit.js';
-import { eiwitPad, vouwing } from '../../bio.js';
+import { eiwitPad, vouwing, VOUWDELEN } from '../../bio.js';
 
 /* posities (scène 1600×900; paneel K48/K63 op x 1700–2700) */
 const E1 = [190, 215], E2DOCK = [415, 585], E3 = [640, 575], S0 = [610, 405], SP = [770, 420];
@@ -31,14 +31,14 @@ export default {
   parts: [
     { c: UB, t: 'Ub', d: { nl: 'Ubiquitine: een klein eiwitje (76 bouwstenen) dat als label op andere eiwitten wordt gezet.', en: 'Ubiquitin: a small protein (76 building blocks) that is attached to other proteins as a tag.' },
       p: { nl: 'Ubiquitine (76 aa, ~8,6 kDa), via zijn C-terminale Gly76 covalent aan substraten gekoppeld.', en: 'Ubiquitin (76 aa, ~8.6 kDa), covalently attached to substrates via its C-terminal Gly76.' } },
-    { c: C.prot, t: 'E1', m: ['activerend enzym', 'activating enzyme', 'Cys', 'Ub–AMP', 'E1~Ub (thio-ester)', 'E1~Ub (thioester)'], d: { nl: 'Het eerste enzym: het maakt ubiquitine klaar voor gebruik met energie uit ATP en houdt het vast aan een cysteïne.', en: 'The first enzyme: it gets ubiquitin ready for use with energy from ATP and holds it on a cysteine.' },
-      p: { nl: 'Ubiquitine-activerend enzym: vormt ATP-afhankelijk Ub–AMP en daarna een thio-esterbinding met zijn actieve Cys.', en: 'Ubiquitin-activating enzyme: forms Ub–AMP using ATP and then a thioester bond with its active-site Cys.' } },
+    { c: C.prot, t: 'E1', m: ['activerend enzym', 'activating enzyme', 'Cys', 'Ub–AMP', 'E1~Ub (thio-ester)', 'E1~Ub (thioester)', 'UFD'], d: { nl: 'Het eerste enzym: het maakt ubiquitine klaar voor gebruik met energie uit ATP en houdt het vast aan een cysteïne. Het staartdeel (UFD) trekt E2 aan.', en: 'The first enzyme: it gets ubiquitin ready for use with energy from ATP and holds it on a cysteine. Its tail part (UFD) attracts E2.' },
+      p: { nl: 'Ubiquitine-activerend enzym: vormt ATP-afhankelijk Ub–AMP en daarna een thio-esterbinding met zijn actieve Cys. Het UFD (ubiquitin-fold domain) rekruteert E2.', en: 'Ubiquitin-activating enzyme: forms Ub–AMP using ATP and then a thioester bond with its active-site Cys. The UFD (ubiquitin-fold domain) recruits E2.' } },
     { c: ATPC, t: 'ATP', m: ['AMP', 'PPᵢ'], d: { nl: 'De brandstof. Bij het klaarmaken van ubiquitine wordt ATP gesplitst in AMP en twee fosfaten (PPᵢ).', en: 'The fuel. When ubiquitin is made ready, ATP is split into AMP and two phosphates (PPᵢ).' },
       p: { nl: 'ATP → AMP + PPᵢ bij de adenylering van ubiquitine door E1.', en: 'ATP → AMP + PPᵢ in the adenylation of ubiquitin by E1.' } },
     { c: C.prot, t: 'E2', m: ['E2~Ub', 'nieuwe E2~Ub per ronde', 'new E2~Ub each round'], d: { nl: 'Het tweede enzym: het neemt ubiquitine over van E1 en brengt het naar E3. Per ronde komt er een nieuw geladen E2.', en: 'The second enzyme: it takes ubiquitin over from E1 and brings it to E3. Each round a newly loaded E2 arrives.' },
       p: { nl: 'Ubiquitine-conjugerend enzym; draagt Ub als thio-ester (E2~Ub) en levert het aan het E3–substraatcomplex.', en: 'Ubiquitin-conjugating enzyme; carries Ub as a thioester (E2~Ub) and delivers it to the E3–substrate complex.' } },
-    { c: C.prot3, t: 'E3 (RING)', m: ['ubiquitine-ligase', 'ubiquitin ligase', 'E3-ligase', 'E3 ligase'], d: { nl: 'Het derde enzym: het herkent welk eiwit weg moet en helpt het label erop te zetten.', en: 'The third enzyme: it recognises which protein must go and helps put the tag on it.' },
-      p: { nl: 'RING-E3-ligase: bindt substraat en E2~Ub en katalyseert de directe overdracht van Ub op een Lys van het substraat.', en: 'RING E3 ligase: binds substrate and E2~Ub and catalyses direct transfer of Ub onto a Lys of the substrate.' } },
+    { c: C.prot3, t: 'E3 (RING)', m: ['ubiquitine-ligase', 'ubiquitin ligase', 'E3-ligase', 'E3 ligase', 'RING · 2 Zn²⁺'], d: { nl: 'Het derde enzym: het herkent welk eiwit weg moet en helpt het label erop te zetten. Het RING-deel houdt E2 vast en wordt in vorm gehouden door twee zinkionen (Zn²⁺).', en: 'The third enzyme: it recognises which protein must go and helps put the tag on it. The RING part holds E2 and is kept in shape by two zinc ions (Zn²⁺).' },
+      p: { nl: 'RING-E3-ligase: bindt substraat en E2~Ub en katalyseert de directe overdracht van Ub op een Lys van het substraat. Het RING-domein coördineert twee Zn²⁺-ionen.', en: 'RING E3 ligase: binds substrate and E2~Ub and catalyses direct transfer of Ub onto a Lys of the substrate. The RING domain coordinates two Zn²⁺ ions.' } },
     { c: C.text, t: { nl: 'mens: 2 E1\'s · ~40 E2\'s · > 600 E3\'s → specificiteit zit vooral in de E3', en: 'human: 2 E1s · ~40 E2s · > 600 E3s → specificity lies mainly in the E3' }, d: { nl: 'Er zijn heel veel soorten E3. Daardoor kan de cel heel precies kiezen welk eiwit afgebroken wordt.', en: 'There are very many kinds of E3. This lets the cell choose very precisely which protein is broken down.' },
       p: { nl: 'Hiërarchie E1 → E2 → E3; de grote diversiteit aan E3’s bepaalt de substraatspecificiteit.', en: 'Hierarchy E1 → E2 → E3; the large diversity of E3s determines substrate specificity.' } },
     { c: C.chain, t: { nl: 'substraat', en: 'substrate' }, m: ['substraat met degron', 'substrate with degron', 'misgevouwen eiwit', 'misfolded protein', 'degron'], d: { nl: 'Het eiwit dat weg moet, bv. een fout gevouwen eiwit. Een herkenningsstukje (degron) vertelt de E3 dat het afgebroken mag worden.', en: 'The protein that has to go, e.g. a misfolded protein. A recognition stretch (degron) tells the E3 that it may be broken down.' },
@@ -65,6 +65,7 @@ export default {
       p: { nl: 'Peptiden van ~3–22 residuen, door cytosolische peptidasen verder afgebroken tot aminozuren (deels gebruikt voor MHC-I-presentatie).', en: 'Peptides of ~3–22 residues, degraded further to amino acids by cytosolic peptidases (partly used for MHC class I presentation).' } },
     { c: C.text, t: { nl: 'Einde van het hoofdverhaal', en: 'End of the main story' }, m: ['Van gen tot eiwit tot afbraak.', 'From gene to protein to degradation.', 'Zijpaden: open “Waar ben ik?”', 'Side paths: open “Where am I?”'], d: { nl: 'Hier eindigt het verhaal van gen tot eiwit tot afbraak. Via ‘Waar ben ik?’ open je de zijpaden.', en: 'Here the story from gene to protein to breakdown ends. Through ‘Where am I?’ you open the side paths.' },
       p: { nl: 'Afsluiting van de hoofdlijn; zijpaden via het overzichtsmenu.', en: 'End of the main line; side paths via the overview menu.' } },
+    ...VOUWDELEN,
   ],
   steps: [
     ST(7500, cam(880, 440, 1760), 'Elk eiwit wordt ooit afgebroken', 'Every protein is eventually broken down',

@@ -1,6 +1,6 @@
 import { C, L, T2, svgOpen, cam, sub, ease, lerp, clamp, f1, CLASSCOL } from '../../kit.js';
 import { T, TL, smooth, chain, enz, tag, arrowDefs, arr, ub, phos, sugar, panel, spark, lerpPts, ATPC, PHOS } from './_b_kit.js';
-import { membraanLijn, eiwitPad, vouwing, helixLint, strengPijl } from '../../bio.js';
+import { membraanLijn, eiwitPad, vouwing, helixLint, strengPijl, VOUWDELEN } from '../../bio.js';
 
 /* Paneel A (x 0–1600): doeleiwit met activatielus (aan/uit-schakelaar)
  * Paneel B (x 1700–3300): MAP-kinasecascade  ·  Paneel C (x 3380–5000): overzicht PTM's  ·  Paneel D (x 5100–6700): collageen */
@@ -46,8 +46,8 @@ export default {
       p: { nl: 'Basische Arg-residuen die het dianionische fosfaat elektrostatisch binden en zo de conformatieverandering stabiliseren.', en: 'Basic Arg residues that bind the dianionic phosphate electrostatically, stabilising the conformational change.' } },
     { c: CLASSCOL['+'], t: 'Lys', m: ['Lys (aan het oppervlak)'], d: { nl: 'Een lysine aan de buitenkant van het eiwit. Daar kan het afbraaklabel aan vastgemaakt worden.', en: 'A lysine on the outside of the protein. The breakdown tag can be attached to it.' },
       p: { nl: 'Oppervlakte-Lys; de ε-aminogroep is de acceptor voor ubiquitine (isopeptidebinding).', en: 'Surface Lys; its ε-amino group is the acceptor for ubiquitin (isopeptide bond).' } },
-    { c: C.prot, t: { nl: 'eiwitkinase', en: 'protein kinase' }, m: ['mens: ~500 eiwitkinasen', 'human: ~500 protein kinases'], d: { nl: 'Een enzym dat een fosfaatgroep op een eiwit zet. De mens heeft er ongeveer 500 soorten van.', en: 'An enzyme that puts a phosphate group onto a protein. Humans have about 500 kinds of them.' },
-      p: { nl: 'Eiwitkinase: draagt het γ-fosfaat van ATP over op Ser, Thr of Tyr; het menselijke kinoom telt ~500 kinasen.', en: 'Protein kinase: transfers the γ-phosphate of ATP to Ser, Thr or Tyr; the human kinome has ~500 kinases.' } },
+    { c: C.prot, t: { nl: 'eiwitkinase', en: 'protein kinase' }, m: ['mens: ~500 eiwitkinasen', 'human: ~500 protein kinases', 'αC'], d: { nl: 'Een enzym dat een fosfaatgroep op een eiwit zet. De mens heeft er ongeveer 500 soorten van. Het heeft twee delen met ATP ertussen; de roze spiraal (αC) zet het kinase aan of uit.', en: 'An enzyme that puts a phosphate group onto a protein. Humans have about 500 kinds of them. It has two parts with ATP in between; the pink spiral (αC) switches the kinase on or off.' },
+      p: { nl: 'Eiwitkinase: draagt het γ-fosfaat van ATP over op Ser, Thr of Tyr; het menselijke kinoom telt ~500 kinasen. Bilobaal: N-lob (β-blad + αC-helix, regulatie) en C-lob; ATP bindt in de kloof.', en: 'Protein kinase: transfers the γ-phosphate of ATP to Ser, Thr or Tyr; the human kinome has ~500 kinases. Bilobal: N-lobe (β-sheet + αC helix, regulation) and C-lobe; ATP binds in the cleft.' } },
     { c: ATPC, t: 'ATP', m: ['ADP'], d: { nl: 'De brandstof die het fosfaat levert. Na het afgeven blijft ADP over.', en: 'The fuel that supplies the phosphate. After giving it up, ADP remains.' },
       p: { nl: 'ATP als fosfaatdonor; ADP is het nevenproduct.', en: 'ATP as phosphate donor; ADP is the by-product.' } },
     { c: PHOS, t: 'P', m: ['De reactie', 'The reaction', 'Ser–CH₂–OH', '+ ATP', '↓ kinase', 'Ser–CH₂–O–PO₃²⁻', '+ ADP', 'ook op Thr (OH) en Tyr (fenol-OH)', 'also on Thr (OH) and Tyr (phenol OH)'], d: { nl: 'De oranje fosfaatgroep. Ze komt op de OH-groep van de serine en maakt die plek negatief geladen.', en: 'The orange phosphate group. It goes onto the OH group of the serine and makes that spot negatively charged.' },
@@ -80,6 +80,7 @@ export default {
     { c: C.chain, t: { nl: 'collageen-triple helix', en: 'collagen triple helix' }, m: ['3 ketens: collageen-triple helix', '3 chains: collagen triple helix', 'Gly', 'Gly – X – Y', 'elke 3e positie Gly: past als enige in het midden', 'every 3rd position Gly: the only one that fits in the centre', 'N', 'C'],
       d: { nl: 'Drie ketens die om elkaar heen gedraaid zijn. Elke derde bouwsteen is glycine, de enige die klein genoeg is voor het midden.', en: 'Three chains twisted around each other. Every third building block is glycine, the only one small enough for the centre.' },
       p: { nl: 'Collageen: drie linksdraaiende polyproline II-achtige ketens in een rechtsdraaiende superhelix met herhaling Gly-X-Y (X, Y vaak Pro/Hyp).', en: 'Collagen: three left-handed polyproline II-like chains in a right-handed superhelix with the repeat Gly-X-Y (X, Y often Pro/Hyp).' } },
+    ...VOUWDELEN,
   ],
   steps: [
     ST(7000, cam(680, 470, 1250), 'Na de vouwing: extra’s', 'After folding: extras',

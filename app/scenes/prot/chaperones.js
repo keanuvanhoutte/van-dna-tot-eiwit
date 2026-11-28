@@ -1,6 +1,6 @@
 import { C, L, T2, svgOpen, cam, sub, ease, lerp, clamp, f1, rng } from '../../kit.js';
 import { T, TL, smooth, chain, enz, tag, arrowDefs, arr, panel, spark, lerpPts, ATPC, blob } from './_b_kit.js';
-import { ribosoom80S, vouwing, strengPijl } from '../../bio.js';
+import { ribosoom80S, vouwing, strengPijl, VOUWDELEN } from '../../bio.js';
 
 /* Paneel A (x 0–1600): Hsp70-cyclus · Paneel B (x 1700–3300): chaperonine (GroEL–GroES) · Paneel C (x 3400–5000): netwerk */
 const HYD = '#ff9f43';                                   // hydrofoob segment
@@ -72,6 +72,7 @@ export default {
       p: { nl: 'Blijvend misgevouwen substraten worden via een E3-ligase (bv. CHIP) geubiquitineerd en door het proteasoom afgebroken.', en: 'Persistently misfolded substrates are ubiquitinated via an E3 ligase (e.g. CHIP) and degraded by the proteasome.' } },
     { c: C.text, t: { nl: 'Proteostase', en: 'Proteostasis' }, m: ['Proteostase: vouwen, bewaken of afbreken', 'Proteostasis: fold, guard or degrade'], d: { nl: 'Het hele netwerk dat ervoor zorgt dat eiwitten goed gevouwen worden, bewaakt worden of opgeruimd worden.', en: 'The whole network that makes sure proteins are folded correctly, kept in check or cleared away.' },
       p: { nl: 'Proteostasenetwerk: geïntegreerd systeem van chaperones en afbraakroutes dat het proteoom in balans houdt.', en: 'Proteostasis network: integrated system of chaperones and degradation pathways that keeps the proteome in balance.' } },
+    ...VOUWDELEN,
   ],
   steps: [
     ST(8000, cam(760, 420, 1600), 'Het gevaar: klonteren', 'The danger: clumping',

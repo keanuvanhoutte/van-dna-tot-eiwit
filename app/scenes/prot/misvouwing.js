@@ -1,7 +1,7 @@
 import { C, L, T2, svgOpen, cam, sub, ease, lerp, clamp, f1 } from '../../kit.js';
 import { T, TL, smooth, chain, enz, tag, arrowDefs, arr, panel, phos, ub, blob } from './_b_kit.js';
 import { bilayer, knop } from './_fate.js';
-import { helixLint, strengPijl, vouwing } from '../../bio.js';
+import { helixLint, strengPijl, vouwing, VOUWDELEN } from '../../bio.js';
 
 /* Panelen naast elkaar: A (0–1600) kwaliteitscontrole & aggregatie · B (1700–3300) kinetiek · C (3400–5000) cross-β
  * D (5100–6700) ziekten · E (6800–8400) prionen · F (8500–10100) UPR */
@@ -77,6 +77,7 @@ export default {
       p: { nl: 'ATF6: gaat in COPII-vesikels naar het Golgi, wordt daar proteolytisch geknipt en het cytosolische fragment activeert UPR-genen.', en: 'ATF6: moves in COPII vesicles to the Golgi, is cleaved there, and the cytosolic fragment activates UPR genes.' } },
     { c: C.ok, t: { nl: 'uitkomst van het alarm', en: 'outcome of the alarm' }, m: ['minder last, meer helpers · duurt het te lang → de cel sterft', 'less load, more helpers · lasts too long → the cell dies'], d: { nl: 'Het alarm vermindert de last en maakt meer helpers. Duurt het te lang, dan sterft de cel.', en: 'The alarm lowers the load and makes more helpers. If it lasts too long, the cell dies.' },
       p: { nl: 'Unfolded protein response: adaptief herstel van de ER-homeostase; bij aanhoudende stress apoptose.', en: 'Unfolded protein response: adaptive restoration of ER homeostasis; apoptosis under persistent stress.' } },
+    ...VOUWDELEN,
   ],
   steps: [
     ST(8000, cam(800, 460, 1500), 'Als vouwen misloopt', 'When folding goes wrong',

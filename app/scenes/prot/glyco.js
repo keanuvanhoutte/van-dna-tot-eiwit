@@ -1,6 +1,6 @@
 import { C, L, T2, svgOpen, cam, sub, ease, lerp, clamp, f1, CLASSCOL, AACLASS, THREE } from '../../kit.js';
 import { T, TL, smooth, chain, enz, tag, arrowDefs, arr, sugar, panel, SNFG } from './_b_kit.js';
-import { membraanLijn, ribosoomOpER, eiwit, tmHelix, cisterne, sec61, vouwing } from '../../bio.js';
+import { membraanLijn, ribosoomOpER, eiwit, tmHelix, cisterne, sec61, vouwing, VOUWDELEN } from '../../bio.js';
 
 /* ER-membraan horizontaal (cytosol boven, lumen onder); rechts (x 1700–2600) het Golgi */
 const MEM = 380, MEMH = 44;
@@ -118,6 +118,7 @@ export default {
       p: { nl: 'Complex (hier biantennair) N-glycaan met GlcNAc, galactose, siaalzuur en kernfucose, na mannosetrimming door Golgi-mannosidasen.', en: 'Complex (here biantennary) N-glycan with GlcNAc, galactose, sialic acid and core fucose, after mannose trimming by Golgi mannosidases.' } },
     { c: SNFG.Gal, t: { nl: 'O-glycaan', en: 'O-glycan' }, m: ['O-glycaan: GalNAc op Ser/Thr', 'O-glycan: GalNAc on Ser/Thr'], d: { nl: 'Een ander soort suikerketen. Ze begint met een geel vierkantje op een Ser of Thr en komt pas in het Golgi.', en: 'Another kind of sugar chain. It starts with a yellow square on a Ser or Thr and is added only in the Golgi.' },
       p: { nl: 'Mucine-type O-glycaan: GalNAc α-gebonden aan Ser/Thr, stapsgewijs opgebouwd in het Golgi (geen sequon).', en: 'Mucin-type O-glycan: GalNAc α-linked to Ser/Thr, built step by step in the Golgi (no sequon).' } },
+    ...VOUWDELEN,
   ],
   steps: [
     ST(7500, cam(640, 470, 1350), 'Een keten gaat het ER in', 'A chain enters the ER',

@@ -79,7 +79,7 @@ export default {
   svg() {
     /* katalytisch domein (klasse I) = Rossmann-vouw: parallel β-blad (alle strengen dezelfde richting) met helices aan weerszijden, boven de laadplaats */
     const ROSSMANN = `<g opacity=".9"><path d="M712,300 Q730,272 760,378 M864,300 Q895,275 915,300" stroke="#d6ccff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>` +
-      [760, 786, 812, 838, 864].map(x => strengPijl(x, 378, x, 300, { h: 9 })).join('') +
+      [760, 786, 812, 838, 864].map(x => strengPijl(x, 378, x, 300, { h: 9, col: '#e4dbff' })).join('') +
       [773, 799, 825, 851].map(x => [318, 338, 358].map(y => `<line x1="${x - 6}" y1="${y}" x2="${x + 6}" y2="${y}" stroke="#e8edf6" stroke-width="1.5" stroke-dasharray="2.5 2.5"/>`).join('')).join('') +
       helixLint(712, 392, 712, 300, { turns: 2.6, amp: 10, w: 10, col: '#c9b8ff' }) + helixLint(915, 300, 918, 392, { turns: 2.6, amp: 10, w: 10, col: '#c9b8ff' }) + '</g>';
     return svgOpen() + `
