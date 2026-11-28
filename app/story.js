@@ -43,14 +43,14 @@ const VIRUS = [
   { id: 'quaternair', waar: CYTO,
     bridge: { nl: 'Na de vouwing kan het eiwit nog gemodificeerd worden.', en: 'After folding, the protein can still be modified.' } },
   { id: 'ptm', waar: CYTO,
-    bridge: { nl: 'Veel eiwitten blijven in het cytosol. Eiwitten die de cel uit moeten, gaan al tijdens hun aanmaak het ER in.', en: 'Many proteins stay in the cytosol. Proteins that must leave the cell already enter the ER while they are being made.' } },
-  /* 28-11-2026: de weg naar buiten (secretie) hoort in het hoofdverhaal, niet enkel in het zijpad eiwitlot */
+    bridge: { nl: 'Bijna elk eiwit wordt uiteindelijk ook weer afgebroken.', en: 'Almost every protein is eventually broken down again.' } },
+  { id: 'ubiquitine', waar: CYTO,
+    bridge: { nl: 'Niet elk eiwit blijft in de cel. Eiwitten die naar buiten moeten, gaan al tijdens hun aanmaak het ER in.', en: 'Not every protein stays in the cell. Proteins that must go outside already enter the ER while they are being made.' } },
+  /* 28-11-2026: het hoofdverhaal eindigt met het eiwit dat de cel verlaat (secretie), niet enkel in het zijpad eiwitlot */
   { id: 'er', waar: ER,
     bridge: { nl: 'Vanuit het ER reizen eiwitten in blaasjes via het Golgi-apparaat naar buiten.', en: 'From the ER, proteins travel in vesicles via the Golgi apparatus to the outside.' } },
   { id: 'golgi', waar: GOLGI,
-    bridge: { nl: 'Bijna elk eiwit wordt uiteindelijk ook weer afgebroken.', en: 'Almost every protein is eventually broken down again.' } },
-  { id: 'ubiquitine', waar: CYTO,
-    bridge: { nl: 'Einde van het hoofdverhaal. Verken nu de zijtakken via de kaart.', en: 'End of the main story. Explore the side paths via the map.' } },
+    bridge: { nl: 'Einde van het hoofdverhaal: het eiwit is de cel uit. Verken nu de zijtakken via de kaart.', en: 'End of the main story: the protein has left the cell. Explore the side paths via the map.' } },
 ];
 
 /* Verhaallijn 2: een signaalmolecule (EGF) zet een gen aan (FOS) → het eiwit c-Fos wordt gemaakt, gevouwen en afgebroken.
@@ -87,9 +87,15 @@ const SIGNAAL = [
   { id: 'quaternair', waar: CYTO,
     bridge: { nl: 'Na de vouwing kan het eiwit nog gemodificeerd worden, o.a. door ERK zelf.', en: 'After folding the protein can still be modified, among others by ERK itself.' } },
   { id: 'ptm', waar: CYTO,
-    bridge: { nl: 'Een signaal mag niet blijven duren: ook c-Fos wordt weer afgebroken.', en: 'A signal must not last forever: c-Fos is broken down again too.' } },
+    bridge: { nl: 'In de kern zet c-Fos samen met c-Jun (als AP-1) een tweede golf genen aan, zoals MMP-1. Daarna moet c-Fos weer weg: een signaal mag niet blijven duren.', en: 'In the nucleus, c-Fos together with c-Jun (as AP-1) switches on a second wave of genes, such as MMP-1. Then c-Fos has to go: a signal must not last forever.' } },
   { id: 'ubiquitine', waar: CYTO,
-    bridge: { nl: 'Einde van verhaal 2. Verken nu de zijtakken of verhaal 1 via de kaart.', en: 'End of story 2. Now explore the side paths or story 1 via the map.' } },
+    bridge: { nl: 'MMP-1 moet de cel uit: het begint met een signaalpeptide en gaat al tijdens zijn aanmaak het ER in.', en: 'MMP-1 has to leave the cell: it starts with a signal peptide and enters the ER while it is being made.' } },
+  /* 28-11-2026: verhaal 2 eindigt met een eiwit dat de cel verlaat: MMP-1, een doelgen van AP-1 (c-Fos/c-Jun) dat uitgescheiden wordt
+   * (Vincenti & Brinckerhoff 2002, PMC128926; UniProt P03956: signaalpeptide 1–19, 'Secreted') */
+  { id: 'er', waar: ER,
+    bridge: { nl: 'Vanuit het ER reist MMP-1 in blaasjes via het Golgi-apparaat naar buiten, waar het collageen afbreekt.', en: 'From the ER, MMP-1 travels in vesicles via the Golgi apparatus to the outside, where it breaks down collagen.' } },
+  { id: 'golgi', waar: GOLGI,
+    bridge: { nl: 'Einde van verhaal 2: het signaal heeft geleid tot een eiwit dat de cel verlaat. Verken nu de zijtakken of verhaal 1 via de kaart.', en: 'End of story 2: the signal has led to a protein that leaves the cell. Now explore the side paths or story 1 via the map.' } },
 ];
 
 /* Verhaallijn 3 (POC 04-11-2026): een bacteriecel (E. coli) als tweede leermodel. Zie docs/bacterie-schema.md.
