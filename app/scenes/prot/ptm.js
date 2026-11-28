@@ -85,13 +85,13 @@ export default {
     ST(7000, cam(680, 470, 1250), 'Na de vouwing: extra’s', 'After folding: extras',
       'Enzymen hangen nog chemische groepjes aan het eiwit of knippen de keten. Zo krijgt het nieuwe eigenschappen.',
       'Enzymes attach small chemical groups to the protein or cut the chain. This gives it new properties.'),
-    ST(6500, cam(700, 410, 1150), 'Een kinase komt binden', 'A kinase binds',
+    ST(6500, cam(690, 400, 1220), 'Een kinase komt binden', 'A kinase binds',
       'Een kinase is een enzym dat fosfaat aanhangt. Het herkent een serine en heeft ATP bij zich.',
       'A kinase is an enzyme that attaches phosphate. It recognises a serine and brings ATP along.'),
     ST(8000, cam(930, 390, 1400), 'Fosfaat op serine', 'Phosphate onto serine',
       'Het kinase zet een fosfaatgroep van ATP op de serine; ATP wordt ADP. Die plek is nu negatief geladen.',
       'The kinase moves a phosphate group from ATP onto the serine; ATP becomes ADP. That spot is now negatively charged.'),
-    ST(7500, cam(720, 440, 1150), 'Schakelaar AAN', 'Switch ON',
+    ST(7500, cam(710, 405, 1220), 'Schakelaar AAN', 'Switch ON',
       'Positieve zijketens trekken het negatieve fosfaat aan. Een lus klapt weg en het eiwit staat aan.',
       'Positive side chains pull on the negative phosphate. A loop flips away and the protein is switched on.'),
     ST(7500, cam(800, 420, 1250), 'Schakelaar UIT', 'Switch OFF',
@@ -185,7 +185,7 @@ export default {
       strengPijl(x - 20, y - 62, x - 115, y - 62, { h: 9 }) + strengPijl(x - 115, y - 40, x - 20, y - 40, { h: 9 }) + strengPijl(x - 20, y - 18, x - 115, y - 18, { h: 9 }) +
       helixLint(x + 10, y - 50, x + 95, y - 26, { turns: 2.5, amp: 11, w: 10, col: '#ff9ec3' }) + T(x + 112, y - 18, 'αC', { size: 18, col: '#ff9ec3', w: 800, anchor: 'start' }) +
       helixLint(x - 125, y + 40, x - 35, y + 34, { turns: 2.5, amp: 11, w: 10 }) + helixLint(x - 15, y + 52, x + 95, y + 58, { turns: 3, amp: 11, w: 10 }) + helixLint(x - 100, y + 74, x - 20, y + 82, { turns: 2.2, amp: 10, w: 9 }) +
-      T(x - 15, y - 100, T2('eiwitkinase', 'protein kinase'), { size: 24, w: 700, col: '#d6ccff' }) + '</g>';
+      T(x - 150, y - 40, T2('eiwitkinase', 'protein kinase'), { size: 24, w: 700, col: '#d6ccff', anchor: 'end' }) + '</g>';
 
     /* collageen (statisch deel eenmaal tekenen) */
     const sc = [C.chain, '#b7f0a8', '#4fae3f'];
@@ -207,7 +207,7 @@ export default {
         // het fosfaat wijst eerst omhoog; als de lus wegklapt, draait het naar de twee positieve Arg (zoutbrug)
         if (step === 3 || (step === 4 && piK === 0)) pPos = [ser[0] + 10 * lidK, ser[1] + lerp(-34, 44, lidK)];
         let lidS = chain(lid, { w: 11 }) + `<circle cx="${f1(ser[0])}" cy="${f1(ser[1])}" r="20" fill="${CLASSCOL.p}" stroke="#0a1224" stroke-width="2"/>` + T(ser[0], ser[1] + 6, 'Ser', { size: 16, col: '#0a1224', halo: false, w: 700 });
-        if (step === 4 && piK > 0) { const k = ease(piK); const px = ser[0] + lerp(10, 280, k), py = ser[1] + lerp(44, -180, k); lidS += phos(px, py, 18, 1 - sub(p, .8, 1)) + T(px, py - 30, 'Pᵢ', { size: 22, op: 1 - sub(p, .8, 1) }); }
+        if (step === 4 && piK > 0) { const k = ease(piK); const px = ser[0] + lerp(10, -220, k), py = ser[1] + lerp(44, -150, k); lidS += phos(px, py, 18, 1 - sub(p, .8, 1)) + T(px, py - 30, 'Pᵢ', { size: 22, op: 1 - sub(p, .8, 1) }); }
         if (pPos) {
           const dx = pPos[0] - ser[0], dy = pPos[1] - ser[1], d = Math.hypot(dx, dy) || 1;
           if (lidK > .5) lidS += ARGS.map(([x, y]) => `<line x1="${f1(pPos[0])}" y1="${f1(pPos[1])}" x2="${x}" y2="${y}" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 5" opacity="${f1((lidK - .5) * 2)}"/>`).join('');
@@ -235,7 +235,7 @@ export default {
         }
         $('pt-kin').innerHTML = ks;
         $('pt-pp').innerHTML = ppK > .01 ? (enz(lerp(1300, 1030, ppK), lerp(120, 240, ppK), 160, 72, '', { col: C.prot3, op: ppK, fillOp: .4 }) + vouwing(lerp(1300, 1030, ppK), lerp(120, 240, ppK), 150, 66, { col: '#c9b8ff', op: ppK, kern: false }) +
-          T(lerp(1300, 1030, ppK) - 172, lerp(120, 240, ppK) + 8, T2('eiwitfosfatase', 'protein phosphatase'), { size: 24, w: 700, col: '#d6ccff', op: ppK, anchor: 'end' })) +
+          T(lerp(1300, 1030, ppK), lerp(120, 240, ppK) - 92, T2('eiwitfosfatase', 'protein phosphatase'), { size: 24, w: 700, col: '#d6ccff', op: ppK })) +
           (step === 4 ? tag(lerp(1300, 1030, ppK), lerp(120, 240, ppK) + 90, 'H₂O', '#9cc0ff', { fs: 18, op: ppK * (1 - sub(p, .4, .6)) }) : '') : '';
         // chemie-paneel
         let ch = '';
