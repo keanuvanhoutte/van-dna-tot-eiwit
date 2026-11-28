@@ -176,7 +176,7 @@ export default {
           if (react > 0) mol += `<circle cx="${SYN[0] + 20}" cy="${SYN[1] + 14}" r="${f1(30 + 40 * react)}" fill="none" stroke="#fff" stroke-width="3" opacity="${f1(1 - react)}"/>`;
           mol += ppi(lerp(SYN[0] + 90, 1290, leave), lerp(SYN[1] + 40, 340, leave), sub(p, .6, .7));
           ov += `<g opacity="${f1(sub(p, .1, .3))}">` + txt(900, 225, T2('ATP geeft energie aan het aminozuur', 'ATP gives energy to the amino acid'), '#fff', 30, 'middle', 800) + '</g>';
-          if (react > .5) ov += txt(SYN[0] + 14, SYN[1] - 70, T2('aminozuur klaar', 'amino acid ready'), '#fff', 24, 'middle', 800) + txt(SYN[0] + 14, SYN[1] - 48, '(Ile-AMP)', '#c9d2e6', 16, 'middle', 600);
+          if (react > .5) ov += txt(SYN[0] + 132, SYN[1] - 82, T2('aminozuur klaar', 'amino acid ready'), '#fff', 24, 'start', 800) + txt(SYN[0] + 132, SYN[1] - 58, '(Ile-AMP)', '#c9d2e6', 18, 'start', 600);
           tr = '';
         }
         if (i >= 2 && i <= 3) {
