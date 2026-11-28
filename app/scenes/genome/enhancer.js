@@ -45,8 +45,8 @@ export default {
       p: { nl: 'RNA-polymerase II; zonder activatie is de basale transcriptie laag.', en: 'RNA polymerase II; without activation basal transcription is low.' } },
     { c: ACT, t: { nl: 'activatoren', en: 'activators' }, d: { nl: 'Eiwitten die op de versterker gaan zitten omdat ze het gen willen aanzetten.', en: 'Proteins that sit on the switch because they want to turn the gene on.' },
       p: { nl: 'Sequentiespecifieke transcriptiefactoren met een activatiedomein, gebonden aan de enhancer.', en: 'Sequence-specific transcription factors with an activation domain, bound to the enhancer.' } },
-    { c: MED, t: { nl: 'brug', en: 'bridge' }, d: { nl: 'Een groot eiwitcomplex (Mediator) dat de activatoren verbindt met het afleesapparaat.', en: 'A large protein complex (Mediator) that connects the activators with the reading machine.' },
-      p: { nl: 'Mediator-complex; geeft signalen van activatoren door aan het preinitiatiecomplex en Pol II.', en: 'Mediator complex; relays signals from activators to the preinitiation complex and Pol II.' } },
+    { c: MED, t: { nl: 'brug', en: 'bridge' }, m: ['Mediator', 'staart', 'midden', 'kop', 'tail', 'middle', 'head'], d: { nl: 'Een groot eiwitcomplex (Mediator) dat de activatoren verbindt met het afleesapparaat. De staart grijpt de activatoren, de kop en het midden grijpen RNA-polymerase II.', en: 'A large protein complex (Mediator) that connects the activators with the reading machine. The tail grabs the activators, the head and middle grab RNA polymerase II.' },
+      p: { nl: 'Mediator-complex; geeft signalen van activatoren door aan het preinitiatiecomplex en Pol II. Modules: staart (bindt activatoren), midden en kop (binden Pol II).', en: 'Mediator complex; relays signals from activators to the preinitiation complex and Pol II. Modules: tail (binds activators), middle and head (bind Pol II).' } },
     { c: C.rna, t: 'RNA', m: ['✓ veel RNA', '✓ lots of RNA'], d: { nl: 'De oranje draden: RNA-kopieën van het gen. Met versterker worden er veel gemaakt.', en: 'The orange strands: RNA copies of the gene. With the switch, many are made.' },
       p: { nl: 'Transcripten; enhanceractivatie verhoogt de transcriptiefrequentie.', en: 'Transcripts; enhancer activation increases the transcription rate.' } },
     { c: C.danger, t: { nl: 'extra vinger', en: 'extra finger' }, m: ['extra', 'vinger', 'finger'], d: { nl: 'Een fout in een verre versterker voor de aanleg van vingers kan een extra vinger geven.', en: 'A fault in a distant switch for forming fingers can cause an extra finger.' },
@@ -118,10 +118,10 @@ export default {
             T(mx, Y - 218, T2('brug', 'bridge'), { size: 24, op: kM, col: '#c9b8ff', w: 700 });
         }
         if (kR > .01) {
-          // het RNA komt bovenaan achteraan uit Pol II (RNA-uitgang) en groeit naar achteren/omhoog, weg van het gen waar het enzym nog moet komen;
+          // het RNA komt bovenaan uit Pol II (RNA-uitgang) en groeit omhoog aan de genkant, weg van Mediator;
           // "veel RNA" = eerdere kopieën die al los zijn en wegdrijven (schematisch)
-          const x0 = P[0] - 6, y0 = Y - 100;
-          fx += `<path d="M${f1(x0)},${y0} C${f1(x0 - 10)},${Y - 160} ${f1(x0 - 70)},${Y - 170} ${f1(x0 - 90)},${Y - 230} S${f1(x0 - 110)},${Y - 300} ${f1(x0 - 150)},${Y - 310}" pathLength="1" stroke-dasharray="${f1(kR)} 1" stroke="${C.rna}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+          const x0 = P[0] + 22, y0 = Y - 92;   // naar rechts uit Pol II, weg van Mediator (audit 28-11)
+          fx += `<path d="M${f1(x0)},${y0} C${f1(x0 + 20)},${Y - 150} ${f1(x0 + 60)},${Y - 160} ${f1(x0 + 70)},${Y - 200} S${f1(x0 + 60)},${Y - 250} ${f1(x0 + 30)},${Y - 270}" pathLength="1" stroke-dasharray="${f1(kR)} 1" stroke="${C.rna}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
           const los = (x, y, o) => o <= .01 ? '' : `<path d="M${x},${y} q20,-16 40,0 t40,0 t40,0 t40,0" stroke="${C.rna}" stroke-width="7" fill="none" stroke-linecap="round" opacity="${f1(o)}"/>`;
           fx += los(P[0] + 90, Y - 250, sub(kR, .5, .8)) + los(P[0] + 150, Y - 320, sub(kR, .7, 1));
           fx += T(P[0] + 250, Y - 190, T2('✓ veel RNA', '✓ lots of RNA'), { size: 26, col: C.rna, w: 700, op: sub(kR, .6, 1) });
