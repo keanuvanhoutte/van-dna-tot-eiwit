@@ -13,7 +13,7 @@ const SEQ = 'GATCCGTACGGATCCTA', N = SEQ.length, BP = 52, X0 = 100, Y1 = 270, GA
 const xi = i => X0 + BP / 2 + i * BP;
 const XA = 100, XB = 984, BX = 542, Y2 = 640, Y3 = 790, G = 44, RES = 150;                        // HR-paneel
 const KU = '#e0708f', LIG = '#3fb58f', RAD = '#3fd0c9', POL = C.prot2;
-const camN = cam(550, 262, 1120), camH = cam(550, 650, 1120);
+const camN = cam(550, 224, 1120), camH = cam(550, 650, 1120);
 
 const scene = {
   id: 'dsb',

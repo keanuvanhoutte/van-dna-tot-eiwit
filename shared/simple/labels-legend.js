@@ -76,7 +76,7 @@ export default {
     'FOS-(pre-)mRNA': 'RNA-bericht (FOS)',
     'c-Fos': 'nieuw eiwit (Fos)',
     'heterochromatine': 'dicht ingepakt DNA',
-    'nucleolus / ribosomen': 'kernvlekje / eiwitfabriekjes',
+    'nucleolus / ribosomen': 'kernlichaampje / eiwitfabriekjes',
     'adenovirus-DNA': 'DNA van het virus',
     'DNA / chromatinevezel': 'DNA / ingepakte draad',
     'nucleosoom (histonkern)': 'DNA-klosje',

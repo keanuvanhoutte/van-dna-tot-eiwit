@@ -152,8 +152,8 @@ export default {
         'Ras is een GTPase die met een lipide-anker aan het binnenblad van het membraan hangt. SOS komt in zijn nabijheid en kan Ras activeren.',
         'Ras is a GTPase attached to the inner leaflet by a lipid anchor. SOS comes close to it and can activate Ras.', ['SOS → Ras', 'SOS → Ras']),
       S('Het signaal is getransduceerd', 'The signal has been transduced',
-        'Het extracellulaire signaal is nu omgezet in een intracellulair signaal. Klik op Ras om de Ras–MAPK-cascade te volgen.',
-        'The extracellular signal has now been converted into an intracellular one. Click Ras to follow the Ras–MAPK cascade.', ['transductie', 'transduction']),
+        'Grb2 bindt met zijn SH2-domein de fosfotyrosines en rekruteert SOS, dat Ras activeert. Klik op Ras om de Ras–MAPK-cascade te volgen.',
+        'Grb2 binds the phosphotyrosines via its SH2 domain and recruits SOS, which activates Ras. Click Ras to follow the Ras–MAPK cascade.', ['transductie', 'transduction']),
     ],
     mapk: [
       S('Drie kinasen in serie', 'Three kinases in series',

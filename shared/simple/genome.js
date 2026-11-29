@@ -96,7 +96,7 @@ export default {
       steps: {
         0: { tag: ['46 chromosomen', '46 chromosomes'], title: { nl: '46 chromosomen in 23 paren', en: '46 chromosomes in 23 pairs' }, text: { nl: 'Een lichaamscel heeft 22 paren autosomen en twee geslachtschromosomen: XX of XY.', en: 'A body cell has 22 pairs of autosomes and two sex chromosomes: XX or XY.' } },
         2: { tag: ['chromatiden', 'chromatids'], title: { nl: 'Twee zusterchromatiden', en: 'Two sister chromatids' }, text: { nl: 'Na replicatie heeft een chromosoom twee identieke zusterchromatiden. Ze hangen samen aan het centromeer.', en: 'After replication, a chromosome has two identical sister chromatids. They are joined at the centromere.' } },
-        6: { tag: ['condensatie', 'condensing'], title: { nl: 'Condensatie voor de deling', en: 'Condensing for division' }, text: { nl: 'Bij de celdeling vouwt een eiwit elke chromatide tot een rij lussen. Het DNA wordt daardoor veel korter.', en: 'During cell division, a protein folds each chromatid into a row of loops. This makes the DNA much shorter.' } },
+        6: { tag: ['condensatie', 'condensing'], title: { nl: 'Condensatie voor de deling', en: 'Condensing for division' }, text: { nl: 'Bij de celdeling vouwt een eiwit elke chromatide tot een rij lussen. Het DNA wordt daardoor duizenden keren korter.', en: 'During cell division, a protein folds each chromatid into a row of loops. This makes the DNA thousands of times shorter.' } },
         7: { tag: ['uitvouwen', 'unfolding'], title: { nl: 'Weer uitgevouwen in de kern', en: 'Unfolded again in the nucleus' }, text: { nl: 'Na de deling vouwt elk chromosoom weer open en krijgt het een eigen plek in de kern: een chromosoomterritorium.', en: 'After division, each chromosome unfolds and takes its own place in the nucleus: a chromosome territory.' } },
       },
     },
@@ -203,7 +203,7 @@ export default {
       steps: {
         0: { tag: ['nucleolus', 'nucleolus'], title: { nl: 'De nucleolus', en: 'The nucleolus' }, text: { nl: 'Het grootste lichaampje in de kern, zonder membraan. Hij vormt zich rond de genen voor rRNA.', en: 'The largest body in the nucleus, without a membrane. It forms around the genes for rRNA.' } },
         5: { tag: ['subeenheden', 'subunits'], title: { nl: 'Knippen en bouwen tot subeenheden', en: 'Cutting and building subunits' }, text: { nl: 'Tussenstukken worden uit de rRNA-voorloper geknipt. De rRNA’s vormen met eiwitten twee ribosoomsubeenheden.', en: 'Spacer pieces are cut out of the rRNA precursor. The rRNAs and proteins form two ribosome subunits.' } },
-        7: { tag: ['ribosomen', 'ribosomes'], title: { nl: 'Een ribosomenfabriek', en: 'A ribosome factory' }, text: { nl: 'Een groeiende cel maakt heel veel ribosomen. Het meeste RNA in een cel is rRNA.', en: 'A growing cell makes very many ribosomes. Most RNA in a cell is rRNA.' } },
+        7: { tag: ['ribosomen', 'ribosomes'], title: { nl: 'Een ribosomenfabriek', en: 'A ribosome factory' }, text: { nl: 'Een groeiende cel maakt duizenden ribosomen per minuut. Het meeste RNA in een cel is rRNA.', en: 'A growing cell makes thousands of ribosomes per minute. Most RNA in a cell is rRNA.' } },
       },
     },
   },

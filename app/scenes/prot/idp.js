@@ -139,7 +139,7 @@ export default {
     ST(8000, cam(800, 450, 1600), 'Niet elk eiwit heeft één vaste vorm', 'Not every protein has one fixed shape',
       'Veel eiwitten hebben stukken zonder vaste vorm: ongeordende stukken. Soms is het hele eiwit zo.',
       'Many proteins have parts without a fixed shape: disordered regions. Sometimes the whole protein is like that.'),
-    ST(8000, cam(900, 450, 1300), 'Altijd in beweging', 'Always on the move',
+    ST(8000, cam(895, 450, 1360), 'Altijd in beweging', 'Always on the move',
       'Zo’n stuk wisselt steeds van vorm. Een 3D-model toont er daarom geen of een onzekere structuur.',
       'Such a part keeps changing shape. A 3D model therefore shows no structure there, or an uncertain one.'),
     ST(8500, cam(2440, 250, 1550), 'Een andere volgorde', 'A different sequence',

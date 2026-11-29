@@ -61,7 +61,7 @@ export default {
     <g id="br-ring"></g>
     <g id="br-side"></g>
     <g data-node="replicatie" data-color="${C.dna}" data-label="${T2('Vergelijk: replicatie bij de mens', 'Compare: replication in humans')}"><circle data-anchor="replicatie" cx="1250" cy="700" data-pos="below" r="1" fill="none"/><rect x="1249" y="734" width="2" height="2" fill="none"/></g>
-    <g data-node="bplasmide" data-color="${K.plas}" data-label="${T2('Plasmiden kopiëren zich ook', 'Plasmids copy themselves too')}"><circle data-anchor="bplasmide" cx="820" cy="700" data-pos="below" r="1" fill="none"/><rect x="249" y="734" width="2" height="2" fill="none"/></g>
+    <g data-node="bplasmide" data-color="${K.plas}" data-label="${T2('Plasmiden kopiëren zich ook', 'Plasmids copy themselves too')}"><circle data-anchor="bplasmide" cx="940" cy="790" data-pos="below" r="1" fill="none"/><rect x="249" y="734" width="2" height="2" fill="none"/></g>
     </svg>`;
   },
   init(svg) {

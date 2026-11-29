@@ -490,8 +490,8 @@ export default {
     ],
     riboswitch: [
       S('Een riboswitch in het mRNA', 'A riboswitch in the mRNA',
-        'Bij bacteriën kan het 5′-uiteinde van een mRNA een metaboliet detecteren. Zonder adenine sekwestreert het RNA de Shine-Dalgarno-sequentie.',
-        'In bacteria the 5′ end of an mRNA can sense a metabolite. Without adenine the RNA sequesters the Shine–Dalgarno sequence.', ['uit (−adenine)', 'off (−adenine)']),
+        'Bij bacteriën kan het 5′-uiteinde van een mRNA een metaboliet (hier adenine) detecteren. Zonder adenine sekwestreert het RNA de Shine-Dalgarno-sequentie.',
+        'In bacteria the 5′ end of an mRNA can sense a metabolite (here adenine). Without adenine the RNA sequesters the Shine–Dalgarno sequence.', ['uit (−adenine)', 'off (−adenine)']),
       S('Adenine activeert de translatie', 'Adenine activates translation',
         'Bindt adenine aan het aptameer, dan vouwt het RNA om. De Shine-Dalgarno-sequentie komt vrij en translatie-initiatie kan starten.',
         'When adenine binds the aptamer, the RNA refolds. The Shine–Dalgarno sequence is exposed and translation initiation can start.', ['aan (+adenine)', 'on (+adenine)']),

@@ -422,7 +422,7 @@ export default {
         'In een operon-mRNA heeft elk gen meestal een eigen Shine-Dalgarno; elk cistron wordt afzonderlijk getranslateerd.',
         'In an operon mRNA each gene usually has its own Shine–Dalgarno; each cistron is translated separately.', ['polycistronisch', 'polycistronic']),
       S('Vergelijking met de mens', 'Comparison with humans',
-        'Geen 5′-cap en geen splicing: bacterieel mRNA is direct translatieklaar. Bij de mens wordt het eerst geprocessed.',
+        'Geen 5′-cap en geen splicing: bacterieel mRNA is direct translatieklaar. Bij de mens wordt het pre-mRNA eerst bewerkt.',
         'No 5′ cap and no splicing: bacterial mRNA is immediately ready for translation. In humans it is processed first.'),
     ],
     bribosoom: [
@@ -672,7 +672,7 @@ export default {
         'Kirromycin targets not the ribosome but EF-Tu, which delivers aminoacyl-tRNAs; EF-Tu then remains bound to the ribosome.'),
       S('Selectiviteit: A versus G', 'Selectivity: A versus G',
         'Op de bindingsplaats van gentamicine en erytromycine heeft het humane ribosoom een G in plaats van een A; dat verklaart mee waarom ze bij ons niet werken.',
-        'At the binding site of gentamicin and erythromycin the human ribosome has a G instead of an A; this largely explains why they do not act on ours.', ['selectiviteit', 'selectivity']),
+        'At the binding site of gentamicin and erythromycin the human ribosome has a G instead of an A; this partly explains why they spare human ribosomes.', ['selectiviteit', 'selectivity']),
     ],
     gyraseremmers: [
       S('De reactie van gyrase', 'The gyrase reaction',
@@ -713,6 +713,12 @@ export default {
       S('Verspreiding via plasmiden', 'Spread via plasmids',
         'Resistentiegenen liggen vaak op plasmiden en worden via conjugatie tussen bacteriën overgedragen.',
         'Resistance genes often reside on plasmids and are transferred between bacteria by conjugation.'),
+    ],
+    bsecretie: [
+      null,
+      S('Het signaalpeptide', 'The signal peptide',
+        'Een eiwit dat de cel uit moet, begint met een signaalpeptide van ongeveer 20 aminozuren: een positief geladen n-regio, een hydrofobe h-regio en een knipplaats voor signaalpeptidase.',
+        'A protein that must leave the cell starts with a signal peptide of about 20 amino acids: a positively charged n-region, a hydrophobic h-region and a signal peptidase cleavage site.', ['signaalpeptide', 'signal peptide']),
     ],
   },
   details: {

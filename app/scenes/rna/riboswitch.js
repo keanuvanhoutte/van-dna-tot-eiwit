@@ -161,7 +161,7 @@ export default {
           T(830, 670, T2('landingsplaats vrij', 'landing site free'), { size: 24, col: SD, op: kOn });
         // coderend deel
         o += `<line x1="900" y1="${Y}" x2="1480" y2="${Y}" stroke="${RNA}" stroke-width="12" stroke-linecap="round"/>` +
-          `<rect x="915" y="${Y - 16}" width="60" height="32" rx="6" fill="${C.ok}"/>` + T(945, Y + 8, 'AUG', { size: 22, col: '#0a1224', halo: false, w: 800, font: 'JetBrains Mono' }) +
+          `<g><rect x="915" y="${Y - 16}" width="60" height="32" rx="6" fill="${C.ok}"/>` + T(945, Y + 8, 'AUG', { size: 22, col: '#0a1224', halo: false, w: 800, font: 'JetBrains Mono' }) + '</g>' +
           T(1250, Y + 60, T2('gen', 'gene'), { size: 26, col: C.text });
         // ribosoom
         const rx = lerp(860, 930, kR), ry = lerp(330, Y, kR);

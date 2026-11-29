@@ -349,7 +349,7 @@ export function makeLabels(host, viewer, onNode, fs) {
       let moved = false;
       for (let a = 0; a < items.length; a++) for (let b = a + 1; b < items.length; b++) {
         const A = items[a], B = items[b];
-        const ox = (A.w + B.w) / 2 + 6 - Math.abs(A.x - B.x), oy = (A.h + B.h) / 2 + 4 - Math.abs(A.y - B.y);
+        const ox = (A.w + B.w) / 2 + 6 - Math.abs(A.x - B.x), oy = (A.h + B.h) / 2 + 9 - Math.abs(A.y - B.y);
         if (ox > 0 && oy > 0) {
           const d = (oy / 2 + .5) * (A.y <= B.y ? 1 : -1);
           A.y -= d; B.y += d; clampIt(A); clampIt(B); moved = true;
