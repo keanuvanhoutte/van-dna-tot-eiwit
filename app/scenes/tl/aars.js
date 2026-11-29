@@ -195,7 +195,7 @@ export default {
               `<g opacity="${f1(sub(p, .65, .8))}">` + txt(tipSyn[0] - 110, tipSyn[1] - 150, T2('ook de stam wordt herkend', 'the stem is recognised too'), '#fff', 20, 'middle', 700) + '</g>';
           } else {
             ov += `<g opacity="${f1(sub(p, .05, .2))}">` + txt(860, 215, T2('het aminozuur springt op het tRNA', 'the amino acid jumps onto the tRNA'), '#fff', 28, 'middle', 800) + '</g>' +
-              `<g opacity="${f1(sub(p, .65, .8))}">` + `<path d="M1000,306 Q905,520 ${tipSyn[0] + 11},${tipSyn[1] + 3}" stroke="${C.chain}" stroke-width="2.5" fill="none"/>` + txt(1030, 296, T2('vast aan de laatste A', 'attached to the last A'), C.chain, 24, 'middle', 800) + '</g>';
+              `<g opacity="${f1(sub(p, .65, .8))}">` + `<path d="M1000,312 Q905,520 ${tipSyn[0] + 11},${tipSyn[1] + 3}" stroke="${C.chain}" stroke-width="2.5" fill="none"/>` + txt(1030, 296, T2('vast aan de laatste A', 'attached to the last A'), C.chain, 24, 'middle', 800) + '</g>';
           }
         }
         if (i === 4) {

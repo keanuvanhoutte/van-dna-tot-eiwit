@@ -153,8 +153,8 @@ export default {
           }
           if (step === 5) {
             const [x, y] = pos(6), k = ease(sub(p, .25, .55));
-            ex += `<g transform="translate(${x} ${y + 40})">` +
-              `<path d="M0,0 v36" stroke="#fff" stroke-width="2.5"/>` +
+            ex += `<g transform="translate(${x + 150} ${y - 300})">` +
+              `<path d="M-150,272 L-60,232" stroke="#fff" stroke-width="2.5"/>` +
               `<rect x="-150" y="40" width="300" height="190" rx="16" fill="#0d1426" stroke="#2a3550" stroke-width="2"/>` +
               txt(-75, 80, 'HbA', C.text, 20) + txt(75, 80, 'HbS', C.text, 20) +
               `<g font-family="JetBrains Mono" font-size="24" font-weight="700">` +

@@ -84,7 +84,7 @@ export default structure3d({
       focus: [DIM([...B1, ...B2, ...A2, ...LID, ...BASEX, ...UBQ], 1.4), { sel: { chain: ATP }, style: S('#3d6f6a', 1.8) }, { sel: { chain: A1 }, style: S(COL.a, 2.8), label: L3('deur', 'gate') }],
       text: L3('De buitenste ring is een deur die alleen een uitgerolde keten doorlaat. De kap bovenop opent die deur.', 'The outer ring is a door that only lets an unrolled chain through. The cap on top opens that door.') },
     { dur: 9000, title: L3('Zes motoren rollen het eiwit uit', 'Six motors unroll the protein'), zoom: { chain: ATP }, spin: .01,
-      focus: [DIM([...CORE, ...LID, ...BASEX, ...UBQ], 1.3), ...ATP.map((ch, i) => ({ sel: { chain: ch }, style: S(SIX[i], 2.8), label: i === 0 ? L3('ring van 6 motoren', 'ring of 6 motors') : undefined }))],
+      focus: [DIM([...CORE, ...LID, ...BASEX, ...UBQ], 1.3), ...ATP.map((ch, i) => ({ sel: { chain: ch }, style: S(SIX[i], 2.8), label: i === 0 ? L3('ring van 6 motoren', 'ring of 6 motors') : undefined, labelOff: [-260, 0] }))],
       text: L3('Zes motoreiwitten vormen een ring (hier van opzij gezien) die ATP verbruikt. Ze trekken het eiwit uit elkaar en duwen het de buis in.', 'Six motor proteins form a ring (seen from the side here) that uses ATP. They pull the protein apart and push it into the tube.') },
     { dur: 9000, title: L3('Het deksel knipt het label los', 'The lid cuts the tag loose'), zoom: { chain: [...LID, 'u'] }, spin: .01,
       focus: [DIM([...CORE, ...ATP, ...BASEX, 'w']), // de rest van het deksel doorschijnend: Rpn11 zit midden in het deksel en is anders niet te zien

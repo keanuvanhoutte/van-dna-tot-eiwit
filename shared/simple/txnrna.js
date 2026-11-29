@@ -503,7 +503,7 @@ export default {
       steps: {
         0: { tag: ['lncRNA', 'lncRNA'], title: { nl: 'Niet elk RNA wordt een eiwit', en: 'Not every RNA becomes a protein' }, text: { nl: 'Sommige genen maken een lang RNA dat niet vertaald wordt: een lncRNA. Het RNA zelf doet het werk.', en: 'Some genes make a long RNA that is not translated: a lncRNA. The RNA itself does the work.' } },
         2: { tag: ['steiger', 'scaffold'], title: { nl: 'Een voorbeeld: een steiger', en: 'One example: a scaffold' }, text: { nl: 'Een lncRNA kan als steiger werken. Het houdt verschillende eiwitten bij elkaar.', en: 'A lncRNA can act as a scaffold. It holds different proteins together.' } },
-        5: { tag: ['XIST', 'XIST'], title: { nl: 'Een bekend voorbeeld: XIST', en: 'A famous example: XIST' }, text: { nl: 'XIST is een lncRNA. Het bedekt één X-chromosoom bij vrouwen en legt het stil.', en: 'XIST is a lncRNA. It covers one X chromosome in women and silences it.' } },
+        5: { tag: ['XIST', 'XIST'], title: { nl: 'Een bekend voorbeeld: XIST', en: 'A famous example: XIST' }, text: { nl: 'XIST is een lang RNA dat geen eiwit maakt. Het bedekt één X-chromosoom bij vrouwen en legt het stil.', en: 'XIST is a long RNA that makes no protein. It covers one X chromosome in women and silences it.' } },
       },
     },
   },

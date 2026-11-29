@@ -61,7 +61,7 @@ export default structure3d({
     { dur: 9000, spin: .008, focus: [{ sel: { ...AROM, atom: ['CA', 'CB', 'CG', 'CD1', 'CD2', 'CE1', 'CE2', 'CE3', 'CZ', 'CZ2', 'CZ3', 'CH2', 'NE1'] }, style: { stick: { color: '#ffc247', radius: .5 } }, labelSel: AROM, label: { nl: 'Phe238 · Phe269 · Trp361 · Phe386', en: 'Phe238 · Phe269 · Trp361 · Phe386' }, labelColor: '#ffc247', labelOff: [0, 130] }, { sel: DNA, style: { stick: { color: C.dna, radius: .45 } } }], zoom: { or: [{ chain: 'B' }, AROM] }, pad: .85,
       title: { nl: 'Platte ringen grijpen de basen', en: 'Flat rings grip the bases' },
       text: { nl: 'Platte ringen van enkele aminozuren stapelen op de basen. Zo kan RPA elke DNA-volgorde vasthouden.', en: 'Flat rings of a few amino acids stack on the bases. This lets RPA hold any DNA sequence.' } },
-    { dur: 9000, spin: .015, focus: null, tags: [{ sel: { chain: 'A' }, label: { nl: 'RPA: twee grijpdelen', en: 'RPA: two gripping parts' } }, { sel: { chain: 'B' }, label: { nl: 'losse DNA-streng', en: 'single DNA strand' }, labelColor: C.dna }], zoom: {},
+    { dur: 9000, spin: .015, focus: null, tags: [{ sel: { chain: 'A' }, label: { nl: 'RPA: twee grijpdelen', en: 'RPA: two gripping parts' }, labelOff: [300, -170] }, { sel: { chain: 'B' }, label: { nl: 'losse DNA-streng', en: 'single DNA strand' }, labelColor: C.dna, labelOff: [-270, 110] }], zoom: {},
       title: { nl: 'RPA slaat alarm en geeft door', en: 'RPA raises the alarm and hands over' },
       text: { nl: 'Het volledige RPA bedekt zo’n 30 basen. Het roept een alarmeiwit op en geeft het DNA door aan andere enzymen.', en: 'Complete RPA covers about 30 bases. It calls in an alarm protein and hands the DNA on to other enzymes.' } },
   ],

@@ -10,9 +10,9 @@ import { eiwit } from '../../bio.js';
 export function hud(id, items, { row = false } = {}) {
   let x = 0, y = 0, s = '';
   for (const it of items) {
-    const t = L(it.label), fs = 21, w = Math.round(t.length * fs * .56 + 48), h = 38;
+    const t = L(it.label), fs = 21, w = Math.round((t.length + (it.href ? 2 : 0)) * fs * .56 + 48), h = 38;
     s += `<g data-node="${it.node}" data-nolabel ${it.href ? `data-href="${it.href}"` : ''} data-color="${it.color ?? C.rrna}">
-      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="11" fill="rgba(9,14,28,.86)" stroke="${it.color ?? C.rrna}" stroke-opacity=".75" stroke-width="1.6"/>
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="11" fill="rgba(9,14,28,.96)" stroke="${it.color ?? C.rrna}" stroke-opacity=".75" stroke-width="1.6"/>
       <circle cx="${x + 17}" cy="${y + h / 2}" r="5.5" fill="${it.color ?? C.rrna}"/>
       <text x="${x + 31}" y="${y + h / 2 + fs * .36}" font-size="${fs}" fill="${C.text}" font-family="Inter" font-weight="600">${t}${it.href ? ' ↗' : ''}</text></g>`;
     if (row) x += w + 10; else y += h + 9;

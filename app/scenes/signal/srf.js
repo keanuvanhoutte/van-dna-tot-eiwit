@@ -179,7 +179,7 @@ const SCENE = {
           const my = lerp(120, 0, medK);
           const pts = [[284, 392], [340, 300], [520, 262], [720, 268], [880, 322], [1012, 458], [960, 468], [800, 420], [640, 392], [470, 402], [350, 428]];
           md += `<path d="${smooth([...pts, pts[0]].map(([x, y]) => [x, y - my]))}Z" fill="${MED}" fill-opacity=".3" stroke="${MED}" stroke-width="3" opacity="${f1(medK)}"/>`;
-          md += T(620, 340 - my, 'Mediator', { size: 28, col: '#fff', w: 800, op: medK });
+          md += T(655, 340 - my, 'Mediator', { size: 28, col: '#fff', w: 800, op: medK });
           md += T(372, 372 - my, 'MED23', { size: 22, col: '#d6ccff', w: 700, op: sub(medK, .6, 1) });
         }
         $('sf-med').innerHTML = md;
@@ -191,7 +191,7 @@ const SCENE = {
         let pl = '';
         pl += blobP((TATA[0] + TATA[1]) / 2, DY - 44, 34, 22, '#c9b8ff', .3);                        // TFIID (TBP) op TATA
         pl += polII(polX, DY, 84, 44, { col: POL, gul: 16, hoog: 1.75, vul: .4, achter: .5, uit: 1.1, seed: 50 });   // app-vorm (bio.js): DNA door de geul
-        pl += T(polX, DY - 36, 'Pol II', { size: 22, col: '#fff', w: 800 });
+        pl += T(polX + 84, DY - 30, 'Pol II', { size: 22, col: '#fff', w: 800, anchor: 'start' });   // rechts naast het enzym: niet op de rand, de RNA-draad of het hotspotlabel
         if (rnaLen > 0) {
           const n = 14, pts = [];
           for (let i = 0; i <= n; i++) { const u = i / n * rnaLen; pts.push([polX - 30 - u * 330, DY - 56 - u * 214 + Math.sin(u * 14) * 16]); }

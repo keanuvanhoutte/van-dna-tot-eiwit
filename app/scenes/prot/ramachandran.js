@@ -139,8 +139,8 @@ export default {
   },
   init(svg, api) {
     const $ = id => svg.getElementById(id);
-    let data = null, err = null;
-    fetchPDB('1BBB').then(t => { data = phiPsi(residues(parsePDB(t))); }).catch(e => { err = e.message; });
+    let data = null, err = null, redo = null;
+    fetchPDB('1BBB').then(t => { data = phiPsi(residues(parsePDB(t))); redo?.(); }).catch(e => { err = e.message; redo?.(); });   // ook gepauzeerd meteen tekenen
     const L3 = r => `${CHAIN[r.chain] ?? r.chain} ${r.resn[0] + r.resn.slice(1).toLowerCase()}${r.resi}`;
     const deg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v)) + '°';
     const box = (y, h) => `<rect x="930" y="${y}" width="630" height="${h}" rx="16" fill="#0d1426" stroke="#2a3550" stroke-width="2"/>`;
@@ -150,7 +150,7 @@ export default {
     let lastKey = '';
     return {
       update(t, s) {
-        const { step, p } = s;
+        const { step, p } = s; redo = () => this.update(t, s);
         $('ra-reg').setAttribute('opacity', f1(step === 0 ? 0 : step === 1 ? ease(sub(p, 0, .35)) : 1));
         for (const id in REG) {
           const o = step === 0 ? 0 : step === 1 ? ease(sub(p, .35, .6)) : lerp(vis(id, step - 1), vis(id, step), ease(sub(p, 0, .3)));

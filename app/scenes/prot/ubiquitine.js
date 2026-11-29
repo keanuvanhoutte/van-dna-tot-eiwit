@@ -319,7 +319,7 @@ export default {
           end += T(410, 172, T2('Einde van het hoofdverhaal', 'End of the main story'), { size: 38, col: C.ok, w: 800, op: k });
           end += TL(410, 228, [T2('Van gen tot eiwit tot afbraak.', 'From gene to protein to degradation.'),
             T2('Zijpaden: open <tspan fill="#ffc247" font-weight="800">“Waar ben ik?”</tspan>', 'Side paths: open <tspan fill="#ffc247" font-weight="800">“Where am I?”</tspan>')], { size: 29, op: k, w: 500 });
-          end += arr(700, 118, 1300, -55, '#ffc247', 'ub-y', { w: 6, op: sub(p, .5, .7), dash: '14 10', bend: -.1 });
+          // (geen pijl meer: die wees naar een lege plek buiten de figuur; de knop 'Waar ben ik?' staat in de linkerbalk)
         }
         $('ub-end').innerHTML = end;
       },

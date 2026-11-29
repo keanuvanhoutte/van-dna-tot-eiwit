@@ -121,7 +121,7 @@ export default {
       ${hot('dnahelix', C.dna, dna(-600, 2200, DY))}
       <g id="gp-outlab">${T(40, 112, T2('buiten de cel', 'outside the cell'), { size: 24, col: C.muted, anchor: 'start', w: 500 })}</g>
       ${T(125, 420, 'cytosol', { size: 24, col: C.muted, anchor: 'start', w: 500 })}
-      ${T(700, 752, T2('celkern', 'nucleus'), { size: 24, col: '#9cc0ff', anchor: 'start', w: 500 })}
+      ${T(700, 737, T2('celkern', 'nucleus'), { size: 24, col: '#9cc0ff', anchor: 'start', w: 500 })}
       <g id="gp-ac">${ac}</g>
       <g id="gp-rec"></g>
       <g id="gp-g"></g>

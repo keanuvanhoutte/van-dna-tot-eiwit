@@ -97,7 +97,7 @@ export default {
         let g = '';
         // ribosoom
         g += RIBO;   // 50S en 30S als bobbelige eenheden die tegen elkaar liggen (mRNA in de spleet ertussen)
-        g += txt(S50[0] - 230, S50[1] - 95, '50S', K.ribo, 30, 'middle', 800) + txt(S30[0] - 210, S30[1] + 50, '30S', K.ribo, 30, 'middle', 800);
+        g += txt(S50[0] - 230, S50[1] - 95, '50S', K.ribo, 30, 'middle', 800) + txt(S30[0] - 250, S30[1] + 50, '30S', K.ribo, 30, 'middle', 800);
         // uitgangstunnel
         const tun = step === 3 ? 1 : .55;
         g += `<path d="M${SITE.P + 20},${MY - 230} C${SITE.P + 40},250 ${SITE.P + 70},190 ${SITE.P + 90},${S50[1] - S50[3] + 2}" fill="none" stroke="#0b1224" stroke-width="34" stroke-linecap="round" opacity="${f1(tun)}"/>`;
@@ -138,7 +138,7 @@ export default {
         }
         if (step === 5) {
           g += `<g opacity="${f1(fade)}"><circle cx="${SITE.A - 30}" cy="${MY + 42}" r="16" fill="none" stroke="${C.ok}" stroke-width="4"/><circle cx="${SITE.P + 48}" cy="232" r="18" fill="none" stroke="${C.ok}" stroke-width="4"/></g>`;
-          g += `<g opacity="${f1(sub(p, .3, .5))}">` + txt(SITE.A + 40, MY + 90, T2('A1408 → bij ons G', 'A1408 → G in humans'), C.ok, 22, 'start', 700).replace(/<text/g, '<text paint-order="stroke" stroke="#0b1224" stroke-width="6" stroke-linejoin="round"') + txt(SITE.P + 95, 236, T2('A2058 → bij ons G', 'A2058 → G in humans'), C.ok, 22, 'start', 700).replace(/<text/g, '<text paint-order="stroke" stroke="#0b1224" stroke-width="6" stroke-linejoin="round"') + '</g>';
+          g += `<g opacity="${f1(sub(p, .3, .5))}">` + txt(SITE.A + 146, MY + 90, T2('A1408 → bij ons G', 'A1408 → G in humans'), C.ok, 22, 'start', 700).replace(/<text/g, '<text paint-order="stroke" stroke="#0b1224" stroke-width="6" stroke-linejoin="round"') + txt(SITE.P + 95, 236, T2('A2058 → bij ons G', 'A2058 → G in humans'), C.ok, 22, 'start', 700).replace(/<text/g, '<text paint-order="stroke" stroke="#0b1224" stroke-width="6" stroke-linejoin="round"') + '</g>';
         }
         $('rr-main').innerHTML = g;
         $('rr-h1').setAttribute('opacity', step === 4 ? 1 : 0);

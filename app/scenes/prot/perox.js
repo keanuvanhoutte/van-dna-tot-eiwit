@@ -146,6 +146,7 @@ export default {
         mv += receptor(rx, ry, ph(2, 0, .1) * (1 - kZw) * (1 - ph(5, 0, .3)));
         if (step === 2) mv += T(rx + 10, ry - 60, T2('drager', 'carrier'), { size: 26, col: RECV, op: ease(sub(p, .3, .6)) });
         if (step === 4) mv += T(rx - 62, ry + 10, T2('terug', 'back'), { size: 26, col: RECV, anchor: 'end', op: ease(sub(p, .4, .7)) });
+        if (step === 3) { const k = ease(sub(p, .85, 1)); mv += T(rx + 10, ry - 60, T2('drager', 'carrier'), { size: 26, col: RECV, op: k }) + T(cx + 20, cy + 75, T2('eiwit', 'protein'), { size: 26, col: C.chain, op: k }) + T(GATE[0] - 45, GATE[1] + 9, T2('aanmeerplaats', 'docking site'), { size: 26, col: DOCK, anchor: 'end', op: k }); }   // laatste beeld: elke vorm een naam
         $('px-mv').innerHTML = mv;
         let fx = '';
         if (step === 3) fx += T(GATE[0] - 130, GATE[1] - 150, T2('gevouwen erdoor', 'through, folded'), { size: 26, col: C.text, op: ease(sub(p, .3, .6)) * (1 - ease(sub(p, .85, 1))) });

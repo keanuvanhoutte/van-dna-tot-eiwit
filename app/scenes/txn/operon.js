@@ -169,7 +169,7 @@ export default {
       }
       return g;
     }
-    const rnap = (x, op, sigma = 1, blocked = 0) => op <= .01 ? '' : `<g opacity="${f1(op)}">` + polymerase(x - 10, Y0, 62, 34, { col: K.rnap, dir: 1, gul: 12, hoog: 1.35, vul: .4, seed: 91, label: 'RNAP', fs: 19 }) +   /* bacteriële RNAP (bio.js): DNA door de geul */
+    const rnap = (x, op, sigma = 1, blocked = 0) => op <= .01 ? '' : `<g opacity="${f1(op)}">` + polymerase(x - 10, Y0, 62, 34, { col: K.rnap, dir: 1, gul: 12, hoog: 1.35, vul: .4, seed: 91, label: 'RNAP', fs: 19, labelY: -54 }) +   /* bacteriële RNAP (bio.js): DNA door de geul */
       (sigma > .01 ? `<g opacity="${f1(sigma)}">${prot(x - 74, Y0 - 30, 38, 24, K.sig, 1, 92, 'σ70', 16)}</g>` : '') +
       (blocked > .01 ? `<g opacity="${f1(blocked)}" stroke="${C.danger}" stroke-width="5"><line x1="${x + 84}" y1="${Y0 - 100}" x2="${x + 112}" y2="${Y0 - 72}"/><line x1="${x + 112}" y1="${Y0 - 100}" x2="${x + 84}" y2="${Y0 - 72}"/></g>` : '') + '</g>';
     const laci = (x, y, op, allo = 0) => op <= .01 ? '' : `<g opacity="${f1(op)}">` +

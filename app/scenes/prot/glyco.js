@@ -339,7 +339,7 @@ export default {
           const ku = sub(p, .8, .9);
           [0, 1, 2].forEach(i => er += `<circle cx="${RX - 20 - i * 15}" cy="${362 - i * 9}" r="8" fill="#ffd166" stroke="#0a1224" stroke-width="1.5" opacity="${f1(ku)}"/>`);
           er += T(RX - 66, 336, T2('ubiquitine', 'ubiquitin'), { size: 16, col: '#ffd166', anchor: 'end', op: ku });
-          er += T(RX - 34, MEM + MEMH + 34, 'retrotranslocon', { size: 17, col: C.danger, anchor: 'end', op: ke }) + T(RX + 18, MEM + MEMH + 80, 'ERAD', { size: 22, col: C.danger, anchor: 'start', w: 800, op: ke });
+          er += T(RX - 34, MEM + MEMH + 34, 'retrotranslocon', { size: 17, col: C.danger, anchor: 'end', op: ke }) + T(RX - 18, MEM + MEMH + 80, 'ERAD', { size: 22, col: C.danger, anchor: 'end', w: 800, op: ke });
           er += T(RX + 50, 280, T2('proteasoom', 'proteasome'), { size: 21, col: '#2cc6a8', anchor: 'start', op: ke }) + T(RX + 50, 304, T2('breekt het eiwit af', 'breaks the protein down'), { size: 18, col: C.muted, anchor: 'start', op: ke });
           er += T(780, 790, T2('blijvend misgevouwen → terug naar het cytosol', 'permanently misfolded → back to the cytosol'), { size: 21, col: C.danger, anchor: 'start', op: sub(p, .6, .75) });
           er += `<rect x="770" y="755" width="560" height="50" fill="transparent"/>`;

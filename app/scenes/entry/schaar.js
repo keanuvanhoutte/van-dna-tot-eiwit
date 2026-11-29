@@ -50,7 +50,7 @@ export default structure3d({
       focus: [{ sel: { chain: 'A', ...PROT }, style: S(PA, 1.2) }, { sel: { chain: 'B', ...PROT }, style: ghost(3.6, .12) }, ...DYAD('A', 4.2, L3('knipplek', 'cutting site'))],
       text: L3('Twee bouwstenen in een groef doen het knippen. Daar past normaal een stukje van de keten in.', 'Two building blocks in a groove do the cutting. Normally a piece of the chain fits in there.') },
     { dur: 9000, title: L3('Een medicijn blokkeert de schaar', 'A medicine blocks the scissors'), zoom: { chain: 'A', resi: [41, 145, 166, 189] }, spin: .006,
-      focus: [{ sel: { chain: 'A', ...PROT }, style: S(PA, 1.2) }, { sel: { chain: 'B', ...PROT }, style: ghost(3.6, .12) }, ...DYAD('A', 3.4), DRUGS('A', L3('medicijn', 'medicine'), 1.1, [120, 70])],
+      focus: [{ sel: { chain: 'A', ...PROT }, style: S(PA, 1.2) }, { sel: { chain: 'B', ...PROT }, style: ghost(3.6, .12) }, ...DYAD('A', 3.4, L3('knipplek', 'cutting site')), DRUGS('A', L3('medicijn', 'medicine'), 1.1, [120, 70])],
       text: L3('Dit medicijn past in dezelfde groef en hecht zich aan het knipmes. Zo zit de schaar vast.', 'This medicine fits into the same groove and attaches to the blade. That locks the scissors.') },
     { dur: 8500, title: L3('Elke helft heeft een eigen groef', 'Each half has its own groove'), zoom: {}, spin: .01,
       focus: [{ sel: { chain: 'A', ...PROT }, style: S(PA, 2.2) }, { sel: { chain: 'B', ...PROT }, style: S(PB, 2.2) }, ...DYAD('A', 3.6, L3('actief centrum 1', 'active site 1')), ...DYAD('B', 3.6, L3('actief centrum 2', 'active site 2')), DRUGS('A', null, 2), DRUGS('B', null, 2)],

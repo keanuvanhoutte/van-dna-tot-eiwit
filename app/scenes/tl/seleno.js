@@ -144,7 +144,7 @@ export default {
           const shift = i === 4 ? CW * ease(sub(p, .45, .75)) : 0;
           mr = mrna(shift, 'UGA', i === 0 ? sub(p, .2, .4) : i === 3 ? 1 : 0);
           rb = ribo(P, i === 0 ? sub(p, 0, .2) : 1);
-          $('se-rA').setAttribute('cx', f1(P - 170)); $('se-rA').setAttribute('cy', f1(YM - 285));   // links van de keten, zodat 'Met' vrij blijft
+          $('se-rA').setAttribute('cx', f1(P - 220)); $('se-rA').setAttribute('cy', f1(YM - 180));   // links in de koepel: vrij van 'Met', de rand en de hud-pillen
           $('se-cA').setAttribute('cx', f1(A - shift)); $('se-cA').setAttribute('cy', f1(YM + (i === 0 ? 172 : 142)));   // stap 0: onder het label 'UGA in het leesraam'
           // P-plaats-tRNA met keten (Met-Ala-Cys)
           /* keten: nieuwste aminozuur aan de punt van zijn tRNA (bij het PTC), de oudere door de tunnel van de 60S naar buiten (N-uiteinde voorop) */

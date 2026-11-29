@@ -220,7 +220,7 @@ const scene = {
             m += prot(760, 548, 62, 28, C.prot3, 'RAP1', 20, k(1));
             m += prot(1000, 548, 112, 28, C.prot3, 'TIN2', 20, k(2));   // TIN2 raakt TRF2 én TRF1 tegelijk en houdt TPP1 vast (Srinivas et al., Cancers 2020, PMID 32121056, gelezen)
             m += prot(1180, 492, 64, 28, C.prot3, 'TPP1', 20, k(3)) + prot(1290, 433, 76, 30, '#b07cf0', 'POT1', 21, k(3));   // POT1 op het enkelstrengige 3'-uiteinde, TPP1 tussen POT1 en TIN2
-            m += tag(760, 190, T2('shelterin (6 eiwitten; TRF1 en TRF2 elk als dimeer)', 'shelterin (6 proteins; TRF1 and TRF2 each as a dimer)'), C.text, 28, 'middle', sub(p, .55, .7));
+            m += tag(1036, 640, T2('shelterin (6 eiwitten; TRF1 en TRF2 elk als dimeer)', 'shelterin (6 proteins; TRF1 and TRF2 each as a dimer)'), C.text, 28, 'middle', sub(p, .55, .7));
           }
         } else place('tl-rta', -99, -99);
         $('tl-tert').innerHTML = tertS ? `<g opacity="${f1(mainOp)}">${tertS}</g>` : '';

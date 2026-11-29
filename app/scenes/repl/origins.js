@@ -80,6 +80,7 @@ export default structure3d({
       tags: [{ sel: { chain: DNA }, label: L3('het uit elkaar lopen: niet in deze structuur', 'moving apart: not in this structure'), labelColor: '#93a0bb', labelOff: [0, 160] }],
       text: L3('Elke rits omsluit dan één streng en ze vertrekken in tegengestelde richting. Zo krijgt elke startplaats twee kopieervorken.', 'Each zipper then encircles one strand and they set off in opposite directions. This way each starting point gets two copying forks.') },
     { dur: 9000, title: L3('Maar één keer per celcyclus', 'Only once per cell cycle'), focus: null, zoom: {}, spin: .012,
+      tags: [{ sel: { chain: DNA }, label: L3('geen nieuwe ringen tot na de celdeling', 'no new rings until after cell division'), labelColor: '#93a0bb', labelOff: [0, 160] }],
       text: L3('Na het vertrek kunnen er tot na de celdeling geen nieuwe ringen geladen worden. Zo wordt elk stuk DNA maar één keer gekopieerd.', 'After they leave, no new rings can be loaded until after cell division. So each piece of DNA is copied only once.') },
   ],
   hotspots: [

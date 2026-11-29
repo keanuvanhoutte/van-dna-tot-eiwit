@@ -193,7 +193,7 @@ export default {
       // UTR-labels (alleen in de stappen waar ze ertoe doen)
       const u5 = (ntX(0, c, v, scan) + ntX(S0 - 1, c, v, scan)) / 2, u3 = (ntX(S0 + CDS.length, c, v, scan) + ntX(MRNA.length - POLYA.length - 1, c, v, scan)) / 2;
       if (lab5 > .01) $('tl-mrna').innerHTML += `<g opacity="${f1(lab5)}">${txt(u5, YM - 26, "5′-UTR", C.text, 22)}</g>`;
-      if (lab3 > .01) $('tl-mrna').innerHTML += `<g opacity="${f1(lab3)}">${txt(u3, YM - 26, "3′-UTR", C.text, 22)}</g>`;
+      if (lab3 > .01) $('tl-mrna').innerHTML += `<g opacity="${f1(lab3)}">${txt(u3, YM + 72, "3′-UTR", C.text, 22)}</g>`;
       // overzicht: grote labels per gebied (leesbaar bij de ver uitgezoomde camera van stap 0)
       let o = '';
       if (ovL > .01) {

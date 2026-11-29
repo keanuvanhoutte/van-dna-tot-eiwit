@@ -320,7 +320,7 @@ export default {
           no += `<g opacity="${f1(k1 * (1 - ease(sub(p, .45, .6))))}">${txt(890, PORE[1] - 155, 'hexon ↔ Nup214', C.prot, 22)}
             <line x1="${890}" y1="${PORE[1] - 146}" x2="${PORE[0] - 46}" y2="${PORE[1] - 86}" stroke="${C.prot}" stroke-width="2"/></g>
             <g opacity="${f1(k1)}">
-            ${txt(1330, PORE[1] - 250, T2('kinesine-1 trekt de jas open', 'kinesin-1 pulls the coat apart'), '#b9a6ff', 22)}
+            ${txt(1330, PORE[1] - 290, T2('kinesine-1 trekt de jas open', 'kinesin-1 pulls the coat apart'), '#b9a6ff', 22)}
             <line x1="1300" y1="${PORE[1] - 240}" x2="${PORE[0] + 150}" y2="${PORE[1] - 190}" stroke="#b9a6ff" stroke-width="2"/>
             ${microtubule(PORE[0] + 60, PORE[1] - 250, PORE[0] + 330, PORE[1] - 150, 14)}
             ${kinesineGreep(PORE[0] + 150, PORE[1] - 186, 200, 1.3, '#b9a6ff', tt * 6, [[PORE[0] + 30, PORE[1] - 118], [PORE[0] + 52, PORE[1] - 76]])}</g>`;

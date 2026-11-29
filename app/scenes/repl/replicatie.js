@@ -121,7 +121,7 @@ export default {
     S(9000, cam(XM, 482, 720), 'De vorken komen samen', 'The forks meet',
       'Waar twee vorken elkaar raken, stopt het kopiëren. Een enzym (DNA-ligase) plakt de laatste stukjes vast.',
       'Where two forks meet, copying stops. An enzyme (DNA ligase) joins the last pieces together.'),
-    S(8000, cam(800, 480, 1560), 'Twee identieke kopieën', 'Two identical copies',
+    S(8000, cam(800, 480, 1620), 'Twee identieke kopieën', 'Two identical copies',
       'Er zijn nu twee identieke DNA-moleculen (zusterchromatiden). Een eiwitring houdt ze samen.',
       'There are now two identical DNA molecules (sister chromatids). A protein ring holds them together.'),
   ],

@@ -128,9 +128,10 @@ export default {
           rb += ribo(lerp(X0 + 40, XO, Math.min(1, u)), RY + 4, .55, rOp, { grootBoven: true });   // vrij ribosoom: grote eenheid boven het mRNA
         }
         if (step === 0) rb += T(640, RY + 100, T2('ribosomen van de cel', 'ribosomes of the cell'), { size: 26, col: C.rrna, w: 700, op: ease(sub(p, .4, .6)) });
+        if (step === 3) rb += T(560, RY + 100, T2('ribosomen van de cel', 'ribosomes of the cell'), { size: 26, col: C.rrna, w: 700, op: ease(sub(p, .4, .6)) }) + T(420, CY - 48, T2('stukken van de lange eiwitketen', 'pieces of the long protein chain'), { size: 24, col: C.chain, w: 700, op: ease(sub(p, .4, .6)) });
         // het laatste derde van het genoom (S, E, M, N ...) wordt niet door deze ribosomen gelezen
         rb += `<path d="M${f1(XO + 6)},${RY - 30} V${RY + 30}" stroke="${C.muted}" stroke-width="2" stroke-dasharray="5 5"/>` +
-          T(XO + 18, RY + 52, T2('S · E · M · N: later, via kortere kopieën', 'S · E · M · N: later, via shorter copies'), { size: 21, col: C.muted, w: 600, anchor: 'start', op: step <= 2 ? 1 : .6 });
+          T(XO + 18, RY + 52, T2('S · E · M · N: later, via kortere kopieën', 'S · E · M · N: later, via shorter copies'), { size: 21, col: '#aab4cc', w: 600, anchor: 'start', op: step <= 2 ? 1 : .85 });
         $('vk-ribo').innerHTML = rb;
 
         /* de lange keten (stap 1) → stukken (stap 2) → kopieermachine (stap 3–5) */

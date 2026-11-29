@@ -27,7 +27,7 @@ const pairs = (a, b, y1, y2, col, op = .55) => { let h = ''; for (let x = a + 8;
 /* tRNA-Lys3 = het gedeelde tRNA-symbool (bio.js, klein): het 3′-uiteinde (CCA-kant) zit op (x, y), vast aan het PBS;
  * de rest van het tRNA (met de anticodonlus) steekt schuin naar rechtsboven, niet over de letters van het PBS-vak */
 const trna = (x, y) => `${trna2dSpan([x + 14, y - 150], [x, y], { col: TRC, std: true })}${txt(x + 14, y - 172, 'tRNA', TRC, 22, 'middle', 700)}`;
-const enz = (x, y, lab, col) => `<g transform="translate(${f1(x)} ${f1(y)})"><path d="${eiwitPad(0, 0, 44, 30, 23, .1)}" fill="rgba(155,123,255,.22)" stroke="${col}" stroke-width="3"/>${txt(0, 8, lab, col, 24, 'middle', 800)}</g>`;
+const enz = (x, y, lab, col) => `<g transform="translate(${f1(x)} ${f1(y)})"><path d="${eiwitPad(0, 0, 44, 30, 23, .1)}" fill="rgba(155,123,255,.22)" stroke="${col}" stroke-width="3"/>${txt(0, 60, lab, col, 24, 'middle', 800)}</g>`;
 /* RT met zijn RNase H-domein: één enzym, twee lobben (het RNase H-domein zit aan het C-uiteinde van RT; Hu & Hughes 2012) */
 const rtH = (x, y, col) => `<g transform="translate(${f1(x)} ${f1(y)})"><path d="${eiwitPad(-34, 0, 44, 30, 23, .1)}" fill="rgba(155,123,255,.22)" stroke="${col}" stroke-width="3"/>` +
   `<path d="${eiwitPad(62, 2, 66, 30, 24, .1)}" fill="rgba(155,123,255,.38)" stroke="${col}" stroke-width="3"/>${txt(-36, 8, 'RT', col, 22, 'middle', 800)}${txt(62, 9, 'RNase H', '#fff', 19, 'middle', 700)}</g>`;

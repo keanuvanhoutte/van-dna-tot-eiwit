@@ -10,10 +10,10 @@ const S = (color, r = 2.6) => ({ sphere: { color, radius: r } });
 const IA = [24, 27, 28, 30, 31, 34, 35, 37, 38, 41, 42, 79, 82, 83, 330, 353, 354, 355, 357, 393];
 const IE = [417, 446, 449, 453, 455, 456, 475, 486, 487, 489, 493, 496, 498, 500, 501, 502, 505];
 /* overzicht zonder dimmen: beide delen gelabeld (wat is sleutel, wat is slot, waar zit virus en cel) */
-const OVER = (k = L3('sleutel: top van het virus', 'key: tip of the virus'), l = L3('slot: eiwit op onze cel', 'lock: protein on our cell')) => [
+const OVER = (k = L3('sleutel: top van het virus', 'key: tip of the virus'), l = L3('slot: eiwit op onze cel', 'lock: protein on our cell'), lo) => [
   { sel: { chain: 'A' }, style: S(ACE) }, { sel: { chain: 'E' }, style: S(RBD) },
   { sel: { chain: 'E', resi: 360 }, style: S(RBD), label: k },
-  { sel: { chain: 'A', resi: 600 }, style: S(ACE), label: l }];
+  { sel: { chain: 'A', resi: 600 }, style: S(ACE), label: l, labelOff: lo }];
 const base = [{ sel: { chain: 'A' }, style: S(ACE) }, { sel: { chain: 'E' }, style: S(RBD) }];
 
 export default structure3d({
@@ -57,7 +57,7 @@ export default structure3d({
         { sel: { chain: 'E', resi: 360 }, style: S(RBD, 3), label: L3('1 van de 3 sleutels (de andere 2 zijn hier niet getekend)', '1 of the 3 keys (the other 2 are not drawn here)') }],
       text: L3('Een heel uitsteeksel bestaat uit drie gelijke delen, elk met zo’n sleuteltop. Hier zie je er één.', 'A whole spike consists of three identical parts, each with such a key tip. Here you see one of them.') },
     { dur: 9000, title: L3('Daarna versmelt het virus met de cel', 'Then the virus fuses with the cell'), zoom: {}, spin: .01, pad: .9,
-      focus: OVER(L3('↑ naar het virus', '↑ towards the virus'), L3('↓ naar onze cel (hier versmelten straks de membranen)', '↓ towards our cell (where the membranes will fuse)')),
+      focus: OVER(L3('↑ naar het virus', '↑ towards the virus'), L3('↓ naar onze cel (hier versmelten straks de membranen)', '↓ towards our cell (where the membranes will fuse)'), [0, -70]),
       text: L3('Een eiwit van de cel knipt het uitsteeksel, aan de buitenkant of in een blaasje. Dan versmelt het virusmembraan met de cel.', 'A protein of the cell cuts the spike, on the outside or in a vesicle. Then the virus membrane fuses with the cell.') },
   ],
   hotspots: [

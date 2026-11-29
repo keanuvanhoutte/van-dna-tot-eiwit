@@ -244,6 +244,7 @@ export default {
             txt(1480, 812, T2('+ ~80 ribosomale', '+ ~80 ribosomal'), C.muted, 15) + txt(1480, 832, T2('eiwitten (import)', 'proteins (imported)'), C.muted, 15) + '</g>';
         }
         $('nl-prod').innerHTML = pr;
+        $('nl-pre').querySelectorAll('#nl-47s text, #nl-prod text').forEach(t => { if (+t.getAttribute('font-size') < 20) t.style.display = step === 7 ? 'none' : ''; });   // verkleind kader: te kleine labels weg
 
         // export: subeenheden uit het GC door de porie
         let ex = '';

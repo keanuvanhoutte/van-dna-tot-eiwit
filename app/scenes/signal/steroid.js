@@ -186,7 +186,7 @@ export default {
         const pol = K(g, 6.3, 6.5);
         $('st-nuc').innerHTML = N;
         N = '';                                                 // Pol II apart (klikbaar naar RNA-polymerase II), mRNA erna
-        $('st-pol').innerHTML = polII(1200, DY, 58, 26, { op: pol, gul: 12, hoog: 2.4, vul: .4, achter: .5, uit: 1.2, seed: 50, label: 'Pol II', fs: 21, labelY: -28 });   // app-vorm (bio.js): DNA door de geul
+        $('st-pol').innerHTML = polII(1200, DY, 58, 26, { op: pol, gul: 12, hoog: 2.4, vul: .4, achter: .5, uit: 1.2, seed: 50, label: 'Pol II', fs: 21, labelY: 64 });   // naam onder het enzym: niet over de rand en de RNA-draad   // app-vorm (bio.js): DNA door de geul
         N += mrna(1182, DY - 59, K(g, 6.5, 6.95), 190);   // RNA verlaat Pol II bovenaan aan de achterkant (stroomopwaarts)
         $('st-nuc2').innerHTML = N;
         const hl = K(g, 6.4, 6.7);
