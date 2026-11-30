@@ -155,20 +155,20 @@ export default {
         for (const a of [-60, -30, 30, 60]) eg += spikeP(ex + erx * Math.sin(a * Math.PI / 180) * 1.0, ey - ery * Math.cos(a * Math.PI / 180), a + 180, ph(0, .5, .9), .8);
         // kluwens: RNA + inpakeiwit (stap 1)
         const kK = step === 0 ? 0 : step === 1 ? ease(sub(p, .1, .6)) : 1;
-        const KL = [[600, 340], [760, 290], [920, 350]];
+        const KL = [[545, 300], [545, 432], [505, 562]];   // de kluwens ontstaan tegen het ER (daar wordt het virus-RNA gemaakt, in blaasjes van het ER)
         KL.forEach(([x, y], i) => {
           if (i === 1 && step >= 2) return;              // deze knopt af
           eg += step === 1 ? rnaWave(x - 34, x + 34, y, 1 - kK, 6) : '';
           eg += kluwen(x, y, kK, 1.5);
         });
-        if (step === 1) eg += T(760, 200, T2('RNA + inpakeiwit = kluwen', 'RNA + packing protein = bundle'), { size: 26, col: NPROT, w: 700, op: ease(sub(p, .45, .65)) });
+        if (step === 1) eg += T(660, 196, T2('RNA + inpakeiwit = kluwen', 'RNA + packing protein = bundle'), { size: 26, col: NPROT, w: 700, op: ease(sub(p, .45, .65)) });
         // afknoppen (stap 2): de kluwen zakt door het membraan en wordt een virus
         if (step >= 2) {
-          const y = step > 2 ? ey - 5 : p < .75 ? Math.max(lerp(270, ybK - 26, ease(sub(p, 0, .3))), ybK + KB * (2 * kn - 1))
+          const y = step > 2 ? ey - 5 : p < .75 ? Math.max(lerp(KL[1][1], ybK - 26, ease(sub(p, 0, .3))), ybK + KB * (2 * kn - 1))
             : lerp(ybK + KB * .94, ey - 5, ease(sub(p, .75, .95)));
           const toV = step === 2 ? ease(sub(p, .72, .85)) : 1;
           if (step === 2) {
-            eg += kluwen(ex, y, 1 - toV, lerp(1.5, .72, ease(sub(p, 0, .3))));
+            eg += kluwen(lerp(KL[1][0], ex, ease(sub(p, 0, .3))), y, 1 - toV, lerp(1.5, .72, ease(sub(p, 0, .3))));   // van het ER naar het ERGIC-membraan
             eg += corona(ex, y, 34, toV);
             if (step === 2) eg += T(ex, ey + 4 + 60, T2('nieuw virus', 'new virus'), { size: 26, col: C.text, w: 700, op: ease(sub(p, .8, .95)) });
           }
@@ -185,7 +185,9 @@ export default {
           const vx = !los ? knopX : lerp(x0, PM - VB * .94, go), vy = !los ? ey - 5 : lerp(ey - 5, 560, go);
           // versmelten: het blaasje wordt een knop van het celmembraan die openklapt naar buiten en vlak wordt
           if (step === 3 && los && fuse < .02) ly += vesicle(vx, vy, VB, C.mem, 1);
-          ly += corona(lerp(vx, PM + 110, out), lerp(vy, 500, out), step === 3 ? lerp(34, 30, ease(sub(p, .3, .5))) : 30, 1);
+          /* het vrijgekomen virus blijft eerst in de opening van het versmolten blaasje zitten (stap 3) en drijft pas in stap 4 weg */
+          const away = step === 3 ? 0 : step === 4 ? ease(sub(p, 0, .25)) : 1;
+          ly += corona(lerp(vx, PM + 26, out) + 74 * away, lerp(vy, 560, out) - 40 * away, step === 3 ? lerp(34, 30, ease(sub(p, .3, .5))) : 30, 1);
           if (step === 3) fx += T(1150, 720, T2('blaasje versmelt met het celmembraan', 'vesicle fuses with the cell membrane'), { size: 24, col: C.mem, w: 700, op: ease(sub(p, .55, .75)) });
         }
         if (step === 4 || step === 5) {
@@ -222,7 +224,9 @@ export default {
           fx += T(1590, 400, T2('→ volgende cel', '→ next cell'), { size: 21, col: SPIKE, w: 700, anchor: 'end', op: k });
         }
         $('as-lys').innerHTML = ly;
-        const kF = step === 3 ? .97 * (1 - ease(sub(p, .6, .85))) : 0, fz = step === 3 && ph(3, .6, .85) >= .02 && kF > .005;
+        /* versmolten blaasje = open kom in het celmembraan (opening naar buiten); in stap 4 trekt die vlak */
+        const kF = step === 3 ? .97 * (1 - .6 * ease(sub(p, .6, .85))) : step === 4 ? .39 * (1 - ease(sub(p, 0, .25))) : 0;
+        const fz = (step === 3 && ph(3, .6, .85) >= .02) || (step === 4 && kF > .005);
         const mPM = fz ? knopPts(PM, -400, PM, 1300, 560 + 400, VB, kF) : ptsLijn(PM, -400, PM, 1300);
         $('as-pm').innerHTML = membraanPts(mPM, { w: 22 });
         $('as-cyto').setAttribute('d', 'M-400,-400 L' + ptsPad(mPM).slice(1) + ' L-400,1300Z');

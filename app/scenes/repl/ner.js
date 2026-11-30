@@ -146,13 +146,20 @@ const scene = {
         const spotOp = kSpot * (1 - ph(2, .5, .8));
         // alle eiwitten raken de streng die ze bewerken (XPC tegenover de schade, TFIIH op de bel, XPF/XPG op de randen, Pol/ligase in het gat)
         fx += prot(xd, Y + GAP / 2 + 64 + 60 * (1 - kSpot), 120, 40, SPOT, T2('herkenner', 'spotter'), 24, spotOp);
-        fx += prot(xd, Y - GAP / 2 - upTop(D) - 92, 120, 40, OPEN, T2('opener', 'opener'), 24, kOpen * (1 - ph(3, .55, .85)));
+        const ytAt = u => Y - GAP / 2 - bump * bell(u, D + .5, 4) - opn * bell(u, OC, 9);   // hoogte van de bovenste streng op (fractionele) positie u
+        const xFork = E1 + 1.5;   // rechtse vork: hier gaat de open bel over in dubbel DNA
+        /* de opener klemt de vork: beide strengen lopen erin (op de grens tussen open en dicht DNA) */
+        fx += prot(xi(xFork), Y + 2, 62, 74, OPEN, T2('opener', 'opener'), 24, kOpen * (1 - ph(3, .55, .85)));
         const cutOp = kCut * (1 - ph(4, 0, .35));
-        fx += prot(xi(E0) - 6, Y - GAP / 2 - upTop(E0) - 92, 100, 40, CUT, 'ERCC1–XPF', 22, cutOp) + prot(xi(E1) + 6, Y - GAP / 2 - upTop(E1) - 92, 100, 40, CUT, 'XPG', 22, cutOp);
-        if (cutOp > .01) fx += `<g opacity="${f1(cutOp)}">${txt(xi(E0) - BP / 2, Y - GAP / 2 - upTop(E0) - 4, '✂', '#fff', 30)}${txt(xi(E1) + BP / 2, Y - GAP / 2 - upTop(E1) - 4, '✂', '#fff', 30)}</g>`;
-        const px = lerp(xi(E0), xi(E1), kFill);
-        fx += prot(px, Y - GAP / 2 - 44, 120, 38, POL, 'polymerase', 22, ph(5, 0, .12) * (1 - ph(5, .75, .85)));
-        fx += prot(xi(E1) + BP / 2, Y - GAP / 2 - 84, 90, 36, LIG, 'ligase', 22, kLig * (1 - ph(6, 0, .3)));
+        /* beide scharen liggen OP de streng, precies op hun knipplaats; het schaartje zit onderaan in het enzym */
+        const c0 = E0 - .5, c1 = E1 + .5;
+        fx += prot(xi(c0), ytAt(c0) - 50, 74, 50, CUT, 'ERCC1–XPF', 22, cutOp) + prot(xi(c1), ytAt(c1) - 50, 58, 50, CUT, 'XPG', 22, cutOp);
+        if (cutOp > .01) fx += `<g opacity="${f1(cutOp)}">${txt(xi(c0), ytAt(c0) - 2, '✂', '#fff', 26)}${txt(xi(c1), ytAt(c1) - 2, '✂', '#fff', 26)}</g>`;
+        /* polymerase zit in het gat, op het groeiende uiteinde, en reikt tot de andere streng (de matrijs) */
+        const pu = lerp(E0, E1, kFill), px = xi(pu);
+        fx += prot(px, ytAt(pu) + 22, 78, 46, POL, 'polymerase', 22, ph(5, 0, .12) * (1 - ph(5, .8, .9)));
+        /* ligase op de laatste naad (tussen nieuw en oud DNA) */
+        fx += prot(xi(c1), ytAt(c1), 58, 32, LIG, 'ligase', 22, kLig * (1 - ph(6, 0, .3)));
         // beschermers op de onderste streng
         const rpaOp = kRpa * (1 - ph(5, .7, .95));
         rp = rpaRow(xi(E0) - BP / 2, xi(E1) + BP / 2, Y + GAP / 2 + downBot(D) + 92, rpaOp, 76, 20);

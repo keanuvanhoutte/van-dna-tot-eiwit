@@ -7,7 +7,7 @@ const MEM = 380, MEMH = 44;
 /* De keten komt links uit het translocon; het N-uiteinde loopt voorop (rechts). Van N naar C lees je dus van rechts naar links:
  * G-S-L-A-V-N-L-T-E-K, met het sequon N-L-T (N op index 4, S/T twee plaatsen verder richting C = index 2). */
 const SEQ = ['K', 'E', 'T', 'L', 'N', 'V', 'A', 'L', 'S', 'G'];
-const ASN = 4, BX0 = 380, BDX = 52, BY = 700;   // kralenrij laag genoeg zodat de suikerboom (naast OST) er vrij boven hangt
+const ASN = 4, BX0 = 380, BDX = 52, BY = 700, YOST = 488;   // kralenrij laag genoeg voor de sequon-uitleg; YOST: hoogte van de keten tegen OST (stap 4)
 const DOL = [672, MEM + MEMH / 2 + 12];                           // dolichol-PP vlak naast OST (OST bindt drager en keten tegelijk)
 /* ribosoom op het ER: 60S op Sec61, 40S erboven, mRNA ertussen; de keten loopt door de tunnel van de 60S het kanaal in */
 const RIB = ribosoomOpER(330, MEM + MEMH / 2, { mw: MEMH, s: 1.05, label: '60S', labelSmall: '40S' });
@@ -187,16 +187,16 @@ export default {
       update(t, s) {
         const { step, p } = s;
         /* ---------- keten in het lumen (stap 0–3) ---------- */
+        /* in stap 4 schuift de keten omhoog tot tegen OST (dat in het membraan zit): de Asn raakt de actieve plaats */
+        const CY = step < 3 ? BY : step === 3 ? lerp(BY, YOST, ease(sub(p, 0, .2))) : YOST;
         let cs = '';
         if (step <= 3) {
           const slide = step === 0 ? (1 - ease(sub(p, .1, .9))) * -5 * BDX : 0;
           // keten volgt de tunnel van de 60S (zelfde curve), dan door de Sec61-porie en vanaf de uitgang het lumen in
           const [ux, uy] = RIB.uit;
-          cs += `<path d="${RIB.tunnelD} L${f1(ux)},${f1(uy)} C${f1(ux)},${f1(BY - 25)} ${f1(ux + 15)},${BY} ${BX0 - 10},${BY}" stroke="${C.chain}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-          let line = [];
-          for (let i = SEQ.length - 1; i >= 0; i--) { const x = BX0 + (SEQ.length - 1 - i) * 0 + i * BDX + slide; if (x >= BX0 - 5) line.push([x, BY]); }
-          cs += `<line x1="${BX0}" y1="${BY}" x2="${f1(BX0 + (SEQ.length - 1) * BDX + slide)}" y2="${BY}" stroke="${C.chain}" stroke-width="7"/>`;
-          SEQ.forEach((a, i) => { const x = BX0 + i * BDX + slide; if (x >= BX0 - 5) cs += bead(x, BY, a, step >= 1 && i >= ASN - 2 && i <= ASN); });
+          cs += `<path d="${RIB.tunnelD} L${f1(ux)},${f1(uy)} C${f1(ux)},${f1(CY - 25)} ${f1(ux + 15)},${f1(CY)} ${BX0 - 10},${f1(CY)}" stroke="${C.chain}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+          cs += `<line x1="${BX0}" y1="${f1(CY)}" x2="${f1(BX0 + (SEQ.length - 1) * BDX + slide)}" y2="${f1(CY)}" stroke="${C.chain}" stroke-width="7"/>`;
+          SEQ.forEach((a, i) => { const x = BX0 + i * BDX + slide; if (x >= BX0 - 5) cs += bead(x, CY, a, step >= 1 && i >= ASN - 2 && i <= ASN); });
           if (step >= 1 && step <= 2) {
             const k = step === 1 ? sub(p, .1, .3) : 1;
             const x0 = BX0 + ASN * BDX, x2 = x0 - 2 * BDX;           // x0 = Asn, x2 = Ser/Thr (twee plaatsen verder richting C)
@@ -239,12 +239,12 @@ export default {
         const asnX = BX0 + ASN * BDX;
         if (step === 3) {                                                // via de actieve plaats van OST (gele stip) naar het Asn
           const t1 = clamp(transfer * 2), t2 = clamp(transfer * 2 - 1);
-          tx = lerp(lerp(DOL[0], 600, t1), asnX, t2); ty = lerp(lerp(DOL[1], MEM + MEMH + 28, t1), BY + 20, t2);
+          tx = lerp(lerp(DOL[0], 600, t1), asnX, t2); ty = lerp(lerp(DOL[1], MEM + MEMH + 28, t1), CY + 20, t2);
         }
         let move = 0;
         if (step >= 4) {
           move = step === 4 ? ease(sub(p, 0, .3)) : 1;
-          tx = lerp(asnX, FASN[0], move); ty = lerp(BY + 20, FASN[1], move); rot = lerp(0, -90, move);
+          tx = lerp(asnX, FASN[0], move); ty = lerp(CY + 20, FASN[1], move); rot = lerp(0, -90, move);
         }
         // glucose-knippen en calnexinecyclus
         let fade = null, cnxK = 0;
@@ -268,7 +268,7 @@ export default {
         /* ---------- gevouwen glycoproteïne ---------- */
         let pr = '';
         if (step >= 4 && step <= 6) {
-          const x = lerp(asnX - 90, FOLD[0], move), y = lerp(BY + 90, FOLD[1], move);
+          const x = lerp(asnX - 90, FOLD[0], move), y = lerp(CY + 90, FOLD[1], move);
           const done = step === 6;                                      // pas 'gevouwen' in stap 7 (in stap 6 zet UGGT nog een Glc terug)
           pr += foldedProt(x, y, !done, move);
           pr += chain([[x + 70, y - 25], [tx - 8, ty]], { w: 6, op: move });
@@ -298,6 +298,10 @@ export default {
           const a = tipC(9.3), b = tipC(8.3);
           en += enz(a[0] + 75, a[1], 90, 30, T2('glucosidase I', 'glucosidase I'), { col: C.prot2, fs: 16, op: sub(p, .2, .3) * (1 - sub(p, .45, .5)), fillOp: .5 });
           en += enz(b[0] + 79, b[1], 94, 30, T2('glucosidase II', 'glucosidase II'), { col: C.prot2, fs: 16, op: sub(p, .45, .5) * (1 - sub(p, .66, .72)), fillOp: .5 });
+          /* de weggeknipte glucoses komen los naast het knipenzym en drijven weg */
+          const lo1 = sub(p, .45, .6), lo2 = sub(p, .65, .8), a2 = tipC(11.3), b2 = tipC(10.3);
+          if (p > .45) en += `<g opacity="${f1(1 - sub(p, .8, .95))}">${sugar('Glc', a2[0] + 60 * lo1, a2[1] + 96 * lo1, 11)}</g>`;
+          if (p > .65) en += `<g opacity="${f1(1 - sub(p, .88, 1))}">${sugar('Glc', b2[0] + 14 * lo2, b2[1] + 52 * lo2, 11)}</g>`;
           lb += T(1110, 655, 'Glc₁Man₉GlcNAc₂', { size: 22, font: 'JetBrains Mono', w: 700, op: sub(p, .7, .85), anchor: 'start' });
         }
         if (step === 5) {
@@ -356,7 +360,7 @@ export default {
           lb += T(1310, 745, '= 14 ' + T2('suikers', 'sugars'), { size: 22, col: '#ffc247', op: k, w: 700 });
           lb += T(1310, 495, 'Glc₃Man₉GlcNAc₂', { size: 24, font: 'JetBrains Mono', w: 700, op: k });
         }
-        if (step === 3) lb += T(asnX + 90, BY + 90, T2('N-glycosidische binding op Asn', 'N-glycosidic bond on Asn'), { size: 20, col: '#ffc247', op: sub(p, .7, .85), anchor: 'start' });
+        if (step === 3) lb += T(asnX + 90, CY + 90, T2('N-glycosidische binding op Asn', 'N-glycosidic bond on Asn'), { size: 20, col: '#ffc247', op: sub(p, .7, .85), anchor: 'start' });
         $('gl-lbl').innerHTML = lb;
 
         /* ---------- Golgi ---------- */

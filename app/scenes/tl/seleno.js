@@ -157,7 +157,7 @@ export default {
           }
           if (i === 3 || i === 4) {
             const k = i === 3 ? ease(sub(p, .15, .55)) : 1;
-            const [x, y] = E2([A + 420, yDock - 380], [A, yDock], k);
+            const [x, y0] = E2([1060, YM - 105], [A, yDock], k), y = y0 - 140 * Math.sin(Math.PI * k);   // vertrekt waar stap 3 eindigt (bij SBP2) en boogt over de rand van de 60S
             const bond = i === 4 ? sub(p, .1, .4) : 0, leave = i === 4 ? sub(p, .45, 1) : 0;
             if (i === 4) {
               // na peptidebinding: keten op Sec-tRNA, oude tRNA → E en weg
@@ -170,23 +170,28 @@ export default {
               ov += `<g opacity="${f1(sub(p, .8, .95))}">` + textBox(755, 180, 460, [T2('Zonder Se of SECIS: meestal stop', 'Without Se or SECIS: usually stop'), T2('→ afgeknot eiwit', '→ truncated protein')], { col: C.danger, fs: 21 }) + '</g>';
             } else {
               tr += trna(x, y, 'ACU', ['Sec', SEC_COL], 1, k > .95, TRNA_SITE.A);
-              fac += `<g opacity="${f1(1 - sub(p, .7, .9))}">${factor(x + 100, y - 190, 150, 34, 'eEFSec·GTP', C.prot2, 1, 17)}</g>`;
+              /* eEFSec houdt het tRNA vast aan de acceptorarm (onder het Sec) en blijft in de A-plaats tot het tRNA past; dan laat het los */
+              const q = top(x, y), ef = [q[0] + 86, q[1] + 16], rel = sub(p, .72, .9);
+              fac += `<g opacity="${f1(1 - rel)}">${factor(ef[0] + 30 * rel, ef[1] - 40 * rel, 150, 34, 'eEFSec·GTP', C.prot2, 1, 17)}</g>`;
               // paring UCA–UGA
               const pr = sub(p, .55, .7);
               if (pr > 0) for (let j = 0; j < 3; j++) { const n = 'UGA'[j] === 'G' ? 3 : 2; for (let q = 0; q < n; q++) fac += `<line x1="${f1(A - 32 + j * 32 + (q - (n - 1) / 2) * 7)}" y1="${YM - 4}" x2="${f1(A - 32 + j * 32 + (q - (n - 1) / 2) * 7)}" y2="${YM + 4}" stroke="#fff" stroke-width="2.5" opacity="${f1(pr)}"/>`; }
               fac += `<g opacity="${f1(sub(p, .6, .75))}">${txt(A + 70, yDock - 40, T2('UCA · UGA', 'UCA · UGA'), '#fff', 22, 'start', 700)}</g>`;
               // SECIS-SBP2-verbinding
-              fac += `<path d="M1210,${YM - 190} C1150,${YM - 420} ${A + 200},${YM - 420} ${A + 90},${YM - 300}" stroke="${C.prot}" stroke-width="3" stroke-dasharray="6 7" fill="none" opacity=".8"/>`;
+              /* contact SBP2 (op SECIS) ↔ eEFSec: de stippellijn eindigt op eEFSec en verdwijnt als eEFSec loslaat */
+              fac += `<path d="M1210,${YM - 236} C1180,${YM - 420} ${f1(ef[0] + 160)},${f1(ef[1] - 220)} ${f1(ef[0] + 60)},${f1(ef[1] - 20)}" stroke="${C.prot}" stroke-width="3" stroke-dasharray="6 7" fill="none" opacity="${f1(.8 * (1 - rel))}"/>`;
             }
-            $('se-tA').setAttribute('cx', f1(A - shift + 80)); $('se-tA').setAttribute('cy', f1(yDock - 120));
+            $('se-tA').setAttribute('cx', f1(A - shift + 80)); $('se-tA').setAttribute('cy', f1(yDock - (i === 3 ? 250 : 120)));   // stap 4: boven eEFSec
           } else hide('se-tA');
           if (i >= 2 && i <= 3) {
             const k = i === 2 ? ease(sub(p, .1, .35)) : 1;
             fac += `<g opacity="${f1(k)}">${eiwit(1210, YM - 205, 64, 30, C.prot, { seed: 22, label: 'SBP2', fs: 20 })}</g>`;
             if (i === 2) {
               const k2 = ease(sub(p, .4, .75));
-              const [x, y] = E2([1450, 200], [1140, YM - 120], k2);
-              ftr += trna(x - 40, y, 'ACU', ['Sec', SEC_COL], sub(p, .35, .45)); fac += `<g opacity="${f1(sub(p, .35, .45))}">${factor(x + 64, y - 190, 164, 36, 'eEFSec·GTP', C.prot2, 1, 19)}</g>`;
+              const [x, y] = E2([1450, 200], [1100, YM - 105], k2);
+              /* eEFSec·GTP houdt het tRNA vast aan zijn acceptorarm (Sec) en komt zo tegen SBP2 op de SECIS-lus te liggen */
+              const q = top(x - 40, y);
+              ftr += trna(x - 40, y, 'ACU', ['Sec', SEC_COL], sub(p, .35, .45)); fac += `<g opacity="${f1(sub(p, .35, .45))}">${factor(q[0] + 88, q[1] + 16, 164, 36, 'eEFSec·GTP', C.prot2, 1, 19)}</g>`;
               ov += `<g opacity="${f1(sub(p, .8, .95))}">${textBox(745, 250, 310, [T2('eEFSec vervangt eEF1A', 'eEFSec replaces eEF1A'), T2('alleen voor Sec-tRNA-Sec', 'only for Sec-tRNA-Sec')], { col: C.prot, fs: 19 })}</g>`;
             }
           }
@@ -202,7 +207,9 @@ export default {
           st.forEach(([x, ch, en], j) => {
             const k = j ? sub(p, .05 + j * .2, .2 + j * .2) : 1;           // eerste tRNA meteen; de volgende staan al vaag klaar
             if (j && k < 1) bio += trna(x, 440, 'ACU', null, .5 * (1 - k));
-            bio += `<g opacity="${f1(k)}">` + trna(x, 440, 'ACU', ch, 1, j === 0) + (j ? `<path d="M${x - 240},300 h130" stroke="${C.muted}" stroke-width="3" marker-end="url(#arrow)"/>` + en.split('|').map((ln, q) => txt(x - 172, 250 + q * 22, ln, C.prot, 18, 'middle', 700)).join('') : '') + '</g>';
+            /* het enzym van deze pijl zit op de acceptorarm van het tRNA dat het omzet (naast het aminozuur) */
+            const q = top(x, 440), enzB = j ? eiwit(q[0] - 40, q[1] + 12, 30, 18, C.prot, { seed: 40 + j, bumps: .1 }) : '';
+            bio += `<g opacity="${f1(k)}">` + enzB + trna(x, 440, 'ACU', ch, 1, j === 0) + (j ? `<path d="M${x - 240},300 h112" stroke="${C.muted}" stroke-width="3" marker-end="url(#arrow)"/>` + en.split('|').map((ln, q2) => txt(x - 172, 250 + q2 * 22, ln, C.prot, 18, 'middle', 700)).join('') : '') + '</g>';
           });
           bio += txt(300, 500, 'tRNA-Sec', C.trna, 22, 'middle', 800) + txt(300, 526, T2('anticodon 5′-UCA-3′', 'anticodon 5′-UCA-3′'), C.muted, 18);
           bio += `<g opacity="${f1(sub(p, .85, 1))}">${txt(770, 580, T2('selenofosfaat komt van SPS2 (uit selenide + ATP)', 'selenophosphate comes from SPS2 (from selenide + ATP)'), C.muted, 20, 'middle', 600)}</g>`;

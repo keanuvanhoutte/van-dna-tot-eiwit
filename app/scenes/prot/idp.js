@@ -182,7 +182,10 @@ export default {
             tl += chain(pts, { col: IDC, w: k === 0 ? 8 : 5, op });
           }
           a += T(DOM[0], DOM[1] + 175, T2('gevouwen domein', 'folded domain'), { size: 22, col: C.prot });
-          a += T(1100, 250, T2('ongeordende regio (IDR)', 'disordered region (IDR)'), { size: 22, col: IDC });
+          /* label aan het uiteinde van de (bewegende) staart, niet los in de ruimte */
+          const te = tail(DOM[0] + 150, DOM[1], 1, t);
+          const le = te[te.length - 1];
+          a += T(le[0] + 16, clamp(le[1] + 8, 240, 660), T2('ongeordende regio (IDR)', 'disordered region (IDR)'), { size: 22, col: IDC, anchor: 'start' });
           if (step === 1) {
             const k = sub(p, .4, .6);
             a += T(1080, 690, T2('vage lijnen: dezelfde keten,', 'faint lines: the same chain,'), { size: 22, col: '#c9d2e4', op: sub(p, .15, .3), anchor: 'start' }) +
@@ -228,9 +231,11 @@ export default {
           c += `<circle cx="${f1(sp[0])}" cy="${f1(sp[1])}" r="16" fill="${CLASSCOL.p}" stroke="#0a1224" stroke-width="2"/>` + T(sp[0], sp[1] + 5, 'S', { size: 14, col: '#0a1224', halo: false, w: 800 });
           c += phos(sp[0] + 20, sp[1] - 28, 15, phK);
           if (step === 4) {
-            pka += enz(3780, 180, 90, 40, 'PKA', { fs: 22, op: sub(p, .15, .3) * (1 - sub(p, .8, 1)), fillOp: .5 }) + tag(3920, 150, 'ATP → ADP', '#5fd3e6', { fs: 19, op: sub(p, .35, .5) * (1 - sub(p, .8, 1)) });
+            /* PKA ligt op Ser133 (komt van boven, laat na de overdracht weer los); ATP → ADP in PKA */
+            const kIn = ease(sub(p, .1, .3)), kOut = ease(sub(p, .8, 1)), kx = sp[0] - 60, ky = sp[1] - 42 - 120 * (1 - kIn) - 90 * kOut, kop = sub(p, .1, .25) * (1 - kOut);
+            pka += enz(kx, ky, 90, 40, 'PKA', { fs: 22, op: kop, fillOp: .5, dy: 8 }) + tag(kx - 8, ky - 22, 'ATP → ADP', '#5fd3e6', { fs: 15, op: sub(p, .35, .5) * (1 - kOut) });
             c += T(3620, 650, T2('KID van CREB: ongeordend', 'KID of CREB: disordered'), { size: 22, col: IDC });
-            pka += T(sp[0] + 60, sp[1] - 60, 'Ser133-P', { size: 20, col: '#ff6b6b', op: phK, anchor: 'start' });
+            pka += T(sp[0] + 26, sp[1] + 46, 'Ser133-P', { size: 20, col: '#ff6b6b', op: phK, anchor: 'start' });
           }
           if (step === 5) {
             c += T(4300, 180, fold < .5 ? T2('1. ontmoetingscomplex: los, niet-specifiek', '1. encounter complex: loose, non-specific') : T2('2. gevouwen: twee helices (αA, αB)', '2. folded: two helices (αA, αB)'), { size: 22, col: fold < .5 ? '#c9d2e4' : IDC, op: sub(p, .2, .35) });

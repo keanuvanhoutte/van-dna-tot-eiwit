@@ -215,11 +215,11 @@ const scene = {
           lag += seg(priR, NTOP, PRI5, NTOP, PRIMER, 7);
           if (priA < priR) lag += seg(priA, NTOP, priR, NTOP, ADNA, 7);
           if (step >= 6 && del3 < PRI_A) lag += seg(del3, NTOP, PRI_A, NTOP, NEW, 7);
-          lag += endl(PRI5 + 16 + (step === 3 ? 80 : step === 4 ? 80 * (1 - sub(p, .05, .3)) : 0), NTOP - 10, "5′", PRIMER, 16);   // opzij zolang Pol α-primase erboven zit
+          lag += endl(PRI5 + 16, NTOP - 10, "5′", PRIMER, 16, step === 3 ? 0 : step === 4 ? sub(p, .05, .3) : 1);   // verborgen zolang Pol α-primase erboven zit (geen los label naast de streng)
           const e3 = step >= 6 ? del3 : priA;
           // 3'-label op de echte plaats; verborgen zolang Pol α-primase of Pol δ het 3'-uiteinde bedekt (anders lijkt het bij de verkeerde streng te horen)
           const rfcOn = step === 4 ? ease(sub(p, .25, .4)) * (1 - sub(p, .6, .75)) : 0;
-          const cov3 = step === 3 ? 1 : step === 4 ? Math.max(1 - sub(p, .05, .3), rfcOn, ease(sub(p, .7, .95))) : step === 7 ? 1 - sub(p, 0, .14) : step >= 5 ? 1 : 0;
+          const cov3 = step === 3 ? 1 : step === 4 ? Math.max(1 - sub(p, .05, .3), rfcOn, ease(sub(p, .7, .95))) : step >= 5 ? 1 : 0;   // stap 8: FEN1 en ligase I liggen op dit uiteinde
           if (!(step === 7 && sealed) && step < 8) lag += endl(e3 - 22, NTOP - 16, "3′", NEW, 16, 1 - cov3);
         }
         // nick vóór ligatie
@@ -237,7 +237,7 @@ const scene = {
         const ssa = $('rs-ssa'); if (rpaR - rpaL > 40) { ssa.setAttribute('cx', f1(Math.min((rpaL + rpaR) / 2, rpaL + 40))); ssa.setAttribute('cy', 300); } else { ssa.setAttribute('cx', -99); ssa.setAttribute('cy', -99); }
 
         /* ---- leidende streng ---- */
-        let lead = seg(96, NBOT, LEAD3, NBOT, NEW, 7) + endl(66, NBOT + 6, "5′", NEW);
+        let lead = seg(96, NBOT, LEAD3, NBOT, NEW, 7) + endl(66, NBOT + 6, "5′", NEW), wrongTop = '';   // wrongTop: foute base, boven Pol ε getekend
         if (step === 5) {
           // stroom van nucleotiden naar het 3'-uiteinde
           for (let k = 0; k < 6; k++) {
@@ -250,7 +250,7 @@ const scene = {
         if (step === 8) {
           const X = [693, 711, 729, 747, 765, 783, 801, 819, 837];
           let cl = '';
-          const k1 = sub(p, .25, .5), gone = sub(p, .5, .6), put = sub(p, .6, .8);
+          const k1 = sub(p, .25, .5), rel = ease(sub(p, .5, .62)), gone = sub(p, .66, .76), put = sub(p, .6, .8);
           X.forEach((x, i) => {
             const b = bAt(x + 7);                        // matrijs (onder de nieuwe streng? nee: boven, y=BOTY)
             cl += txt(x, BOTY - 10, b, BASE[b], 15, 'middle', 700, 'JetBrains Mono');
@@ -264,11 +264,12 @@ const scene = {
           const last = X[X.length - 1];
           const bT = bAt(last + 7);
           cl += seg(last, BOTY, last, (BOTY + NBOT) / 2, BASE[bT], 4.5);
-          if (p < .6) {
+          if (p < .76) {
             const wrong = bT === 'A' ? 'C' : bT === 'T' ? 'G' : bT === 'G' ? 'T' : 'A';
-            const wx = lerp(last, last - 30, k1), wy = lerp(NBOT - 16, NBOT + 62, k1);
-            cl += `<circle cx="${last - 30}" cy="${NBOT + 74}" r="20" fill="#0a1224" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 3" opacity="${f1(sub(p, .15, .3))}"/>`;
-            cl += `<g opacity="${f1(1 - gone)}">${seg(wx, wy, wx, wy + 22, BASE[wrong], 5)}${txt(wx + 14, wy + 30, wrong, BASE[wrong], 15, 'middle', 700, 'JetBrains Mono')}</g>`;
+            /* de foute base gaat naar de knippende plaats (exo) en wordt daar losgeknipt: ze komt even vrij naast Pol ε */
+            const wx = lerp(lerp(last, last - 30, k1), last - 98, rel), wy = lerp(lerp(NBOT - 16, NBOT + 62, k1), NBOT + 80, rel);
+            wrongTop += `<circle cx="${last - 30}" cy="${NBOT + 74}" r="20" fill="#0a1224" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 3" opacity="${f1(sub(p, .15, .3))}"/>`;
+            wrongTop += `<g opacity="${f1(1 - gone)}">${seg(wx, wy, wx, wy + 22, BASE[wrong], 5)}${txt(wx + 14, wy + 30, wrong, BASE[wrong], 15, 'middle', 700, 'JetBrains Mono')}</g>`;
             cl += tag(last + 36, BOTY + 20, '✗', C.danger, 26, 'middle', 1 - sub(p, .2, .3));
             cl += tag(last - 112, NBOT + 80, T2("exo-plaats (3′→5′)", "exo site (3′→5′)"), '#fff', 13, 'end', sub(p, .15, .3) * (1 - gone));
           } else {
@@ -292,7 +293,7 @@ const scene = {
         // Pol ε houdt het 3'-uiteinde van de leidende streng vast en zit rechtstreeks tegen CMG aan (Langston et al., PNAS 2014; Zhou et al., PNAS 2017)
         // proeflezen (stap 9): Pol ε blijft op het 3'-uiteinde; de exo-plaats zit in hetzelfde enzym (Alberts, MBoC hfst. 5)
         pr += step === 8 ? prot(LEAD3 - 4, NBOT + 30, 104, 56, C.prot2, '', 18) + txt(LEAD3 + 50, NBOT + 70, 'Pol ε', '#fff', 18, 'middle', 700) : `<g transform="translate(902 684) rotate(-28)">${prot(0, 0, 92, 42, C.prot2, '', 24)}</g>` + txt(900, 716, 'Pol ε', '#fff', 24, 'middle', 700) + endl(LEAD3 - 46, NBOT + 32, "3′", NEW, 18);   // links onder het uiteinde, naast (niet onder) Pol ε
-        pr += clamp3(step === 8 ? 640 : LEAD3 - 120, (BOTY + NBOT) / 2, 13, 44, PCNA, 1);
+        pr += clamp3(step === 8 ? 640 : LEAD3 - 120, (BOTY + NBOT) / 2, 13, 44, PCNA, 1) + wrongTop;
         // Pol α-primase
         const aOp = step < 3 ? (step === 0 ? .0 : 0) : step === 3 ? ease(sub(p, 0, .15)) : step === 4 ? 1 - sub(p, .05, .3) : 0;   // polymerasewissel: Pol α laat los vóór RFC de klem plaatst
         pr += prot(lerp(PRI5 - 10, priA + 10, step === 3 ? sub(p, .2, .9) : 1), 190 - (step === 4 ? 50 * ease(sub(p, 0, .3)) : 0), 86, 36, C.prot3, 'Pol α-primase', 16, aOp);
@@ -310,8 +311,9 @@ const scene = {
         if (step === 6) pr += arrow(del3 - 20, 120, del3 - 120, 120, NEW, 4, sub(p, .05, .2)) + tag(del3 - 70, 102, "5′→3′", NEW, 17, 'middle', sub(p, .05, .2));
         if (step === 6 && p > .6) pr += tag(700, 106, T2('strengverdringing → flap', 'strand displacement → flap'), C.text, 17, 'middle', sub(p, .6, .7));
         // FEN1 en ligase I
-        pr += prot(PREV_A + 12, 150, 44, 26, '#e0708f', 'FEN1', 16, step === 7 ? ease(sub(p, .14, .26)) * (1 - sub(p, .45, .54)) : 0);
-        pr += prot(PREV_A - 6, 170, 62, 28, '#3fb58f', T2('Ligase I', 'Ligase I'), 16, step === 7 ? ease(sub(p, .55, .65)) * (1 - sub(p, .92, 1)) : 0);
+        // FEN1 zit op de voet van de flap (waar hij knipt), ligase I ligt over de nick op de streng
+        pr += prot(PREV_A + 12, NTOP - 18, 40, 24, '#e0708f', 'FEN1', 16, step === 7 ? ease(sub(p, .14, .26)) * (1 - sub(p, .45, .54)) : 0);
+        pr += prot(PREV_A, NTOP - 4, 58, 26, '#3fb58f', T2('Ligase I', 'Ligase I'), 16, step === 7 ? ease(sub(p, .55, .65)) * (1 - sub(p, .92, 1)) : 0);
         $('rs-prot').innerHTML = pr;
 
         /* ---- labels ---- */

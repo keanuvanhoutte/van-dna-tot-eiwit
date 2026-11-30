@@ -85,13 +85,13 @@ export default {
       /* mrnaafbraak */
       'mrnaafbraak|kapje': 'm⁷G-cap',
       'mrnaafbraak|onbeschermd begin': 'onbeschermd 5′-uiteinde',
-      'mrnaafbraak|afbraakenzym': 'XRN1',
+      'mrnaafbraak|afbraakenzym': '',   // hoger: de pil heet al XRN1 — niet dubbel
       'mrnaafbraak|eet van 5′ naar 3′': '5′→3′-exonuclease',
       'mrnaafbraak|losse bouwstenen (nucleotiden)': 'vrije nucleotiden',
       'mrnaafbraak|afbraakring (exosoom)': 'exosoom (3′→5′)',
       'mrnaafbraak|ruimt het kapje op': 'verwijdert het cap-restant',
       'mrnaafbraak|knabbelt de staart af': 'deadenylering',
-      'mrnaafbraak|kapje-knipper': 'DCP2',
+      'mrnaafbraak|kapje-knipper': '',   // hoger: de pil heet al DCP2 — niet dubbel
       /* lokalisatie */
       'lokalisatie|adreslabel': 'zipcode',
       'lokalisatie|eiwit dat het label leest': 'ZBP1 (bindt de zipcode)',
@@ -192,13 +192,13 @@ export default {
       'rnai|the search protein cuts the mRNA': 'AGO2 cleaves the mRNA (slicing)',
       'mrnaafbraak|cap': 'm⁷G cap',
       'mrnaafbraak|unprotected start': 'unprotected 5′ end',
-      'mrnaafbraak|breakdown enzyme': 'XRN1',
+      'mrnaafbraak|breakdown enzyme': '',
       'mrnaafbraak|eats from 5′ to 3′': '5′→3′ exonuclease',
       'mrnaafbraak|loose building blocks (nucleotides)': 'free nucleotides',
       'mrnaafbraak|breakdown ring (exosome)': 'exosome (3′→5′)',
       'mrnaafbraak|clears the cap': 'clears the cap remnant',
       'mrnaafbraak|nibbles the tail away': 'deadenylation',
-      'mrnaafbraak|cap cutter': 'DCP2',
+      'mrnaafbraak|cap cutter': '',   // hoger: the blob is already called DCP2
       'lokalisatie|address label': 'zipcode',
       'lokalisatie|protein that reads the label': 'ZBP1 (binds the zipcode)',
       'lokalisatie|track (microtubule)': 'microtubule',

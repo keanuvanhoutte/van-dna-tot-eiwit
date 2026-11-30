@@ -218,13 +218,13 @@ export default {
         else pos = chainPos({ k: 'cut' }, m);
         if (showRibo > .01 && m > 0) {
           const cutDone = i >= 7 || (i === 6 && p > .4);
-          const sigOp = i === 6 ? 1 - sub(p, .6, 1) : i >= 7 ? 0 : 1;
+          const sigOp = i === 7 ? 1 - sub(p, 0, .3) : i > 7 ? 0 : 1;   // afgeknipt signaalpeptide blijft in het membraan (stap 7) en wordt pas daarna afgebroken
           let line = '';
           for (let j = 0; j < pos.length - 1; j++) { if (cutDone && j === NSIG - 1) continue; const o = j < NSIG ? sigOp : 1; line += `<line x1="${f1(pos[j][0])}" y1="${f1(pos[j][1])}" x2="${f1(pos[j + 1][0])}" y2="${f1(pos[j + 1][1])}" stroke="${C.chain}" stroke-width="4" opacity="${f1(o)}"/>`; }
           // laatste residu naar de tunnel
           const last = pos[pos.length - 1]; line += `<line x1="${f1(last[0])}" y1="${f1(last[1])}" x2="${f1(exit[0])}" y2="${f1(exit[1] - 4)}" stroke="${C.chain}" stroke-width="4"/>`;
           ch += `<g opacity="${f1(showRibo)}">${line}`;
-          if (i >= 4 && i <= 6) ch += `<rect x="${GATE - 19}" y="${MT - 34}" width="38" height="${17 * 6.6 + 24}" rx="17" fill="rgba(127,220,106,.18)" stroke="${C.chain}" stroke-width="2" opacity="${f1(sigOp * (i === 4 ? sub(p, .6, .8) : 1))}"/>`;
+          if (i >= 4 && i <= 7) ch += `<rect x="${GATE - 19}" y="${MT - 34}" width="38" height="${17 * 6.6 + 24}" rx="17" fill="rgba(127,220,106,.18)" stroke="${C.chain}" stroke-width="2" opacity="${f1(sigOp * (i === 4 ? sub(p, .6, .8) : 1))}"/>`;
           const lo = i > 0 && LET[i] !== LET[i - 1] ? lerp(LET[i - 1], LET[i], sub(p, 0, .2)) : LET[i];
           const kB = i === 4 ? 1 - sub(p, .5, .9) : kS;                  // compacte bolletjes zonder letters zodra het signaal een helix is
           pos.forEach((q, j) => { const o = j < NSIG ? sigOp : 1, inGate = i >= 4 && j < NSIG, r0 = i === 1 || i === 2 || i === 6 ? 15 : 14; if (o > .01) ch += `<g opacity="${f1(o)}">${bead(q[0], q[1], SEQ[j], inGate ? 11 : lerp(r0, 11, kB), inGate ? 0 : lo * (1 - kB))}</g>`; });
@@ -255,16 +255,18 @@ export default {
           $('er-sA').setAttribute('cx', f1(alu[0] + 150)); $('er-sA').setAttribute('cy', f1(alu[1] - 30));
         } else hide('er-sA');
         // SRP-receptor
-        srp += `<g opacity="${f1(i === 0 ? sub(p, .1, .3) : i === 8 ? 1 - sub(p, 0, .2) : 1)}">${tmHelix(SRA[0], MT - 6, MB + 6, C.prot2, 1, 15)}${eiwit(SRA[0] + 4, MT - 14, 20, 12, C.prot2, { seed: 33 })}${eiwit(SRA[0], SRA[1] - 34, 44, 26, C.prot2, { seed: 32, label: 'SRα', fs: 17 })}${i >= 3 && i <= 4 ? txt(SRA[0] + 60, SRA[1] - 28, i === 4 && p > .45 ? 'GDP' : 'GTP', '#5fd3e6', 16, 'start', 700) : ''}${i >= 3 ? txt(SRA[0] + 22, MB + 22, 'SRβ', C.muted, 15, 'start', 700) : ''}</g>`;
+        srp += `<g opacity="${f1(i === 0 ? sub(p, .1, .3) : i === 8 ? 1 - sub(p, 0, .2) : 1)}">${tmHelix(SRA[0], MT - 6, MB + 6, C.prot2, 1, 15)}${eiwit(SRA[0] + 4, MT - 14, 20, 12, C.prot2, { seed: 33 })}${eiwit(SRA[0], SRA[1] - 26, 44, 26, C.prot2, { seed: 32, label: 'SRα', fs: 17 })}${i >= 3 && i <= 4 ? txt(SRA[0] + 60, SRA[1] - 20, i === 4 && p > .45 ? 'GDP' : 'GTP', '#5fd3e6', 16, 'start', 700) : ''}${i >= 3 ? txt(SRA[0] + 22, MB + 22, 'SRβ', C.muted, 15, 'start', 700) : ''}</g>`;
         $('er-srp').innerHTML = srp;
         // signaalpeptidase, OST
         if (i === 6) {
           const k = sub(p, .05, .25), flash = sub(p, .35, .5);
           spc += `<g opacity="${f1(k)}">${tmHelix(GATE + 70, MT - 4, MB + 4, C.prot3, 1, 14)}${eiwit(GATE + 66, MB + 38, 48, 26, C.prot3, { seed: 21, label: 'SPC', fs: 18 })}${txt(GATE + 122, MB + 44, T2('signaalpeptidase', 'signal peptidase'), C.prot, 18, 'start', 700)}</g>`;
           // knipplaats Ser18 | Arg19: de schaar blijft bij Arg19, het nieuwe N-uiteinde, ook als de keten verschuift
-          const kp = pos[NSIG] ?? [GATE, MT + 98], kq = pos[NSIG - 1] ?? kp, kc = sub(p, .45, .9) > 0 ? kp : [(kp[0] + kq[0]) / 2, (kp[1] + kq[1]) / 2];
+          /* knipplaats Ser18 | Arg19 aan de lumenkant van het kanaal, vlak naast SPC; de schaar blijft daar (in de rand van SPC),
+             het signaalpeptide blijft als helix in het membraan zitten terwijl de rest van de keten wegschuift */
+          const kq = pos[NSIG - 1] ?? [GATE, MT + 90], kc = [kq[0] + 10, kq[1] + 10];
           if (flash > 0 && flash < 1) spc += `<circle cx="${f1(kc[0])}" cy="${f1(kc[1])}" r="${f1(16 + 30 * flash)}" fill="none" stroke="#fff" stroke-width="3" opacity="${f1(1 - flash)}"/>`;
-          ov += `<g opacity="${f1(sub(p, .45, .6))}">${txt(kc[0] - 34, kc[1] + 10, '✂', '#fff', 30, 'middle', 800)}</g>`;
+          ov += `<g opacity="${f1(sub(p, .3, .42) * (1 - sub(p, .8, .92)))}">${txt(kc[0] + 24, kc[1] + 14, '✂', '#fff', 28, 'middle', 800)}</g>`;
           ov += `<g opacity="${f1(sub(p, .75, .9))}">${txt(870, 745, T2('N-terminus van pro-albumine:', 'N terminus of pro-albumin:'), '#fff', 20, 'start', 700) + txt(870, 773, 'RGVFRR-DAHK…', '#fff', 20, 'start', 700)}</g>`;
         }
         if (i === 7) {

@@ -183,15 +183,16 @@ export default {
           const cur = (cx, cy, r0) => `<path d="M${cx - 110},${cy} C${cx - 60},${cy - 40 * r0} ${cx},${cy + 40 * r0} ${cx + 100},${cy - 10}" stroke="${C.rna}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
           fa += cur(760, 390, 1) + cur(830, 480, -1) + cur(740, 540, .6);
           const pk = i => ease(sub(p, .04 + i * .07, .14 + i * .07));          // factoren komen er één voor één bij
-          fa += prot(900, 370, 95, 34, 'DCP2', '#8a5a3a', pk(0), 19) + prot(640, 460, 87, 34, 'XRN1', '#8a5a3a', pk(1), 19) + prot(940, 540, 103, 34, 'LSm1–7', '#6b4a33', pk(2), 19) + prot(700, 330, 95, 34, 'DDX6', '#6b4a33', pk(3), 19) + prot(905, 445, 81, 34, 'AGO2', '#b44f7c', pk(4), 19);
+          /* elk eiwit ligt op een mRNA-draad (niet los in de druppel) */
+          fa += prot(884, 376, 95, 34, 'DCP2', '#8a5a3a', pk(0), 19) + prot(690, 474, 87, 34, 'XRN1', '#8a5a3a', pk(1), 19) + prot(838, 528, 103, 34, 'LSm1–7', '#6b4a33', pk(2), 19) + prot(636, 384, 95, 34, 'DDX6', '#6b4a33', pk(3), 19) + prot(905, 458, 81, 34, 'AGO2', '#b44f7c', pk(4), 19);
           fa += note(800, 250, 'P-body', '#ff9ec3', 24) + '</g>';
         }
 
         // translatiemachine: eIF4E/4G, ribosomen, gesloten lus
         if (step <= 3) {
-          tli += prot(X.cap + 4, Y - 44, 84, 34, 'eIF4E', '#6f5bd6', step < 3 ? 1 : 0, 19);
-          tli += prot(X.cap + 90, Y - 84, 89, 34, 'eIF4G', '#6f5bd6', loopOp, 19);
-          tli += `<path d="M${X.cap + 125},${Y - 84} C${X.cap + 400},${Y - 300} ${PAB[2]},${Y - 280} ${PAB[2]},${Y - 40}" stroke="#b9a6ff" stroke-width="3" fill="none" stroke-dasharray="7 6" opacity="${f1(loopOp)}"/>`;
+          tli += prot(X.cap + 14, Y - 34, 84, 34, 'eIF4E', '#6f5bd6', step < 3 ? 1 : 0, 19);   // op het kapje
+          tli += prot(X.cap + 92, Y - 66, 89, 34, 'eIF4G', '#6f5bd6', loopOp, 19);              // tegen eIF4E
+          tli += `<path d="M${X.cap + 130},${Y - 74} C${X.cap + 400},${Y - 300} ${PAB[2]},${Y - 280} ${PAB[2]},${Y - 40}" stroke="#b9a6ff" stroke-width="3" fill="none" stroke-dasharray="7 6" opacity="${f1(loopOp)}"/>`;
           tli += note(800, Y - 250, T2('gesloten lus (eIF4G–PABPC1)', 'closed loop (eIF4G–PABPC1)'), '#b9a6ff', 19, 'middle', step === 0 ? 1 : loopOp * (step === 1 ? 0 : 1));
           tli += note(PAB[2] + 20, Y - 58, 'PABPC1', '#b9a6ff', 19, 'start', step === 0 ? sub(p, .2, .4) : 0);
           for (const rx of [400, 580, 760]) rib += ribo(rx, Y, .85, riboOp, '', { keten: (rx - 300) * .25 });   // polysoom: verder op het mRNA = langere keten
@@ -205,26 +206,33 @@ export default {
         }
         if (step === 2) {
           const ph = p < .45;
-          fa += prot(tail + 34, Y - 44, 110, 30, ph ? 'PAN2–PAN3' : 'CCR4–NOT', '#8a5a3a', sub(p, 0, .1), 17);
+          /* het deadenylase zit OP het uiteinde van de staart: de laatste A's verdwijnen in het enzym */
+          const ex = tail + 38;
+          if (p > .5) {   // miRNA·AGO2 zit met zijn miRNA op een plekje in het 3'-UTR en houdt (via GW182) CCR4–NOT vast
+            const mo = sub(p, .5, .7);
+            fa += `<g opacity="${f1(mo)}"><path d="M1140,${Y - 38} C${f1(ex - 70)},${Y - 60} ${f1(ex - 40)},${Y - 40} ${f1(ex - 30)},${Y - 12}" stroke="#9b7bff" stroke-width="5" fill="none" stroke-linecap="round"/>` +
+              `<line x1="1032" y1="${Y - 9}" x2="1108" y2="${Y - 9}" stroke="#e0679a" stroke-width="5" stroke-linecap="round"/></g>`;
+          }
+          fa += prot(ex, Y, 110, 34, ph ? 'PAN2–PAN3' : 'CCR4–NOT', '#8a5a3a', sub(p, 0, .1), 17);
           const nA = Math.round(lerp(250, 15, dead));   // ≈ 250 A's bij de start, ingekort tot een korte rest (zie 'simplified')
-          fa += note(tail + 30, Y - 120, T2(`staart: ${nA} A’s`, `tail: ${nA} A’s`), C.cap, 22, 'middle', sub(p, 0, .1));
-          fa += note(tail + 34, Y - 82, T2('knabbelt de staart af', 'nibbles the tail away'), '#e0b089', 19, 'middle', sub(p, .05, .15));
+          fa += note(ex, Y - 84, T2(`staart: ${nA} A’s`, `tail: ${nA} A’s`), C.cap, 22, 'middle', sub(p, 0, .1));
+          fa += note(ex, Y - 46, T2('knabbelt de staart af', 'nibbles the tail away'), '#e0b089', 19, 'middle', sub(p, .05, .15));
           for (let i = 0; i < 6; i++) { const drop = clamp((PAB[i] - tail) / 50); if (drop > 0 && drop < 1) fa += `<path d="${eiwitPad(PAB[i] + 20 * drop, Y - 22 - 120 * drop, 15, 13, 50 + i, .1)}" fill="#6f5bd6" opacity="${f1((1 - drop) * (1 - sub(p, .85, .95)))}"/>`; }   // losgelaten PABPC1 drijft weg en blijft niet zweven
           fa += note(900, Y - 160, T2('translatie stopt', 'translation stops'), '#ffd36b', 19, 'middle', sub(p, .5, .7));
         }
         if (step === 3) {
           const k = ease(sub(p, 0, .3));
-          fa += prot(X.pa[0] + 20, Y + 44, 149, 36, 'LSm1–7·PAT1', '#6b4a33', k, 15);
-          fa += `<path d="M${X.pa[0] - 40},${Y + 44} C${X.pa[0] - 400},${Y + 180} ${X.cap + 200},${Y + 160} ${X.cap + 60},${Y + 60}" stroke="#e0b089" stroke-width="3" fill="none" stroke-dasharray="7 6" opacity="${f1(sub(p, .2, .35))}"/>`;
-          fa += prot(X.cap + 70, Y + 48, 81, 36, 'DCP2', '#8a5a3a', sub(p, .3, .45), 19);
+          fa += prot(X.pa[0] - 4, Y + 25, 149, 36, 'LSm1–7·PAT1', '#6b4a33', k, 15);   // op de korte staartrest
+          fa += `<path d="M${X.pa[0] - 50},${Y + 34} C${X.pa[0] - 400},${Y + 180} ${X.cap + 200},${Y + 160} ${X.cap + 70},${Y + 40}" stroke="#e0b089" stroke-width="3" fill="none" stroke-dasharray="7 6" opacity="${f1(sub(p, .2, .35))}"/>`;
+          fa += prot(X.cap + 34, Y + 22, 81, 36, 'DCP2', '#8a5a3a', sub(p, .3, .45), 19);   // tegen het 5'-uiteinde, waar het kapje afgaat
           fa += note(X.cap - 50, Y + 104, T2('kapje-knipper', 'cap cutter'), '#e0b089', 21, 'middle', sub(p, .3, .45));
         }
         $('md-mrna').innerHTML = m;
         $('md-tli').innerHTML = tli; $('md-rib').innerHTML = rib; $('md-fac').innerHTML = fa;
         setHot(svg, 'md-mA', step === 0 ? [575, Y + 70, 200, 26] : null);
         // hotspots naar miRNA en NMD
-        $('md-mi').innerHTML = step === 2 ? prot(1260, Y + 110, 160, 36, 'miRNA·AGO2', '#9b7bff', sub(p, .5, .7), 19) : '';
-        setHot(svg, 'md-iA', step === 2 && p > .6 ? [1260, Y + 110, 118, 30] : step === 6 && p > .3 ? [905, 445, 60, 28] : null);
+        $('md-mi').innerHTML = step === 2 ? prot(1070, Y - 28, 160, 36, 'miRNA·AGO2', '#9b7bff', sub(p, .5, .7), 19) : '';   // boven het 3'-UTR, met zijn miRNA op zijn plekje
+        setHot(svg, 'md-iA', step === 2 && p > .6 ? [1070, Y - 28, 118, 30] : step === 6 && p > .3 ? [905, 458, 60, 28] : null);
         $('md-nmd').innerHTML = '';   // geen losse NMD-pil in de figuur; de link naar NMD blijft als klikbaar label
         setHot(svg, 'md-nA', step === 4 && p > .4 ? [1250, 250, 150, 30] : null);
         setHot(svg, 'md-kA', step === 6 && p > .5 ? [800, 242, 110, 30] : null);   // zijpad RNA-lot: P-body → druppels bij stress

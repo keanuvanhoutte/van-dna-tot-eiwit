@@ -1,5 +1,5 @@
 import { C, T2, svgOpen, FULL, sub, ease, lerp, f1 } from '../../kit.js';
-import { T, btn, ribo, rnaWave, scissors, dmv, CUT, COPY } from './_corona.js';
+import { T, btn, ribo, rnaWave, scissors, dmv, CUT, COPY, NPROT } from './_corona.js';
 import { cisterne, membraanPts, ptsLijn } from '../../bio.js';
 
 /*
@@ -22,7 +22,8 @@ const SCH = [2, 4];                                          // nsp3 (PLpro) en 
 const MACH = [3, 6, 7, 9, 10, 11, 12, 13];                  // stukken die (o.a.) de kopieermachine vormen (nsp3–4–6 membraan, nsp7–8–12 polymerase, 9, 10, 13)
 const SEGCOL = i => SCH.includes(i) ? CUT : MACH.includes(i) ? (i === 11 ? COPY : C.prot) : ['#7fdc6a', '#5fb85a', '#a6e38f'][i % 3];
 const DV = [[1270, 650, 120], [1060, 700, 78], [1480, 700, 80]];   // blaasjes met dubbel membraan
-const MX = 1270, MY = 480;                                  // plaats van de kopieermachine: aan de cytosolkant van de porie bovenop het grote blaasje
+const MX = 1270, MY = 480;
+const GX = 1176, GY = 360;                                  // stap 3: de machine wordt gebouwd tegen het 3'-uiteinde van het genoom (X1, RY)                                  // plaats van de kopieermachine: aan de cytosolkant van de porie bovenop het grote blaasje
 
 export default {
   id: 'viruskopie',
@@ -109,7 +110,7 @@ export default {
           // poortje (nsp3) bovenaan het grote blaasje: al in stap 4 zichtbaar, vóór er RNA door het membraan gaat (Wolff et al. 2020)
           const kP = ph(4, .2, .35);
           if (kP > .01) er += `<g opacity="${f1(kP)}"><rect x="1250" y="512" width="40" height="34" rx="6" fill="${C.prot2}" stroke="#0a1224" stroke-width="2"/>${[0, 1, 2, 3].map(i => `<rect x="${1248 + i * 12}" y="500" width="8" height="14" rx="3" fill="${C.prot2}"/>`).join('')}</g>` +
-            T(1360, 500, T2('poortje', 'gate'), { size: 24, col: C.text, anchor: 'start', op: kP });
+            T(1362, 522, T2('poortje', 'gate'), { size: 24, col: C.text, anchor: 'start', op: kP });
         }
         $('vk-er').innerHTML = er;
 
@@ -158,7 +159,7 @@ export default {
             let op = 1;
             if (MACH.includes(i) && gather > 0) {           // naar de machine
               const mi = MACH.indexOf(i), ang = mi / MACH.length * 2 * Math.PI;
-              const tx = lerp(1270, MX, sink) + Math.cos(ang) * 34, ty = lerp(420, MY, sink) + Math.sin(ang) * 26;
+              const tx = lerp(GX, MX, sink) + Math.cos(ang) * 34, ty = lerp(GY, MY, sink) + Math.sin(ang) * 26;
               const cx = lerp((x0 + x1) / 2, tx, gather), cy2 = lerp(y, ty, gather), hw = lerp((x1 - x0) / 2, 16, gather);
               x0 = cx - hw; x1 = cx + hw; y = cy2;
             } else if (gather > 0) op = 1 - .45 * gather - .35 * sink;
@@ -178,7 +179,7 @@ export default {
         }
         // de machine (stap 3+)
         if (gather > .6) {
-          const mx = lerp(1270, MX, sink), my = lerp(420, MY, sink), o = ease(sub(gather, .6, 1));
+          const mx = lerp(GX, MX, sink), my = lerp(GY, MY, sink), o = ease(sub(gather, .6, 1));
           ch = `<ellipse cx="${f1(mx)}" cy="${f1(my)}" rx="62" ry="50" fill="rgba(155,123,255,.18)" stroke="${C.prot}" stroke-width="3" opacity="${f1(o)}"/>` + ch;
           fx += T(mx - (step >= 4 ? 160 : 0), my + (step >= 4 ? 34 : -78), T2('kopieermachine', 'copying machine'), { size: 26, col: C.prot, w: 700, op: o });
         }
@@ -192,13 +193,16 @@ export default {
           fx += rnaWave(MX - 70, MX - 70 + 130 * kC, cy0 + 16, kC > .02 ? 1 : 0, 6, '#ffc9a3');
         }
         if (step === 5) {
-          for (let k = 0; k < 4; k++) {
-            const u = ease(sub(p, .15 + k * .12, .55 + k * .12));
-            if (u <= 0) continue;
-            const x = lerp(1300, 1500 - k * 105, u), y = lerp(530, 236 + (k % 2) * 50, u);   // boven, los van het virus-RNA
-            fx += rnaWave(x - 45, x + 45, y, 1, 6);
-          }
-          fx += T(1350, 196, T2('nieuwe RNA-kopieën', 'new RNA copies'), { size: 26, col: C.rna, w: 700, op: ease(sub(p, .5, .7)) });
+          /* de nieuwe strengen lopen uit de porie (naast de machine) het cytosol in: één wordt meteen door een ribosoom gelezen,
+             de andere krijgt N-eiwitten (geel) en gaat naar een nieuw virusdeeltje (zie 'assemblage') */
+          const u1 = ease(sub(p, .1, .5)), u2 = ease(sub(p, .3, .7));
+          if (u1 > .01) fx += `<path d="M1326,486 C1380,476 1372,300 1420,290 L1585,290" pathLength="1" stroke-dasharray="${f1(u1)} 1" stroke="${C.rna}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+          if (u2 > .01) fx += `<path d="M1330,470 C1392,466 1404,420 1450,416 L1585,416" pathLength="1" stroke-dasharray="${f1(u2)} 1" stroke="${C.rna}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+          fx += ribo(1500, 294, .5, ease(sub(p, .45, .6)), { grootBoven: true });   // ribosoom van de cel op de nieuwe kopie
+          const kN = ease(sub(p, .65, .8));
+          if (kN > .01) fx += [1484, 1516, 1548].map(x => `<circle cx="${x}" cy="416" r="11" fill="${NPROT}" stroke="#0a1224" stroke-width="2" opacity="${f1(kN)}"/>`).join('');
+          fx += T(1500, 380, T2('→ nieuwe virussen', '→ new viruses'), { size: 22, col: NPROT, w: 700, op: kN });
+          fx += T(1440, 176, T2('nieuwe RNA-kopieën', 'new RNA copies'), { size: 26, col: C.rna, w: 700, op: ease(sub(p, .3, .5)) });
         }
         $('vk-chain').innerHTML = ch;
         $('vk-fx').innerHTML = fx;

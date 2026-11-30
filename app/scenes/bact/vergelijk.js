@@ -88,9 +88,14 @@ function human(p) {
   } else {
     H_SEG.forEach(([k, a, b], i) => {
       if (k === 'e') rna += `<line x1="${n1(hx - a + sh[i])}" y1="${n1(hy)}" x2="${n1(hx - b + sh[i])}" y2="${n1(hy)}" stroke="${C.rna}" stroke-width="7" stroke-linecap="round"/>`;
-      else if (q < 1) {
+      else {
         const xa = hx - a + sh[i - 1], xb = hx - b + sh[i + 1], Hh = 40 + 90 * q;
-        rna += `<path d="M${n1(xa)},${hy} C${n1(xa)},${n1(hy + Hh)} ${n1(xb)},${n1(hy + Hh)} ${n1(xb)},${hy}" fill="none" stroke="${K.intron}" stroke-width="6" opacity="${(1 - ss(.65, 1, q)).toFixed(3)}"/>`;
+        if (q < .7) rna += `<path d="M${n1(xa)},${hy} C${n1(xa)},${n1(hy + Hh)} ${n1(xb)},${n1(hy + Hh)} ${n1(xb)},${hy}" fill="none" stroke="${K.intron}" stroke-width="6"/>`;
+        else {   /* het intron komt los als een lusje (lasso) en zakt weg; het verdwijnt pas bij het begin van de volgende stap */
+          const d = (q - .7) / .3, lx = (xa + xb) / 2, ly = hy + 40 + 70 * d, r = 18;
+          rna += `<g opacity="${(1 - ss(.41, .45, p)).toFixed(3)}"><circle cx="${n1(lx)}" cy="${n1(ly + r)}" r="${r}" fill="none" stroke="${K.intron}" stroke-width="6"/>` +
+            `<path d="M${n1(lx)},${n1(ly)} q${n1(-10 - 14 * (1 - d))},${n1(-14 - 20 * (1 - d))} ${n1(-24 + 10 * d)},${n1(-20 - 24 * (1 - d))}" fill="none" stroke="${K.intron}" stroke-width="6" stroke-linecap="round"/></g>`;
+        }
       }
     });
   }
@@ -133,9 +138,9 @@ function bacterium(p) {
     for (let j = 0; j < 2; j++) {
       const u0 = 300 * g + 10, pS = .03 + (u0 + 30 + 120 * j) / vPol;
       if (p < pS) continue;
-      const u = Math.min(u0 + 250, u0 + vRib * (p - pS)), pr = clamp((u - u0) / 250), pE = pS + 250 / vRib;
+      const u = Math.min(u0 + 250 - 64 * j, u0 + vRib * (p - pS)), pr = clamp((u - u0) / 250);   // het tweede ribosoom blijft er net achter (niet op elkaar)
       s += chain(1300 - u, 504, Math.floor(pr * 8), -1, PROT[g]);   // keten uit de grote eenheid, naar boven (zoals bij de mens); mRNA lager zodat de keten het DNA niet kruist
-      s += ribosome(1300 - u, 540, 1 - ss(pE, pE + .03, p), 1.95);
+      s += ribosome(1300 - u, 540, 1, 1.95);   // blijft op het mRNA staan (aan het einde van zijn gen) met zijn eiwit erin
     }
   });
   labels.push([1275, 592, L(TX.rib70), win(.08, .12, .64, .68, p), { fill: K.rib }]);

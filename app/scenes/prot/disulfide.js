@@ -7,7 +7,8 @@ const EXT = Array.from({ length: 11 }, (_, i) => [150 + i * 130, 520 + 34 * Math
 const FOLD = [[520, 340], [600, 410], [720, 470], [640, 560], [700, 665], [800, 610], [900, 665], [960, 560], [880, 470], [980, 400], [1060, 340]];
 const IA = 2, IC = 5, IB = 8;               // Cys A (12), Cys C (30), Cys B (58)
 const PDI0 = [900, 225];
-const PDI5 = [1200, 420];                   // PDI tijdens isomerisatie                    // PDI-positie (omgekeerde U); actieve plaats van domein a onderaan links
+const PDI5 = [1200, 420];
+const PDI4 = [1160, 215], ERO = [1330, 363];   // stap 5: PDI rechtsboven, Ero1 tegen de actieve plaats van a′ (x+100, y+92)                   // PDI tijdens isomerisatie                    // PDI-positie (omgekeerde U); actieve plaats van domein a onderaan links
 
 const ST = (dur, camv, nl, en, tnl, ten) => ({ dur, cam: camv, title: { nl, en }, text: { nl: tnl, en: ten } });
 
@@ -114,7 +115,7 @@ export default {
     <g id="ds-bond"></g>
     <g id="ds-pdi"></g>
     <g id="ds-ero"></g>
-    <g id="ds-e"></g>
+    <g id="ds-el"></g>
     <g id="ds-lbl"></g>
     <g id="ds-cmp">${cmp}</g>
     <g id="ds-cmpdyn"></g>
@@ -126,16 +127,20 @@ export default {
     const $ = id => svg.getElementById(id);
     const cys = (x, y, lab, sh, op = 1) => `<g opacity="${f1(op)}"><circle cx="${f1(x)}" cy="${f1(y)}" r="24" fill="${SS}" stroke="#0a1224" stroke-width="2"/>` + T(x, y + 6, 'Cys', { size: 17, col: '#0a1224', halo: false, w: 800 }) +
       (lab ? T(x, y - 36, lab, { size: 23, col: SS }) : '') + (sh ? T(x + (sh === 'L' ? -48 : 48), y + 34, '–SH', { size: 20, col: '#fff', w: 700 }) : '') + '</g>';
-    const pdiAt = (x, y, ox, op = 1, lab = true) => {
+    const pdiAt = (x, y, ox, op = 1, lab = true, rot = 0, piv = [x, y], noSHr = false) => {
       // omgekeerde U: a linksonder, b linksboven, b′ rechtsboven, a′ rechtsonder; actieve plaatsen onderaan a en a′
-      let s = `<g opacity="${f1(op)}">`;
+      // rot (graden) draait de vorm rond piv; de labels blijven rechtop op de gedraaide plaats
+      const ra = rot * Math.PI / 180, R = (px, py) => [piv[0] + (px - piv[0]) * Math.cos(ra) - (py - piv[1]) * Math.sin(ra), piv[1] + (px - piv[0]) * Math.sin(ra) + (py - piv[1]) * Math.cos(ra)];
+      let s = `<g opacity="${f1(op)}"><g transform="rotate(${f1(rot)} ${f1(piv[0])} ${f1(piv[1])})">`;
       [[-100, 40, 'a'], [-60, -50, 'b'], [60, -50, 'b′'], [100, 40, 'a′']].forEach(([dx, dy, l]) => s += `${blob(x + dx, y + dy, 56, 46, { fill: C.prot, stroke: C.prot, sw: 3, seed: 104 + dx, extra: ' fill-opacity=".32"' })}` + T(x + dx, y + dy + 5, l, { size: 14, col: '#d9ccff', op: .7 }));   // domeinnamen klein: het gaat om de actieve plekken
       for (const dx of [-100, 100]) {
         const ay = y + 92;
         if (ox) s += `<circle cx="${x + dx - 12}" cy="${ay}" r="8" fill="${SS}"/><circle cx="${x + dx + 12}" cy="${ay}" r="8" fill="${SS}"/><line x1="${x + dx - 4}" y1="${ay}" x2="${x + dx + 4}" y2="${ay}" stroke="${SS}" stroke-width="4"/>`;
-        else s += `<circle cx="${x + dx - 14}" cy="${ay}" r="8" fill="${SS}"/><circle cx="${x + dx + 14}" cy="${ay}" r="8" fill="${SS}"/>` + T(x + dx, ay + 30, 'SH SH', { size: 14, col: '#fff' });
+        else s += `<circle cx="${x + dx - 14}" cy="${ay}" r="8" fill="${SS}"/><circle cx="${x + dx + 14}" cy="${ay}" r="8" fill="${SS}"/>` + (Math.abs(rot) > 2 || (noSHr && dx > 0) ? '' : T(x + dx, ay + 30, 'SH SH', { size: 14, col: '#fff' }));   // gekanteld (op de keten): geen kleine tekst over het Cys-paar
       }
-      if (lab) s += T(x, y - 110, 'PDI', { size: 26, col: '#c9b8ff', w: 800 }) + T(x - 140, y + 92, T2('actieve plek', 'active site'), { size: 18, col: '#c9b8ff', w: 700, anchor: 'end' }) + T(x - 140, y + 112, '(CGHC)', { size: 14, col: '#c9b8ff', font: 'JetBrains Mono', anchor: 'end', op: .75 });
+      s += '</g>';
+      if (lab) { const L1 = R(x, y - 110), L2 = Math.abs(rot) > 2 ? [piv[0] - 130, piv[1] - 70] : R(x - 140, y + 92);   // gekanteld: label links boven de keten
+        s += T(L1[0], L1[1], 'PDI', { size: 26, col: '#c9b8ff', w: 800 }) + T(L2[0], L2[1], T2('actieve plek', 'active site'), { size: 18, col: '#c9b8ff', w: 700, anchor: 'end' }) + T(L2[0], L2[1] + 20, '(CGHC)', { size: 14, col: '#c9b8ff', font: 'JetBrains Mono', anchor: 'end', op: .75 }); }
       return s + '</g>';
     };
     const eDot = (x, y, op = 1) => op > .01 ? `<g opacity="${f1(op)}"><circle cx="${f1(x)}" cy="${f1(y)}" r="15" fill="#5fd3e6"/>` + T(x, y + 6, 'e⁻', { size: 15, col: '#071022', halo: false, w: 800 }) + '</g>' : '';
@@ -162,14 +167,18 @@ export default {
         const anc = [pts[1][0] - 80, pts[1][1] + 50 + 70 * (1 - fk)];
         $('ds-chainA').setAttribute('cx', f1(anc[0])); $('ds-chainA').setAttribute('cy', f1(anc[1]));
         let bd = '';
-        if (bondAB > .01) bd += `<line x1="${f1(A[0] + 24)}" y1="${f1(A[1])}" x2="${f1(B[0] - 24)}" y2="${f1(B[1])}" stroke="${SS}" stroke-width="10" opacity="${f1(bondAB)}"/>` + T((A[0] + B[0]) / 2, A[1] - 16, 'S–S', { size: 22, col: SS, w: 800, op: bondAB });
+        if (bondAB > .01) bd += `<line x1="${f1(A[0] + 24)}" y1="${f1(A[1])}" x2="${f1(B[0] - 24)}" y2="${f1(B[1])}" stroke="${SS}" stroke-width="10" opacity="${f1(bondAB)}"/>` + T((A[0] + B[0]) / 2, A[1] + (step === 3 || step === 4 ? 44 : -16), 'S–S', { size: 22, col: SS, w: 800, op: bondAB });   // stap 4–5: onder de brug, want PDI ligt erop
         if (bondAC > .01) bd += `<line x1="${f1(A[0] + 10)}" y1="${f1(A[1] + 22)}" x2="${f1(Cc[0] - 10)}" y2="${f1(Cc[1] - 22)}" stroke="${C.danger}" stroke-width="10" opacity="${f1(bondAC)}"/>` + T((A[0] + Cc[0]) / 2 - 50, (A[1] + Cc[1]) / 2, T2('fout', 'wrong'), { size: 20, col: C.danger, w: 800, op: bondAC });
         $('ds-bond').innerHTML = bd;
 
         /* PDI */
         let pd = '';
-        if (step === 3) { const k = ease(sub(p, 0, .35)); pd += pdiAt(lerp(1300, PDI0[0], k), lerp(120, PDI0[1], k), p < .55, 1); }
-        if (step === 4) pd += pdiAt(PDI0[0], PDI0[1], p > .6, 1);
+        /* stap 4: PDI legt de actieve plaats van domein a op het Cys–Cys-paar (gekanteld, zodat a′ vrij boven de keten blijft);
+           op het einde komt het net los. Stap 5: PDI gaat naar rechtsboven, waar Ero1 tegen de actieve plaats van a′ komt. */
+        const PIV = [(A[0] + B[0]) / 2, A[1] - 32];                     // waar de actieve plaats van a op het paar ligt
+        if (step === 3) { const k = ease(sub(p, 0, .35)), up = 26 * ease(sub(p, .85, 1)); pd += pdiAt(lerp(1300, PIV[0] + 100, k), lerp(120, PIV[1] - 92 - up, k), p < .55, 1, true, -30 * k, [lerp(1300, PIV[0], k), lerp(212, PIV[1] - up, k)]); }
+        if (step === 4) { const k = ease(sub(p, 0, .22)), x = lerp(PIV[0] + 100, PDI4[0], k), y = lerp(PIV[1] - 118, PDI4[1], k);
+          pd += pdiAt(x, y, p > .6, 1, true, -30 * (1 - k), [lerp(PIV[0], PDI4[0] - 100, k), lerp(PIV[1] - 26, PDI4[1] + 92, k)], true); }   // a′: geen 'SH SH' onder Ero1
         if (step === 5) { const k = ease(sub(p, 0, .25)), out = ease(sub(p, .85, 1)); pd += pdiAt(lerp(1500, PDI5[0], k) + 300 * out, lerp(200, PDI5[1], k), false, 1 - out); }
         $('ds-pdi').innerHTML = pd;
         if (step === 5) {
@@ -179,9 +188,11 @@ export default {
         /* Ero1 */
         let er = '';
         if (step === 4) {
-          const k = ease(sub(p, 0, .3));
-          er += enz(lerp(1500, 1200, k), 230, 110, 60, 'Ero1', { col: C.prot2, fs: 26, fillOp: .45, op: k, dy: -8 }) + tag(lerp(1500, 1200, k), 268, 'FAD', '#ffe08a', { fs: 15, op: k });
-          er += T(1420, 130, 'O₂ → H₂O₂', { size: 24, font: 'JetBrains Mono', w: 700, col: '#9cc0ff', op: sub(p, .8, .95) });
+          /* Ero1 ligt tegen de actieve plaats van a′; O₂ → H₂O₂ gebeurt aan zijn FAD */
+          const k = ease(sub(p, .1, .3)), ex = lerp(1560, ERO[0], k);
+          er += enz(ex, ERO[1], 110, 60, 'Ero1', { col: C.prot2, fs: 26, fillOp: .45, op: k, dy: -8 }) + tag(ex, ERO[1] + 38, 'FAD', '#ffe08a', { fs: 15, op: k });
+          const ko = sub(p, .8, .95);
+          er += `<path d="M${ERO[0]},${ERO[1] + 54} v34" stroke="#9cc0ff" stroke-width="3" opacity="${f1(ko)}"/>` + T(ERO[0], ERO[1] + 116, 'O₂ → H₂O₂', { size: 24, font: 'JetBrains Mono', w: 700, col: '#9cc0ff', op: ko });
         }
         $('ds-ero').innerHTML = er;
         /* elektronen */
@@ -191,14 +202,16 @@ export default {
           const mx = (A[0] + B[0]) / 2;
           e += eDot(mx - 30, A[1] + 30 + 160 * k, sub(p, .25, .35)) + eDot(mx + 30, A[1] + 30 + 160 * k, sub(p, .25, .35));
         }
-        if (step === 3) { const k = ease(sub(p, .45, .7)); const tx = PDI0[0] - 100, ty = PDI0[1] + 92; e += eDot(lerp((A[0] + B[0]) / 2 - 20, tx - 14, k), lerp(A[1], ty, k), sub(p, .4, .45) * (1 - sub(p, .75, .8))) + eDot(lerp((A[0] + B[0]) / 2 + 20, tx + 14, k), lerp(A[1], ty, k), sub(p, .4, .45) * (1 - sub(p, .75, .8))); }
+        if (step === 3) { const k = ease(sub(p, .45, .7)); const tx = PIV[0], ty = PIV[1] - 6; e += eDot(lerp((A[0] + B[0]) / 2 - 20, tx - 14, k), lerp(A[1], ty, k), sub(p, .4, .45) * (1 - sub(p, .75, .8))) + eDot(lerp((A[0] + B[0]) / 2 + 20, tx + 14, k), lerp(A[1], ty, k), sub(p, .4, .45) * (1 - sub(p, .75, .8))); }
         if (step === 4) {
-          const k1 = ease(sub(p, .3, .6)), k2 = ease(sub(p, .6, .85));
-          const x = k2 > 0 ? lerp(1200, 1400, k2) : lerp(PDI0[0] - 100, 1200, k1), y = k2 > 0 ? lerp(230, 140, k2) : lerp(PDI0[1] + 92, 230, k1);
+          /* van de actieve plaats van a, via a′, naar het FAD van Ero1 en dan naar O₂ */
+          const k1 = ease(sub(p, .3, .6)), k2 = ease(sub(p, .6, .85)), a0 = [PDI4[0] - 100, PDI4[1] + 92], a1 = [PDI4[0] + 100, PDI4[1] + 92], fad = [ERO[0], ERO[1] + 38];
+          const x = k2 > 0 ? lerp(fad[0], ERO[0], k2) : k1 < .5 ? lerp(a0[0], a1[0], k1 * 2) : lerp(a1[0], fad[0], k1 * 2 - 1);
+          const y = k2 > 0 ? lerp(fad[1], ERO[1] + 116, k2) : k1 < .5 ? lerp(a0[1], a1[1], k1 * 2) : lerp(a1[1], fad[1], k1 * 2 - 1);
           const op = sub(p, .28, .32) * (1 - sub(p, .85, .9));
           e += eDot(x - 16, y, op) + eDot(x + 16, y, op);
         }
-        $('ds-e').innerHTML = e;
+        $('ds-el').innerHTML = e;   // niet ds-e: dat is de pijlpunt-marker van arrowDefs
         /* labels */
         let lb = '';
         if (step === 0) lb += T(800, 700, T2('ver uit elkaar in de sequentie (46 residuen)', 'far apart in the sequence (46 residues)'), { size: 22, col: C.muted, op: sub(p, .3, .5) });
@@ -210,10 +223,13 @@ export default {
           lb += T(1320, 400, 'Cys–S–S–Cys', { size: 26, font: 'JetBrains Mono', w: 800, col: SS, op: k });
           lb += T(1320, 445, '+ 2 H⁺ + 2 e⁻', { size: 24, font: 'JetBrains Mono', w: 700, col: '#5fd3e6', op: k });
           lb += T(1320, 510, T2('de elektronen moeten ergens heen', 'the electrons have to go somewhere'), { size: 19, col: '#c9d2e4', w: 500, op: k });
-          lb += T((A[0] + B[0]) / 2, A[1] + 240, T2('→ naar een acceptor', '→ to an acceptor'), { size: 20, col: '#5fd3e6', op: sub(p, .6, .8) });
+          /* vage acceptorvorm waar de elektronen heen gaan (in de volgende stap is dat PDI) */
+          const ka = sub(p, .55, .75);
+          if (ka > .01) lb += `<g opacity="${f1(.6 * ka)}">${blob((A[0] + B[0]) / 2, A[1] + 236, 130, 36, { fill: 'rgba(155,123,255,.12)', stroke: C.prot, sw: 2.5, seed: 7, extra: ' stroke-dasharray="8 6"' })}</g>`;
+          lb += T((A[0] + B[0]) / 2, A[1] + 243, T2('→ naar een acceptor', '→ to an acceptor'), { size: 20, col: '#5fd3e6', op: sub(p, .6, .8) });
         }
-        if (step === 3) lb += T(PDI0[0] + 170, PDI0[1] + 150, p < .55 ? T2('PDI geoxideerd (S–S)', 'PDI oxidised (S–S)') : T2('PDI gereduceerd (2 –SH)', 'PDI reduced (2 –SH)'), { size: 20, col: '#c9b8ff', anchor: 'start', op: sub(p, .3, .45) });
-        if (step === 4) lb += T(PDI0[0] + 170, PDI0[1] + 150, p > .6 ? T2('PDI weer geoxideerd → klaar voor de volgende ronde', 'PDI oxidised again → ready for the next round') : '', { size: 20, col: '#c9b8ff', anchor: 'start' });
+        if (step === 3) lb += T(1080, 480, p < .55 ? T2('PDI geoxideerd (S–S)', 'PDI oxidised (S–S)') : T2('PDI gereduceerd (2 –SH)', 'PDI reduced (2 –SH)'), { size: 20, col: '#c9b8ff', anchor: 'start', op: sub(p, .3, .45) });
+        if (step === 4) lb += T(1250, 600, p > .6 ? T2('PDI weer geoxideerd → klaar voor de volgende ronde', 'PDI oxidised again → ready for the next round') : '', { size: 20, col: '#c9b8ff' });
         $('ds-lbl').innerHTML = lb;
         /* paneel B: dynamisch (ketens met/zonder brug) */
         let cd = '';
