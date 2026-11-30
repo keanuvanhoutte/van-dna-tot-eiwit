@@ -121,13 +121,6 @@ export function eiwit(cx, cy, rx, ry, col = C.prot, { seed = 1, op = 1, stroke =
    een antiparallel β-blad (pijlen, richting volgt de lussen) met H-bruggen, en lussen die alles tot één keten
    verbinden. Past in de ellips (cx, cy, rx, ry); spiegel = links/rechts omgedraaid (variatie). */
 export const STRENG = '#ffc247';
-/* 'Wat zie je?'-items voor eiwitten getekend met vouwing(): gele strengen en waterschuwe kern (audit 28-11-2026) */
-export const VOUWDELEN = [
-  { c: STRENG, t: { nl: 'gele pijlen in een eiwit', en: 'yellow arrows in a protein' }, d: { nl: 'Rechte stukken keten die naast elkaar liggen en zo een plat blad vormen. De spiralen zijn opgerolde stukken keten.', en: 'Straight stretches of chain lying side by side to form a flat sheet. The spirals are coiled-up stretches of chain.' },
-    p: { nl: 'β-strengen van een β-blad (pijl = richting N → C, stippellijnen = waterstofbruggen); de opgerolde linten zijn α-helices.', en: 'β-Strands of a β-sheet (arrow = N → C direction, dotted lines = hydrogen bonds); the coiled ribbons are α-helices.' } },
-  { c: CLASSCOL.h, t: { nl: 'bolletjes binnenin', en: 'dots inside' }, d: { nl: 'Waterschuwe zijketens die zich binnenin het eiwit verstoppen. Ze houden de vorm bij elkaar.', en: 'Water-avoiding side chains hidden inside the protein. They hold the shape together.' },
-    p: { nl: 'Hydrofobe kern; het begraven van apolaire zijketens drijft de vouwing.', en: 'Hydrophobic core; burial of non-polar side chains drives folding.' } },
-];
 export function helixLint(x0, y0, x1, y1, { turns = 3, amp = 10, w = 7, col = C.prot, back = null } = {}) {
   const n = Math.max(8, Math.round(turns * 20)), dx = x1 - x0, dy = y1 - y0, L0 = Math.hypot(dx, dy) || 1, nx = -dy / L0, ny = dx / L0;
   const p = j => { const u = j / n, s = Math.sin(u * turns * 6.2832) * amp; return [x0 + dx * u + nx * s, y0 + dy * u + ny * s]; };

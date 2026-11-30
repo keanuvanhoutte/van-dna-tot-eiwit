@@ -1,6 +1,6 @@
 import { C, L, T2, svgOpen, cam, sub, ease, lerp, clamp, f1, CLASSCOL, AACLASS, THREE } from '../../kit.js';
 import { T, TL, smooth, chain, enz, tag, arrowDefs, arr, sugar, panel, SNFG } from './_b_kit.js';
-import { membraanLijn, ribosoomOpER, eiwit, tmHelix, cisterne, sec61, vouwing, VOUWDELEN } from '../../bio.js';
+import { membraanLijn, ribosoomOpER, eiwit, tmHelix, cisterne, sec61 } from '../../bio.js';
 
 /* ER-membraan horizontaal (cytosol boven, lumen onder); rechts (x 1700–2600) het Golgi */
 const MEM = 380, MEMH = 44;
@@ -118,7 +118,6 @@ export default {
       p: { nl: 'Complex (hier biantennair) N-glycaan met GlcNAc, galactose, siaalzuur en kernfucose, na mannosetrimming door Golgi-mannosidasen.', en: 'Complex (here biantennary) N-glycan with GlcNAc, galactose, sialic acid and core fucose, after mannose trimming by Golgi mannosidases.' } },
     { c: SNFG.Gal, t: { nl: 'O-glycaan', en: 'O-glycan' }, m: ['O-glycaan: GalNAc op Ser/Thr', 'O-glycan: GalNAc on Ser/Thr'], d: { nl: 'Een ander soort suikerketen. Ze begint met een geel vierkantje op een Ser of Thr en komt pas in het Golgi.', en: 'Another kind of sugar chain. It starts with a yellow square on a Ser or Thr and is added only in the Golgi.' },
       p: { nl: 'Mucine-type O-glycaan: GalNAc α-gebonden aan Ser/Thr, stapsgewijs opgebouwd in het Golgi (geen sequon).', en: 'Mucin-type O-glycan: GalNAc α-linked to Ser/Thr, built step by step in the Golgi (no sequon).' } },
-    ...VOUWDELEN,
   ],
   steps: [
     ST(7500, cam(640, 470, 1350), 'Een keten gaat het ER in', 'A chain enters the ER',
@@ -182,8 +181,7 @@ export default {
     const $ = id => svg.getElementById(id);
     const bead = (x, y, a, hl = 0, r = 19) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${CLASSCOL[AACLASS[a]]}" stroke="${hl ? '#fff' : '#0a1224'}" stroke-width="${hl ? 3 : 2}"/>` + T(x, y + 5, THREE[a], { size: 15, col: '#0a1224', halo: false, w: 800 });
     const foldedProt = (x, y, dashed, op = 1) => `<g opacity="${f1(op)}"><ellipse cx="${f1(x)}" cy="${f1(y)}" rx="95" ry="75" fill="rgba(127,220,106,.16)" stroke="${C.chain}" stroke-width="4" ${dashed ? 'stroke-dasharray="14 8"' : ''}/>` +
-      (dashed ? chain([[x - 60, y + 10], [x - 30, y - 40], [x, y + 10], [x + 30, y - 35], [x + 60, y + 15], [x + 10, y + 45], [x - 40, y + 40]], { w: 5, op: .6 })   // nog aan het vouwen: losse keten
-        : vouwing(x, y, 95, 75, { col: C.chain })) + '</g>';                                                                                                   // gevouwen: helices + β-blad
+      chain([[x - 60, y + 10], [x - 30, y - 40], [x, y + 10], [x + 30, y - 35], [x + 60, y + 15], [x + 10, y + 45], [x - 40, y + 40]], { w: 5, op: .6 }) + '</g>';
 
     return {
       update(t, s) {

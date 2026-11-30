@@ -45,8 +45,8 @@ export default {
       p: { nl: 'RNA-polymerase II; zonder activatie is de basale transcriptie laag.', en: 'RNA polymerase II; without activation basal transcription is low.' } },
     { c: ACT, t: { nl: 'activatoren', en: 'activators' }, d: { nl: 'Eiwitten die op de versterker gaan zitten omdat ze het gen willen aanzetten.', en: 'Proteins that sit on the switch because they want to turn the gene on.' },
       p: { nl: 'Sequentiespecifieke transcriptiefactoren met een activatiedomein, gebonden aan de enhancer.', en: 'Sequence-specific transcription factors with an activation domain, bound to the enhancer.' } },
-    { c: MED, t: { nl: 'brug', en: 'bridge' }, m: ['Mediator', 'staart', 'midden', 'kop', 'tail', 'middle', 'head'], d: { nl: 'Een groot eiwitcomplex (Mediator) dat de activatoren verbindt met het afleesapparaat. De staart grijpt de activatoren, de kop en het midden grijpen RNA-polymerase II.', en: 'A large protein complex (Mediator) that connects the activators with the reading machine. The tail grabs the activators, the head and middle grab RNA polymerase II.' },
-      p: { nl: 'Mediator-complex; geeft signalen van activatoren door aan het preinitiatiecomplex en Pol II. Modules: staart (bindt activatoren), midden en kop (binden Pol II).', en: 'Mediator complex; relays signals from activators to the preinitiation complex and Pol II. Modules: tail (binds activators), middle and head (bind Pol II).' } },
+    { c: MED, t: { nl: 'brug', en: 'bridge' }, d: { nl: 'Een groot eiwitcomplex (Mediator) dat de activatoren verbindt met het afleesapparaat.', en: 'A large protein complex (Mediator) that connects the activators with the reading machine.' },
+      p: { nl: 'Mediator-complex; geeft signalen van activatoren door aan het preinitiatiecomplex en Pol II.', en: 'Mediator complex; relays signals from activators to the preinitiation complex and Pol II.' } },
     { c: C.rna, t: 'RNA', m: ['✓ veel RNA', '✓ lots of RNA'], d: { nl: 'De oranje draden: RNA-kopieën van het gen. Met versterker worden er veel gemaakt.', en: 'The orange strands: RNA copies of the gene. With the switch, many are made.' },
       p: { nl: 'Transcripten; enhanceractivatie verhoogt de transcriptiefrequentie.', en: 'Transcripts; enhancer activation increases the transcription rate.' } },
     { c: C.danger, t: { nl: 'extra vinger', en: 'extra finger' }, m: ['extra', 'vinger', 'finger'], d: { nl: 'Een fout in een verre versterker voor de aanleg van vingers kan een extra vinger geven.', en: 'A fault in a distant switch for forming fingers can cause an extra finger.' },
@@ -97,7 +97,7 @@ export default {
         $('en-gene').innerHTML = g;
         // afleesapparaat (wacht bij de startplaats), activatoren, brug, RNA
         let fx = '';
-        fx += polII(P[0] + 6, Y, 72, 30, { col: POL, gul: 24, hoog: 3.6, vul: .35, achter: .6, uit: 1.3, seed: 120, label: 'Pol II', fs: 22, labelY: -32 });   // app-vorm (bio.js): het DNA loopt door de geul
+        fx += polII(P[0] + 6, Y, 72, 30, { col: POL, gul: 24, hoog: 3.6, vul: .35, achter: .6, uit: 1.3, seed: 120, label: 'Pol II', fs: 22, labelY: -58 });   // app-vorm (bio.js): het DNA loopt door de geul
         if (step === 0) fx += T(P[0] + 120, Y - 130, T2('traag…', 'slow…'), { size: 26, col: C.muted, op: ease(sub(p, .4, .7)) });
         if (kE > .01 && kL < .99) {
           const o = kE * (1 - kL);
@@ -112,16 +112,13 @@ export default {
         if (step === 2) fx += T(E[0], Y - 120, T2('activatoren', 'activators'), { size: 26, col: ACT, w: 700, op: ease(sub(p, .5, .8)) });
         if (kM > .01) {
           const mx = (E[0] + P[0]) / 2;
-          // Mediator in modules: staart (bindt de activatoren), midden, kop (bindt Pol II) (Soutourina 2018)
-          const mod = (x, y, rx, ry, sd, lab, col, ly) => `<path d="${eiwitPad(x, y, rx, ry, sd, .09)}" fill="#0b1224"/><path d="${eiwitPad(x, y, rx, ry, sd, .09)}" fill="${col}" fill-opacity=".6" stroke="#e2dbff" stroke-width="2.5"/>` + T(x, ly, lab, { size: 21, col: '#e2dbff', w: 700 });
-          fx += `<g opacity="${f1(kM)}">` + mod(mx - 64, Y - 112, 42, 36, 121, T2('staart', 'tail'), '#8f7df0', Y - 158) + mod(mx + 66, Y - 108, 44, 38, 123, T2('kop', 'head'), '#4d3fa8', Y - 158) + mod(mx, Y - 132, 36, 40, 122, T2('midden', 'middle'), MED, Y - 184) + '</g>' +
-            T(mx, Y - 218, T2('brug', 'bridge'), { size: 24, op: kM, col: '#c9b8ff', w: 700 });
+          fx += blob(mx, Y - 122, 100, 44, MED, T2('brug', 'bridge'), kM, 24);
         }
         if (kR > .01) {
-          // het RNA komt bovenaan uit Pol II (RNA-uitgang) en groeit omhoog aan de genkant, weg van Mediator;
+          // het RNA komt bovenaan achteraan uit Pol II (RNA-uitgang) en groeit naar achteren/omhoog, weg van het gen waar het enzym nog moet komen;
           // "veel RNA" = eerdere kopieën die al los zijn en wegdrijven (schematisch)
-          const x0 = P[0] + 66, y0 = Y - 46;   // rechts uit Pol II, buiten de DNA-lus en weg van Mediator (audit 28-11)
-          fx += `<path d="M${f1(x0)},${y0} C${f1(x0 + 26)},${Y - 80} ${f1(x0 + 40)},${Y - 115} ${f1(x0 + 38)},${Y - 150} S${f1(x0 + 22)},${Y - 205} ${f1(x0 + 14)},${Y - 228}" pathLength="1" stroke-dasharray="${f1(kR)} 1" stroke="${C.rna}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+          const x0 = P[0] - 6, y0 = Y - 100;
+          fx += `<path d="M${f1(x0)},${y0} C${f1(x0 - 10)},${Y - 160} ${f1(x0 - 70)},${Y - 170} ${f1(x0 - 90)},${Y - 230} S${f1(x0 - 110)},${Y - 300} ${f1(x0 - 150)},${Y - 310}" pathLength="1" stroke-dasharray="${f1(kR)} 1" stroke="${C.rna}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
           const los = (x, y, o) => o <= .01 ? '' : `<path d="M${x},${y} q20,-16 40,0 t40,0 t40,0 t40,0" stroke="${C.rna}" stroke-width="7" fill="none" stroke-linecap="round" opacity="${f1(o)}"/>`;
           fx += los(P[0] + 90, Y - 250, sub(kR, .5, .8)) + los(P[0] + 150, Y - 320, sub(kR, .7, 1));
           fx += T(P[0] + 250, Y - 176, T2('✓ veel RNA', '✓ lots of RNA'), { size: 26, col: C.rna, w: 700, op: sub(kR, .6, 1) });

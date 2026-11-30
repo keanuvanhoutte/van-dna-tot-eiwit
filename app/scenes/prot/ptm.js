@@ -1,6 +1,6 @@
 import { C, L, T2, svgOpen, cam, sub, ease, lerp, clamp, f1, CLASSCOL } from '../../kit.js';
 import { T, TL, smooth, chain, enz, tag, arrowDefs, arr, ub, phos, sugar, panel, spark, lerpPts, ATPC, PHOS } from './_b_kit.js';
-import { membraanLijn, eiwitPad, vouwing, helixLint, strengPijl, VOUWDELEN } from '../../bio.js';
+import { membraanLijn, eiwitPad } from '../../bio.js';
 
 /* Paneel A (x 0–1600): doeleiwit met activatielus (aan/uit-schakelaar)
  * Paneel B (x 1700–3300): MAP-kinasecascade  ·  Paneel C (x 3380–5000): overzicht PTM's  ·  Paneel D (x 5100–6700): collageen */
@@ -46,8 +46,8 @@ export default {
       p: { nl: 'Basische Arg-residuen die het dianionische fosfaat elektrostatisch binden en zo de conformatieverandering stabiliseren.', en: 'Basic Arg residues that bind the dianionic phosphate electrostatically, stabilising the conformational change.' } },
     { c: CLASSCOL['+'], t: 'Lys', m: ['Lys (aan het oppervlak)'], d: { nl: 'Een lysine aan de buitenkant van het eiwit. Daar kan het afbraaklabel aan vastgemaakt worden.', en: 'A lysine on the outside of the protein. The breakdown tag can be attached to it.' },
       p: { nl: 'Oppervlakte-Lys; de ε-aminogroep is de acceptor voor ubiquitine (isopeptidebinding).', en: 'Surface Lys; its ε-amino group is the acceptor for ubiquitin (isopeptide bond).' } },
-    { c: C.prot, t: { nl: 'eiwitkinase', en: 'protein kinase' }, m: ['mens: ~500 eiwitkinasen', 'human: ~500 protein kinases', 'αC'], d: { nl: 'Een enzym dat een fosfaatgroep op een eiwit zet. De mens heeft er ongeveer 500 soorten van. Het heeft twee delen met ATP ertussen; de roze spiraal (αC) zet het kinase aan of uit.', en: 'An enzyme that puts a phosphate group onto a protein. Humans have about 500 kinds of them. It has two parts with ATP in between; the pink spiral (αC) switches the kinase on or off.' },
-      p: { nl: 'Eiwitkinase: draagt het γ-fosfaat van ATP over op Ser, Thr of Tyr; het menselijke kinoom telt ~500 kinasen. Bilobaal: N-lob (β-blad + αC-helix, regulatie) en C-lob; ATP bindt in de kloof.', en: 'Protein kinase: transfers the γ-phosphate of ATP to Ser, Thr or Tyr; the human kinome has ~500 kinases. Bilobal: N-lobe (β-sheet + αC helix, regulation) and C-lobe; ATP binds in the cleft.' } },
+    { c: C.prot, t: { nl: 'eiwitkinase', en: 'protein kinase' }, m: ['mens: ~500 eiwitkinasen', 'human: ~500 protein kinases'], d: { nl: 'Een enzym dat een fosfaatgroep op een eiwit zet. De mens heeft er ongeveer 500 soorten van.', en: 'An enzyme that puts a phosphate group onto a protein. Humans have about 500 kinds of them.' },
+      p: { nl: 'Eiwitkinase: draagt het γ-fosfaat van ATP over op Ser, Thr of Tyr; het menselijke kinoom telt ~500 kinasen.', en: 'Protein kinase: transfers the γ-phosphate of ATP to Ser, Thr or Tyr; the human kinome has ~500 kinases.' } },
     { c: ATPC, t: 'ATP', m: ['ADP'], d: { nl: 'De brandstof die het fosfaat levert. Na het afgeven blijft ADP over.', en: 'The fuel that supplies the phosphate. After giving it up, ADP remains.' },
       p: { nl: 'ATP als fosfaatdonor; ADP is het nevenproduct.', en: 'ATP as phosphate donor; ADP is the by-product.' } },
     { c: PHOS, t: 'P', m: ['De reactie', 'The reaction', 'Ser–CH₂–OH', '+ ATP', '↓ kinase', 'Ser–CH₂–O–PO₃²⁻', '+ ADP', 'ook op Thr (OH) en Tyr (fenol-OH)', 'also on Thr (OH) and Tyr (phenol OH)'], d: { nl: 'De oranje fosfaatgroep. Ze komt op de OH-groep van de serine en maakt die plek negatief geladen.', en: 'The orange phosphate group. It goes onto the OH group of the serine and makes that spot negatively charged.' },
@@ -80,19 +80,18 @@ export default {
     { c: C.chain, t: { nl: 'collageen-triple helix', en: 'collagen triple helix' }, m: ['3 ketens: collageen-triple helix', '3 chains: collagen triple helix', 'Gly', 'Gly – X – Y', 'elke 3e positie Gly: past als enige in het midden', 'every 3rd position Gly: the only one that fits in the centre', 'N', 'C'],
       d: { nl: 'Drie ketens die om elkaar heen gedraaid zijn. Elke derde bouwsteen is glycine, de enige die klein genoeg is voor het midden.', en: 'Three chains twisted around each other. Every third building block is glycine, the only one small enough for the centre.' },
       p: { nl: 'Collageen: drie linksdraaiende polyproline II-achtige ketens in een rechtsdraaiende superhelix met herhaling Gly-X-Y (X, Y vaak Pro/Hyp).', en: 'Collagen: three left-handed polyproline II-like chains in a right-handed superhelix with the repeat Gly-X-Y (X, Y often Pro/Hyp).' } },
-    ...VOUWDELEN,
   ],
   steps: [
     ST(7000, cam(680, 470, 1250), 'Na de vouwing: extra’s', 'After folding: extras',
       'Enzymen hangen nog chemische groepjes aan het eiwit of knippen de keten. Zo krijgt het nieuwe eigenschappen.',
       'Enzymes attach small chemical groups to the protein or cut the chain. This gives it new properties.'),
-    ST(6500, cam(690, 400, 1220), 'Een kinase komt binden', 'A kinase binds',
+    ST(6500, cam(700, 410, 1150), 'Een kinase komt binden', 'A kinase binds',
       'Een kinase is een enzym dat fosfaat aanhangt. Het herkent een serine en heeft ATP bij zich.',
       'A kinase is an enzyme that attaches phosphate. It recognises a serine and brings ATP along.'),
-    ST(8000, cam(900, 390, 1400), 'Fosfaat op serine', 'Phosphate onto serine',
+    ST(8000, cam(930, 390, 1400), 'Fosfaat op serine', 'Phosphate onto serine',
       'Het kinase zet een fosfaatgroep van ATP op de serine; ATP wordt ADP. Die plek is nu negatief geladen.',
       'The kinase moves a phosphate group from ATP onto the serine; ATP becomes ADP. That spot is now negatively charged.'),
-    ST(7500, cam(710, 405, 1220), 'Schakelaar AAN', 'Switch ON',
+    ST(7500, cam(720, 440, 1150), 'Schakelaar AAN', 'Switch ON',
       'Positieve zijketens trekken het negatieve fosfaat aan. Een lus klapt weg en het eiwit staat aan.',
       'Positive side chains pull on the negative phosphate. A loop flips away and the protein is switched on.'),
     ST(7500, cam(800, 420, 1250), 'Schakelaar UIT', 'Switch OFF',
@@ -139,13 +138,13 @@ export default {
       return node ? `<g data-node="${node}" data-color="${col}" data-label="${node === 'ptm' ? T2('(dit hoofdstuk)', '(this chapter)') : L({ nl: '→ ' + { histonmod: 'Histonmodificaties', ubiquitine: 'Ubiquitine–proteasoom', glyco: 'N-glycosylatie', disulfide: 'Disulfidebruggen' }[node], en: '→ ' + { histonmod: 'Histone modifications', ubiquitine: 'Ubiquitin–proteasome', glyco: 'N-glycosylation', disulfide: 'Disulfide bonds' }[node] })}"${node === 'ptm' || (k === 'me') ? ' data-nolabel' : ''}>${body}<circle data-anchor="${node}" cx="${cx}" cy="${y0 + 306}" r="1" fill="none"/></g>` : body;
     }).join('');
 
-    const helices = vouwing(655, 565, 228, 150, { col: C.chain, op: .85 });   // gevouwen binnenkant: helices, β-blad, lussen, kern (bio.js)
+    const helices = [coil(470, 520, 600, 470, 4, 16), coil(520, 640, 700, 660, 5, 16), coil(700, 520, 840, 600, 4, 16)].map(p => chain(p, { w: 6, op: .55 })).join('');
     return svgOpen(arrowDefs('pt', { m: C.muted, g: C.chain, p: C.prot, w: '#fff' })) + `
     <!-- paneel A -->
     <g data-node="vouwing" data-color="${C.chain}" data-label="${T2('gevouwen doeleiwit', 'folded target protein')}">
       <path d="${smooth([...BODY, BODY[0], BODY[1]])}" fill="rgba(127,220,106,.14)" stroke="${C.chain}" stroke-width="4"/>
       ${helices}
-      <circle data-anchor="vouwing" cx="420" cy="700" r="1" fill="none" data-pos="below"/>
+      <circle data-anchor="vouwing" cx="440" cy="640" r="1" fill="none" data-pos="below"/>
     </g>
     <g id="pt-glow"></g>
     ${ARGS.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="20" fill="${CLASSCOL['+']}" stroke="#0a1224" stroke-width="2"/>` + T(x, y + 6, 'Arg', { size: 16, col: '#0a1224', halo: false, w: 700 })).join('')}
@@ -177,16 +176,6 @@ export default {
     const $ = id => svg.getElementById(id);
     const kinPos = k => [lerp(KIN[0] - 380, KIN[0], k), lerp(KIN[1] - 180, KIN[1], k)];
     const atpAt = ([x, y]) => [x + 150, y + 62];
-    /* eiwitkinase als twee lobben (detailronde 28-11-2026): N-lob met een β-blad en de αC-helix, C-lob vooral helices;
-       ATP bindt in de kloof ertussen, die naar het substraat open ligt (Taylor & Kornev 2011) */
-    const kinase = (x, y, op) => op <= .01 ? '' : `<g opacity="${f1(op)}">` +
-      `<path d="${eiwitPad(x - 15, y - 34, 132, 52, 41, .07)}" fill="#0b1224"/><path d="${eiwitPad(x - 15, y - 34, 132, 52, 41, .07)}" fill="${C.prot}" fill-opacity=".3" stroke="${C.prot}" stroke-width="3"/>` +
-      `<path d="${eiwitPad(x + 5, y + 46, 150, 54, 42, .07)}" fill="#0b1224"/><path d="${eiwitPad(x + 5, y + 46, 150, 54, 42, .07)}" fill="${C.prot}" fill-opacity=".3" stroke="${C.prot}" stroke-width="3"/>` +
-      `<path d="M${x - 125},${y + 6} Q${x + 60},${y + 4} ${x + 150},${y + 60}" stroke="#0b1224" stroke-width="9" fill="none" stroke-linecap="round" opacity=".8"/>` +
-      strengPijl(x - 20, y - 62, x - 115, y - 62, { h: 9 }) + strengPijl(x - 115, y - 40, x - 20, y - 40, { h: 9 }) + strengPijl(x - 20, y - 18, x - 115, y - 18, { h: 9 }) +
-      helixLint(x + 10, y - 50, x + 95, y - 26, { turns: 2.5, amp: 11, w: 10, col: '#ff9ec3' }) + T(x + 112, y - 18, 'αC', { size: 18, col: '#ff9ec3', w: 800, anchor: 'start' }) +
-      helixLint(x - 125, y + 40, x - 35, y + 34, { turns: 2.5, amp: 11, w: 10 }) + helixLint(x - 15, y + 52, x + 95, y + 58, { turns: 3, amp: 11, w: 10 }) + helixLint(x - 100, y + 74, x - 20, y + 82, { turns: 2.2, amp: 10, w: 9 }) +
-      T(x - 150, y - 40, T2('eiwitkinase', 'protein kinase'), { size: 24, w: 700, col: '#d6ccff', anchor: 'end' }) + '</g>';
 
     /* collageen (statisch deel eenmaal tekenen) */
     const sc = [C.chain, '#b7f0a8', '#4fae3f'];
@@ -208,7 +197,7 @@ export default {
         // het fosfaat wijst eerst omhoog; als de lus wegklapt, draait het naar de twee positieve Arg (zoutbrug)
         if (step === 3 || (step === 4 && piK === 0)) pPos = [ser[0] + 10 * lidK, ser[1] + lerp(-34, 44, lidK)];
         let lidS = chain(lid, { w: 11 }) + `<circle cx="${f1(ser[0])}" cy="${f1(ser[1])}" r="20" fill="${CLASSCOL.p}" stroke="#0a1224" stroke-width="2"/>` + T(ser[0], ser[1] + 6, 'Ser', { size: 16, col: '#0a1224', halo: false, w: 700 });
-        if (step === 4 && piK > 0) { const k = ease(piK); /* eerst opzij, dan omhoog: niet over «Ser» */ const px = ser[0] + lerp(10, -220, k), py = ser[1] + 44 - 194 * k * k; lidS += phos(px, py, 18, 1 - sub(p, .8, 1)) + T(px, py - 30, 'Pᵢ', { size: 22, op: sub(k, .25, .4) * (1 - sub(p, .8, 1)) }); }
+        if (step === 4 && piK > 0) { const k = ease(piK); const px = ser[0] + lerp(10, 280, k), py = ser[1] + lerp(44, -180, k); lidS += phos(px, py, 18, 1 - sub(p, .8, 1)) + T(px, py - 30, 'Pᵢ', { size: 22, op: 1 - sub(p, .8, 1) }); }
         if (pPos) {
           const dx = pPos[0] - ser[0], dy = pPos[1] - ser[1], d = Math.hypot(dx, dy) || 1;
           if (lidK > .5) lidS += ARGS.map(([x, y]) => `<line x1="${f1(pPos[0])}" y1="${f1(pPos[1])}" x2="${x}" y2="${y}" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 5" opacity="${f1((lidK - .5) * 2)}"/>`).join('');
@@ -216,7 +205,7 @@ export default {
             T(pPos[0] + 36, pPos[1] - 10, '2−', { size: 20, col: PHOS, w: 800, op: step >= 3 || p > .55 ? 1 : 0 });
         }
         $('pt-lid').innerHTML = lidS;
-        $('pt-glow').innerHTML = glow > .01 ? `<circle cx="650" cy="408" r="30" fill="rgba(255,194,71,.12)" stroke="#ffd36b" stroke-width="4" stroke-dasharray="8 5" opacity="${f1(glow)}"/>` + T(560, 330, T2('actieve plaats vrij', 'active site exposed'), { size: 22, col: '#ffd36b', w: 800, op: Math.min(1, glow * 1.6) }) : '';
+        $('pt-glow').innerHTML = glow > .01 ? `<circle cx="650" cy="408" r="30" fill="rgba(255,194,71,.3)" stroke="#ffc247" stroke-width="4" opacity="${f1(glow)}"/>` + T(560, 330, T2('actieve plaats vrij', 'active site exposed'), { size: 20, col: '#ffc247', op: glow }) : '';
         // uitleg-labels bij paneel A
         let al = '';
         if (step === 0) al += T(650, 280, T2('Ser in een lus die de actieve plaats afdekt', 'Ser in a loop covering the active site'), { size: 22, col: CLASSCOL.p }) + T(LYS[0] - 40, LYS[1] + 56, T2('Lys (aan het oppervlak)', 'Lys (on the surface)'), { size: 20, col: CLASSCOL['+'] });
@@ -229,14 +218,13 @@ export default {
         if (kinK > .01) {
           const kp = step === 3 ? [lerp(KIN[0], KIN[0] - 380, 1 - kinK), lerp(KIN[1], KIN[1] - 160, 1 - kinK)] : kinPos(kinK);
           const op = step === 3 ? kinK : 1;
-          ks += kinase(kp[0], kp[1], op);
+          ks += enz(kp[0], kp[1], 170, 78, T2('eiwitkinase', 'protein kinase'), { op, fs: 24, dy: -14 });
           const a = atpAt(kp);
           ks += tag(a[0], a[1] - 14, atpLbl, ATPC, { fs: 20, op });
           if (step === 2) ks += spark(a[0], a[1], sub(p, .15, .5));
         }
         $('pt-kin').innerHTML = ks;
-        $('pt-pp').innerHTML = ppK > .01 ? (enz(lerp(1300, 1030, ppK), lerp(120, 240, ppK), 160, 72, '', { col: C.prot3, op: ppK, fillOp: .4 }) + vouwing(lerp(1300, 1030, ppK), lerp(120, 240, ppK), 150, 66, { col: '#c9b8ff', op: ppK, kern: false }) +
-          T(lerp(1300, 1030, ppK), lerp(120, 240, ppK) - 92, T2('eiwitfosfatase', 'protein phosphatase'), { size: 24, w: 700, col: '#d6ccff', op: ppK })) +
+        $('pt-pp').innerHTML = ppK > .01 ? enz(lerp(1300, 1030, ppK), lerp(120, 240, ppK), 160, 72, T2('eiwitfosfatase', 'protein phosphatase'), { col: C.prot3, op: ppK, fs: 24, fillOp: .4 }) +
           (step === 4 ? tag(lerp(1300, 1030, ppK), lerp(120, 240, ppK) + 90, 'H₂O', '#9cc0ff', { fs: 18, op: ppK * (1 - sub(p, .4, .6)) }) : '') : '';
         // chemie-paneel
         let ch = '';

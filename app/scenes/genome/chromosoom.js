@@ -59,8 +59,8 @@ export default {
       p: { nl: 'Primaire insnoering; draagt het kinetochoor.', en: 'Primary constriction; carries the kinetochore.' } },
     { c: '#c78bf0', t: { nl: 'centromeer-DNA', en: 'centromere DNA' }, m: ['α-satelliet-DNA · CENP-A-nucleosomen (paars)', 'α-satellite DNA · CENP-A nucleosomes (purple)'], d: { nl: 'Het DNA van het centromeer: steeds hetzelfde stukje DNA herhaald, rond kralen met een speciaal histon (de paarse kralen).', en: 'The centromere’s DNA: the same piece of DNA repeated over and over, around beads with a special histone (the purple beads).' },
       p: { nl: 'α-satelliet-DNA (monomeer 171 bp) met nucleosomen die de H3-variant CENP-A bevatten; CENP-A markeert epigenetisch het centromeer.', en: 'α-satellite DNA (171 bp monomer) with nucleosomes containing the H3 variant CENP-A; CENP-A epigenetically marks the centromere.' } },
-    { c: C.prot, t: { nl: 'kinetochoor', en: 'kinetochore' }, m: ['binnen', 'buiten', 'inner', 'outer'], d: { nl: 'Een groot eiwitcomplex op het centromeer, waaraan de trekdraden vastgrijpen. De binnenlaag zit vast op het DNA; de buitenlaag (met Ndc80) houdt de trekdraad vast.', en: 'A large protein complex on the centromere that the pulling fibres grab onto. The inner layer sits on the DNA; the outer layer (with Ndc80) holds the pulling fibre.' },
-      p: { nl: 'Kinetochoor: eiwitcomplex op het centromeer dat de microtubuli van de spoelfiguur bindt. Binnenste laag: CCAN op CENP-A-nucleosomen; buitenste laag: KMN-netwerk met Ndc80, dat de microtubulus bindt.', en: 'Kinetochore: protein complex on the centromere that binds the spindle microtubules. Inner layer: CCAN on CENP-A nucleosomes; outer layer: KMN network with Ndc80, which binds the microtubule.' } },
+    { c: C.prot, t: { nl: 'kinetochoor', en: 'kinetochore' }, d: { nl: 'Een groot eiwitcomplex op het centromeer, waaraan de trekdraden vastgrijpen.', en: 'A large protein complex on the centromere that the pulling fibres grab onto.' },
+      p: { nl: 'Kinetochoor: eiwitcomplex op het centromeer dat de microtubuli van de spoelfiguur bindt.', en: 'Kinetochore: protein complex on the centromere that binds the spindle microtubules.' } },
     { c: '#7fdc6a', t: { nl: 'microtubuli', en: 'microtubules' }, d: { nl: 'De groene trekdraden die bij de celdeling de twee helften uit elkaar trekken.', en: 'The green pulling fibres that pull the two halves apart during cell division.' },
       p: { nl: 'Kinetochoormicrotubuli van de mitotische spoel.', en: 'Kinetochore microtubules of the mitotic spindle.' } },
     { c: '#ffc247', t: { nl: 'cohesine', en: 'cohesin' }, m: ['(blijft bij het centromeer)', '(stays at the centromere)'], d: { nl: 'De gele ringen houden de twee helften samen. Bij de deling verdwijnen ze eerst van de armen; de laatste bij het centromeer worden doorgeknipt.', en: 'The yellow rings hold the two halves together. During division they first leave the arms; the last ones at the centromere are cut.' },
@@ -146,21 +146,9 @@ export default {
       cen += nu.svg;
     }
     cen += `</g>`;
-    // kinetochoor in twee lagen (detailronde 28-11-2026): binnenste laag (CCAN) op de CENP-A-nucleosomen, buitenste laag (KMN) met
-    // staafvormige Ndc80-complexen die met hun kopjes aan de microtubulus binden; microtubuli als holle buizen met gekrulde
-    // protofilamenten aan het plus-uiteinde (Musacchio & Desai 2017)
-    cen += `<path d="${eiwitPad(1160, 555, 232, 9, 112, .04)}" fill="rgba(155,123,255,.35)" stroke="${C.prot}" stroke-width="2.5"/>` +
-      `<path d="${eiwitPad(1160, 532, 232, 8, 113, .04)}" fill="rgba(155,123,255,.55)" stroke="${C.prot}" stroke-width="2.5"/>` +
-      txt(1404, 561, T2('binnen', 'inner'), '#c9b8ff', 15, 'start') + txt(1404, 537, T2('buiten', 'outer'), '#c9b8ff', 15, 'start');
-    for (let i = 0; i < 7; i++) {
-      const xb = 960 + i * 70, xt = 1000 + i * 55, yb = 502, yt = 444, L0 = Math.hypot(xb - xt, yb - yt), nx = (yb - yt) / L0, ny = -(xb - xt) / L0;
-      cen += `<path d="M${f1(xt + nx * 6)},${yt} L${f1(xb + nx * 6)},${f1(yb + ny * 6)} M${f1(xt - nx * 6)},${yt} L${f1(xb - nx * 6)},${f1(yb - ny * 6)}" stroke="#7fdc6a" stroke-width="3.5"/>` +
-        `<line x1="${xt}" y1="${yt}" x2="${xb}" y2="${yb}" stroke="#7fdc6a" stroke-width="1.5" opacity=".5"/>` +
-        `<path d="M${f1(xb + nx * 6)},${f1(yb + ny * 6)} q${f1(nx * 8)},4 ${f1(nx * 10)},-3 M${f1(xb - nx * 6)},${f1(yb - ny * 6)} q${f1(-nx * 8)},4 ${f1(-nx * 10)},-3" stroke="#7fdc6a" stroke-width="3" fill="none"/>` +
-        [-9, 9].map(d => `<line x1="${xb + d}" y1="526" x2="${f1(xb + d * .7 + (xt - xb) * .12)}" y2="${f1(yb - 8)}" stroke="#d6ccff" stroke-width="2.5"/><circle cx="${f1(xb + d * .7 + (xt - xb) * .12)}" cy="${f1(yb - 9)}" r="3.5" fill="#d6ccff"/>`).join('');
-    }
-    cen += txt(872, 472, T2('kinetochoor', 'kinetochore'), '#fff', 16, 'start') + `<path d="M905,480 Q918,515 935,528" stroke="#fff" stroke-width="1.5" fill="none"/>`;
-    cen += txt(1525, 470, T2('microtubuli', 'microtubules'), '#7fdc6a', 18, 'end');
+    cen += `<path d="${eiwitPad(1170, 546, 252, 24, 112, .05)}" fill="rgba(155,123,255,.35)" stroke="${C.prot}" stroke-width="3"/>` + txt(1170, 552, T2('kinetochoor', 'kinetochore'), '#fff', 18);
+    for (let i = 0; i < 7; i++) cen += `<line x1="${960 + i * 70}" y1="526" x2="${1000 + i * 55}" y2="466" stroke="#7fdc6a" stroke-width="7" stroke-linecap="round"/>`;
+    cen += txt(1480, 496, T2('microtubuli', 'microtubules'), '#7fdc6a', 18, 'end');
     cen += txt(1170, 650, T2('α-satelliet-DNA · CENP-A-nucleosomen (paars)', 'α-satellite DNA · CENP-A nucleosomes (purple)'), C.muted, 17);
 
     // ---- inzet telomeer ----

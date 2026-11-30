@@ -4,7 +4,7 @@
  */
 import { C, BASE, L, T2, svgOpen, pill, txt, cam, FULL, sub, ease, lerp, f1, aa } from '../../kit.js';
 import { hud, placeHud, textBox } from './_tlkit.js';
-import { eiwit, trna2d, helixLint, strengPijl } from '../../bio.js';
+import { eiwit, trna2d } from '../../bio.js';
 
 /* editeerplaats: ongeveer even ver van het anticodon als de synthese-plaats en ~3 nm ernaast (in IleRS verschuift enkel het
    CCA-uiteinde van de ene holte naar de andere; het anticodon blijft vast) */
@@ -77,17 +77,11 @@ export default {
     ST(8500, cam(820, 470, 1500), 'Naar het ribosoom', 'Off to the ribosome', 'Een hulpeiwit brengt het geladen tRNA naar het ribosoom. Dat controleert alleen het codon, niet het aminozuur.', 'A helper protein brings the loaded tRNA to the ribosome. It checks only the codon, not the amino acid.'),
   ],
   svg() {
-    /* katalytisch domein (klasse I) = Rossmann-vouw: parallel β-blad (alle strengen dezelfde richting) met helices aan weerszijden, boven de laadplaats */
-    const ROSSMANN = `<g opacity=".9"><path d="M712,300 Q730,272 760,378 M864,300 Q895,275 915,300" stroke="#d6ccff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>` +
-      [760, 786, 812, 838, 864].map(x => strengPijl(x, 378, x, 300, { h: 9, col: '#e4dbff' })).join('') +
-      [773, 799, 825, 851].map(x => [318, 338, 358].map(y => `<line x1="${x - 6}" y1="${y}" x2="${x + 6}" y2="${y}" stroke="#e8edf6" stroke-width="1.5" stroke-dasharray="2.5 2.5"/>`).join('')).join('') +
-      helixLint(712, 392, 712, 300, { turns: 2.6, amp: 10, w: 10, col: '#c9b8ff' }) + helixLint(915, 300, 918, 392, { turns: 2.6, amp: 10, w: 10, col: '#c9b8ff' }) + '</g>';
     return svgOpen() + `
     <g data-node="aars" data-nolabel id="rs-enz">
       ${eiwit(960, 640, 190, 150, '#7d66e0', { seed: 12, bumps: .07 })}
       ${eiwit(ACD[0] + 10, ACD[1] - 4, 135, 74, C.prot2, { seed: 14, bumps: .08 })}
       ${eiwit(SYN[0] + 30, SYN[1] - 10, 215, 175, C.prot, { seed: 11, bumps: .06 })}
-      ${ROSSMANN}
       ${eiwit(EDIT[0] + 10, EDIT[1] - 6, 118, 92, '#b49bff', { seed: 13, bumps: .08 })}
       <ellipse cx="${SYN[0] + 14}" cy="${SYN[1] + 16}" rx="70" ry="54" fill="rgba(7,11,22,.75)" stroke="${C.prot}" stroke-dasharray="7 6" stroke-width="2.5"/>
       <ellipse cx="${EDIT[0]}" cy="${EDIT[1]}" rx="52" ry="40" fill="rgba(7,11,22,.75)" stroke="#ff6b6b" stroke-dasharray="7 6" stroke-width="2.5"/>
@@ -107,7 +101,7 @@ export default {
     ])}
     </svg>`;
   },
-  init(svg, api) {
+  init(svg) {
     const STEPS = this?.steps ?? [];
     const $ = id => svg.getElementById(id);
     /* tRNA-Ile = het gedeelde symbool (bio.js trna2d), schuin in het enzym: anticodon in het anticodonbindende domein,
@@ -156,7 +150,7 @@ export default {
         const lv = k => { const a = VIS[k], c = a[i] ?? 0, pr = i > 0 ? a[i - 1] : c; return lerp(pr, c, sub(p, 0, .2)); };
         const gl = (k, sv) => lv(k) > .01 ? `<g opacity="${f1(lv(k))}">${sv}</g>` : '';
         $('rs-enz').setAttribute('opacity', i === 4 ? '1' : i === 7 ? f1(1 - .5 * sub(p, .2, .6)) : '1');
-        $('rs-lab').innerHTML = gl('syn', `<path d="M${SYN[0] - 188},${SYN[1] + 16} L${SYN[0] - 58},${SYN[1] + 16}" stroke="#d6ccff" stroke-width="2.5"/>` + txt(SYN[0] - 196, SYN[1] + 24, T2('laadplaats', 'loading site'), '#d6ccff', 24, 'end', 700)) +
+        $('rs-lab').innerHTML = gl('syn', txt(SYN[0] - 66, SYN[1] + 24, T2('laadplaats', 'loading site'), '#d6ccff', 24, 'end', 700)) +
           gl('edit', `<path d="M${EDIT[0] + 40},${EDIT[1] - 200} L${EDIT[0] + 14},${EDIT[1] - 42}" stroke="#ff9a9a" stroke-width="2.5"/>` + txt(EDIT[0] + 60, EDIT[1] - 236, T2('naleesplaats', 'checking site'), '#ff9a9a', 26, 'middle', 800) + txt(EDIT[0] + 60, EDIT[1] - 212, T2('(editeerplaats, CP1)', '(editing site, CP1)'), '#c9d2e6', 16, 'middle', 600)) +
           gl('acd', txt(ACD[0] + 110, ACD[1] + 70, T2('anticodonbindend domein', 'anticodon-binding domain'), '#d6ccff', 22, 'start', 700)) +
           gl('name', txt(1060, 640, 'IleRS', C.prot, 34, 'middle', 800));
@@ -176,7 +170,7 @@ export default {
           if (react > 0) mol += `<circle cx="${SYN[0] + 20}" cy="${SYN[1] + 14}" r="${f1(30 + 40 * react)}" fill="none" stroke="#fff" stroke-width="3" opacity="${f1(1 - react)}"/>`;
           mol += ppi(lerp(SYN[0] + 90, 1290, leave), lerp(SYN[1] + 40, 340, leave), sub(p, .6, .7));
           ov += `<g opacity="${f1(sub(p, .1, .3))}">` + txt(900, 225, T2('ATP geeft energie aan het aminozuur', 'ATP gives energy to the amino acid'), '#fff', 30, 'middle', 800) + '</g>';
-          if (react > .5) ov += txt(SYN[0] + 132, SYN[1] - 82, T2('aminozuur klaar', 'amino acid ready'), '#fff', 24, 'start', 800) + txt(SYN[0] + 132, SYN[1] - 58, '(Ile-AMP)', '#eef1fa', 18, 'start', 700) + `<path d="M${SYN[0] + 126},${SYN[1] - 70} L${SYN[0] + 62},${SYN[1] - 22}" stroke="#fff" stroke-width="2.5" opacity=".85"/>`;
+          if (react > .5) ov += txt(SYN[0] + 14, SYN[1] - 70, T2('aminozuur klaar', 'amino acid ready'), '#fff', 24, 'middle', 800) + txt(SYN[0] + 14, SYN[1] - 48, '(Ile-AMP)', '#c9d2e6', 16, 'middle', 600);
           tr = '';
         }
         if (i >= 2 && i <= 3) {
@@ -228,7 +222,7 @@ export default {
           if (hyd > 0 && hyd < 1) mol += `<circle cx="${EDIT[0]}" cy="${EDIT[1]}" r="${f1(30 + 40 * hyd)}" fill="none" stroke="#ff6b6b" stroke-width="3" opacity="${f1(1 - hyd)}"/>`;
           mol += `<g opacity="${f1(sub(p, .4, .5) * (1 - sub(p, .6, .7)))}">${pill(EDIT[0] + 92, EDIT[1] - 6, 60, 28, 'H₂O', '#4fb0ff', 1, 15)}</g>`;
           ov += `<g opacity="${f1(sub(p, .1, .3))}">` + textBox(1180, 360, 400, [T2('bijna-goed (valine) past hier', 'almost-right (valine) fits here'), T2('→ wordt eraf geknipt', '→ is cut off'), T2('isoleucine is te groot → blijft', 'isoleucine is too big → stays')], { title: T2('2e zeef: nalezen', '2nd sieve: checking'), col: '#ff6b6b', fs: 20 }) + '</g>';
-          ov += `<g opacity="${f1(sub(p, .7, .85))}">` + (s => s.length > 26 && s.includes(' → ') ? txt(1380, 284, s.slice(0, s.indexOf(' → ')), '#fff', 24, 'middle', 800) + txt(1380, 314, s.slice(s.indexOf(' → ') + 1), '#fff', 24, 'middle', 800) : txt(1380, 300, s, '#fff', 24, 'middle', 800))((api?.easy ?? (x => x))(T2('twee zeven → bijna geen fouten', 'two sieves → hardly any mistakes'))) + '</g>';   // vaktaal is langer: over twee regels (anders rechts afgesneden)
+          ov += `<g opacity="${f1(sub(p, .7, .85))}">` + txt(1380, 300, T2('twee zeven → bijna geen fouten', 'two sieves → hardly any mistakes'), '#fff', 24, 'middle', 800) + '</g>';
         }
         if (i === 7) {
           const go = ease(sub(p, .15, .8));

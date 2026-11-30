@@ -121,11 +121,7 @@ const GENES = [[1300, 1030], [1000, 730], [700, 430]];
 function bacterium(p) {
   let s = '';
   const labels = [];
-  // nucleoïde: geen membraan, wel een wolk van supergewonden DNA-lussen rond het gen (achtergrond, zwak)
-  s += `<defs><radialGradient id="vgN"><stop offset="0" stop-color="#4f8ff7" stop-opacity=".14"/><stop offset=".8" stop-color="#4f8ff7" stop-opacity=".07"/><stop offset="1" stop-color="#4f8ff7" stop-opacity="0"/></radialGradient></defs><ellipse cx="810" cy="380" rx="640" ry="115" fill="url(#vgN)"/>`;
-  for (let i = 0; i < 14; i++) { const x = 260 + i * 80 + (i % 2) * 20, len = 44 + (i % 3) * 10, up = (i % 2 && ![565, 865, 1165].some(g => Math.abs(x - g) < 110)) ? 1 : -1; let a = '', b2 = '';
-    for (let k = 0; k <= 14; k++) { const u = k / 14, w = 6 * (1 - u * .4), sx = Math.sin(u * 4 * Math.PI) * w; a += `${k ? 'L' : 'M'}${n1(x + sx)},${n1(380 - up * (6 + len * u))}`; b2 += `${k ? 'L' : 'M'}${n1(x - sx)},${n1(380 - up * (6 + len * u))}`; }
-    s += `<path d="${a}" stroke="#4f8ff7" stroke-width="3" fill="none" opacity=".3"/><path d="${b2}" stroke="#7cc4ff" stroke-width="3" fill="none" opacity=".3"/>`; }
+  s += `<ellipse cx="810" cy="380" rx="610" ry="95" fill="rgba(79,143,247,.08)" stroke="rgba(124,196,255,.35)" stroke-width="3" stroke-dasharray="10 9"/>`;
   labels.push([810, 268, L(TX.nucleoid), 1, { w: 700 }]);
   GENES.forEach(([a, b], g) => { s += `<rect x="${b}" y="364" width="${a - b}" height="32" rx="5" fill="${PROT[g]}" opacity=".45"/>`; labels.push([(a + b) / 2, 350, `${L(TX.gene)} ${g + 1}`, 1, { size: 24, fill: PROT[g] }]); });
   const polX = lerp(1305, 425, clamp((p - .03) / .60)), uT = clamp(1300 - polX, 0, 875);

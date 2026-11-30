@@ -1,6 +1,6 @@
 import { C, L, T2, svgOpen, cam, sub, ease, lerp, clamp, f1, CLASSCOL } from '../../kit.js';
 import { T, TL, smooth, chain, enz, tag, arrowDefs, arr, ub, panel, spark, ATPC, UB } from './_b_kit.js';
-import { eiwitPad, vouwing, VOUWDELEN } from '../../bio.js';
+import { eiwitPad } from '../../bio.js';
 
 /* posities (scène 1600×900; paneel K48/K63 op x 1700–2700) */
 const E1 = [190, 215], E2DOCK = [415, 585], E3 = [640, 575], S0 = [610, 405], SP = [770, 420];
@@ -31,14 +31,14 @@ export default {
   parts: [
     { c: UB, t: 'Ub', d: { nl: 'Ubiquitine: een klein eiwitje (76 bouwstenen) dat als label op andere eiwitten wordt gezet.', en: 'Ubiquitin: a small protein (76 building blocks) that is attached to other proteins as a tag.' },
       p: { nl: 'Ubiquitine (76 aa, ~8,6 kDa), via zijn C-terminale Gly76 covalent aan substraten gekoppeld.', en: 'Ubiquitin (76 aa, ~8.6 kDa), covalently attached to substrates via its C-terminal Gly76.' } },
-    { c: C.prot, t: 'E1', m: ['activerend enzym', 'activating enzyme', 'Cys', 'Ub–AMP', 'E1~Ub (thio-ester)', 'E1~Ub (thioester)', 'UFD'], d: { nl: 'Het eerste enzym: het maakt ubiquitine klaar voor gebruik met energie uit ATP en houdt het vast aan een cysteïne. Het staartdeel (UFD) trekt E2 aan.', en: 'The first enzyme: it gets ubiquitin ready for use with energy from ATP and holds it on a cysteine. Its tail part (UFD) attracts E2.' },
-      p: { nl: 'Ubiquitine-activerend enzym: vormt ATP-afhankelijk Ub–AMP en daarna een thio-esterbinding met zijn actieve Cys. Het UFD (ubiquitin-fold domain) rekruteert E2.', en: 'Ubiquitin-activating enzyme: forms Ub–AMP using ATP and then a thioester bond with its active-site Cys. The UFD (ubiquitin-fold domain) recruits E2.' } },
+    { c: C.prot, t: 'E1', m: ['activerend enzym', 'activating enzyme', 'Cys', 'Ub–AMP', 'E1~Ub (thio-ester)', 'E1~Ub (thioester)'], d: { nl: 'Het eerste enzym: het maakt ubiquitine klaar voor gebruik met energie uit ATP en houdt het vast aan een cysteïne.', en: 'The first enzyme: it gets ubiquitin ready for use with energy from ATP and holds it on a cysteine.' },
+      p: { nl: 'Ubiquitine-activerend enzym: vormt ATP-afhankelijk Ub–AMP en daarna een thio-esterbinding met zijn actieve Cys.', en: 'Ubiquitin-activating enzyme: forms Ub–AMP using ATP and then a thioester bond with its active-site Cys.' } },
     { c: ATPC, t: 'ATP', m: ['AMP', 'PPᵢ'], d: { nl: 'De brandstof. Bij het klaarmaken van ubiquitine wordt ATP gesplitst in AMP en twee fosfaten (PPᵢ).', en: 'The fuel. When ubiquitin is made ready, ATP is split into AMP and two phosphates (PPᵢ).' },
       p: { nl: 'ATP → AMP + PPᵢ bij de adenylering van ubiquitine door E1.', en: 'ATP → AMP + PPᵢ in the adenylation of ubiquitin by E1.' } },
     { c: C.prot, t: 'E2', m: ['E2~Ub', 'nieuwe E2~Ub per ronde', 'new E2~Ub each round'], d: { nl: 'Het tweede enzym: het neemt ubiquitine over van E1 en brengt het naar E3. Per ronde komt er een nieuw geladen E2.', en: 'The second enzyme: it takes ubiquitin over from E1 and brings it to E3. Each round a newly loaded E2 arrives.' },
       p: { nl: 'Ubiquitine-conjugerend enzym; draagt Ub als thio-ester (E2~Ub) en levert het aan het E3–substraatcomplex.', en: 'Ubiquitin-conjugating enzyme; carries Ub as a thioester (E2~Ub) and delivers it to the E3–substrate complex.' } },
-    { c: C.prot3, t: 'E3 (RING)', m: ['ubiquitine-ligase', 'ubiquitin ligase', 'E3-ligase', 'E3 ligase', 'RING · 2 Zn²⁺'], d: { nl: 'Het derde enzym: het herkent welk eiwit weg moet en helpt het label erop te zetten. Het RING-deel houdt E2 vast en wordt in vorm gehouden door twee zinkionen (Zn²⁺).', en: 'The third enzyme: it recognises which protein must go and helps put the tag on it. The RING part holds E2 and is kept in shape by two zinc ions (Zn²⁺).' },
-      p: { nl: 'RING-E3-ligase: bindt substraat en E2~Ub en katalyseert de directe overdracht van Ub op een Lys van het substraat. Het RING-domein coördineert twee Zn²⁺-ionen.', en: 'RING E3 ligase: binds substrate and E2~Ub and catalyses direct transfer of Ub onto a Lys of the substrate. The RING domain coordinates two Zn²⁺ ions.' } },
+    { c: C.prot3, t: 'E3 (RING)', m: ['ubiquitine-ligase', 'ubiquitin ligase', 'E3-ligase', 'E3 ligase'], d: { nl: 'Het derde enzym: het herkent welk eiwit weg moet en helpt het label erop te zetten.', en: 'The third enzyme: it recognises which protein must go and helps put the tag on it.' },
+      p: { nl: 'RING-E3-ligase: bindt substraat en E2~Ub en katalyseert de directe overdracht van Ub op een Lys van het substraat.', en: 'RING E3 ligase: binds substrate and E2~Ub and catalyses direct transfer of Ub onto a Lys of the substrate.' } },
     { c: C.text, t: { nl: 'mens: 2 E1\'s · ~40 E2\'s · > 600 E3\'s → specificiteit zit vooral in de E3', en: 'human: 2 E1s · ~40 E2s · > 600 E3s → specificity lies mainly in the E3' }, d: { nl: 'Er zijn heel veel soorten E3. Daardoor kan de cel heel precies kiezen welk eiwit afgebroken wordt.', en: 'There are very many kinds of E3. This lets the cell choose very precisely which protein is broken down.' },
       p: { nl: 'Hiërarchie E1 → E2 → E3; de grote diversiteit aan E3’s bepaalt de substraatspecificiteit.', en: 'Hierarchy E1 → E2 → E3; the large diversity of E3s determines substrate specificity.' } },
     { c: C.chain, t: { nl: 'substraat', en: 'substrate' }, m: ['substraat met degron', 'substrate with degron', 'misgevouwen eiwit', 'misfolded protein', 'degron'], d: { nl: 'Het eiwit dat weg moet, bv. een fout gevouwen eiwit. Een herkenningsstukje (degron) vertelt de E3 dat het afgebroken mag worden.', en: 'The protein that has to go, e.g. a misfolded protein. A recognition stretch (degron) tells the E3 that it may be broken down.' },
@@ -65,7 +65,6 @@ export default {
       p: { nl: 'Peptiden van ~3–22 residuen, door cytosolische peptidasen verder afgebroken tot aminozuren (deels gebruikt voor MHC-I-presentatie).', en: 'Peptides of ~3–22 residues, degraded further to amino acids by cytosolic peptidases (partly used for MHC class I presentation).' } },
     { c: C.text, t: { nl: 'Einde van het hoofdverhaal', en: 'End of the main story' }, m: ['Van gen tot eiwit tot afbraak.', 'From gene to protein to degradation.', 'Zijpaden: open “Waar ben ik?”', 'Side paths: open “Where am I?”'], d: { nl: 'Hier eindigt het verhaal van gen tot eiwit tot afbraak. Via ‘Waar ben ik?’ open je de zijpaden.', en: 'Here the story from gene to protein to breakdown ends. Through ‘Where am I?’ you open the side paths.' },
       p: { nl: 'Afsluiting van de hoofdlijn; zijpaden via het overzichtsmenu.', en: 'End of the main line; side paths via the overview menu.' } },
-    ...VOUWDELEN,
   ],
   steps: [
     ST(7500, cam(880, 440, 1760), 'Elk eiwit wordt ooit afgebroken', 'Every protein is eventually broken down',
@@ -141,8 +140,7 @@ export default {
   init(svg) {
     const $ = id => svg.getElementById(id);
     const glob = (x, y, r, op = 1) => r < 2 ? '' : `<g opacity="${f1(op)}"><path d="${eiwitPad(x, y, r * 1.25, r, 27, .08)}" fill="#0b1224" fill-opacity=".4"/><path d="${eiwitPad(x, y, r * 1.25, r, 27, .08)}" fill="rgba(127,220,106,.2)" stroke="${C.chain}" stroke-width="4" stroke-linejoin="round"/>` +
-      (r >= 40 ? vouwing(x, y, r * 1.25, r, { col: C.chain, op: Math.min(1, (r - 40) / 20) }) : '') +   // gevouwen binnenkant; verdwijnt mee bij het ontvouwen
-      `<path d="${smooth([[x - r * .8, y - r * .1], [x - r * .4, y - r * .6], [x, y - r * .1], [x + r * .3, y - r * .6], [x + r * .8, y], [x + r * .2, y + r * .5], [x - r * .5, y + r * .45]])}" stroke="${C.chain}" stroke-width="5" fill="none" opacity="${f1(.6 * clamp(1 - (r - 40) / 20, 0, 1))}"/></g>`;
+      `<path d="${smooth([[x - r * .8, y - r * .1], [x - r * .4, y - r * .6], [x, y - r * .1], [x + r * .3, y - r * .6], [x + r * .8, y], [x + r * .2, y + r * .5], [x - r * .5, y + r * .45]])}" stroke="${C.chain}" stroke-width="5" fill="none" opacity=".6"/></g>`;
 
     /* K48/K63-paneel (statisch) */
     let code = '';
@@ -182,8 +180,7 @@ export default {
         if (step >= 3 && step < 9 && step !== 5) {
           const start = detach > 0 ? null : (recK > 0 ? [lys[0], lys[1]] : lys);
           for (let i = 0; i < nUb; i++) {
-            let prev = i ? ubPos[i - 1] : start;
-            if (prev && !i) { const dx = ubPos[0][0] - prev[0], dy = ubPos[0][1] - prev[1], L0 = Math.hypot(dx, dy) || 1; prev = [prev[0] + dx / L0 * 17, prev[1] + dy / L0 * 17]; }   // begint aan de rand van het K-bolletje
+            const prev = i ? ubPos[i - 1] : start;
             if (prev) cs += `<line x1="${f1(prev[0])}" y1="${f1(prev[1])}" x2="${f1(ubPos[i][0])}" y2="${f1(ubPos[i][1])}" stroke="#fff" stroke-width="3"/>`;
             if (i && step === 4 && recK === 0) cs += T((prev[0] + ubPos[i][0]) / 2 + 26, (prev[1] + ubPos[i][1]) / 2 + 18, 'K48', { size: 15, col: UB });
           }
@@ -219,11 +216,7 @@ export default {
         $('ub-subA').setAttribute('cx', f1(S[0] + (step === 3 ? 230 : 20))); $('ub-subA').setAttribute('cy', f1(S[1] - (step === 3 ? 40 : step < 6 ? 140 : 9999)));   // stap 4: knop rechts naast het doelwit, niet op de bindingstekst
 
         /* E1 */
-        // E1 in domeinen (detailronde 28-11-2026): adenyleringsdomein (Ub + ATP binden), domein met de katalytische Cys,
-        // en het ubiquitine-achtige UFD-domein dat E2 aantrekt (Schulman & Harper 2009)
-        const dm = (x, y, rx, ry, sd, col = C.prot) => `<path d="${eiwitPad(x, y, rx, ry, sd, .08)}" fill="#0b1224"/><path d="${eiwitPad(x, y, rx, ry, sd, .08)}" fill="${col}" fill-opacity=".35" stroke="${col}" stroke-width="3"/>`;
-        let e1 = dm(E1[0] - 38, E1[1] + 8, 74, 54, 51) + dm(E1[0] + 62, E1[1] + 24, 54, 40, 52, '#b39dff') + dm(E1[0] + 100, E1[1] - 36, 34, 26, 53, '#7d66e0') +
-          T(E1[0] - 90, E1[1] - 40, 'E1', { size: 30, w: 800, anchor: 'end' }) + T(E1[0] + 100, E1[1] - 30, 'UFD', { size: 15, col: '#e2dbff', w: 700 });
+        let e1 = enz(E1[0], E1[1], 120, 66, 'E1', { fs: 30, dy: -18 });
         e1 += `<circle cx="${E1[0] + 70}" cy="${E1[1] + 40}" r="8" fill="#ffc247"/>` + T(E1[0] + 70, E1[1] + 74, 'Cys', { size: 18, col: '#ffc247' });
         if (step === 1) {
           const a = ease(sub(p, 0, .25)), ad = sub(p, .3, .5), th = ease(sub(p, .55, .85));
@@ -231,14 +224,14 @@ export default {
           const fx = lerp(ux, E1[0] + 70, th), fy = lerp(uy, E1[1] + 40 - 30, th);
           e1 += ub(fx, fy, 26);
           e1 += tag(E1[0] - 50, E1[1] + 32, ad < 1 ? 'ATP' : 'AMP', ATPC, { fs: 17, op: 1 - sub(p, .7, .9) });
-          if (ad > .5) e1 += T(E1[0] + 14, E1[1] - 66, 'PPᵢ', { size: 20, col: ATPC, op: 1 - sub(p, .6, .8) });
+          if (ad > .5) e1 += T(E1[0] - 110, E1[1] - 90, 'PPᵢ', { size: 20, col: ATPC, op: 1 - sub(p, .6, .8) });
           e1 += spark(E1[0] - 50, E1[1] + 32, ad);
           e1 += T(E1[0] + 20, E1[1] + 140, th < .5 ? (ad > .5 ? 'Ub–AMP' : '') : T2('E1~Ub (thio-ester)', 'E1~Ub (thioester)'), { size: 22, col: UB });
         }
         if (step === 2 && p < .35) e1 += ub(E1[0] + 70, E1[1] + 10, 26);
         $('ub-e1').innerHTML = step <= 2 ? e1 : '';
         // stap 2–3 (E1 → E2): het proteasoom zou rechts half in beeld hangen → even weg, keert terug bij E3
-        $('ub-prot').setAttribute('opacity', f1(step === 1 ? 1 - sub(p, 0, .06) : step === 2 ? 0 : step === 3 ? .3 * sub(p, 0, .25) : step === 4 ? .3 : 1));   // bij E1–E3 enkel als achtergrond (half buiten beeld)
+        $('ub-prot').setAttribute('opacity', f1(step === 1 ? 1 - sub(p, 0, .06) : step === 2 ? 0 : step === 3 ? sub(p, 0, .25) : 1));
 
         /* E2 */
         let e2 = '', e2x = E2DOCK[0], e2y = E2DOCK[1], e2ub = false;
@@ -260,12 +253,8 @@ export default {
         /* E3 */
         let e3 = '';
         if (step < 6) {
-          // E3 met RING-domein (bindt E2, twee Zn²⁺) en een substraatbindend domein dat het degron herkent
-          e3 += `<path d="${eiwitPad(E3[0] + 30, E3[1] - 6, 100, 52, 54, .08)}" fill="#0b1224"/><path d="${eiwitPad(E3[0] + 30, E3[1] - 6, 100, 52, 54, .08)}" fill="${C.prot3}" fill-opacity=".42" stroke="${C.prot3}" stroke-width="3"/>` +
-            `<path d="${eiwitPad(E3[0] - 100, E3[1] + 8, 44, 38, 55, .08)}" fill="#0b1224"/><path d="${eiwitPad(E3[0] - 100, E3[1] + 8, 44, 38, 55, .08)}" fill="#7d66e0" fill-opacity=".5" stroke="#b39dff" stroke-width="3"/>` +
-            `<circle cx="${E3[0] - 110}" cy="${E3[1] - 6}" r="6" fill="#9aa6bf" stroke="#0a1224" stroke-width="1.5"/><circle cx="${E3[0] - 90}" cy="${E3[1] + 22}" r="6" fill="#9aa6bf" stroke="#0a1224" stroke-width="1.5"/>` +
-            T(E3[0] - 100, E3[1] + 66, T2('RING · 2 Zn²⁺', 'RING · 2 Zn²⁺'), { size: 17, col: '#d6ccff', w: 700 }) + T(E3[0] + 40, E3[1] + 4, 'E3', { size: 26, w: 800 });
-          e3 += `<rect x="${S0[0] - 20}" y="${S0[1] + 70}" width="40" height="18" rx="6" fill="${C.danger}"/>` + (step === 3 ? T(S0[0] - 30, S0[1] + 86, 'degron', { size: 20, col: C.danger, anchor: 'end' }) : '');
+          e3 += enz(E3[0], E3[1], 135, 58, T2('E3 (RING)', 'E3 (RING)'), { col: C.prot3, fillOp: .42, fs: 24, dy: 18 });
+          e3 += `<rect x="${S0[0] - 20}" y="${S0[1] + 70}" width="40" height="18" rx="6" fill="${C.danger}"/>` + (step === 3 ? T(S0[0] + 120, S0[1] + 90, 'degron', { size: 20, col: C.danger, anchor: 'start' }) : '');
           if (step === 3) e3 += T(610, 250, T2('isopeptidebinding: Gly76 (Ub) – Lys (substraat)', 'isopeptide bond: Gly76 (Ub) – Lys (substrate)'), { size: 19, col: '#c9d2e4', op: sub(p, .55, .7) });
         }
         $('ub-e3').innerHTML = e3;

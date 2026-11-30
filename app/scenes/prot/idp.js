@@ -1,6 +1,5 @@
 import { C, L, T2, svgOpen, cam, sub, ease, lerp, clamp, f1, CLASSCOL, AACLASS, THREE } from '../../kit.js';
 import { T, TL, smooth, chain, enz, tag, arrowDefs, arr, panel, phos, lerpPts, blob } from './_b_kit.js';
-import { helixLint } from '../../bio.js';
 
 /* A (0–1600): geordend domein + IDR · B (1700–3300): sequentie + ladings-hydropathieplot · C (3400–5000): pKID–KIX · D (5100–6700): waarom */
 const ST = (dur, camv, nl, en, tnl, ten) => ({ dur, cam: camv, title: { nl, en }, text: { nl: tnl, en: ten } });
@@ -8,69 +7,16 @@ const IDC = '#7fdc6a';
 const DOM = [520, 460];
 
 /* deterministische "slierten": ensemble van conformaties */
-function tail(x0, y0, seed, t, n = 14, step = 34, lo = -1.5, hi = 1.5) {
+function tail(x0, y0, seed, t, n = 14, step = 34) {
   const pts = [[x0, y0]]; let a = -.2, x = x0, y = y0;
   for (let i = 1; i <= n; i++) {
     a += .9 * Math.sin(seed * 1.7 + i * 1.3 + t * .0011 * (1 + (i % 3) * .3)) + .25 * Math.sin(t * .0023 + i * seed);
-    a = clamp(a, lo, hi);
+    a = clamp(a, -1.5, 1.5);
     x += Math.cos(a) * step; y += Math.sin(a) * step * .9;
     pts.push([x, y]);
   }
   return pts;
 }
-
-/* gevouwen domein in detail: α-helix (lint met voor/achterkant), antiparallel β-blad (pijlen + H-bruggen),
-   lussen en een waterschuwe kern; keten loopt van N (links) door het domein naar de IDR (rechts) */
-const HELIXC = C.prot, STRANDC = '#ffc247';
-function helixRibbon(x0, y0, x1, y1, turns = 3.5, amp = 26) {
-  const n = Math.round(turns * 24), pts = [];
-  for (let i = 0; i <= n; i++) { const u = i / n, ph = u * turns * 2 * Math.PI; pts.push([x0 + (x1 - x0) * u, y0 + (y1 - y0) * u + Math.sin(ph) * amp, Math.cos(ph)]); }
-  let back = '', front = '';
-  for (let i = 0; i < n; i++) {
-    const [ax, ay, c] = pts[i], [bx, by] = pts[i + 1], seg = `M${f1(ax)},${f1(ay)}L${f1(bx)},${f1(by)}`;
-    if (c >= 0) front += seg; else back += seg;
-  }
-  return `<path d="${back}" stroke="${C.prot3}" stroke-width="9" stroke-linecap="round" fill="none"/>` +
-    `<path d="${front}" stroke="#0a1224" stroke-width="17" stroke-linecap="round" fill="none"/><path d="${front}" stroke="${HELIXC}" stroke-width="13" stroke-linecap="round" fill="none"/>` +
-    `<path d="${front}" stroke="#d8ccff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7" transform="translate(0,-3)"/>`;
-}
-function strandArrow(x0, x1, y, h = 22) {
-  const d = Math.sign(x1 - x0), xb = x1 - d * 26;
-  return `<path d="M${x0},${y - h / 2} L${xb},${y - h / 2} L${xb},${y - h} L${x1},${y} L${xb},${y + h} L${xb},${y + h / 2} L${x0},${y + h / 2}Z" fill="${STRANDC}" stroke="#0a1224" stroke-width="3" stroke-linejoin="round"/>`;
-}
-function foldedDomain() {
-  const [cx, cy] = DOM, loop = pts => chain(pts, { col: '#b9a8ff', w: 6 });
-  let s = '';
-  // lussen (achter de elementen): N-uiteinde → helix → blad → uitgang naar de IDR
-  s += loop([[cx - 250, cy + 110], [cx - 200, cy + 60], [cx - 160, cy - 20], [cx - 120, cy - 75]]);           // N → begin helix
-  s += loop([[cx + 70, cy - 75], [cx + 125, cy - 45], [cx + 112, cy - 8], [cx + 80, cy + 6]]);                 // helix → streng 1
-  s += loop([[cx - 90, cy + 6], [cx - 125, cy + 25], [cx - 90, cy + 48]]);                                     // haarspeld 1
-  s += loop([[cx + 80, cy + 48], [cx + 112, cy + 68], [cx + 80, cy + 90]]);                                    // haarspeld 2
-  s += loop([[cx - 90, cy + 90], [cx - 50, cy + 122], [cx + 60, cy + 118], [cx + 120, cy + 60], [cx + 150, cy]]); // streng 3 → uitgang
-  // waterschuwe zijketens in de kern (tussen helix en blad)
-  [[-80, -20], [-40, -16], [0, -22], [40, -16], [75, -20]].forEach(([dx, dy]) => {
-    s += `<line x1="${cx + dx}" y1="${cy + dy}" x2="${cx + dx + 4}" y2="${cy + dy - 9}" stroke="${CLASSCOL.h}" stroke-width="3"/><circle cx="${cx + dx + 4}" cy="${cy + dy - 11}" r="6" fill="${CLASSCOL.h}" stroke="#0a1224" stroke-width="1.5" opacity=".9"/>`;
-  });
-  // β-blad: drie antiparallelle strengen met H-bruggen
-  for (let k = 0; k < 2; k++) for (let x = cx - 60; x <= cx + 50; x += 22) s += `<line x1="${x}" y1="${cy + 19 + k * 42}" x2="${x}" y2="${cy + 35 + k * 42}" stroke="#e8edf6" stroke-width="2" stroke-dasharray="3 3" opacity=".75"/>`;
-  // richting N→C volgt de lussen: streng 1 ←, haarspeld links, streng 2 →, haarspeld rechts, streng 3 ←
-  s += strandArrow(cx + 85, cx - 95, cy + 6) + strandArrow(cx - 90, cx + 85, cy + 48) + strandArrow(cx + 85, cx - 95, cy + 90);
-  // α-helix bovenaan
-  s += helixRibbon(cx - 120, cy - 75, cx + 70, cy - 75, 3.5, 22);
-  // uiteinden + korte labels buiten het domein
-  s += T(cx - 262, cy + 136, 'N', { size: 24, w: 800 });
-  s += T(cx - 175, cy - 118, T2('spiraal', 'helix'), { size: 23, col: '#c9b8ff', w: 700, anchor: 'end' }) + `<line x1="${cx - 170}" y1="${cy - 112}" x2="${cx - 120}" y2="${cy - 90}" stroke="#c9b8ff" stroke-width="2"/>`;
-  s += T(cx - 208, cy + 30, T2('strengen', 'strands'), { size: 23, col: STRANDC, w: 700, anchor: 'end' }) + `<line x1="${cx - 202}" y1="${cy + 24}" x2="${cx - 128}" y2="${cy + 48}" stroke="${STRANDC}" stroke-width="2"/>`;
-  return s;
-}
-/* n punten op gelijke afstand langs een polylijn (kralen = residuen) */
-function resample(P, n) {
-  const cum = [0]; for (let i = 1; i < P.length; i++) cum.push(cum[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
-  const L = cum[cum.length - 1], out = []; let j = 0;
-  for (let k = 0; k < n; k++) { const d = L * k / (n - 1); while (j < P.length - 2 && cum[j + 1] < d) j++; const u = (d - cum[j]) / ((cum[j + 1] - cum[j]) || 1); out.push([lerp(P[j][0], P[j + 1][0], u), lerp(P[j][1], P[j + 1][1], u)]); }
-  return out;
-}
-const DIS_SEQ ='SPEKSGESPKQSEEPSKRGSDEQPK';   // zelfde illustratieve IDR-sequentie als in stap 3
 
 export default {
   id: 'idp',
@@ -89,12 +35,6 @@ export default {
   parts: [
     { c: C.prot, t: { nl: 'geordend domein', en: 'ordered domain' }, m: ['gevouwen domein', 'folded domain', 'Geordend domein (tertiaire structuur)', 'Ordered domain (tertiary structure)'], d: { nl: 'Een stuk van het eiwit met een vaste, opgevouwen vorm.', en: 'A part of the protein with a fixed, folded shape.' },
       p: { nl: 'Gevouwen domein met stabiele tertiaire structuur (secundaire elementen rond een hydrofobe kern).', en: 'Folded domain with a stable tertiary structure (secondary elements around a hydrophobic core).' } },
-    { c: HELIXC, t: { nl: 'spiraal', en: 'helix' }, d: { nl: 'Een stuk keten dat als een spiraal is opgerold.', en: 'A part of the chain coiled up like a spiral.' },
-      p: { nl: 'α-helix, gestabiliseerd door waterstofbruggen tussen residu i en i+4.', en: 'α-Helix, stabilised by hydrogen bonds between residues i and i+4.' } },
-    { c: STRANDC, t: { nl: 'strengen', en: 'strands' }, d: { nl: 'De gele pijlen: rechte stukken keten die naast elkaar liggen en zo een plat blad vormen.', en: 'The yellow arrows: straight stretches of chain lying side by side to form a flat sheet.' },
-      p: { nl: 'Antiparallelle β-strengen van een β-blad, verbonden door waterstofbruggen (stippellijnen) en haarspeldlussen.', en: 'Antiparallel β-strands of a β-sheet, linked by hydrogen bonds (dotted lines) and hairpin loops.' } },
-    { c: CLASSCOL.h, t: { nl: 'waterschuwe kern', en: 'water-avoiding core' }, d: { nl: 'De kleine bolletjes tussen spiraal en blad: waterschuwe zijketens die zich binnenin verstoppen. Ze houden de vorm bij elkaar.', en: 'The small dots between helix and sheet: water-avoiding side chains hidden inside. They hold the shape together.' },
-      p: { nl: 'Hydrofobe kern; het begraven van apolaire zijketens is een drijvende kracht achter de vouwing.', en: 'Hydrophobic core; burial of non-polar side chains is a driving force of folding.' } },
     { c: C.text, t: 'N', m: ['C'], d: { nl: 'Het begin (N) en het einde (C) van de eiwitketen.', en: 'The start (N) and the end (C) of the protein chain.' },
       p: { nl: 'N- en C-terminus van de polypeptideketen.', en: 'N- and C-terminus of the polypeptide chain.' } },
     { c: IDC, t: { nl: 'ongeordende regio', en: 'disordered region' }, m: ['ongeordende regio (IDR)', 'disordered region (IDR)', 'vage lijnen: dezelfde keten,', 'faint lines: the same chain,', 'telkens een tel later', 'a moment later each time', 'in een 3D-model:', 'in a 3D model:', 'hier geen vaste vorm', 'no fixed shape here'],
@@ -110,8 +50,8 @@ export default {
       p: { nl: 'Sterk zuur, vrijwel volledig ongeordend eiwit; ligt diep in het ongeordende gebied van de plot.', en: 'Highly acidic, almost fully disordered protein; lies deep in the disordered region of the plot.' } },
     { c: C.prot, t: { nl: 'lysozym', en: 'lysozyme' }, d: { nl: 'Een klassiek eiwit met een vaste, gevouwen vorm.', en: 'A classic protein with a fixed, folded shape.' },
       p: { nl: 'Lysozym (kippenei-wit), een compact globulair eiwit; valt in het gevouwen gebied.', en: 'Lysozyme (hen egg-white), a compact globular protein; falls in the folded region.' } },
-    { c: '#c9b8ff', t: { nl: 'KIX-domein (CBP)', en: 'KIX domain (CBP)' }, m: ['α1', 'α2', 'α3'], d: { nl: 'Een gevouwen stuk van een helper-eiwit (CBP) dat genen helpt aanzetten. Het is de partner van het ongeordende stuk. Het bestaat uit drie spiralen: α1, α2 en α3.', en: 'A folded part of a helper protein (CBP) that helps switch genes on. It is the partner of the disordered stretch. It is made of three spirals: α1, α2 and α3.' },
-      p: { nl: 'KIX-domein van de coactivator CBP; bindingsplaats voor het gefosforyleerde KID van CREB. Drie helices: α1, α2 en α3.', en: 'KIX domain of the coactivator CBP; binding site for the phosphorylated KID of CREB. Three helices: α1, α2 and α3.' } },
+    { c: '#c9b8ff', t: { nl: 'KIX-domein (CBP)', en: 'KIX domain (CBP)' }, d: { nl: 'Een gevouwen stuk van een helper-eiwit (CBP) dat genen helpt aanzetten. Het is de partner van het ongeordende stuk.', en: 'A folded part of a helper protein (CBP) that helps switch genes on. It is the partner of the disordered stretch.' },
+      p: { nl: 'KIX-domein van de coactivator CBP; bindingsplaats voor het gefosforyleerde KID van CREB.', en: 'KIX domain of the coactivator CBP; binding site for the phosphorylated KID of CREB.' } },
     { c: IDC, t: { nl: 'KID van CREB: ongeordend', en: 'KID of CREB: disordered' }, m: ['pKID'], d: { nl: 'Het ongeordende stuk van een eiwit dat genen aanzet (CREB). Met een fosfaatlabel heet het pKID.', en: 'The disordered stretch of a protein that switches genes on (CREB). With a phosphate tag it is called pKID.' },
       p: { nl: 'Kinase-induceerbaar domein van CREB; ongeordend in vrije toestand, na fosforylering (pKID) gekoppeld vouwen en binden.', en: 'Kinase-inducible domain of CREB; disordered when free, coupled folding and binding after phosphorylation (pKID).' } },
     { c: C.prot, t: 'PKA', m: ['ATP → ADP'], d: { nl: 'Een enzym dat een fosfaatlabel op het ongeordende stuk zet. Het haalt dat fosfaat van ATP, dat daardoor ADP wordt.', en: 'An enzyme that puts a phosphate tag on the disordered stretch. It takes that phosphate from ATP, which then becomes ADP.' },
@@ -139,7 +79,7 @@ export default {
     ST(8000, cam(800, 450, 1600), 'Niet elk eiwit heeft één vaste vorm', 'Not every protein has one fixed shape',
       'Veel eiwitten hebben stukken zonder vaste vorm: ongeordende stukken. Soms is het hele eiwit zo.',
       'Many proteins have parts without a fixed shape: disordered regions. Sometimes the whole protein is like that.'),
-    ST(8000, cam(870, 450, 1420), 'Altijd in beweging', 'Always on the move',
+    ST(8000, cam(895, 450, 1360), 'Altijd in beweging', 'Always on the move',
       'Zo’n stuk wisselt steeds van vorm. Een 3D-model toont er daarom geen of een onzekere structuur.',
       'Such a part keeps changing shape. A 3D model therefore shows no structure there, or an uncertain one.'),
     ST(8500, cam(2440, 250, 1550), 'Een andere volgorde', 'A different sequence',
@@ -209,8 +149,8 @@ export default {
 
     return svgOpen(arrowDefs('id', { m: C.muted, w: '#fff' })) + `
     <g data-node="tertiair" data-color="${C.prot}" data-label="${T2('Geordend domein (tertiaire structuur)', 'Ordered domain (tertiary structure)')}">
-      ${blob(DOM[0], DOM[1], 155, 128, { fill: 'rgba(155,123,255,.12)', stroke: C.prot, sw: 3, seed: 108 })}
-      ${foldedDomain()}
+      ${blob(DOM[0], DOM[1], 150, 120, { fill: 'rgba(155,123,255,.2)', stroke: C.prot, sw: 4, seed: 108 })}
+      ${[[-70, -30], [0, 30], [70, -20]].map(([dx, dy]) => { let d = ''; for (let k = 0; k <= 30; k++) d += `${k ? 'L' : 'M'}${f1(DOM[0] + dx - 40 + k * 2.7)},${f1(DOM[1] + dy + 12 * Math.sin(k * .75))}`; return `<path d="${d}" stroke="${C.prot}" stroke-width="6" fill="none"/>`; }).join('')}
       <circle data-anchor="tertiair" cx="${DOM[0]}" cy="${DOM[1] - 125}" r="1" fill="none"/>
     </g>
     <g id="id-tail"></g>
@@ -226,17 +166,6 @@ export default {
   init(svg) {
     const $ = id => svg.getElementById(id);
     const KIX = [4300, 470];
-    // KIX = bundel van drie α-helices (PDB 1KDX); pKID wikkelt zijn twee helices over het oppervlak bovenaan/rechts
-    // helix als cilinder (gangbare cartoonconventie) met schuine strepen voor de windingen
-    const cyl = (x0, y0, x1, y1) => {
-      const L0 = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L0, uy = (y1 - y0) / L0; let st = '';
-      for (let d = 14; d < L0 - 10; d += 16) { const x = x0 + ux * d, y = y0 + uy * d; st += `M${f1(x - uy * 11 - ux * 5)},${f1(y + ux * 11 - uy * 5)}L${f1(x + uy * 11 + ux * 5)},${f1(y - ux * 11 + uy * 5)}`; }
-      return `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#0a1224" stroke-width="30" stroke-linecap="round"/><line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#7d66e0" stroke-width="26" stroke-linecap="round"/>` +
-        `<path d="${st}" stroke="#c9b8ff" stroke-width="3" opacity=".8"/><line x1="${f1(x0 - uy * 5)}" y1="${f1(y0 + ux * 5 - 5)}" x2="${f1(x1 - uy * 5)}" y2="${f1(y1 + ux * 5 - 5)}" stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"/>`;
-    };
-    const KIXFOLD = `<path d="M4205,412 Q4165,425 4185,452 M4235,565 Q4268,595 4290,560" stroke="#c9b8ff" stroke-width="5" fill="none" stroke-linecap="round"/>` +
-      cyl(4340, 398, 4205, 412) + cyl(4185, 452, 4235, 565) + cyl(4290, 560, 4395, 440) +
-      T(4272, 391, 'α1', { size: 18, col: '#e2dbff', w: 800 }) + T(4170, 515, 'α2', { size: 18, col: '#e2dbff', w: 800, anchor: 'end' }) + T(4360, 530, 'α3', { size: 18, col: '#e2dbff', w: 800, anchor: 'start' });
     // pKID-helices op KIX (gebonden), en ongebonden sliert
     const helixPts = (x0, y0, x1, y1, amp = 13, turns = 5) => { const pts = [], n = turns * 8, dx = x1 - x0, dy = y1 - y0, L0 = Math.hypot(dx, dy), nx = -dy / L0, ny = dx / L0; for (let i = 0; i <= n; i++) { const u = i / n, s = Math.sin(u * turns * 2 * Math.PI) * amp; pts.push([x0 + dx * u + nx * s, y0 + dy * u + ny * s]); } return pts; };
     const bound = [...helixPts(4140, 340, 4320, 335), ...helixPts(4350, 345, 4465, 480, 13, 4).slice(1)];
@@ -248,18 +177,12 @@ export default {
         if (step <= 1) {
           const n = step === 1 ? 6 : 1;
           for (let k = 0; k < n; k++) {
-            if (k === 0) continue;
-            tl += chain(tail(DOM[0] + 150, DOM[1], 1 + k * .9, t + k * 700, 14, 34, -.55, 1.2), { col: IDC, w: 5, op: .28 });
+            const pts = tail(DOM[0] + 150, DOM[1], 1 + k * .9, t + k * 700);
+            const op = k === 0 ? 1 : .28;
+            tl += chain(pts, { col: IDC, w: k === 0 ? 8 : 5, op });
           }
-          // hoofdketen: één kraal per aminozuur (kleur = soort), 25 residuen zoals de sequentie in stap 3
-          const main = resample(tail(DOM[0] + 150, DOM[1], 1, t, 14, 34, -.55, 1.2), 26);
-          tl += chain(main, { col: IDC, w: 6 });
-          main.slice(1).forEach(([x, y], i) => { tl += `<circle cx="${f1(x)}" cy="${f1(y)}" r="9" fill="${CLASSCOL[AACLASS[DIS_SEQ[i]]]}" stroke="#0a1224" stroke-width="2"/>`; });
-          const end = main[main.length - 1];
-          tl += T(end[0] + 26, end[1] + 8, 'C', { size: 24, w: 800, anchor: 'start' });
-          a += T(DOM[0], DOM[1] + 185, T2('gevouwen domein', 'folded domain'), { size: 22, col: C.prot });
+          a += T(DOM[0], DOM[1] + 175, T2('gevouwen domein', 'folded domain'), { size: 22, col: C.prot });
           a += T(1100, 250, T2('ongeordende regio (IDR)', 'disordered region (IDR)'), { size: 22, col: IDC });
-          a += T(1100, 280, T2('vooral geladen en polaire aminozuren', 'mostly charged and polar amino acids'), { size: 21, col: '#c9d2e4' });
           if (step === 1) {
             const k = sub(p, .4, .6);
             a += T(1080, 690, T2('vage lijnen: dezelfde keten,', 'faint lines: the same chain,'), { size: 22, col: '#c9d2e4', op: sub(p, .15, .3), anchor: 'start' }) +
@@ -289,7 +212,7 @@ export default {
         /* ---------- paneel C: CREB-KID + KIX ---------- */
         let c = '', pka = '';
         if (step >= 4 && step <= 5) {
-          c += enz(KIX[0] + 20, KIX[1] - 15, 150, 125, '', { col: C.prot, fillOp: .25 }) + KIXFOLD + T(KIX[0] + 20, KIX[1] + 150, T2('KIX-domein (CBP)', 'KIX domain (CBP)'), { size: 24, col: '#c9b8ff', w: 700 });
+          c += enz(KIX[0], KIX[1] + 20, 150, 125, '', { col: C.prot, fillOp: .25 }) + T(KIX[0], KIX[1] + 60, T2('KIX-domein (CBP)', 'KIX domain (CBP)'), { size: 24, col: '#c9b8ff', w: 700 });
           const phK = step === 4 ? sub(p, .45, .7) : 1;
           const bind = step === 5 ? ease(sub(p, .05, .4)) : 0, fold = step === 5 ? ease(sub(p, .45, .85)) : 0;
           // ongebonden sliert
@@ -300,8 +223,8 @@ export default {
           const freeR = Array.from({ length: target }, (_, i) => free[Math.round(i / (target - 1) * (free.length - 1))]);
           const mid = lerpPts(freeR, near, bind), pts = lerpPts(mid, bound, fold);
           c += chain(pts, { col: IDC, w: 8 });
-          // Ser133: eerste residu van helix αB
-          const si = 41, sp = pts[si];   // pSer133 aan het begin van helix αB (Radhakrishnan et al. 1997)
+          // Ser133 op ~1/3 van de keten
+          const si = Math.round(target * .3), sp = pts[si];
           c += `<circle cx="${f1(sp[0])}" cy="${f1(sp[1])}" r="16" fill="${CLASSCOL.p}" stroke="#0a1224" stroke-width="2"/>` + T(sp[0], sp[1] + 5, 'S', { size: 14, col: '#0a1224', halo: false, w: 800 });
           c += phos(sp[0] + 20, sp[1] - 28, 15, phK);
           if (step === 4) {
