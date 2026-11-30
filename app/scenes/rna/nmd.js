@@ -198,20 +198,21 @@ export default {
         // NMD-factoren
         let fa = '', erf = '';
         const ejx = EJC[1];
-        if (step === 3) erf += prot(X.ptc + 130, Y - 70, 109, 34, 'eRF1·eRF3', '#6f5bd6', sub(p, .6, .75), 17);
+        /* eRF1·eRF3 in de A-plaats-kant van het 80S (rechtsboven op het mRNA); UPF1 ligt erop en tegen het 80S (SURF) */
+        const ERF = [X.ptc + 98, Y - 33];
+        if (step === 3) erf += prot(ERF[0], ERF[1], 109, 34, 'eRF1·eRF3', '#6f5bd6', sub(p, .6, .75), 17);
         if (step >= 4 && step <= 6) {
-          const k = step === 4 ? ease(sub(p, 0, .35)) : step === 6 ? 1 - sub(p, 0, .25) : 1;
-          erf += prot(X.ptc + 130, Y - 70, 109, 34, 'eRF1·eRF3', '#6f5bd6', step === 4 ? 1 - sub(p, .7, 1) : 0, 17);
-          const ux = X.ptc + 118, uy = Y - 72;   // UPF1 tegen eRF3 aan (SURF-complex)
+          const k = step === 4 ? ease(sub(p, 0, .35)) : step === 6 ? 1 - sub(p, .4, .55) : 1;   // stap 7: UPF1-P blijft tot SMG6 en SMG5·SMG7 eraan zitten
+          erf += prot(ERF[0], ERF[1], 109, 34, 'eRF1·eRF3', '#6f5bd6', step === 4 ? 1 - sub(p, .7, 1) : 0, 17);
+          const ux = X.ptc + 100, uy = Y - 72;   // UPF1 tegen het 80S en op eRF3
           fa += prot(ux, uy, 76, 34, 'UPF1', '#e0679a', k, 17);
-          fa += prot(ux + 30, uy - 38, 79, 32, 'SMG1', '#b44f7c', k, 17);
+          fa += prot(ux + 30, uy - 38, 79, 32, 'SMG1', '#b44f7c', k, 17);   // SMG1 ligt op UPF1 en zet er de fosfaten op
           const k2 = step === 4 ? ease(sub(p, .35, .6)) : k;
-          fa += prot(ejx, Y - 75, 79, 34, 'UPF3B', '#c9577f', k2, 17) + prot(ejx - 20, Y - 110, 75, 34, 'UPF2', '#c9577f', k2, 17);   // UPF3B op het EJC, UPF2 erop (keten EJC–UPF3B–UPF2–UPF1)
-          const k3 = step === 4 ? sub(p, .6, .8) : k;
-          fa += `<path d="M${ux + 38},${uy} C${ux + 160},${uy - 30} ${ejx - 180},${Y - 150} ${ejx - 54},${Y - 114}" stroke="#ffb3cf" stroke-width="3.5" fill="none" stroke-dasharray="8 6" opacity="${f1(k3)}"/>`;
+          /* één aaneengesloten brug: 80S – UPF1 – UPF2 – UPF3B – EJC */
+          fa += prot(ejx, Y - 62, 79, 34, 'UPF3B', '#c9577f', k2, 17) + prot((ux + ejx) / 2 + 4, uy, 108, 34, 'UPF2', '#c9577f', k2, 17);
           if (step >= 5) {
             const kp = step === 5 ? ease(sub(p, .2, .5)) : k;
-            [[-22, 30], [4, 33], [30, 30]].forEach(([dx, dy], i) => {
+            [[-34, 30], [-10, 33], [14, 30]].forEach(([dx, dy], i) => {
               const o = step === 5 ? sub(p, .2 + i * .1, .35 + i * .1) : k;
               fa += `<g opacity="${f1(o)}"><circle cx="${ux + dx}" cy="${uy + dy - 8}" r="11" fill="#ffd36b" stroke="#0a1224" stroke-width="1.5"/><text x="${ux + dx}" y="${uy + dy - 3}" font-size="13" text-anchor="middle" font-family="Inter" font-weight="800" fill="#0a1224">P</text></g>`;
             });
@@ -234,10 +235,11 @@ export default {
         };
         if (step === 6) {
           const k = sub(p, 0, .15);
-          sm += prot(X.ptc + 20, Y - 70, 79, 34, 'SMG6', '#e0679a', k * (1 - sub(p, .5, .7)), 17) + snip(X.ptc + 6, Y, sub(p, .12, .2) * (1 - sub(p, .3, .4)));
-          sm += prot(X.ptc + 200, Y - 120, 125, 34, 'SMG5·SMG7', '#b44f7c', k * (1 - sub(p, .7, .9)), 17);
-          sm += note(X.ptc + 200, Y - 190, T2('→ CCR4–NOT, decapping', '→ CCR4–NOT, decapping'), '#ffb3cf', 17, 'middle', k * (1 - sub(p, .7, .9)));
-          if (cut) dg += remains(leftEnd, rightStart, chew, 1);
+          // SMG6 ligt op het mRNA bij het vroege stopcodon (tegen UPF1-P) en knipt daar; SMG5·SMG7 hangt aan UPF1-P
+          sm += prot(X.ptc + 14, Y - 24, 79, 34, 'SMG6', '#e0679a', k * (1 - sub(p, .3, .42)), 17) + snip(X.ptc + 6, Y, sub(p, .12, .2) * (1 - sub(p, .3, .38)));
+          sm += prot(X.ptc + 140, Y - 22, 125, 34, 'SMG5·SMG7', '#b44f7c', k * (1 - sub(p, .38, .5)), 17);
+          sm += note(X.ptc + 140, Y - 160, T2('→ CCR4–NOT, decapping', '→ CCR4–NOT, decapping'), '#ffb3cf', 17, 'middle', k * (1 - sub(p, .38, .5)));
+          if (cut) dg += remains(leftEnd, rightStart, chew, sub(p, .28, .38));   // exosoom en XRN1 komen pas als SMG6 geknipt heeft
         }
         if (step === 7) {
           dg += remains(leftEnd, rightStart, 1, 1 - gone);
@@ -248,7 +250,7 @@ export default {
               `<line x1="600" y1="${y}" x2="720" y2="${y}" stroke="${C.rna}" stroke-width="12" stroke-linecap="round"/><line x1="722" y1="${y}" x2="780" y2="${y}" stroke="${C.cap}" stroke-width="7" stroke-dasharray="3 3"/>` +
               `<line x1="420" y1="${y - 13}" x2="420" y2="${y + 13}" stroke="#fff" stroke-width="2.5"/><line x1="600" y1="${y - 13}" x2="600" y2="${y + 13}" stroke="#fff" stroke-width="2.5"/>` +
               `<rect x="${ptc ? ptc - 11 : 679}" y="${y - 10}" width="22" height="20" rx="4" fill="${ptc ? C.danger : '#fff'}"/>`;
-            if (ejc) r += `<path d="${eiwitPad(584, y - 21, 11, 9, 7, .1)}" fill="#7a62e0" stroke="#0a1224" stroke-width="1.5"/>`;
+            if (ejc) r += `<path d="${eiwitPad(584, y - 14, 11, 9, 7, .1)}" fill="#7a62e0" stroke="#0a1224" stroke-width="1.5"/>`;   // EJC op het mRNA, net vóór de naad
             return r + '</g>' + arrow(810, y, 900, y, C.muted, 3);
           };
           const R1 = 280, R2 = 460, R3 = 640;

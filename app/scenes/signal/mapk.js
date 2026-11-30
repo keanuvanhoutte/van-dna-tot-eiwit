@@ -2,6 +2,7 @@ import { C, T2, svgOpen, cam, sub, ease, lerp, clamp, f1, rng, squiggle } from '
 import { T, smooth, tag, arrowDefs, arr, phos, panel, spark, PHOS } from '../prot/_b_kit.js';
 import { K, membrane, kinase, tyr, ras, grbSos, SOS_OFF, chip, pdot } from './rtk.js';
 import { kernEnvelopLijn, kernporie, eiwit, tmHelix } from '../../bio.js';
+import { dna } from './_sig1.js';
 
 /*
  * Verhaallijn 2, hoofdstuk "mapk": Ras–Raf–MEK–ERK. Plasmamembraan boven (y 110–170), kernenvelop onder (y 715–750).
@@ -9,17 +10,19 @@ import { kernEnvelopLijn, kernporie, eiwit, tmHelix } from '../../bio.js';
 const MT = 110, MB = 170, NO = 715, NI = 750;           // plasmamembraan · buitenste/binnenste kernmembraan
 const PORES = [1000, 1200, 1400], PW = 40;              // kernporiën (halve opening)
 const SH2 = [250, 430], SOS = [SH2[0] + SOS_OFF[0], SH2[1] + SOS_OFF[1]];
-const RAS = [602, 272];
-const RAF_OFF = [760, 480], RAF_ON = [738, 252], RBD_ON = [652, 268];
-const MEK_A = [900, 430], MEK_D = [835, 352], MEK_B = [880, 420];
-const ERK_A = [1090, 520], ERK_D = [972, 460], ERK_B = [1030, 520];
+const RAS = [588, 272];                                   // Ras raakt SOS (rechterrand ≈ x 560)
+const RAF_OFF = [760, 480], RAF_ON = [724, 252], RBD_ON = [638, 268];
+const MEK_A = [900, 430], MEK_D = [798, 338], MEK_B = [880, 420];   // MEK_D: tegen de C-lob van Raf tijdens de fosforylering
+const ERK_A = [1090, 520], ERK_D = [960, 456], ERK_B = [1030, 520];  // ERK_D: tegen MEK tijdens de fosforylering
+const ATP_RAF = [RAF_ON[0] - 46, RAF_ON[1] + 30], ATP_MEK = [MEK_B[0] - 50, MEK_B[1] + 30];   // ATP/ADP in de spleet tussen de twee lobben, tegen het kinase
+const ELK = [1068, 872], DNA_Y = 908;                     // Elk-1 op een stukje DNA in de kern, naast de plek waar ERK aankomt
 /* versterking: extra MEK- en ERK-kopieën; ERK: [x, y, van-MEK, pore-index of -1, bestemming] */
 const MEKS = [[620, 540], [800, 600]];
 const ERKS = [
   [1180, 400, 0, 1, [1150, 820]], [1330, 520, 0, 2, [1400, 830]], [470, 610, 1, -1], [600, 650, 1, -1],
   [930, 640, 2, -1], [1110, 640, 2, 1, [1255, 850]],
 ];
-const E0_DEST = [1000, 830];
+const E0_DEST = [1004, 826];   // het eerste ERK eindigt tegen Elk-1 (zie ELK)
 const ST = (dur, camv, nl, en, tnl, ten) => ({ dur, cam: camv, title: { nl, en }, text: { nl: tnl, en: ten } });
 
 const r = rng(41);
@@ -182,7 +185,7 @@ const SCENE = {
         }
         if (step === 7 || step === 8) {
           const g = step === 8 ? 1 - ease(sub(p, 0, .2)) : ease(sub(p, 0, .25));
-          const gx = RAS[0] + 20, gy = lerp(RAS[1] + 190, RAS[1] + 84, g);
+          const gx = RAS[0] + 20, gy = lerp(RAS[1] + 190, RAS[1] + 66, g);   // GAP komt tegen Ras liggen
           if (g > .01) rs += eiwit(gx, gy, 60, 34, '#ff6b9a', { seed: 88, op: g }) + T(gx, gy + 8, 'GAP', { size: 22, col: '#fff', w: 800, op: g });
           const pi = step === 7 ? sub(p, .45, .85) : 0;
           if (pi > 0 && pi < 1) rs += T(RAS[0] + 70 + 60 * pi, RAS[1] - 10 + 40 * pi, 'Pᵢ', { size: 22, col: PHOS, w: 800, op: 1 - pi });
@@ -253,7 +256,14 @@ const SCENE = {
           ks += erkSmall(pos[0], pos[1], (1 - deph) * k, k, cw);
         });
         $('mk-kin').innerHTML = ks;
-        $('mk-nuc').innerHTML = nuc + (step >= 6 ? `<rect x="900" y="770" width="560" height="130" fill="transparent"/>` : '');
+        /* in de kern: Elk-1 (gen-schakelaar) op het DNA; het eerste ERK komt ertegen liggen en zet er een fosfaat op */
+        let elk = '';
+        if (step >= 6) {
+          const eo = step === 6 ? sub(p, .3, .5) : 1, ph = step === 6 ? sub(p, .72, .86) : 1;
+          elk = dna(880, 1200, DNA_Y, { amp: 9, per: 60, op: .9 * eo }) + eiwit(ELK[0], ELK[1], 34, 22, '#e0a64a', { seed: 61, op: eo }) +
+            T(ELK[0] + 4, ELK[1] + 7, 'Elk-1', { size: 18, col: '#fff', w: 800, op: eo }) + (ph > .01 ? pdot(ELK[0] + 36, ELK[1] - 16, 13, cw, ph) : '');
+        }
+        $('mk-nuc').innerHTML = elk + nuc + (step >= 6 ? `<rect x="900" y="770" width="560" height="130" fill="transparent"/>` : '');
         $('mk-srfA').setAttribute('opacity', step >= 6 && e0k >= .95 ? 1 : 0);
         $('mk-srfA').firstElementChild.setAttribute('cy', step === 8 ? 700 : E0_DEST[1] - 40);
         $('mk-srfA').firstElementChild.setAttribute('cx', step === 8 ? PORES[1] : E0_DEST[0] - 150);
@@ -267,14 +277,14 @@ const SCENE = {
         if (step === 2) fx += spark(RBD_ON[0], RBD_ON[1], sub(p, .55, .85), K.ras);
         if (step === 3) {
           fx += arr(RAF_ON[0] + 40, RAF_ON[1] + 70, MEK_D[0] + 30, MEK_D[1] + 38, '#fff', 'mk-w', { w: 3.5, bend: -.3, op: sub(p, .28, .35) * (1 - sub(p, .65, .75)) });
-          fx += tag(RAF_ON[0] - 10, RAF_ON[1] + 138, sub(p, .35, .6) < .5 ? 'ATP' : 'ADP', K.atp, { fs: 17, op: sub(p, .25, .35) });
+          fx += tag(ATP_RAF[0], ATP_RAF[1], sub(p, .35, .6) < .5 ? 'ATP' : 'ADP', K.atp, { fs: 17, op: sub(p, .25, .35) });
           fx += spark(mx + 54 * .9, my + 40 * .9, sub(p, .35, .5), PHOS) + spark(mx + 58 * .9, my + 84 * .9, sub(p, .5, .65), PHOS);
         }
-        if (step === 4) fx += tag(RAF_ON[0] - 10, RAF_ON[1] + 138, 'ADP', K.atp, { fs: 17, op: 1 - sub(p, 0, .2) });
-        if (step === 5) fx += tag(MEK_B[0] - 40, MEK_B[1] + 125, 'ADP', K.atp, { fs: 17, op: 1 - sub(p, 0, .2) });
+        if (step === 4) fx += tag(ATP_RAF[0], ATP_RAF[1], 'ADP', K.atp, { fs: 17, op: 1 - sub(p, 0, .2) });
+        if (step === 5) fx += tag(ATP_MEK[0], ATP_MEK[1], 'ADP', K.atp, { fs: 17, op: 1 - sub(p, 0, .2) });
         if (step === 4) {
           fx += arr(MEK_B[0] + 30, MEK_B[1] + 70, ERK_D[0] - 20, ERK_D[1] + 72, '#fff', 'mk-w', { w: 3.5, bend: -.3, op: sub(p, .28, .35) * (1 - sub(p, .7, .8)) });
-          fx += tag(MEK_B[0] - 40, MEK_B[1] + 125, sub(p, .35, .62) < .5 ? 'ATP' : 'ADP', K.atp, { fs: 17, op: sub(p, .25, .35) });
+          fx += tag(ATP_MEK[0], ATP_MEK[1], sub(p, .35, .62) < .5 ? 'ATP' : 'ADP', K.atp, { fs: 17, op: sub(p, .25, .35) });
           fx += spark(ex + 92 * .9, ey + 34 * .9, sub(p, .35, .5), PHOS) + spark(ex + 92 * .9, ey + 98 * .9, sub(p, .52, .67), PHOS);
         }
         if (step === 5 || step === 6) {
@@ -288,8 +298,8 @@ const SCENE = {
           const k = step === 7 ? sub(p, .45, .85) : 1;
           const E = ERKS[4];
           const po = step === 7 ? ease(sub(p, .2, .4)) : 1 - sub(p, 0, .2);
-          fx += eiwit(E[0] + 105, E[1] - 10, 48, 30, '#ffb3c7', { seed: 89, op: po });
-          if (k > 0 && k < 1) fx += T(E[0] + 160 + 40 * k, E[1] - 20 - 40 * k, 'Pᵢ', { size: 22, col: PHOS, w: 800, op: 1 - k });
+          fx += eiwit(E[0] + 80, E[1] + 40, 48, 30, '#ffb3c7', { seed: 89, op: po });   // de fosfatase ligt op de fosfaten van ERK
+          if (k > 0 && k < 1) fx += T(E[0] + 136 + 40 * k, E[1] + 30 - 40 * k, 'Pᵢ', { size: 22, col: PHOS, w: 800, op: 1 - k });
         }
         $('mk-fx').innerHTML = fx;
 
@@ -335,9 +345,9 @@ const SCENE = {
           L(1100, 655, 'ERK-P-P', { col: K.erk, w: 800, anchor: 'end' });
         }
         if (step === 7) {
-          L(RAS[0] + 48, RAS[1] - 30, off > .5 ? 'Ras-GDP' : 'Ras-GTP', { anchor: 'start', col: K.ras, w: 800 });
-          L(RAS[0] + 20, RAS[1] + 152, T2('(bv. NF1)', '(e.g. NF1)'), { col: '#ff9fbd', size: 22, op: sub(p, .15, .3) });
-          L(ERKS[4][0] + 105, ERKS[4][1] - 55, T2('fosfatase', 'phosphatase'), { col: '#ffb3c7', op: sub(p, .25, .4) });
+          L(RAS[0] + 48, RAS[1] - 52, off > .5 ? 'Ras-GDP' : 'Ras-GTP', { anchor: 'start', col: K.ras, w: 800 });
+          L(RAS[0] + 20, RAS[1] + 134, T2('(bv. NF1)', '(e.g. NF1)'), { col: '#ff9fbd', size: 22, op: sub(p, .15, .3) });
+          L(ERKS[4][0] + 92, ERKS[4][1] - 30, T2('fosfatase', 'phosphatase'), { col: '#ffb3c7', op: sub(p, .25, .4) });
           L(RAF_OFF[0], RAF_OFF[1] - 70, T2('Raf laat los', 'Raf lets go'), { col: K.raf, size: 22, op: sub(p, .8, .95) });
         }
         $('mk-lbl').innerHTML = lb;

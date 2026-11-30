@@ -75,7 +75,7 @@ function initProcessing(svg) {
     m += seg(off(X.e1[0]), off(X.e1[1]), Y, C.rna, 9) + seg(off(X.e2[0]), off(X.e2[1]), Y, C.rna, 9) + seg(X.e3[0], X.e3[1], Y, C.rna, 9);
     m += seg(X.utr[0], X.utr[1], Y, '#d9854a', 6);
     m += `<g opacity="${lab}">` + txt(off((X.e1[0] + X.e1[1]) / 2), Y + 34, 'exon 1', C.rna) + txt(off((X.e2[0] + X.e2[1]) / 2), Y + 34, 'exon 2', C.rna) + txt((X.e3[0] + X.e3[1]) / 2, Y + 34, 'exon 3', C.rna);
-    m += txt((X.pas[0] + X.pas[1]) / 2, Y - 16, 'AAUAAA', '#ffb27a', 13) + txt(X.utr[0] + 30, Y + 34, "3′-UTR", '#d9854a', 13) + '</g>';
+    m += txt((X.pas[0] + X.pas[1]) / 2, Y + 18, 'AAUAAA', '#ffb27a', 13) + txt(X.utr[0] + 30, Y + 34, "3′-UTR", '#d9854a', 13) + '</g>';
     // poly(A)-staart
     const pa = ease(prog(9));
     if (ph >= 9) {
@@ -99,9 +99,10 @@ function initProcessing(svg) {
 
     // 5′-cap (+ CBC)
     const capOp = Math.min(1, prog(0) * 1.6), capX = off(X.cap);
-    $('pr-cap').innerHTML = `<g ${up}>` + (capOp > 0 ? `<g opacity="${capOp}"><circle cx="${capX}" cy="${Y}" r="13" fill="#ffb27a" stroke="${C.rna}" stroke-width="2"/><text x="${capX}" y="${Y + 4}" font-size="9" text-anchor="middle" fill="#3a1a05" font-family="Inter" font-weight="700" opacity="${lab}">m⁷G</text></g>` : '')
-      + pill(capX + 6, Y - 52, 110, 24, 'RNGTT · RNMT', C.prot, ph === 0 ? 1 - Math.max(0, (prog(0) - .75) / .25) : 0)
-      + pill(capX + 26, Y - 38, 76, 30, T('kapbinder', 'cap binder'), '#6f5bd6', ph >= 1 ? 1 : 0, 11, 'CBC')
+    $('pr-cap').innerHTML = `<g ${up}>`
+      + pill(capX + 46, Y - 19, 124, 26, 'RNGTT · RNMT', C.prot, ph === 0 ? 1 - Math.max(0, (prog(0) - .75) / .25) : 0)   // het capenzym ligt op het 5′-uiteinde, het kapje in zijn greep
+      + pill(capX + 22, Y - 21, 76, 30, T('kapbinder', 'cap binder'), '#6f5bd6', ph >= 1 ? 1 : 0, 11, 'CBC')                // CBC zit op het kapje en het RNA
+      + (capOp > 0 ? `<g opacity="${capOp}"><circle cx="${capX}" cy="${Y}" r="13" fill="#ffb27a" stroke="${C.rna}" stroke-width="2"/><text x="${capX}" y="${Y + 4}" font-size="9" text-anchor="middle" fill="#3a1a05" font-family="Inter" font-weight="700" opacity="${lab}">m⁷G</text></g>` : '')
       + `<g opacity="${lab}">` + txt(capX - 10, Y + 30, "5′", C.text, 13) + `</g></g>`;
 
     // introns: intron 1 vormt de lariat, intron 2 wordt korter en verdwijnt
@@ -123,7 +124,7 @@ function initProcessing(svg) {
       d += `L${bx},${Y - 18 * lar} L${a1},${Y}`;
       intr += `<g transform="translate(0 ${(-LIFT * rel).toFixed(1)})" opacity="${(1 - rel * .55).toFixed(2)}">
         <path d="${d}" stroke="#a9876f" stroke-width="4" fill="none" stroke-linejoin="round"/>
-        ${txt(a0 + 14, Y - 14, lar < .3 ? 'GU' : '', '#ffc247', 11)}
+        ${txt(a0 + 14, ph > 3 || (ph === 3 && prog(3) > .5) ? Y + 22 : Y - 14, lar < .3 ? 'GU' : '', '#ffc247', 11)}
         ${word(a0 + 44, Y - 32, T('begin intron', 'intron start'), '#ffc247', 13, ph === 1 ? Math.min(1, prog(1) * 3) : ph === 2 ? 1 - Math.min(1, prog(2) * 4) : 0)}
         ${word(a1 - 40, Y - 32, T('einde intron', 'intron end'), '#ffc247', 13, ph === 1 ? Math.min(1, prog(1) * 3) : ph === 2 ? 1 - Math.min(1, prog(2) * 4) : 0)}
         ${word(cx + r + 34, cy + 5, 'lasso', '#c9a98f', 14, lar > .6 ? (lar - .6) / .4 : 0)}
@@ -134,7 +135,12 @@ function initProcessing(svg) {
     if (ph <= 6) {
       const s2 = off(X.i2[0]), e2 = X.i2[1];
       if (e2 - s2 > 2) intr += `<g opacity="${(1 - lig2).toFixed(2)}">${seg(s2, e2, Y, '#a9876f', 4)}${lig2 < .2 ? txt(s2 + 14, Y - 14, 'GU', '#ffc247', 11) + txt(e2 - 16, Y - 14, 'AG', '#ffc247', 11) : ''}</g>`;
-      if (ph === 6) intr += `<circle cx="${(e2 - 30).toFixed(1)}" cy="${(Y - 40 - 90 * lig2).toFixed(1)}" r="${(14 * (1 - lig2 * .3)).toFixed(1)}" fill="none" stroke="#a9876f" stroke-width="3" opacity="${(lig2 * (1 - lig2) * 4).toFixed(2)}"/>`;
+      if (ph === 6) {   // het tweede intron vertrekt als lasso, nog in zijn (kleiner getekend) spliceosoom, van de nieuwe naad omhoog
+        const lo = Math.min(1, prog(6) * 4) * (1 - .45 * ease(win(prog(6), .7, 1))), lx = e2 - 24, ly = Y - 34 - 60 * lig2, lr = 15;
+        intr += `<g opacity="${lo.toFixed(2)}"><ellipse cx="${lx}" cy="${(ly + 4).toFixed(1)}" rx="40" ry="32" fill="rgba(155,123,255,.13)" stroke="${C.prot}" stroke-width="2" stroke-dasharray="6 4"/>`
+          + `<circle cx="${lx}" cy="${(ly - 6).toFixed(1)}" r="${lr}" fill="none" stroke="#a9876f" stroke-width="3.5"/><path d="M${lx + 6},${(ly + lr - 7).toFixed(1)} q14,10 22,20" stroke="#a9876f" stroke-width="3.5" fill="none"/>`
+          + `<circle cx="${lx + 4}" cy="${(ly + lr - 8).toFixed(1)}" r="6" fill="#5ad17a" stroke="#0b1224" stroke-width="1.2"/></g>`;
+      }
     }
     $('pr-intron').innerHTML = intr;
 
@@ -153,39 +159,40 @@ function initProcessing(svg) {
     const act = ph < 3 ? 0 : ph === 3 ? ease(prog(3)) : 1;    // U6 neemt de 5′-splitsplaats over van U1
     if (tri > 0) sn += `<g opacity="${tri.toFixed(2)}" transform="translate(0 ${(lyUp + triDrop).toFixed(1)})"><ellipse cx="${(X.i1[0] + X.br1) / 2 + 10}" cy="${Y - 4}" rx="${(X.br1 - X.i1[0]) / 2 + 58}" ry="54" fill="rgba(155,123,255,.13)" stroke="${C.prot}" stroke-width="2" stroke-dasharray="6 4"/></g>`;
     sn += `<g transform="translate(0 ${lyUp.toFixed(1)})">`;
-    sn += pill(X.i1[0] + 12, Y + 14, 44, 24, 'U1', '#8e6cf0', Math.max(0, u1), 10);
+    sn += pill(X.i1[0] + 12, Y + 14 + (ph === 3 ? 40 * ease(prog(3)) : 0), 44, 24, 'U1', '#8e6cf0', Math.max(0, u1), 10);
     // stap 6: U2 blijft aan het vertakkings-A (rechts ervan, op het intron) en gaat eerst opzij en dan omhoog uit de baan,
     // zodat exon 1 (en zijn label) er vrij onderdoor kan zonder dat U2 over het A schuift
     const u2Dx = ph >= 5 ? 40 * ease(win(prog(5), 0, .15)) : 0, u2Up = ph >= 5 ? 44 * ease(win(prog(5), .12, .3)) : 0;
     sn += pill(X.br1 + u2Dx, Y + 26 - 18 * lar - u2Up, 44, 24, 'U2', '#6f5bd6', Math.max(0, u2), 10);
     sn += pill((X.br1 + X.i1[1]) / 2 + 12, Y + 14, 60, 22, 'U2AF', '#5a4bb8', Math.max(0, u2af), 10);
     sn += `<g transform="translate(0 ${triDrop.toFixed(1)})">`;
-    sn += pill(X.i1[0] + 100 - 50 * act, Y - 16 - 6 * act, 86, 24, 'U6·U5', '#8e6cf0', tri, 10);
     sn += pill(X.i1[0] + 190, Y - 16 - (ph === 3 ? 60 * prog(3) : 0), 50, 24, 'U4', '#5a4bb8', Math.max(0, u4), 10);
     sn += `</g>`;
     sn += `</g>`;
+    // U6·U5 gaat niet mee omhoog met de lasso: het blijft op het vrije 3′-uiteinde van exon 1 en schuift ermee naar exon 2
+    sn += `<g transform="translate(0 ${triDrop.toFixed(1)})">` + pill(off(X.i1[0]) + 100 - 70 * act, Y - 16 + 8 * act, 86, 24, 'U6·U5', '#8e6cf0', tri, 10) + `</g>`;
     $('pr-snrnp').innerHTML = sn;
 
     // EJC ~20–24 nt stroomopwaarts van elke exon-exonjunctie
     const ejc = [];
     if (ph >= 5 && lig1 > .95 && rel > .6) ejc.push(off(X.e1[1]) - 66);   // EJC pas zichtbaar als de lariat weg is (anders overlapt het met U2)
     if (ph >= 6 && lig2 > .95) ejc.push(off(X.e2[1]) - 66);
-    $('pr-ejc').innerHTML = `<g ${up}>` + ejc.map(x => pill(x, Y - 26, 44, 20, 'EJC', '#7a62e0')).join('') + `</g>`;
+    $('pr-ejc').innerHTML = `<g ${up}>` + ejc.map(x => pill(x, Y - 15, 44, 20, 'EJC', '#7a62e0')).join('') + `</g>`;
     // label 'EJC → NMD-controle' boven de laatst gevormde EJC (niet boven het midden van de groep, dat soms buiten beeld valt)
     const ea = $('pr-ejc-a'), ex = ejc.length ? ejc[ejc.length - 1] : 0;
     const eOn = ejc.length && ph < 10;   // stap 11: geen los zwevend label boven het verkleinde mRNP
-    ea.setAttribute('x', ex - 22); ea.setAttribute('y', Y - 36); ea.setAttribute('width', eOn ? 44 : 0); ea.setAttribute('height', eOn ? 20 : 0);
+    ea.setAttribute('x', ex - 22); ea.setAttribute('y', Y - 25); ea.setAttribute('width', eOn ? 44 : 0); ea.setAttribute('height', eOn ? 20 : 0);
     if (upT) ea.setAttribute('transform', upT); else ea.removeAttribute('transform');
 
     // 3′-uiteinde: CPSF/CstF, knippen, PAP, Xrn2-torpedo op het stroomafwaartse RNA, Pol II
     const f3 = ph < 7 ? 0 : ph === 7 ? fadeIn(7) : ph <= 9 ? 1 : 0;
     const cstf = ph < 7 ? 0 : ph === 7 ? fadeIn(7) : ph === 8 ? 1 - prog(8) : 0;
     let p3 = `<g ${up}>`;
-    p3 += pill((X.pas[0] + X.pas[1]) / 2, Y - 46, 64, 24, 'CPSF', '#8e6cf0', f3);   // CPSF zit op AAUAAA (net erboven, zodat het signaal leesbaar blijft)
+    p3 += pill((X.pas[0] + X.pas[1]) / 2, Y - 15, 64, 24, 'CPSF', '#8e6cf0', f3);   // CPSF zit op AAUAAA (de letters staan onder het RNA)
     p3 += `</g>`;
-    p3 += pill((X.dse[0] + X.dse[1]) / 2, Y - 14, 60, 22, 'CstF', '#5a4bb8', cstf);   // CstF op het GU-rijke RNA stroomafwaarts van de knipplaats
+    p3 += pill((X.dse[0] + X.dse[1]) / 2, Y - 12, 60, 22, 'CstF', '#5a4bb8', cstf);   // CstF op het GU-rijke RNA stroomafwaarts van de knipplaats
     if (ph === 8 && prog(8) > .3 && prog(8) < .6) p3 += `<path d="M${X.cut - 10},${Y - 22} l20,44 M${X.cut + 10},${Y - 22} l-20,44" stroke="#fff" stroke-width="3" opacity=".9"/>`;
-    if (ph === 9) p3 += pill(X.cut + 40 + 85 * ease(prog(9)), Y - 40 - 10 * ease(prog(9)), 50, 22, 'PAP', '#6f5bd6');
+    if (ph === 9) { const tl = 150 * ease(prog(9)); p3 += pill(X.cut + tl - 6, Y - .16 * tl - 12, 50, 22, 'PAP', '#6f5bd6'); }   // PAP zit op het 3′-uiteinde van de groeiende staart
     $('pr-pa').innerHTML = p3;
 
     // stroomafwaarts RNA naar Pol II + Xrn2

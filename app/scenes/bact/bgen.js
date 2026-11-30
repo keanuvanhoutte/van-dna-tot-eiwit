@@ -1,5 +1,8 @@
 import { C, T2, svgOpen, txt, mono, cam, sub, ease, lerp, f1, nt } from '../../kit.js';
 import { K, prot, panel, dsRing, onCircle } from './_bkit.js';
+import { polymerase } from '../../bio.js';
+/* RNA-polymerase (core) in de app-vorm: het DNA (Y0) loopt door de geul */
+const rnap = (x, rx, ry, op = 1, label = '') => polymerase(x, Y0, rx, ry, { col: K.rnap, op, gul: 13, hoog: 1.9, vul: .3, achter: .4, seed: 31, label, fs: 15, lc: '#e6dcff' });
 
 /* Onderdelen van een bacterieel gen + σ-factoren + "splicen?" + noodzakelijke delen (oriC, essentiële genen).
  * Bronnen: Cooper (Transcription in Prokaryotes), Feklístov et al. 2014 (σ-factoren), Shine & Dalgarno 1974,
@@ -84,7 +87,7 @@ const SC = {
       text: { nl: 'E. coli heeft zeven σ-factoren. Elke σ-factor zet een eigen groep genen aan, bv. bij hitte.', en: 'E. coli has seven σ factors. Each σ factor switches on its own group of genes, e.g. in heat.' } },
     { dur: 8000, cam: cam(400, 290, 860), title: { nl: 'Operator: de aan/uit-knop', en: 'Operator: the on/off button' },
       text: { nl: 'Een rem-eiwit (repressor) kan op de operator zitten. Een activator helpt het kopiëren juist op gang.', en: 'A brake protein (repressor) can sit on the operator. An activator helps copying get going instead.' } },
-    { dur: 8000, cam: cam(680, 270, 760), title: { nl: 'Shine-Dalgarno: hier landt het ribosoom', en: 'Shine-Dalgarno: where the ribosome lands' },
+    { dur: 8000, cam: cam(700, 270, 800), title: { nl: 'Shine-Dalgarno: hier landt het ribosoom', en: 'Shine-Dalgarno: where the ribosome lands' },
       text: { nl: 'Vlak voor het startcodon ligt AGGAGG. Daar bindt het ribosoom, zodat het op de juiste plek begint.', en: 'Just before the start codon lies AGGAGG. The ribosome binds there, so it starts at the right spot.' } },
     { dur: 9000, cam: cam(1040, 270, 1000), title: { nl: 'Coderend deel en terminator', en: 'Coding part and terminator' },
       text: { nl: 'Van start- tot stopcodon staat de code voor het eiwit. Daarna vouwt het RNA een haarspeld die het kopiëren stopt.', en: 'From start to stop codon lies the code for the protein. Then the RNA folds a hairpin that stops copying.' } },
@@ -143,23 +146,32 @@ const SC = {
           const a = (step === 1 ? sub(p, .15, .35) : 1) * fo, b = (step === 1 ? ease(sub(p, .45, .7)) : 1) * fo;
           o += `<g opacity="${f1(a)}">` + mono(195, Y0 - 72, 'TTGACA', COL.prom, 24) + mono(375, Y0 - 72, 'TATAAT', COL.prom, 24) +
             `<path d="M245,${Y0 - 98} v-10 H325 v10" stroke="${C.muted}" fill="none" stroke-width="2"/>` + txt(285, Y0 - 116, '17 bp', C.muted, 20) + '</g>';
-          o += `<g opacity="${f1(b)}">` + prot(268, Y0 - 32, 164, 34, COL.prom, 1, 11, T2('σ-factor (σ70)', 'σ factor (σ70)'), 22) + '</g>';   // σ70 ligt op het DNA en leest −35 en −10 (zoals in operon en bpol)
+          // σ70 ligt op het DNA en leest −35 en −10 (zoals in operon en bpol); het is een deel van het RNA-polymerase (core vaag erachter, over −10 en +1)
+          o += `<g opacity="${f1(b)}">` + rnap(440, 120, 36, .55) + prot(268, Y0 - 32, 164, 34, COL.prom, 1, 11, T2('σ-factor (σ70)', 'σ factor (σ70)'), 22) + '</g>';
         }
         // stap 3: repressor op operator, activator ervoor
         if (step === 3) {
           const a = ease(sub(p, .1, .4)), b = ease(sub(p, .5, .8));
-          o += `<g opacity="${f1(a)}">` + prot(522, Y0 - 50, 54, 32, COL.op, 1, 21, T2('repressor', 'repressor'), 19) + `<path d="M${TSS + 130},${Y0 - 64} l26,26 m0,-26 l-26,26" stroke="${C.danger}" stroke-width="5" opacity=".9"/>` + '</g>';
-          o += `<g opacity="${f1(b)}">` + prot(98, Y0 - 62, 52, 34, K.cap, 1, 22, T2('activator', 'activator'), 18) + txt(98, Y0 - 112, T2('bv. CAP', 'e.g. CAP'), K.cap, 18) + '</g>';
+          o += `<g opacity="${f1(a)}">` + prot(522, Y0 - 38, 54, 32, COL.op, 1, 21, T2('repressor', 'repressor'), 19) + `<path d="M${TSS + 130},${Y0 - 64} l26,26 m0,-26 l-26,26" stroke="${C.danger}" stroke-width="5" opacity=".9"/>` + '</g>';   // repressor zit op de operator
+          o += `<g opacity="${f1(b)}">` + prot(104, Y0 - 34, 52, 30, K.cap, 1, 22, T2('activator', 'activator'), 18) + txt(104, Y0 - 78, T2('bv. CAP', 'e.g. CAP'), K.cap, 18) + '</g>';   // activator op het DNA, vlak vóór −35
         }
         // stap 4: SD in het mRNA + startcodon (vloeit uit in het begin van stap 5)
         if (step === 4 || (step === 5 && p < .3)) {
           const fo = step === 5 ? 1 - sub(p, 0, .25) : 1;
           const a = (step === 4 ? sub(p, .1, .35) : 1) * fo, b = (step === 4 ? sub(p, .45, .7) : 1) * fo;
           const seq = 'AGGAGGUAAAUCAUG';
+          /* het mRNA komt uit het RNA-polymerase dat verderop op het DNA zit (in bacteriën gebeuren transcriptie en translatie tegelijk);
+             de kleine ribosoomeenheid landt eronder met de SD-paren en het AUG op de startplek */
+          const ri = (step === 4 ? ease(sub(p, .4, .65)) : 1) * fo;
+          o += `<g opacity="${f1(a)}">` + rnap(1012, 46, 26, 1) + `<path d="M961,${Y0 - 126} C1000,${Y0 - 126} 1014,${Y0 - 96} 1010,${Y0 - 52}" stroke="${C.rna}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+          o += `<g opacity="${f1(ri)}"><path d="M572,${Y0 - 110} C572,${Y0 - 50} 972,${Y0 - 50} 972,${Y0 - 110} Z" fill="${C.rrna}" fill-opacity=".22" stroke="${C.rrna}" stroke-width="2.5"/>` +
+            [...Array(6)].map((_, i) => `<line x1="${585 + i * 26}" y1="${Y0 - 112}" x2="${585 + i * 26}" y2="${Y0 - 102}" stroke="${COL.sd}" stroke-width="3"/>`).join('') +
+            `<rect x="${585 + 12 * 26 - 14}" y="${Y0 - 140}" width="${3 * 26 + 2}" height="28" rx="6" fill="none" stroke="#7fdc6a" stroke-width="2.5"/>` +
+            txt(772, Y0 - 70, T2('ribosoom (kleine helft)', 'ribosome (small half)'), '#c9fff0', 17, 'middle', 700) + '</g>';
           o += `<g opacity="${f1(a)}">` + (step === 4 ? txt(560, Y0 - 104, "5′ mRNA", C.rna, 18, 'end') : '') + [...seq].map((c, i) => nt(585 + i * 26, Y0 - 126, c, 23, 24, i < 6 || i > 11 ? 1 : .55)).join('') + '</g>';
           o += `<g opacity="${f1(b)}">` + `<path d="M574,${Y0 - 136} v-10 H735 v10" stroke="${COL.sd}" fill="none" stroke-width="2.5"/>` + txt(655, Y0 - 156, 'Shine-Dalgarno', COL.sd, 20, 'middle', 700) +
-            `<path d="M730,${Y0 - 94} v10 H880 v-10" stroke="${C.muted}" fill="none" stroke-width="2"/>` + txt(800, Y0 - 62, '≈ 5–10 nt', C.muted, 18) +
-            txt(923, Y0 - 156, T2('startcodon', 'start codon'), '#7fdc6a', 20, 'middle', 700) + '</g>';
+            `<path d="M741,${Y0 - 136} v-10 H893 v10" stroke="${C.muted}" fill="none" stroke-width="2"/>` + txt(817, Y0 - 154, '≈ 5–10 nt', C.muted, 18) +
+            txt(940, Y0 - 156, T2('startcodon', 'start codon'), '#7fdc6a', 20, 'middle', 700) + '</g>';
         }
         // stap 5: haarspeld-terminator
         if (step === 5) {
@@ -167,8 +179,10 @@ const SC = {
           const hx = 1335, hy = Y0 - 46;
           let hp = '';
           for (let i = 0; i < 5; i++) hp += `<line x1="${hx - 14}" y1="${hy - i * 18}" x2="${hx + 14}" y2="${hy - i * 18}" stroke="${COL.term}" stroke-width="2.5"/>`;
-          o += `<g opacity="${f1(a)}"><path d="M${hx - 14},${hy + 12} V${hy - 82} a14,14 0 0 1 28,0 V${hy + 12}" stroke="${C.rna}" stroke-width="4" fill="none"/>${hp}` +
-            txt(hx - 30, hy - 40, 'GC', COL.term, 18, 'end', 700) + mono(hx + 70, hy + 6, 'UUUU', C.rna, 20) + txt(hx, hy - 118, T2('haarspeld in het RNA', 'hairpin in the RNA'), COL.term, 20, 'middle', 700) + '</g>';
+          /* de haarspeld vormt zich in het RNA dat uit het RNA-polymerase komt; het U-stuk zit nog in het enzym op het DNA, dat daarna loslaat */
+          o += `<g opacity="${f1(a)}">` + rnap(1446, 46, 26, 1) + `<path d="M1236,${Y0 - 70} Q${hx - 30},${hy - 26} ${hx - 14},${hy + 12}" stroke="${C.rna}" stroke-width="4" fill="none" opacity=".85"/>` +
+            `<path d="M${hx - 14},${hy + 12} V${hy - 82} a14,14 0 0 1 28,0 V${hy + 12} Q${hx + 22},${Y0 - 22} ${hx + 50},${Y0 - 22} L1436,${Y0 - 14}" stroke="${C.rna}" stroke-width="4" fill="none"/>${hp}` +
+            txt(hx - 30, hy - 40, 'GC', COL.term, 18, 'end', 700) + mono(hx + 58, Y0 - 34, 'UUUU', C.rna, 18) + txt(hx, hy - 118, T2('haarspeld in het RNA', 'hairpin in the RNA'), COL.term, 20, 'middle', 700) + '</g>';
           o += `<g opacity="${f1(sub(p, .05, .25))}">` + txt(770, Y0 - 50, 'START', '#7fdc6a', 18, 'middle', 800) + txt(1190, Y0 - 50, 'STOP', C.danger, 18, 'middle', 800) + '</g>';
         }
         $('bg-over').innerHTML = o;
@@ -202,7 +216,8 @@ const SC = {
         if (step === 7) {
           const a = sub(p, .05, .2), b = sub(p, .45, .65);
           pn += `<g opacity="${f1(a)}">` + panel(120, 360, 640, 500) + dsRing(440, 620, 150, C.dna, 5) +
-            `<circle cx="${f1(onCircle(440, 620, 150, 0)[0])}" cy="${f1(onCircle(440, 620, 150, 0)[1])}" r="12" fill="${K.ori}"/>` + txt(440, 448, 'oriC', K.ori, 28, 'middle', 800) +
+            `<circle cx="${f1(onCircle(440, 620, 150, 0)[0])}" cy="${f1(onCircle(440, 620, 150, 0)[1])}" r="12" fill="${K.ori}"/>` + txt(440, 440, 'oriC', K.ori, 28, 'middle', 800) +
+            [-16, -8, 8, 16].map((d, i) => { const q = onCircle(440, 620, 150, d); return prot(q[0], q[1] - 2, 11, 10, '#e8a23a', 1, 40 + i, ''); }).join('') + txt(536, 478, 'DnaA', '#e8a23a', 18, 'start', 700) +   // DnaA-eiwitjes op oriC
             txt(440, 606, T2('één startplaats', 'one origin'), C.text, 22) + txt(440, 638, T2('voor het hele', 'for the whole'), C.text, 22) + txt(440, 670, T2('chromosoom', 'chromosome'), C.text, 22) +
             txt(440, 810, T2('DnaA bindt hier en opent het DNA', 'DnaA binds here and opens the DNA'), C.muted, 21) + '</g>';
           const frac = 303 / 4288;

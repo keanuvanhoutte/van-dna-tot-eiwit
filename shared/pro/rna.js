@@ -64,6 +64,7 @@ export default {
       'export|transporteiwit → terug de kern in': 'NXF1 → recycling naar de kern',
       'export|losmaker': 'DDX19 (helicase)',
       'export|verbinder': 'eIF4G',
+      'export|eIF4G': '',   // hoger: de verbinder heet zelf al eIF4G — kleine naam erboven niet dubbel
       'export|kapje en staart vormen een lus': 'gesloten lus: cap ↔ poly(A)',
       'export|transporteiwit (NXF1–NXT1)': 'exportreceptor (NXF1–NXT1)',
       'export|exportlabel (TREX)': 'TREX-complex',
@@ -172,6 +173,7 @@ export default {
       'export|transport protein → back into the nucleus': 'NXF1 → recycled to the nucleus',
       'export|releaser': 'DDX19 (helicase)',
       'export|linker': 'eIF4G',
+      'export|eIF4G': '',   // hoger: de verbinder heet zelf al eIF4G — kleine naam erboven niet dubbel
       'export|cap and tail form a loop': 'closed loop: cap ↔ poly(A)',
       'export|transport protein (NXF1–NXT1)': 'export receptor (NXF1–NXT1)',
       'export|export tag (TREX)': 'TREX complex',

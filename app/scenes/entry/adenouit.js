@@ -86,6 +86,10 @@ const SCENE = {
       p: { nl: 'Adenain (L3-23K, 204 aa): cysteïneprotease dat in het partikel pVI, pVII, pIIIa, pVIII en L1 52/55K knipt; zonder die maturatie kan het deeltje niet ontmantelen.', en: 'Adenain (L3-23K, 204 aa): cysteine protease that cleaves pVI, pVII, pIIIa, pVIII and L1 52/55K inside the particle; without that maturation the particle cannot uncoat.' } },
     { c: ADPC, t: 'ADP', m: [{ nl: 'viraal eiwit', en: 'viral protein' }, 'E3-11.6K', 'Asn14'], d: { nl: 'Een eiwit van het virus dat wél de weg van de cel neemt: via het ER en het Golgi. Het eindigt rond de kern en helpt de cel sneller barsten.', en: 'A protein of the virus that does take the cell\'s own route: via the ER and the Golgi. It ends up around the nucleus and helps the cell burst sooner.' },
       p: { nl: 'Adenovirus death protein (E3-11.6K, 101 aa): type I-membraaneiwit met N-glycaan op Asn14 en gepalmitoyleerde staart; eerst in ER en Golgi, uiteindelijk in het kernmembraan; versnelt lysis en de vrijstelling van nakomelingvirus.', en: 'Adenovirus death protein (E3-11.6K, 101 aa): type I membrane protein with an N-glycan on Asn14 and a palmitoylated tail; first in ER and Golgi, finally in the nuclear membrane; accelerates lysis and the release of progeny virus.' } },
+    { c: C.prot, t: { nl: 'RNA-polymerase', en: 'RNA polymerase' }, d: { nl: 'De paarse bolletjes op het virus-DNA: het enzym van de cel dat de bouwplannen afschrijft. Elk mRNA hangt nog aan zijn eigen enzym.', en: 'The purple blobs on the viral DNA: the cell\'s enzyme that copies the building plans. Each mRNA still hangs from its own enzyme.' },
+      p: { nl: 'Cellulair RNA-polymerase II transcribeert de late genen vanaf de late promoter; elk ontluikend transcript zit nog aan zijn polymerase.', en: 'Cellular RNA polymerase II transcribes the late genes from the late promoter; each nascent transcript is still attached to its polymerase.' } },
+    { c: C.rrna, t: { nl: 'ribosomen', en: 'ribosomes' }, d: { nl: 'De kleine eiwitfabriekjes op het mRNA in het cytoplasma. Elk nieuw steentje hangt eerst aan zijn ribosoom.', en: 'The little protein factories on the mRNA in the cytoplasm. Each new brick first hangs from its ribosome.' },
+      p: { nl: 'Ribosomen van de gastheer vertalen de late virale mRNA\'s; de ontluikende keten verlaat het ribosoom via de uitgangstunnel.', en: 'Host ribosomes translate the late viral mRNAs; the nascent chain leaves the ribosome through the exit tunnel.' } },
     { c: C.rna, t: 'mRNA', m: [{ nl: 'late mRNA', en: 'late mRNA' }], d: { nl: 'De kopie van een bouwplan. Ze gaat de kern uit naar de ribosomen.', en: 'The copy of a building plan. It leaves the nucleus for the ribosomes.' },
       p: { nl: 'Late mRNA\'s: alle van één late promoter, met dezelfde leider en verschillende 3′-einden.', en: 'Late mRNAs: all from one late promoter, with the same leader and different 3′ ends.' } },
     { c: C.mem, t: { nl: 'celmembraan', en: 'cell membrane' }, m: [{ nl: 'barsten', en: 'bursting' }, { nl: 'lysis', en: 'lysis' }], d: { nl: 'De rand van de cel. Op het einde scheurt ze, en dan komen de nieuwe virussen vrij.', en: 'The edge of the cell. At the end it tears, and the new viruses come free.' },
@@ -107,7 +111,7 @@ const SCENE = {
     ST(8000, cam(1180, 222, 880), 'Het bouwplan van ADP', 'The building plan of ADP',
       'ADP is een klein viraal eiwit met een stuk dat in een membraan blijft steken. Vooraan komt een suiker op, achteraan een vettige staart.',
       'ADP is a small viral protein with a piece that stays stuck in a membrane. At the front a sugar is added, at the back a greasy tail.'),
-    ST(9000, cam(880, 626, 880), 'Eén viruseiwit neemt de weg van de cel', 'One viral protein takes the cell\'s route',
+    ST(9000, cam(770, 600, 920), 'Eén viruseiwit neemt de weg van de cel', 'One viral protein takes the cell\'s route',
       'ADP wordt in het ER gemaakt, krijgt in het Golgi zijn suiker en komt daarna in het membraan rond de kern terecht.',
       'ADP is made in the ER, gets its sugar in the Golgi, and then ends up in the membrane around the nucleus.'),
     ST(9500, FULL, 'De cel barst, het virus komt vrij', 'The cell bursts, the virus comes free',
@@ -171,11 +175,14 @@ const SCENE = {
         let dy = '';
         /* ---------- stap 1: late promoter → mRNA → de kern uit ---------- */
         if (promK > .01 && step <= 1) dy += `<rect x="${MLP[0]}" y="${NDY - 15}" width="${MLP[1] - MLP[0]}" height="30" rx="6" fill="#ffc247" fill-opacity="${f1(.35 * promK)}"/>`;
+        /* elk late mRNA hangt aan zijn eigen RNA-polymerase op het virus-DNA; hoe verder van de promoter, hoe langer het RNA (kerstboom) */
         if (rnaK > .01) for (let r = 0; r < 3; r++) {
-          const k = clamp(rnaK * 1.5 - r * .25);
+          const k = clamp(rnaK * 1.5 - (2 - r) * .25);
           if (k <= .02) continue;
-          const pts = []; for (let i = 0; i <= 10; i++) { const u = i / 10 * k; pts.push([MLP[1] + 30 + r * 96 + u * 70, NDY - 26 - u * 86 + Math.sin(u * 11 + r) * 9]); }
-          dy += `<path d="${smooth(pts)}" stroke="${C.rna}" stroke-width="6" fill="none" stroke-linecap="round" opacity="${f1(step >= 2 ? .4 : 1)}"/>`;
+          const x0 = MLP[1] + 30 + r * 96, po = step >= 2 ? .4 : 1;
+          const pts = []; for (let i = 0; i <= 10; i++) { const u = i / 10 * k; pts.push([x0 + u * 70, NDY - 16 - u * 96 + Math.sin(u * 11 + r) * 9]); }
+          dy += `<path d="${smooth(pts)}" stroke="${C.rna}" stroke-width="6" fill="none" stroke-linecap="round" opacity="${f1(po)}"/>`;
+          dy += eiwit(x0, NDY - 2, 17, 15, C.prot, { seed: 71 + r, op: po * clamp(k * 4) });
         }
         if (step === 1 && outK > .01) {
           const path = [[400, NDY - 100], [600, 200], [NC[0] + NRX - 40, 250], [760, 300]];
@@ -189,6 +196,13 @@ const SCENE = {
           }
         }
         /* ---------- stap 2: ribosomen maken de steentjes, 100K vouwt hexon en brengt het naar de kern ---------- */
+        /* drie ribosomen op een mRNA in het cytoplasma; elk nieuw eiwit hangt eerst met zijn keten aan zijn ribosoom */
+        if (step === 2) RIB.forEach(([rx, ry], i) => {
+          const o = sub(p, 0, .08);
+          dy += `<path d="M${rx - 44},${ry + 2} q22,-10 44,-2 t44,0" stroke="${C.rna}" stroke-width="5" fill="none" stroke-linecap="round" opacity="${f1(.8 * o)}"/>` + ribosoomKlein(rx, ry, { s: 1.6, op: o });
+          const k = makeK(i), hold = i === 0 ? 1 - sub(triK, .2, .6) : 1;
+          if (k > .01) dy += `<path d="M${rx + 12},${ry - 10} q${i === 0 ? 18 : 20},4 ${i === 0 ? 30 : 34},${i === 0 ? 30 : 34}" stroke="${C.chain}" stroke-width="3" fill="none" opacity="${f1(k * hold)}"/>`;
+        });
         if (step >= 2 && step <= 3) LATE.forEach(([col, ri], i) => {
           const k = makeK(i), [rx, ry] = RIB[ri];
           if (k <= .01) return;
@@ -201,8 +215,11 @@ const SCENE = {
             if (triK > .8) {
               const path = [[960, ty], [860, 470], [700, 500], [NC[0] + 120, 470]];
               const u = impK * (path.length - 1), j = Math.min(path.length - 2, Math.floor(u)), f = u - j;
-              const hx = lerp(path[j][0], path[j + 1][0], f), hy = lerp(path[j][1], path[j + 1][1], f);
-              dy += eiwit(hx + 30, hy - 6, 20, 15, K100, { seed: 31, op: 1 - sub(impK, .85, 1) }) + hexTri(hx, hy, 1, 1);
+              let hx = lerp(path[j][0], path[j + 1][0], f), hy = lerp(path[j][1], path[j + 1][1], f);
+              /* stap 4: het trimeer schuift in het nieuwe partikel en wordt er een deel van */
+              const inK = step === 3 ? ease(clamp(asmK * 1.8)) : 0;
+              hx = lerp(hx, NV[0][0] + 26, inK); hy = lerp(hy, NV[0][1] - 22, inK);
+              dy += eiwit(hx + 30, hy - 6, 20, 15, K100, { seed: 31, op: step === 3 ? 1 - inK : 1 }) + hexTri(hx, hy, 1, step === 3 ? 1 - sub(asmK, .5, .62) : 1);   // 100K houdt het trimeer vast tot het in het partikel zit
             }
           } else {
             dy += eiwit(rx + 52, ry + 34, i === 1 ? 17 : 13, i === 1 ? 14 : 11, col, { seed: 37 + i, op: k });
@@ -223,10 +240,17 @@ const SCENE = {
           }
           if (asmK > .5) dy += `<g transform="translate(${cx} ${cy})">${capsid(44, { op: sub(asmK, .5, 1), fibre: 30 })}</g>`;
           if (cutK > .01) {
-            dy += eiwit(cx + 86, cy - 54, 18, 14, PRO, { seed: 61, op: cutK * (1 - sub(ripeK, .6, 1)) });
+            dy += eiwit(cx + 22, cy - 16, 15, 12, PRO, { seed: 61, op: cutK * (1 - sub(ripeK, .6, 1)) });   // adenain zit in het partikel en knipt daar
             dy += spark(cx + 20, cy - 14, sub(p, .6, .74), PRO) + spark(cx - 18, cy + 18, sub(p, .68, .82), PRO);
           }
           if (ripeK > .01) dy += `<circle cx="${cx}" cy="${cy}" r="${f1(50 + 12 * ripeK)}" fill="${PINK}" opacity="${f1(.18 * ripeK * (1 - sub(p, .94, 1)))}"/>`;
+        }
+        /* stap 6: de route van ADP (ER → Golgi → kernmembraan) als stippellijn, en ADP blijft ook in ER en Golgi zitten */
+        if (step === 5) {
+          const ro = sub(erK, .28, .4) * (1 - .75 * sub(erK, .8, .92));   // op het einde vager, zodat het label bij het kernmembraan leesbaar blijft
+          if (ro > .01) dy += `<path d="M836,${ERY - 18} Q${GOX - 40},${ERY - 120} ${GOX + 20},${ERY - 70} Q${GOX - 30},620 ${NMEM[0] + 40},${NMEM[1] + 10}" stroke="${ADPC}" stroke-width="3" fill="none" stroke-dasharray="8 8" opacity="${f1(.55 * ro)}" marker-end="url(#ad-m)"/>`;
+          if (erK >= .33) dy += adp(812, ERY + 6, { glyc: 0, s: .7, op: .8 });
+          if (erK >= .52) dy += adp(GOX + 48, ERY - 30, { glyc: 1, s: .6, op: .8 });
         }
         /* de afgewerkte partikels blijven vanaf stap 4 in de kern liggen (in stap 6 vliegen ze naar buiten) */
         if (step >= 4) NV.forEach(([x, y], i) => {
@@ -324,7 +348,6 @@ const SCENE = {
         if (step === 0 || step === 7) {
           Lb(NC[0], NC[1] - NRY - 34, T2('kern', 'nucleus'), { col: '#9db4d8', size: 26, w: 800 });
           Lb(760, ERY + 128, 'ER', { col: C.mem, size: 26, w: 800 });
-          Lb(GOX + 52, ERY - 158, 'Golgi', { col: C.mem, size: 26, w: 800 });
           Lb(1380, step === 7 ? 282 : 160, T2('buiten de cel', 'outside the cell'), { col: C.muted, size: 24, w: 800 });
         }
         if (step === 0) {
@@ -349,13 +372,12 @@ const SCENE = {
           Lb(NC[0] + 120, 414, T2('hexon de kern in', 'hexon into the nucleus'), { col: HEX, size: 17, w: 800, op: sub(p, .84, .96) });
         }
         if (step === 3) {
-          Lb(NV[0][0], NV[0][1] + 108, T2('nieuw partikel', 'new particle'), { col: PINK, size: 19, w: 800, op: sub(p, .44, .56) });
-          Lb(NV[0][0] + 118, NV[0][1] - 112, T2('adenain knipt', 'adenain cuts'), { col: PRO, size: 18, w: 800, anchor: 'start', op: sub(p, .58, .7) * (1 - sub(p, .9, 1)) });
+          Lb(NV[0][0], NV[0][1] - 90, T2('nieuw partikel', 'new particle'), { col: PINK, size: 19, w: 800, op: sub(p, .44, .56) * (1 - sub(p, .8, .86)) });   // boven het partikel, binnen de kern
+          Lb(NV[0][0] - 82, NV[0][1] + 6, T2('adenain knipt', 'adenain cuts'), { col: PRO, size: 18, w: 800, anchor: 'end', op: sub(p, .58, .7) * (1 - sub(p, .9, 1)) });
           Lb(NV[0][0], NV[0][1] - 86, T2('nu besmettelijk', 'now infectious'), { col: C.ok, size: 19, w: 800, op: sub(p, .84, .96) });
         }
         if (step === 5) {
-          Lb(760, ERY + 128, 'ER', { col: C.mem, size: 22, w: 800 });
-          Lb(GOX + 52, ERY - 158, 'Golgi', { col: C.mem, size: 22, w: 800 });
+          Lb(760, ERY + 128, 'ER', { col: C.mem, size: 22, w: 800 });   // 'Golgi' staat al op het klikbare label bij het Golgi
           Lb(880, ERY - 54, T2('suiker erbij', 'sugar added'), { col: SUG, size: 17, w: 800, anchor: 'start', op: sub(p, .2, .3) * (1 - sub(p, .42, .5)) });
           Lb(NMEM[0] + 58, NMEM[1] + 92, T2('ADP in het kernmembraan', 'ADP in the nuclear membrane'), { col: ADPC, size: 18, w: 800, anchor: 'start', op: sub(p, .82, .96) });
         }

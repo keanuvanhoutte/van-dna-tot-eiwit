@@ -131,7 +131,7 @@ export default {
     <g id="hm-nuc" data-node="nucleosoom" data-color="${HC.H3}" data-nolabel>
       ${tl}${nu.svg}
       <path id="hm-h3link" stroke="${HC.H3}" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <g id="hm-nuclab">${txt(NX[0], NX[1] + NR + 116, T2('nucleosoom met 8 N-staarten', 'nucleosome with 8 N-tails'), '#c9d2e4', 20).replace('<text', '<text stroke="#0a1224" stroke-width="6" paint-order="stroke"')}</g>
+      <g id="hm-nuclab">${txt(NX[0] + NR + 34, NX[1] + NR + 36, T2('nucleosoom met 8 N-staarten', 'nucleosome with 8 N-tails'), '#c9d2e4', 20, 'start').replace('<text', '<text stroke="#0a1224" stroke-width="6" paint-order="stroke"')}</g>
     </g>
     <g data-node="nucleosoom" data-color="${HC.H3}" data-label="${T2('← Nucleosoom', '← Nucleosome')}" data-nolabel><circle cx="${NX[0]}" cy="${NX[1]}" r="${NR * .8}" fill="transparent"/></g>
     <g id="hm-dna" data-node="dnahelix" data-color="${C.dna}" data-nolabel>${dna}</g>
@@ -157,11 +157,15 @@ export default {
         const fade = step === 7 ? ease(sub(p, 0, .3)) : 0;   // overzicht: detailtekst verdwijnt
         // --- toestand van elke lysine: '' | 'ac' | 'me1..3' ---
         const mark = {};
-        const acOn = step === 2 ? ease(sub(p, .15, .6)) : step === 3 ? 1 - ease(sub(p, .2, .7)) : 0;
-        if (acOn > .5) ACK.forEach(k => mark[k] = 'ac');
+        /* stap 3 en 4: het enzym gaat van lysine naar lysine (K9 → K27); elk vlagje verschijnt/verdwijnt op het moment dat het enzym er ligt */
+        const V0 = .15, VD = .13;
+        const visit = j => ease(sub(p, V0 + j * VD + .02, V0 + j * VD + .07));   // 0 → 1: merkteken van lysine j gezet (stap 3) of gewist (stap 4)
+        const done = ACK.map((k, j) => step === 2 ? visit(j) : step === 3 ? 1 - visit(j) : 0);
+        const acOn = done.reduce((a, b) => a + b, 0) / ACK.length;
+        ACK.forEach((k, j) => { if (done[j] > .5) mark[k] = 'ac'; });
         if (step === 4) mark[4] = p < .35 ? 'me1' : p < .6 ? 'me2' : 'me3';
         if (step >= 5) { mark[4] = 'me3'; }
-        if (step === 5) { mark[9] = 'me3r'; mark[27] = 'me3r'; delete mark[4]; }
+        if (step === 5) { delete mark[4]; if (p > .14) mark[9] = 'me3r'; if (p > .34) mark[27] = 'me3r'; }   // me3 verschijnt zodra de schrijver op de lysine ligt
         if (step === 6) { mark[4] = 'me3'; mark[14] = 'ac'; }
         if (step === 7) { mark[4] = 'me3'; mark[27] = 'ac'; }
         // staart zakt weg van het DNA bij acetylatie
@@ -181,7 +185,8 @@ export default {
           const r = isK ? 15 : 11;
           g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${col}" stroke="#0a1224" stroke-width="2"/>` +
             `<text x="${f1(x)}" y="${f1(y + (isK ? 6 : 4))}" font-size="${isK ? 16 : 12}" text-anchor="middle" fill="#0a1224" font-family="JetBrains Mono" font-weight="700" opacity="${f1(1 - fade)}">${aa}</text>`;
-          if (isK || i === 1 || i % 5 === 0) g += `<g opacity="${f1(1 - fade)}">${txt(x, y + (isK ? 36 : 30), String(i), isK ? '#fff' : C.muted, isK ? 14 : 12, 'middle', isK ? 700 : 500)}</g>`;
+          const inLezer = step === 6 && (i === 4 || i === 14) && p > .3;   // stap 7: de lysine ligt in het kommetje van de lezer, het nummer valt weg
+          if ((isK || i === 1 || i % 5 === 0) && !inLezer) g += `<g opacity="${f1(1 - fade)}">${txt(x, y + (isK ? 36 : 30), String(i), isK ? '#fff' : C.muted, isK ? 14 : 12, 'middle', isK ? 700 : 500)}</g>`;
           if (isK && !mark[i] && step >= 1 && step <= 3) g += txt(x + 12, y - 14, '+', '#fff', 15, 'middle', 800);
           if (isK && mark[i] && mark[i].startsWith('me') && step >= 4 && step <= 6) g += txt(x - 12, y - 14, '+', '#fff', 15, 'middle', 800);   // methyl-lysine blijft positief: '+' links van de vlag
           const m = mark[i];
@@ -202,17 +207,34 @@ export default {
         // --- enzymen ---
         let e = '';
         // arm van het enzym tot tegen de lysine (actieve plaats), langs het nummerlabel
-        const arm = (x, y, op) => op < .9 ? '' : `<path d="M${f1(x + 14)},${f1(y + 50)} Q${f1(x + 16)},${f1(y + 28)} ${f1(x + 9)},${f1(y + 12)}" stroke="${C.prot}" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+        const arm = (x, y, op) => op < .05 ? '' : `<path d="M${f1(x + 14)},${f1(y + 50)} Q${f1(x + 16)},${f1(y + 28)} ${f1(x + 9)},${f1(y + 12)}" stroke="${C.prot}" stroke-width="7" stroke-linecap="round" fill="none" opacity="${f1(op)}"/>`;
+        /* enzym met arm tegen lysine i (de actieve plaats raakt de lysine); dx/dy: lichaam rechtsonder, naast het nummerlabel */
+        const opLys = (i, label, op, armOp = op) => enz(rx(i) + 24, pts[i - 1][1] + 74, label, op) + arm(rx(i), pts[i - 1][1], armOp);
+        /* rondgang langs ACK: positie tussen de lysines, met de arm alleen als het enzym stilligt */
+        const tour = (label) => {
+          const inK = ease(sub(p, 0, V0)), outK = sub(p, .86, 1);
+          let x, y, still = 0;
+          const P0 = j => [rx(ACK[j]) + 24, pts[ACK[j] - 1][1] + 74];
+          if (p < V0) { const q = P0(0); x = lerp(1650, q[0], inK); y = q[1]; still = inK > .98 ? 1 : 0; }
+          else {
+            const t = (p - V0) / VD, j = Math.min(ACK.length - 1, Math.floor(t)), f = t - j, mv = j < ACK.length - 1 ? ease(clamp((f - .62) / .38)) : 0;
+            const a = P0(j), b = P0(Math.min(ACK.length - 1, j + 1));
+            x = lerp(a[0], b[0], mv); y = lerp(a[1], b[1], mv); still = mv < .02 ? 1 : 0;
+            if (still) return opLys(ACK[j], label, 1 - outK);
+          }
+          return enz(x, y, label, 1 - outK);
+        };
         // enzym (bobbelig) dat met een arm tegen de staart ligt
         const enz = (x, y, label, op, col = C.prot) => op < .01 ? '' : `<g opacity="${f1(op)}"><path d="${eiwitPad(x, y, 14 + label.length * 5.2, 28, 1093 + label.length, .14)}" fill="rgba(155,123,255,.3)" stroke="${col}" stroke-width="3"/>${txt(x, y + 6, label, '#fff', 17, 'middle', 700)}</g>`;
-        if (step === 2) { const k = ease(sub(p, 0, .3)); e += enz(lerp(1650, rx(14) + 24, k), pts[13][1] + 74, T2('schrijver (HAT)', 'writer (HAT)'), 1 - sub(p, .8, 1)) + arm(rx(14), pts[13][1], k * (1 - sub(p, .8, 1))); }
-        if (step === 3) { const k = ease(sub(p, 0, .3)); e += enz(lerp(1650, rx(18) + 24, k), pts[17][1] + 74, T2('wisser (HDAC)', 'eraser (HDAC)'), 1 - sub(p, .8, 1)) + arm(rx(18), pts[17][1], k * (1 - sub(p, .8, 1))); }
-        if (step === 4) e += enz(rx(4) - 30, TY + 100, T2('schrijver (KMT)', 'writer (KMT)'), sub(p, 0, .2) * (1 - sub(p, .85, 1)));
-        if (step === 5) { e += enz(rx(9), TY + 100, T2('schrijver (SUV39H1)', 'writer (SUV39H1)'), sub(p, 0, .2)); e += enz(rx(27), TY + 100, T2('schrijver (PRC2)', 'writer (PRC2)'), sub(p, .2, .4)); }
+        if (step === 2) e += tour(T2('schrijver (HAT)', 'writer (HAT)'));
+        if (step === 3) e += tour(T2('wisser (HDAC)', 'eraser (HDAC)'));
+        if (step === 4) e += opLys(4, T2('schrijver (KMT)', 'writer (KMT)'), sub(p, 0, .12) * (1 - sub(p, .88, 1)));   // KMT ligt op K4 terwijl me1 → me2 → me3 verschijnt
+        if (step === 5) { e += opLys(9, T2('schrijver (SUV39H1)', 'writer (SUV39H1)'), sub(p, 0, .14)); e += opLys(27, T2('schrijver (PRC2)', 'writer (PRC2)'), sub(p, .2, .34)); }
         if (step === 6) {
           // lezers dokken op hun merkteken
           const k = ease(sub(p, .1, .5));
-          const reader = (x, label, vak, col) => { const y0 = TY + 44 + (1 - k) * 60; return `<g opacity="${f1(k)}"><path d="M${f1(x - 34)},${f1(y0 + 30)} q34,30 68,0 l-12,-26 q-22,12 -44,0 z" fill="rgba(155,123,255,.45)" stroke="${col}" stroke-width="3"/>${txt(x, y0 + 84, label, '#fff', 20, 'middle', 700)}${txt(x, y0 + 104, vak, C.muted, 14, 'middle', 600)}</g>`; };
+          // het kommetje van de lezer sluit van onderen rond de gemerkte lysine (het merkteken steekt erboven uit)
+          const reader = (x, label, vak, col) => { const y0 = TY - 4 + (1 - k) * 70; return `<g opacity="${f1(k)}"><path d="M${f1(x - 23)},${f1(y0)} q-6,44 23,48 q29,-4 23,-48 l-6,0 q2,30 -17,32 q-19,-2 -17,-32 z" fill="rgba(155,123,255,.5)" stroke="${col}" stroke-width="3"/>${txt(x, y0 + 82, label, '#fff', 20, 'middle', 700)}${txt(x, y0 + 102, vak, C.muted, 14, 'middle', 600)}</g>`; };
           e += reader(rx(4), T2('methyl-lezer', 'methyl reader'), T2('PHD-vinger', 'PHD finger'), COLS.act) + reader(rx(14), T2('acetyl-lezer', 'acetyl reader'), T2('bromodomein', 'bromodomain'), COLS.ac);
         }
         $('hm-enz').innerHTML = e;
@@ -220,7 +242,7 @@ export default {
         // --- chemie-inzet ---
         let ch = '';
         /* pictogram i.p.v. chemie: een lysine-bolletje met of zonder '+' en zijn merkteken, plus één zin */
-        const box = (op, html) => op < .01 ? '' : `<g opacity="${f1(op)}"><rect x="960" y="476" width="580" height="76" rx="14" fill="rgba(13,20,38,.85)" stroke="#2a3a60" stroke-width="2"/>${html}</g>`;
+        const box = (op, html) => op < .01 ? '' : `<g opacity="${f1(op)}" transform="translate(0 44)"><rect x="960" y="476" width="580" height="76" rx="14" fill="rgba(13,20,38,.85)" stroke="#2a3a60" stroke-width="2"/>${html}</g>`;
         const kIco = (x, plus, m, mc) => `<circle cx="${x}" cy="520" r="17" fill="${CLASSCOL['+']}" stroke="#0a1224" stroke-width="2"/>${txt(x, 526, 'K', '#0a1224', 17, 'middle', 800, 'JetBrains Mono')}` +
           (plus ? txt(x + 15, 504, '+', '#fff', 20, 'middle', 800) : '') + (m ? flag(x, 504, m, mc, 1, 14) : '');
         const pijl = x => `<path d="M${x},514 L${x + 40},514" stroke="#fff" stroke-width="3" marker-end="url(#arrow)"/>`;
@@ -236,7 +258,7 @@ export default {
         [...$('hm-rows').children].slice(1).forEach(el => el.setAttribute('opacity', f1(1 - fade)));   // kader blijft, inhoud wijkt voor de samenvatting
         $('hm-tabsum').setAttribute('opacity', f1(fade));
         $('hm-dnalab').setAttribute('opacity', f1(1 - fade));
-        $('hm-nuclab').setAttribute('opacity', f1(step === 0 ? 1 : step === 7 ? 0 : .5));
+        $('hm-nuclab').setAttribute('opacity', f1(step === 0 ? 1 : step === 1 ? 1 - ease(sub(p, 0, .3)) : 0));   // naast het nucleosoom; na het inzoomen op de staart weg (zou anders in beeld schuiven)
         // stap 0 (ingezoomd op het nucleosoom): staart-inzoom en DNA-strook rechtsboven nog niet tonen (staken half buiten beeld); in stap 1 vloeiend erbij
         const zoomIn = step === 0 ? 0 : step === 1 ? ease(sub(p, 0, .3)) : 1;
         $('hm-dna').setAttribute('opacity', f1(zoomIn));

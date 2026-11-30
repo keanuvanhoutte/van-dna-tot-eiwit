@@ -175,16 +175,18 @@ export default {
         if (step <= 1) {
           const grow = step === 0 ? ease(sub(p, .15, .7)) : 1;
           const cut = step === 1 && p > .55;
-          const fl = cut ? 1 - sub(p, .55, .9) : 1;
+          const fl = cut ? 1 - .55 * sub(p, .55, .9) : 1;   // de losgeknipte flanken blijven zichtbaar naast de haarspeld liggen
           hp += `<g transform="translate(${base0[0]} ${base0[1]}) scale(${f1(.3 + .7 * grow)})" opacity="${f1(grow)}">` + hairpin({ basal: 11, flank: 1, loop: 1 }) + `</g>`;
           if (cut) hp = `<g transform="translate(${base0[0]} ${base0[1]})">` + hairpin({ basal: 0, loop: 1 }) +
             `<g opacity="${f1(fl)}" transform="translate(0 ${f1(40 * (1 - fl))})"><path d="M-12,4 V${11 * BP} Q-52,${11 * BP + 8} -180,${11 * BP + 6}" stroke="${C.rna}" stroke-width="7" fill="none"/><path d="M12,${2 * BP + 4} V${11 * BP} Q52,${11 * BP + 8} 212,${11 * BP + 6}" stroke="${C.rna}" stroke-width="7" fill="none"/></g></g>`;
           if (step === 0) hp += `<g opacity="${f1(sub(p, .6, .8))}">${capG(base0[0] - 196, base0[1] + 94, 15)}${note(base0[0] - 110, base0[1] + 80, 'pri-miRNA', C.rna, 20)}${note(base0[0] + 40, base0[1] - 110, T2('stam (dsRNA)', 'stem (dsRNA)'), C.muted, 16, 'start')}${note(base0[0], base0[1] - 256, T2('lus', 'loop'), C.muted, 16)}</g>`;
           if (step === 1) {
             const k = ease(sub(p, 0, .3));
-            enz += prot(base0[0] - 90, base0[1] + 10, 94, 34, 'Drosha', '#6f5bd6', k * (1 - sub(p, .8, 1)), 17);
-            enz += note(base0[0] - 90, base0[1] - 34, T2('knip-enzym', 'cutting enzyme'), '#c9b8ff', 20, 'middle', k * (1 - sub(p, .8, 1)));
-            enz += prot(base0[0] + 110, base0[1] + 60, 82, 30, 'DGCR8', '#5a4bb8', k * (1 - sub(p, .8, 1)), 15) + prot(base0[0] + 110, base0[1] + 98, 82, 30, 'DGCR8', '#5a4bb8', k * (1 - sub(p, .8, 1)), 15);
+            /* Microprocessor als één complex om de voet van de stam: Drosha (doorschijnend) omsluit de knipplaats, de twee DGCR8 liggen er rechts tegen, op de stam */
+            const mo = k * (1 - sub(p, .8, 1));
+            enz += `<g opacity="${f1(mo)}"><path d="${eiwitPad(base0[0] - 26, base0[1] + 26, 72, 40, 57, .06)}" fill="rgba(111,91,214,.3)" stroke="#6f5bd6" stroke-width="3"/>` + note(base0[0] - 58, base0[1] + 32, 'Drosha', '#fff', 17, 'middle') + '</g>';
+            enz += note(base0[0] - 40, base0[1] - 40, T2('knip-enzym', 'cutting enzyme'), '#c9b8ff', 20, 'end', mo);
+            enz += prot(base0[0] + 56, base0[1] - 4, 70, 28, 'DGCR8', '#5a4bb8', mo, 14) + prot(base0[0] + 56, base0[1] + 30, 70, 28, 'DGCR8', '#5a4bb8', mo, 14);
             /* de knip: groot geel knipteken op de voet van de stam + 'knipt!'; daarna vallen de flanken weg */
             const kk = sub(p, .38, .48) * (1 - sub(p, .72, .82));
             enz += `<g transform="translate(${base0[0]} ${base0[1] + 2}) scale(1.6) translate(${-base0[0]} ${-base0[1] - 2})">${snip(base0[0], base0[1] + 2, kk, '#ffd36b')}</g>`;
@@ -203,21 +205,22 @@ export default {
           org = r < 1 ? [lerp(a[0], b[0], r), lerp(a[1], b[1], r)] : [lerp(b[0], c[0], m), PORE_Y];
           hp += `<g transform="translate(${f1(org[0])} ${f1(org[1])}) rotate(${f1(rot)})">` + hairpin({ loop: 1 }) + `</g>`;
           /* het transporteiwit omsluit de haarspeld en draait mee (lokale coördinaten van de haarspeld) */
-          const eo = 1 - sub(p, .85, 1), lift = 60 * sub(p, .85, 1);
+          const eo = 1 - sub(p, .85, 1), lift = 0;   // het transporteiwit laat ter plaatse los (vervaagt), het zweeft niet weg
           enz += `<g opacity="${f1(eo)}" transform="translate(${f1(org[0])} ${f1(org[1] - lift)}) rotate(${f1(rot)})"><path d="${eiwitPad(0, -120, 26, 150, 55, .05)}" fill="rgba(155,123,255,.22)" stroke="${C.prot}" stroke-width="3"/></g>`;
           const lx = org[0] + (r < 1 ? 60 : 120), ly = org[1] - lift - (r < 1 ? 120 : 52);
           enz += note(lx, ly, T2('transporteiwit', 'transport protein'), '#c9b8ff', 20, r < 1 ? 'start' : 'middle', eo) + note(lx, ly + 20, '(Exportine-5)', C.muted, 15, r < 1 ? 'start' : 'middle', eo);
           const gtp = p < .82;
-          enz += prot(org[0] - 85, org[1] - lift + 46, 70, 30, 'Ran', gtp ? '#3fb6c9' : '#5a7a88', eo * r, 15);
+          enz += prot(org[0] - 48, org[1] - lift + 22, 70, 30, 'Ran', gtp ? '#3fb6c9' : '#5a7a88', eo * r, 15);   // Ran-GTP zit vast aan het transporteiwit
         }
         const DB = [800, PORE_Y];
         if (step === 3) {
           const cut = p > .55, lo = cut ? 1 - sub(p, .55, .85) : 1;
+          const ld = sub(p, .55, .85);   // de afgeknipte lus blijft (vager) naast Dicer liggen
           hp += `<g transform="translate(${DB[0]} ${DB[1]}) rotate(90)">` + hairpin({ loop: 0 }) +
-            `<g opacity="${f1(lo)}" transform="translate(${f1(30 * (1 - lo))} ${f1(-60 * (1 - lo))})">` + `<path d="M-12,${-NB * BP} L-12,${-NB * BP - 34} C-12,${-NB * BP - 80} 12,${-NB * BP - 80} 12,${-NB * BP - 34} L12,${-NB * BP}" stroke="${C.rna}" stroke-width="7" fill="none"/></g></g>`;
+            `<g opacity="${f1(1 - .5 * ld)}" transform="translate(${f1(-50 * ld)} ${f1(-120 * ld)})">` + `<path d="M-12,${-NB * BP} L-12,${-NB * BP - 34} C-12,${-NB * BP - 80} 12,${-NB * BP - 80} 12,${-NB * BP - 34} L12,${-NB * BP}" stroke="${C.rna}" stroke-width="7" fill="none"/></g></g>`;
           const k = ease(sub(p, 0, .3)), ko = k * (1 - sub(p, .85, 1));
           enz += `<g opacity="${f1(ko)}"><path d="${eiwitPad(DB[0] + 168, DB[1] + 10, 116, 70, 63, .06)}" fill="rgba(155,123,255,.2)" stroke="${C.prot}" stroke-width="3"/></g>`;
-          enz += note(DB[0] + 150, DB[1] - 104, T2('tweede knip-enzym', 'second cutting enzyme'), '#c9b8ff', 20, 'middle', ko) + note(DB[0] + 150, DB[1] - 84, '(Dicer)', C.muted, 15, 'middle', ko) + prot(DB[0] + 150, DB[1] + 110, 70, 30, 'TRBP', '#5a4bb8', ko, 15);
+          enz += note(DB[0] + 150, DB[1] - 104, T2('tweede knip-enzym', 'second cutting enzyme'), '#c9b8ff', 20, 'middle', ko) + note(DB[0] + 150, DB[1] - 84, '(Dicer)', C.muted, 15, 'middle', ko) + prot(DB[0] + 150, DB[1] + 86, 70, 30, 'TRBP', '#5a4bb8', ko, 15);   // TRBP tegen Dicer
           const kk = sub(p, .38, .48) * (1 - sub(p, .66, .76)), sx = DB[0] + NB * BP + 2;
           enz += `<g transform="translate(${sx} ${DB[1]}) scale(1.6) translate(${-sx} ${-DB[1]})">${snip(sx, DB[1], kk, '#ffd36b')}</g>` + note(sx + 26, DB[1] - 44, T2('knipt!', 'cuts!'), '#ffd36b', 22, 'start', kk);
           enz += `<g opacity="${f1(sub(p, .6, .8))}"><path d="M${DB[0] - 12},${DB[1] + 44} v10 H${DB[0] + NB * BP} v-10" stroke="#ffd36b" stroke-width="2.5" fill="none"/></g>` + note(DB[0] + NB * BP / 2, DB[1] + 80, T2('≈ 22 nt', '≈ 22 nt'), '#ffd36b', 18, 'middle', sub(p, .6, .8));
@@ -226,14 +229,17 @@ export default {
         let ago = '';
         const agoOp = step < 4 ? 0 : step === 4 ? ease(sub(p, .25, .55)) : 1;
         if (step === 4) {
+          /* het duplex draait (rond zijn midden) zodat de gids onder ligt met zijn 5′-kant rechts, en landt op AGO2 (MID-kant);
+             daarna gaat de andere streng zichtbaar van AGO2 weg en blijft vaag liggen */
           const mv = ease(sub(p, 0, .35));
-          const o = [lerp(DB[0], 1100, mv), lerp(DB[1], 500, mv)];
-          const pOp = 1 - sub(p, .72, .95), pUp = 150 * ease(sub(p, .42, .85));   // de andere streng gaat zichtbaar weg en verdwijnt
+          const o = [lerp(DB[0] + NB * BP / 2, 1400, mv), lerp(DB[1], 546, mv)], a = lerp(90, 270, mv);
+          const pOp = 1 - .6 * sub(p, .72, .95), pUp = 130 * ease(sub(p, .42, .85));
           const gOp = 1 - sub(p, .6, .8);
-          hp += `<g transform="translate(${f1(o[0])} ${f1(o[1])}) rotate(90)">` + hairpin({ loop: 0, duplexOnly: 1, passOp: 0, guideOp: gOp }) + `</g>`;
-          hp += `<g transform="translate(${f1(o[0])} ${f1(o[1] - pUp)}) rotate(90)">` + hairpin({ loop: 0, duplexOnly: 1, passOp: pOp, guideOp: 0 }) + `</g>`;
-          hp += note(o[0] + 88, o[1] - 30 - pUp, T2('andere streng: weg', 'other strand: removed'), '#bdb3d0', 20, 'middle', sub(p, .4, .5) * pOp);
-          hp += note(o[0] - 30, o[1] - 20, "5′", '#ff9ec3', 16, 'middle', gOp * sub(p, .3, .45)) + note(o[0] + NB * BP + 16, o[1] - 5, T2('gids (blijft)', 'guide (stays)'), '#ff9ec3', 20, 'start', gOp * sub(p, .3, .45));
+          const tf = dy => `translate(${f1(o[0])} ${f1(o[1] - dy)}) rotate(${f1(a)}) translate(0 ${NB * BP / 2})`;
+          hp += `<g transform="${tf(0)}">` + hairpin({ loop: 0, duplexOnly: 1, passOp: 0, guideOp: gOp }) + `</g>`;
+          hp += `<g transform="${tf(pUp)}">` + hairpin({ loop: 0, duplexOnly: 1, passOp: pOp, guideOp: 0 }) + `</g>`;
+          hp += note(o[0], o[1] - 34 - pUp, T2('andere streng: weg', 'other strand: removed'), '#bdb3d0', 20, 'middle', sub(p, .4, .5) * pOp);
+          hp += note(o[0] + NB * BP / 2 + 12, o[1] + 18, "5′", '#ff9ec3', 16, 'middle', gOp * sub(p, .3, .45)) + note(o[0] + NB * BP / 2 + 28, o[1] + 18, T2('gids (blijft)', 'guide (stays)'), '#ff9ec3', 20, 'start', gOp * sub(p, .3, .45));
         }
         // AGO2 met gids (5' rechts in MID, 3' links in PAZ)
         if (step >= 4) {                                  // lege AGO2 staat al klaar vanaf het begin van stap 4; de gids komt erin
@@ -283,11 +289,12 @@ export default {
           if (step === 6) {
             for (const rx of [655, 760]) rib += ribo(rx, YT + 17, .7, rOp, '80S', { keten: (rx - 600) * .6 });   // links van AGO2, niet eronder   // polysoom: keten langer richting 3'
             tg += note(815, YT - 90, T2('translatie geremd', 'translation repressed'), '#ffd36b', 20, 'end', sub(p, .5, .7));
+            /* GW182 ligt op AGO2 (MID-kant); CCR4–NOT ligt schuin tegen GW182 én op het uiteinde van de poly(A)-staart, die korter wordt */
             const g = ease(sub(p, 0, .3));
-            dec += prot(gx(NB) + 60, YG - 96, 116, 36, 'GW182', '#b44f7c', g, 20);
-            dec += prot(gx(NB) + 60, YG - 150, 146, 36, 'CCR4–NOT', '#8a5a3a', ease(sub(p, .2, .4)), 20);
-            dec += `<path d="M${gx(NB) + 120},${YG - 146} C${gx(3)},${YG - 230} ${Rx + 30},${YG - 140} ${Rx + 30},${YT - 10}" stroke="#e0b089" stroke-width="3" fill="none" stroke-dasharray="8 6" opacity="${f1(sub(p, .25, .4))}"/>`;
-            dec += note(Rx + 42, YT - 70, T2('staart korter', 'tail shorter'), '#e0b089', 18, 'start', sub(p, .3, .45));
+            dec += prot(1600, YG - 10, 116, 36, 'GW182', '#b44f7c', g, 20);
+            const cx4 = Rx + tail - 20, cy4 = YT - 24;
+            dec += prot(cx4, cy4, 146, 34, 'CCR4–NOT', '#8a5a3a', ease(sub(p, .2, .4)), 19, `transform="rotate(48 ${f1(cx4)} ${f1(cy4)})"`);
+            dec += note(Rx + tail / 2 + 10, YT + 84, T2('staart korter', 'tail shorter'), '#e0b089', 18, 'middle', sub(p, .3, .45));
           }
           if (si) {
             const kk = sub(p, .45, .55) * (1 - sub(p, .7, .8));
@@ -296,7 +303,7 @@ export default {
           }
         }
         $('ri-tgt').innerHTML = tg; $('ri-rib').innerHTML = rib; $('ri-dec').innerHTML = dec;
-        setHot(svg, 'ri-tA', step === 6 && p > .3 ? [gx(NB) + 60, YG - 150, 146, 36] : null);
+        setHot(svg, 'ri-tA', step === 6 && p > .3 ? [gx(1) + 110, YT + 150, 120, 20] : null);
 
         $('ri-hp').innerHTML = hp;
         $('ri-enz').innerHTML = enz;

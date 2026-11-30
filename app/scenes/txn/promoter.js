@@ -31,7 +31,7 @@ function bentCenter(theta) {
 const GRIJS = '#8a94ab';   // 'andere herkenningsstukjes': grijs, zodat TATA-box en startpunt (Inr, +1) eruit springen
 const MAIN = id => id === 'TATA' || id === 'Inr';
 /* eiwit met een rolnaam in gewone taal; de afkorting klein eronder */
-const rp = (x, y, w, role, abbr, col, op, fs = 17) => op <= .01 ? '' : ePill(x, y, w, 34, role, col, op, fs) + `<g opacity="${f1(op)}">${txt(x, y + 36, abbr, '#c9b8ff', 15, 'middle', 700)}</g>`;
+const rp = (x, y, w, role, abbr, col, op, fs = 17, up = false) => op <= .01 ? '' : ePill(x, y, w, 34, role, col, op, fs) + `<g opacity="${f1(op)}">${txt(x, up ? y - 26 : y + 36, abbr, '#c9b8ff', 15, 'middle', 700)}</g>`;   // up: afkorting boven het eiwit (als het onder op DNA of Pol II ligt)
 const G = { d: '#8e6cf0', a: '#6f5bd6', b: '#6f5bd6', f: '#5a4bb8', e: '#5a4bb8', h: '#8e6cf0', pol: '#9b7bff', med: '#6f5bd6', nelf: '#d65a8a', dsif: '#5fa8d6', ptefb: '#7fdc6a' };
 
 export default {
@@ -75,7 +75,7 @@ export default {
       p: { nl: 'RNA-polymerase II, geplaatst over de TSS in het preinitiatiecomplex (PIC).', en: 'RNA polymerase II, positioned over the TSS in the pre-initiation complex (PIC).' } },
     { c: G.f, t: 'TFIIF', m: ['begeleider', 'escort'], d: { nl: 'Een begeleider die samen met het RNA-enzym aankomt.', en: 'An escort that arrives together with the RNA enzyme.' },
       p: { nl: 'Bindt Pol II en begeleidt het naar de promoter; stabiliseert het PIC.', en: 'Binds Pol II and escorts it to the promoter; stabilises the PIC.' } },
-    { c: G.med, t: 'Mediator', m: ['activatoren', 'activators'], d: { nl: 'Een groot eiwitcomplex dat signalen van schakelaar-eiwitten verderop doorgeeft aan het RNA-enzym.', en: 'A large protein complex that passes on signals from switch proteins further away to the RNA enzyme.' },
+    { c: G.med, t: 'Mediator', m: ['activator', 'ver stuk DNA', 'distant DNA'], d: { nl: 'Een groot eiwitcomplex dat signalen van schakelaar-eiwitten verderop doorgeeft aan het RNA-enzym.', en: 'A large protein complex that passes on signals from switch proteins further away to the RNA enzyme.' },
       p: { nl: 'Co-activatorcomplex tussen activatoren en het PIC; stimuleert o.a. de CTD-fosforylering door TFIIH.', en: 'Co-activator complex between activators and the PIC; stimulates, among other things, CTD phosphorylation by TFIIH.' } },
     { c: G.e, t: 'TFIIE', m: ['haalt TFIIH', 'brings TFIIH'], d: { nl: 'Een helper die de laatste helper (de opener) oproept.', en: 'A helper that calls in the last helper (the opener).' },
       p: { nl: 'Rekruteert en stimuleert TFIIH.', en: 'Recruits and stimulates TFIIH.' } },
@@ -109,7 +109,7 @@ export default {
       text: { nl: 'Een hulpeiwit opent met energie (ATP) het DNA bij het startpunt. Het enzym koppelt de eerste RNA-bouwstenen.', en: 'A helper protein uses energy (ATP) to open the DNA at the start point. The enzyme joins the first RNA building blocks.' } },
     { dur: 8000, cam: cam(900, 450, 1200), title: { nl: 'Een fosfaat op de staart', en: 'A phosphate on the tail' },
       text: { nl: 'Het enzym krijgt fosfaatgroepjes op zijn lange staart. Daarna laat het de meeste hulpeiwitten los en vertrekt.', en: 'The enzyme gets phosphate groups on its long tail. It then lets go of most helper proteins and sets off.' } },
-    { dur: 8000, cam: cam(790, 450, 1420), title: { nl: 'Een korte pauze', en: 'A short pause' },
+    { dur: 8000, cam: cam(825, 450, 1420), title: { nl: 'Een korte pauze', en: 'A short pause' },
       text: { nl: 'Na ~25–50 bouwstenen houden twee eiwitten het enzym even vast. Bij veel menselijke genen is dit een controlepunt.', en: 'After ~25–50 building blocks, two proteins hold the enzyme in place. For many human genes this is a checkpoint.' } },
     { dur: 9000, cam: cam(1200, 450, 1300), title: { nl: 'Het enzym mag verder', en: 'The enzyme may move on' },
       text: { nl: 'Een enzym zet fosfaten op de staart en de pauze-eiwitten. Eén vertrekt, het andere rijdt mee → volgend hoofdstuk.', en: 'An enzyme adds phosphates to the tail and the pause proteins. One leaves, the other rides along → next chapter.' } },
@@ -180,13 +180,17 @@ export default {
           const isT = theta > .05 && e.id === 'TATA';
           const lx = isT ? cm[0] - 85 : bent ? cm[0] - 70 : cm[0], ly = isT ? cm[1] + 66 : bent ? cm[1] + 10 : Y0 + 52;   // geknikte TATA-box: label links onder, naast het afbuigende DNA (niet erdoor)
           const nm = e.id === 'TATA' ? T2('TATA-box', 'TATA box') : e.id;
-          elLab += `<g opacity="${f1(appear)}">` + txt(lx, ly + 4, nm, ec, main ? 24 : 17, isT ? 'end' : 'middle', main ? 800 : 600);
-          elLab += '</g>';
+          const onderPol = !main && step >= 3 && Math.abs(cm[0] - (aX - 30)) < 175;   // grijze namen die onder Pol II zouden vallen, weglaten
+          if (!onderPol) elLab += `<g opacity="${f1(appear)}">` + txt(lx, ly + 4, nm, ec, main ? 24 : 17, isT ? 'end' : 'middle', main ? 800 : 600);
+          if (!onderPol) elLab += '</g>';
           el += '</g>';
         });
         if (step === 0) el += txt(bx(1) + 30, Y0 - 62, T2('startpunt +1', 'start site +1'), C.text, 24, 'start', 800) +
           `<g opacity="${f1(sub(p, .6, .75))}">${txt(bx(8), Y0 + 176, T2('grijs: andere herkenningsstukjes (niet bij elk gen)', 'grey: other recognition stretches (not in every gene)'), GRIJS, 19, 'middle', 600)}</g>`;
-        $('pr-elem').innerHTML = el; $('pr-elemlab').innerHTML = elLab + (step === 5 ? txt(aX - 10, Y0 - 56, T2('eerste RNA', 'first RNA'), C.rna, 19, 'middle') : '');
+        $('pr-elem').innerHTML = el;
+        // TFIIB ligt op BREd, tegen de flank van TBP en (vanaf stap 4) tegen de rand van Pol II: getekend boven Pol II, zodat de brug zichtbaar blijft
+        const gB = rp(bx(-20) + 30, Y0 - 34, 196, T2('brug naar het enzym', 'bridge to the enzyme'), 'TFIIB', G.b, (step < 2 ? 0 : step === 2 ? ease(sub(p, .35, .7)) : 1) * (step === 6 ? 1 - ease(sub(p, .4, .9)) : step > 6 ? 0 : 1), 16, true);
+        $('pr-elemlab').innerHTML = gB + elLab + (step === 5 ? txt(aX - 10, Y0 - 56, T2('eerste RNA', 'first RNA'), C.rna, 19, 'middle') : '');
 
         // noot over CpG-eilanden (stap 0) + zijpad-knop Pol I/III
         const nOp = step === 0 ? sub(p, .7, .85) : 0;
@@ -209,10 +213,8 @@ export default {
           g += '</g>';
         }
         if (step >= 1 && step <= 2 && theta > .1) g += txt(T[0] + 110, Y0 + 190, `≈ ${Math.round(theta * 180 / Math.PI)}°`, C.trna, 22);
-        g += rp(T[0] - 150, T[1] - 56, 140, T2('houdt TBP vast', 'holds TBP'), 'TFIIA', G.a, fin(2, .05, .35));
-        const B = ctr(bx(-20));
-        const tb = fin(3, .05, .45);   // zodra Pol II komt, schuift het TFIIB-label iets opzij, zodat het niet op de Pol II-rand valt
-        g += rp(bx(-14) - 60 * tb, Y0 - 70 + 4 * tb, 170, T2('brug naar het enzym', 'bridge to the enzyme'), 'TFIIB', G.b, fin(2, .35, .7) * (1 - leave), 16);
+        g += rp(T[0] - 120, T[1] - 32, 140, T2('houdt TBP vast', 'holds TBP'), 'TFIIA', G.a, fin(2, .05, .35));   // TFIIA tegen de linkerflank van TBP
+        // (TFIIB: zie pr-elemlab)
         const polOp = fin(3, .05, .45);
         const px = aX - 30, py = Y0 - 88;
         g += rp(px + 138, py - 108, 120, T2('begeleider', 'escort'), 'TFIIF', G.f,   // TFIIF, TFIIE en TFIIH raken Pol II; TFIIH ligt op het DNA stroomafwaarts (He et al. 2016)
@@ -227,20 +229,28 @@ export default {
         const nelfOp = step === 7 ? sub(p, .45, .7) : step === 8 ? 1 - ease(sub(p, .45, .75)) : 0;
         const dsifOp = step === 7 ? sub(p, .35, .6) : step === 8 ? 1 : 0;
         const pausePx = step === 8 ? aX - 30 : px;
-        g += rp(pausePx + 90, py - 150 - (step === 8 ? 120 * ease(sub(p, .45, .75)) : 0), 130, T2('pauze-eiwit', 'pause protein'), 'NELF', G.nelf, nelfOp, 16);
-        g += rp(pausePx - 80, py - 150, 130, T2('pauze-eiwit', 'pause protein'), 'DSIF', G.dsif, dsifOp, 16);   // DSIF (op de klem) en NELF tegen de Pol II-omtrek: beide binden Pol II rechtstreeks; vrij van RNA en CTD
+        // DSIF en NELF liggen op de bovenkant van Pol II (top ≈ y 331) en tegen elkaar; afkorting erboven
+        const nUp = step === 8 ? 120 * ease(sub(p, .45, .75)) : 0, dsX = pausePx - 60, dsY = Y0 - 214, neX = pausePx + 70, neY = Y0 - 208 - nUp;
+        g += rp(neX, neY, 130, T2('pauze-eiwit', 'pause protein'), 'NELF', G.nelf, nelfOp, 16, step !== 8);   // stap 9: afkorting eronder, want P-TEFb landt erop
+        g += rp(dsX, dsY, 130, T2('pauze-eiwit', 'pause protein'), 'DSIF', G.dsif, dsifOp, 16, step !== 8);
         if (step === 8) {
-          const pt = ease(sub(p, 0, .3));
-          g += rp(pausePx + 5, py - 226, 200, T2('geeft het startsein', 'gives the go signal'), 'P-TEFb (CDK9)', '#4a9a3a', pt, 16);
-          if (pt > .3) g += pill(pausePx + 150, py - 166 - 120 * ease(sub(p, .45, .75)), 26, 21, 'P', C.ok, pt * nelfOp, 15) + pill(pausePx - 140, py - 166, 26, 21, 'P', C.ok, pt, 15);   // fosfaat als bolletje op de rand van elk pauze-eiwit (zoals op de staart)
+          // P-TEFb landt op DSIF en NELF (fosfaat op beide), en schuift dan achter Pol II langs naar de staart (Ser2-P)
+          const pt = ease(sub(p, 0, .3)), mv = ease(sub(p, .4, .65));
+          const bdP = polCTD(px, py + 88, 160, 92, CTDO.ctd, CTDO)[3];
+          const a0 = [pausePx + 5, dsY - 40], a2 = [bdP[0] + 112, bdP[1]], ac = [pausePx - 250, Y0 - 20];
+          const tx = (1 - mv) * (1 - mv) * a0[0] + 2 * mv * (1 - mv) * ac[0] + mv * mv * a2[0], ty = (1 - mv) * (1 - mv) * a0[1] + 2 * mv * (1 - mv) * ac[1] + mv * mv * a2[1];
+          g += rp(tx, ty, 160, T2('geeft het startsein', 'gives the go signal'), 'P-TEFb (CDK9)', '#4a9a3a', pt, 16, mv < .5);
+          if (pt > .3) g += pill(neX + 56, neY - 14, 26, 21, 'P', C.ok, pt * nelfOp, 15) + pill(dsX - 56, dsY - 14, 26, 21, 'P', C.ok, pt, 15);   // fosfaat als bolletje op de rand van elk pauze-eiwit (zoals op de staart)
         }
         $('pr-gtf').innerHTML = g;
 
         // Mediator
         const mOp = fin(3, .5, .8) * (1 - (step === 6 ? ease(sub(p, .4, .9)) : step > 6 ? 1 : 0));
-        $('pr-med').innerHTML = prot(bx(-6), 285, 130, 54, G.med, mOp, 81, 'Mediator', 20) +   // ligt tegen Pol II (bovenkant ≈ y 331)
-          (mOp > .05 ? `<g opacity="${f1(mOp)}"><line x1="${bx(-6) - 128}" y1="275" x2="${bx(-6) - 196}" y2="249" stroke="${G.med}" stroke-width="3" stroke-dasharray="5 5" marker-end="url(#arrow)"/>` +
-            txt(bx(-6) - 206, 247, T2('activatoren', 'activators'), '#c9b8ff', 18, 'end') + '</g>' : '');   // kort naar de (niet getekende) activatoren verderop
+        // Mediator ligt tegen Pol II; links raakt hij een activator die op een ver stuk DNA (enhancer, door een lus hierheen gebracht) zit
+        const enh = mOp > .05 ? helixAlong(u => [u, 300], 410, 600, { amp: 8, period: 92, step: 4, rungEvery: 11, seed: 5 }) : null;
+        $('pr-med').innerHTML = (mOp > .05 ? `<g opacity="${f1(mOp)}"><g opacity=".75">${enh.rungs}<path d="${enh.s1}" stroke="${C.dna}" stroke-width="4" fill="none"/><path d="${enh.s2}" stroke="${C.dna2}" stroke-width="4" fill="none"/></g>` +
+            prot(532, 274, 40, 20, G.med, 1, 23, T2('activator', 'activator'), 14) + txt(410, 336, T2('ver stuk DNA', 'distant DNA'), C.muted, 16, 'start') + '</g>' : '') +
+          prot(bx(-6), 285, 130, 54, G.med, mOp, 81, 'Mediator', 20);   // ligt tegen Pol II (bovenkant ≈ y 331)
         setA('pr-medA', bx(-6), 228, mOp > .5);
 
         // Pol II + CTD
@@ -251,7 +261,7 @@ export default {
             polII(0, 88, 160, 92, { col: G.pol, gul: 46, hoog: 2.27, vul: .2, seed: 77, label: T2('RNA-enzym (Pol II)', 'RNA enzyme (Pol II)'), fs: 22, labelY: -150, ...CTDO }) +   // app-vorm (bio.js): het DNA (y = Y0) loopt door de geul
             `<circle cx="30" cy="88" r="7" fill="#fff" opacity=".9" filter="url(#glow)"/>` +
             '';
-          const s5 = step < 6 ? 0 : step === 6 ? sub(p, .05, .35) : 1, s2 = step < 8 ? 0 : sub(p, .2, .5);
+          const s5 = step < 6 ? 0 : step === 6 ? sub(p, .05, .35) : 1, s2 = step < 8 ? 0 : sub(p, .6, .8);   // Ser2-P zodra P-TEFb bij de staart is
           // CTD onderaan achteraan via de ctd-optie van bio.polymerase (zelfde plaats als in transcriptie en genregulatie)
           const bd = polCTD(0, 88, 160, 92, CTDO.ctd, CTDO), bead = i => bd[2 + (i >> 1)];   // merktekens pas onder de liniaal: per kraaltje S5P rechts, S2P links
           pol += [0, 2, 4].map(i => pill(bead(i)[0] + 24, bead(i)[1], 26, 21, 'P', '#ffc247', s5, 15)).join('') + [1, 3, 5].map(i => pill(bead(i)[0] - 24, bead(i)[1], 26, 21, 'P', '#5ad17a', s2, 15)).join('');

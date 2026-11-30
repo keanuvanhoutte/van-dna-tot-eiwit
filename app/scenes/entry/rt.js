@@ -122,27 +122,29 @@ export default {
       ${box(SEG.BODY[0], SEG.BODY[1], R(0), T2('genen (gag · pol · env)', 'genes (gag · pol · env)'), RNAC, 1, 46, 22)}
       ${box(...SEG.PPT, R(0), 'PPT', '#ffb27a')}${box(...SEG.U3, R(0), 'U3', RNAC)}${rBox(R(0))}
       ${txt((SEG.R5[0] + SEG.R3[1]) / 2, R(0) + 68, T2('aan beide uiteinden hetzelfde stukje R', 'the same piece R at both ends'), RCOL, 21, 'middle', 700)}
-      ${end(SEG.R5[0] - 40, R(0), P5, C.text)}${end(SEG.R3[1] + 40, R(0), P3, C.text)}`);
+      ${end(SEG.R5[0] - 40, R(0), P5, C.text)}${end(SEG.R3[1] + 40, R(0), P3, C.text)}
+      ${enz((SEG.PBS[0] + SEG.PBS[1]) / 2, R(0) + 54, 'RT', VENZ)}
+      <g opacity=".42">${strand(SEG.R5[0] - 20, SEG.R3[1] + 20, R(0) + 150, RNAC, .5, 5)}${box(...SEG.R5, R(0) + 150, 'R', RCOL, 1, 34, 18)}${box(...SEG.U5, R(0) + 150, 'U5', RNAC, 1, 34, 18)}${box(...SEG.PBS, R(0) + 150, 'PBS', '#ffb27a', 1, 34, 18)}${box(...SEG.BODY, R(0) + 150, '', RNAC, 1, 34, 18)}${box(...SEG.PPT, R(0) + 150, 'PPT', '#ffb27a', 1, 34, 18)}${box(...SEG.U3, R(0) + 150, 'U3', RNAC, 1, 34, 18)}${box(...SEG.R3, R(0) + 150, 'R', RCOL, 1, 34, 18)}</g>`);
 
     /* 1 — tRNA + strong-stop DNA */
     lanes.push(`${T(1, 'Eerste stukje DNA', 'First piece of DNA', T2('(−)-streng: strong-stop-DNA', '(−) strand: strong-stop DNA'))}
+      ${enz(SEG.R5[0] + 16, R(1) + 28, 'RT', VENZ)}
       ${strand(SEG.R5[0], SEG.R3[1], R(1), RNAC)}
       ${rBox(R(1), ...SEG.R5)}${box(...SEG.U5, R(1), 'U5', RNAC)}${box(...SEG.PBS, R(1), 'PBS', '#ffb27a')}${rBox(R(1))}
       ${trnaPBS(...SEG.PBS, R(1), D(1))}
       ${strand(SEG.R5[0], SEG.PBS[0], D(1), DNAC)}${pairs(SEG.R5[0], SEG.PBS[0], R(1) + 10, D(1), DNAC)}
       ${cpy(SEG.R5[0] + 150, SEG.PBS[0] + 150, D(1), T2('nieuw DNA: kopie van R + U5', 'new DNA: copy of R + U5'))}
-      ${enz(SEG.R5[0] + 10, D(1) + 52, 'RT', VENZ)}
       ${end(SEG.R5[0] - 40, R(1), P5, RNAC)}${end(SEG.R3[1] + 40, R(1), P3, RNAC)}`);
 
     /* 2 — RNase H */
     lanes.push(`${T(2, 'RT breekt het gekopieerde RNA af', 'RT breaks down the copied RNA', T2('RNase H-deel van RT', 'RNase H part of RT'))}
+      ${rtH(SEG.R5[0] + 36, R(2) + 27, VENZ)}
       ${gone(SEG.R5[0], SEG.U5[1], R(2), RNAC)}
       ${strand(SEG.PBS[0], SEG.R3[1], R(2), RNAC)}
       ${box(...SEG.PBS, R(2), 'PBS', '#ffb27a')}${rBox(R(2))}${trnaPBS(...SEG.PBS, R(2), D(2))}
       ${strand(SEG.R5[0], SEG.PBS[0], D(2), DNAC)}
-      ${rtH(SEG.R5[0] + 30, R(2) - 66, VENZ)}
       ${txt((SEG.R5[0] + SEG.U5[1]) / 2, D(2) + 46, T2('RNA weg', 'RNA gone'), C.muted, 20, 'middle', 700)}
-      ${end(SEG.R3[1] + 40, R(2), P3, RNAC)}${end(SEG.R5[0] - 40, D(2), P3, DNAC)}`);
+      ${end(SEG.R3[1] + 40, R(2), P3, RNAC)}${end(SEG.R5[0] - 66, D(2), P3, DNAC)}`);
 
     /* 3 — eerste strengoverdracht: de kopie van R springt (met het tRNA) naar de R aan het andere uiteinde */
     const jumpPiece = `${strand(SEG.R5[0], SEG.PBS[0], D(3), DNAC)}${trnaHot(...SEG.PBS, R(3), D(3))}
@@ -160,15 +162,17 @@ export default {
     /* 4 — (−)-streng compleet, alleen PPT blijft */
     const MD = SEG.R3[1] + 66, TR = [MD, MD + 74];                  /* na de sprong: (−)-DNA tot voorbij R (kopie van U5), daarna het tRNA */
     lanes.push(`${T(4, 'De eerste DNA-streng is af', 'The first DNA strand is done', T2('(−)-streng compleet · enkel de PPT blijft over', '(−) strand complete · only the PPT remains'))}
+      ${enz(SEG.PBS[0] + 14, D(4) - 6, 'RT', VENZ)}
       ${gone(SEG.PBS[0], SEG.PPT[0], R(4), RNAC)}${gone(SEG.PPT[1], SEG.R3[1], R(4), RNAC)}
       ${box(...SEG.PPT, R(4), 'PPT', '#ffb27a')}
       ${strand(SEG.PBS[0], MD, D(4), DNAC)}${trnaHot(...TR, R(4), D(4))}
       ${txt(720, D(4) + 46, T2('eerste DNA-streng', 'first DNA strand'), DNAC, 21, 'middle', 700)}
       ${txt((SEG.PPT[0] + SEG.PPT[1]) / 2, R(4) - 40, T2('blijft liggen', 'stays behind'), '#ffb27a', 20, 'middle', 700)}
-      ${enz(SEG.PBS[0] - 70, D(4), 'RT', VENZ)}`);
+      `);
 
     /* 5 — (+)-streng vanaf de PPT */
     lanes.push(`${T(5, 'De tweede DNA-streng begint', 'The second DNA strand begins', T2('(+)-streng start op de PPT', '(+) strand starts at the PPT'))}
+      ${enz(TR[1] - 10, R(5) + 28, 'RT', VENZ)}
       ${strand(SEG.PBS[0], MD, D(5), DNAC)}${trnaHot(...TR, R(5), D(5))}
       ${box(...SEG.PPT, R(5), 'PPT', '#ffb27a')}
       ${strand(SEG.PPT[1], TR[1], R(5), DNA2)}${pairs(SEG.PPT[1], TR[1], R(5), D(5), DNA2, .45)}
@@ -178,6 +182,7 @@ export default {
 
     /* 6 — tweede strengoverdracht */
     lanes.push(`${T(6, 'Tweede sprong, dan is het DNA af', 'Second jump, then the DNA is done', T2('2ᵉ strengoverdracht', '2nd strand transfer'))}
+      ${enz(SEG.PBS[1] + 20, D(6) - 26, 'RT', VENZ)}
       ${strand(SEG.PBS[0], MD, D(6), DNAC)}
       ${box(SEG.PBS[0], SEG.PBS[1], D(6), 'PBS', '#f7b6dc')}
       ${strand(SEG.PPT[1], TR[1], R(6), DNA2)}
