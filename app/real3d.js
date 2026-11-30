@@ -30,7 +30,7 @@ const T = {
   loadErr: { nl: 'De structuur kon niet geladen worden.', en: 'The structure could not be loaded.' },
   help: { nl: 'Sleep om te draaien · scroll om te zoomen · echte atoomcoördinaten uit de Protein Data Bank', en: 'Drag to rotate · scroll to zoom · real atomic coordinates from the Protein Data Bank' },
   src: { nl: 'Bronnen', en: 'Sources' },
-  coarse: { nl: 'Ingekorte kopie: alleen één atoom per bouwsteen (Cα of P). Genoeg voor de buitenvorm (bollen), te weinig voor een echte cartoon (een lint met spiralen).', en: 'Trimmed copy: only one atom per building block (Cα or P). Enough for the outer shape (spheres), too few for a real cartoon (a ribbon with spirals).' },
+  coarse: { nl: 'Ingekorte kopie: alleen één atoom per bouwsteen (Cα of P). Genoeg voor de buitenvorm (bollen), te weinig voor een echte cartoon met spiralen en pijlen.', en: 'Trimmed copy: only one atom per building block (Cα or P). Enough for the outer shape (spheres), too few for a real cartoon with spirals and arrows.' },
   noCoarse: { nl: 'Deze kopie bevat alleen de Cα- en P-atomen (ingekort voor snelheid): te weinig om waterstofbruggen te berekenen.', en: 'This copy only contains the Cα and P atoms (trimmed for speed): too few to compute hydrogen bonds.' },
   noBig: { nl: `De eiwitketen is te groot (meer dan ${MAX_RES} bouwstenen) om hier snel door te rekenen.`, en: `The protein chain is too large (more than ${MAX_RES} building blocks) to compute here quickly.` },
   noRna: { nl: 'Voor RNA rekent de app geen bruggen uit: RNA vouwt op zichzelf met veel soorten paren. Bekijk het in de 3D-bibliotheek.', en: 'The app does not compute bonds for RNA: RNA folds onto itself with many kinds of pairs. Look at it in the 3D library.' },
@@ -198,7 +198,7 @@ export function createReal3D({ stage, button, pause, resume }) {
     v.setStyle({}, {});
     /* ingekorte kopie (alleen Cα/P, bv. een heel ribosoom): kleine losse bolletjes waren een onleesbare wolk; nu grote bollen
        die samen een gesloten vorm geven (met omlijning, zoals in de verhaal-app). Geen cartoon: zonder N, C en O kan 3Dmol
-       geen lint met spiralen tekenen, alleen een lijn door de bolletjes (dat is geen cartoon). */
+       geen spiralen en pijlen tekenen, alleen een lijn door de bolletjes (dat is geen cartoon). */
     /* ruggengraatkopie (geen zijketens, geen basen: tools/pdb-ruggengraat.py): cartoon kan wel, maar bollen op elk atoom van de
        ruggengraat gaven weer zo'n wolk. Daar zijn de bollen dus ook één grote bol per bouwsteen (Cα/P), in de kleuren per deel. */
     const blobs = info?.coarse || (skeleton && style === 'sphere');
