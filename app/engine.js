@@ -641,13 +641,21 @@ const zoomF = () => parseFloat(getComputedStyle(document.documentElement).zoom) 
 function updateLabels() {
   updateHot();
   const s = stage.getBoundingClientRect(), z = zoomF();
+  /* naamkaartjes schalen mee met de camera: zoomt de stap in, dan worden ze groter, bij uitzoomen weer kleiner (zoals de
+   * 3D-labels). Zachter dan de figuur zelf (vierkantswortel) en begrensd, zodat ze leesbaar blijven en niet alles bedekken. */
+  const ks = current?.svg ? Math.max(.7, Math.min(1.35, Math.sqrt(FULL[2] / camNow[2]))) : 1;
   for (const { lb, anchor } of labelItems) {
     const r = anchor.getBoundingClientRect();
     const off = r.width === 0 && r.height === 0 || r.right < s.left || r.left > s.right || r.bottom < s.top + 40 * z || r.top > s.bottom - 120 * z || !visible(anchor);
     lb.style.display = off ? 'none' : '';
     const below = anchor.dataset.pos === 'below';
+    if (lb.__k !== ks) {
+      lb.__k = ks;
+      lb.style.transformOrigin = below ? '50% 0' : '50% 100%';   // het punt dat op het onderdeel wijst, blijft staan
+      lb.style.transform = `translate(-50%, ${below ? '0' : '-100%'})` + (ks !== 1 ? ` scale(${ks.toFixed(3)})` : '');
+    }
     /* binnen het beeld houden: een knop aan de rand schuift naar binnen in plaats van afgesneden te worden */
-    const w = lb.__w || (lb.__w = lb.offsetWidth), h = lb.__h || (lb.__h = lb.offsetHeight), M = 6;   // maat één keer meten (tekst verandert niet)
+    const w0 = lb.__w || (lb.__w = lb.offsetWidth), h0 = lb.__h || (lb.__h = lb.offsetHeight), w = w0 * ks, h = h0 * ks, M = 6;   // maat één keer meten (tekst verandert niet)
     const x = Math.max(w / 2 + M, Math.min(s.width / z - w / 2 - M, (r.left - s.left + r.width / 2) / z));
     const y = below ? Math.min(s.height / z - h - M, (r.bottom - s.top) / z + 6) : Math.max(h + M, (r.top - s.top) / z - 6);
     lb.style.left = x + 'px';
