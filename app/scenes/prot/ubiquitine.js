@@ -3,7 +3,7 @@ import { T, TL, smooth, chain, enz, tag, arrowDefs, arr, ub, panel, spark, ATPC,
 import { eiwitPad } from '../../bio.js';
 
 /* posities (scène 1600×900; paneel K48/K63 op x 1700–2700) */
-const E1 = [190, 215], E2DOCK = [415, 585], E3 = [640, 575], S0 = [610, 405], SP = [770, 420];
+const E1 = [190, 215], E2DOCK = [440, 585], E3 = [640, 575], S0 = [610, 432], SP = [770, 420];   // E2 klikt op de RING van E3; het degron van het doeleiwit zit in E3
 const LYS_OFF = [-92, 52];
 const UBOFF = [[-52, -26], [-100, -58], [-146, -92], [-190, -128]];
 const REC = [[808, 318], [848, 282], [896, 262], [946, 258]];    // ubiquitinereceptoren op het 19S-deeltje

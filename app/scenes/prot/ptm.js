@@ -9,7 +9,7 @@ const LID_OFF = [[760, 400], [735, 350], [662, 326], [598, 345], [580, 392]];
 const LID_ON = [[760, 400], [790, 350], [845, 345], [905, 372], [935, 425]];   // lus weggeklapt: fosfo-Ser ligt bij de twee Arg
 const ARGS = [[812, 424], [852, 449]];
 const SER = 2;                       // index van Ser in de lus
-const KIN = [540, 180];              // kinase-positie in gebonden toestand
+const KIN = [600, 232];              // kinase-positie in gebonden toestand: de onderkant (met ATP) ligt op de Ser van het doeleiwit
 const LYS = [585, 708];
 
 const ST = (dur, camv, nl, en, tnl, ten) => ({ dur, cam: camv, title: { nl, en }, text: { nl: tnl, en: ten } });
@@ -175,7 +175,7 @@ export default {
     const hob = api?.level === 'hobby';   // hobbyist: de reactie in woorden, zonder formules (kort kader)
     const $ = id => svg.getElementById(id);
     const kinPos = k => [lerp(KIN[0] - 380, KIN[0], k), lerp(KIN[1] - 180, KIN[1], k)];
-    const atpAt = ([x, y]) => [x + 150, y + 62];
+    const atpAt = ([x, y]) => [x + 62, y + 62];   /* ATP in de kloof aan de onderkant, recht boven de Ser */
 
     /* collageen (statisch deel eenmaal tekenen) */
     const sc = [C.chain, '#b7f0a8', '#4fae3f'];
@@ -197,7 +197,7 @@ export default {
         // het fosfaat wijst eerst omhoog; als de lus wegklapt, draait het naar de twee positieve Arg (zoutbrug)
         if (step === 3 || (step === 4 && piK === 0)) pPos = [ser[0] + 10 * lidK, ser[1] + lerp(-34, 44, lidK)];
         let lidS = chain(lid, { w: 11 }) + `<circle cx="${f1(ser[0])}" cy="${f1(ser[1])}" r="20" fill="${CLASSCOL.p}" stroke="#0a1224" stroke-width="2"/>` + T(ser[0], ser[1] + 6, 'Ser', { size: 16, col: '#0a1224', halo: false, w: 700 });
-        if (step === 4 && piK > 0) { const k = ease(piK); const px = ser[0] + lerp(10, 280, k), py = ser[1] + lerp(44, -180, k); lidS += phos(px, py, 18, 1 - sub(p, .8, 1)) + T(px, py - 30, 'Pᵢ', { size: 22, op: 1 - sub(p, .8, 1) }); }
+        if (step === 4 && piK > 0) { const k = ease(piK); const px = ser[0] + lerp(40, 320, k), py = ser[1] + lerp(30, 20, k);   /* Pᵢ komt vrij onder de fosfatase door, naar rechts */ lidS += phos(px, py, 18, 1 - sub(p, .8, 1)) + T(px, py - 30, 'Pᵢ', { size: 22, op: 1 - sub(p, .8, 1) }); }
         if (pPos) {
           const dx = pPos[0] - ser[0], dy = pPos[1] - ser[1], d = Math.hypot(dx, dy) || 1;
           if (lidK > .5) lidS += ARGS.map(([x, y]) => `<line x1="${f1(pPos[0])}" y1="${f1(pPos[1])}" x2="${x}" y2="${y}" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 5" opacity="${f1((lidK - .5) * 2)}"/>`).join('');
@@ -224,8 +224,9 @@ export default {
           if (step === 2) ks += spark(a[0], a[1], sub(p, .15, .5));
         }
         $('pt-kin').innerHTML = ks;
-        $('pt-pp').innerHTML = ppK > .01 ? enz(lerp(1300, 1030, ppK), lerp(120, 240, ppK), 160, 72, T2('eiwitfosfatase', 'protein phosphatase'), { col: C.prot3, op: ppK, fs: 24, fillOp: .4 }) +
-          (step === 4 ? tag(lerp(1300, 1030, ppK), lerp(120, 240, ppK) + 90, 'H₂O', '#9cc0ff', { fs: 18, op: ppK * (1 - sub(p, .4, .6)) }) : '') : '';
+        // fosfatase komt van rechtsboven en grijpt de fosfo-Ser (lus in de AAN-stand), knipt met water en laat los
+        $('pt-pp').innerHTML = ppK > .01 ? enz(lerp(1300, 930, ppK), lerp(120, 262, ppK), 160, 72, T2('eiwitfosfatase', 'protein phosphatase'), { col: C.prot3, op: ppK, fs: 24, fillOp: .4 }) +
+          (step === 4 ? tag(lerp(1300, 930, ppK) - 205, lerp(120, 262, ppK) + 10, 'H₂O', '#9cc0ff', { fs: 18, op: ppK * (1 - sub(p, .4, .6)) }) : '') : '';
         // chemie-paneel
         let ch = '';
         if (chemK > .01) {

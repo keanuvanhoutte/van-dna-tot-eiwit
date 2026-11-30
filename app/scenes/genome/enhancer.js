@@ -11,7 +11,7 @@ import { eiwitPad, polII } from '../../bio.js';
  */
 const L3 = (nl, en) => ({ nl, en });
 const Y = 640;
-const ENH = '#ffb27a', ACT = C.prot, MED = '#6f5bd6', POL = C.prot, GENE = C.ok;   // zelfde kleuren als genregulatie/promoter: Pol II #9b7bff, Mediator #6f5bd6
+const ENH = '#ffb27a', ACT = C.prot, MED = '#6f5bd6', POL = C.prot, GENE = C.ok, TFD = '#c58cff';   // zelfde kleuren als genregulatie/promoter: Pol II #9b7bff, Mediator #6f5bd6
 const E0 = [230, Y], E1 = [600, Y], P0 = [1060, Y], P1 = [800, Y];   // versterker en startplaats: voor en na de lus
 
 const box = (x, y, w, col, lab, op = 1) => op <= .01 ? '' : `<rect x="${f1(x - w / 2)}" y="${f1(y - 22)}" width="${w}" height="44" rx="10" fill="${col}" opacity="${f1(op)}"/>` + T(x, y + 9, lab, { size: 22, col: '#0a1224', w: 700, halo: false, op });
@@ -43,12 +43,14 @@ export default {
       p: { nl: 'Kernpromoter waar het preinitiatiecomplex met RNA-polymerase II assembleert.', en: 'Core promoter where the preinitiation complex with RNA polymerase II assembles.' } },
     { c: POL, t: 'Pol II', m: ['traag…', 'slow…'], d: { nl: 'Het afleesapparaat dat van het gen een RNA-kopie maakt. Op zichzelf start het maar traag.', en: 'The reading machine that makes an RNA copy of the gene. On its own it starts only slowly.' },
       p: { nl: 'RNA-polymerase II; zonder activatie is de basale transcriptie laag.', en: 'RNA polymerase II; without activation basal transcription is low.' } },
+    { c: TFD, t: { nl: 'startcomplex', en: 'start complex' }, d: { nl: 'Het paarse zadel op het DNA vlak voor het afleesapparaat. Het wijst aan waar het gen begint; zonder dit stuk kan het afleesapparaat niet starten.', en: 'The purple saddle on the DNA just in front of the reading machine. It marks where the gene begins; without it the reading machine cannot start.' },
+      p: { nl: 'TFIID (met TBP) op de TATA-box: kern van het preinitiatiecomplex waarop Pol II en de andere algemene transcriptiefactoren assembleren.', en: 'TFIID (with TBP) on the TATA box: core of the preinitiation complex on which Pol II and the other general transcription factors assemble.' } },
     { c: ACT, t: { nl: 'activatoren', en: 'activators' }, d: { nl: 'Eiwitten die op de versterker gaan zitten omdat ze het gen willen aanzetten.', en: 'Proteins that sit on the switch because they want to turn the gene on.' },
       p: { nl: 'Sequentiespecifieke transcriptiefactoren met een activatiedomein, gebonden aan de enhancer.', en: 'Sequence-specific transcription factors with an activation domain, bound to the enhancer.' } },
     { c: MED, t: { nl: 'brug', en: 'bridge' }, d: { nl: 'Een groot eiwitcomplex (Mediator) dat de activatoren verbindt met het afleesapparaat.', en: 'A large protein complex (Mediator) that connects the activators with the reading machine.' },
       p: { nl: 'Mediator-complex; geeft signalen van activatoren door aan het preinitiatiecomplex en Pol II.', en: 'Mediator complex; relays signals from activators to the preinitiation complex and Pol II.' } },
-    { c: C.rna, t: 'RNA', m: ['✓ veel RNA', '✓ lots of RNA'], d: { nl: 'De oranje draden: RNA-kopieën van het gen. Met versterker worden er veel gemaakt.', en: 'The orange strands: RNA copies of the gene. With the switch, many are made.' },
-      p: { nl: 'Transcripten; enhanceractivatie verhoogt de transcriptiefrequentie.', en: 'Transcripts; enhancer activation increases the transcription rate.' } },
+    { c: C.rna, t: 'RNA', m: ['✓ veel RNA', '✓ lots of RNA'], d: { nl: 'De oranje draden: RNA-kopieën die aan de afleesapparaten hangen. Met versterker rijden er veel na elkaar over het gen; hoe verder, hoe langer hun RNA. Het gele bolletje is het kapje aan het begin.', en: 'The orange strands: RNA copies hanging from the reading machines. With the switch, many travel along the gene one after another; the further along, the longer their RNA. The yellow dot is the cap at the start.' },
+      p: { nl: 'Ontluikende transcripten aan elongerende Pol II-moleculen (zoals in Miller-spreidingen); het 5′-kapje zit aan het vrije uiteinde. Enhanceractivatie verhoogt de initiatiefrequentie.', en: 'Nascent transcripts on elongating Pol II molecules (as in Miller spreads); the 5′ cap sits on the free end. Enhancer activation raises the initiation rate.' } },
     { c: C.danger, t: { nl: 'extra vinger', en: 'extra finger' }, m: ['extra', 'vinger', 'finger'], d: { nl: 'Een fout in een verre versterker voor de aanleg van vingers kan een extra vinger geven.', en: 'A fault in a distant switch for forming fingers can cause an extra finger.' },
       p: { nl: 'Puntmutaties in de ZRS-enhancer (≈ 1 Mb van SHH) veroorzaken preaxiale polydactylie (Lettice et al. 2003).', en: 'Point mutations in the ZRS enhancer (≈ 1 Mb from SHH) cause preaxial polydactyly (Lettice et al. 2003).' } },
   ],
@@ -92,11 +94,14 @@ export default {
         // gen + startplaats
         const gx = P[0] + 40;
         let g = `<rect x="${f1(P[0] - 24)}" y="${Y - 22}" width="48" height="44" rx="8" fill="${GENE}" opacity=".55"/>` +
-          `<rect x="${f1(gx)}" y="${Y - 16}" width="420" height="32" rx="8" fill="${GENE}"/>` + T(gx + 210, Y + 9, T2('gen', 'gene'), { size: 24, col: '#0a1224', w: 700, halo: false }) +
+          `<rect x="${f1(gx)}" y="${Y - 16}" width="420" height="32" rx="8" fill="${GENE}"/>` + T(gx + (kR > .01 ? 382 : 210), Y + 9, T2('gen', 'gene'), { size: 24, col: '#0a1224', w: 700, halo: false }) +
           T(P[0], Y + 64, T2('startplaats', 'start site'), { size: 24, col: GENE, w: 700 });
         $('en-gene').innerHTML = g;
         // afleesapparaat (wacht bij de startplaats), activatoren, brug, RNA
         let fx = '';
+        // startcomplex (PIC): TFIID zit als een zadel op de TATA-box, net vóór Pol II; zonder dat kan Pol II niet starten (Roeder 2019)
+        const tx = P[0] - 92;
+        fx += `<path d="M${f1(tx - 30)},${Y + 8} C${f1(tx - 32)},${Y - 40} ${f1(tx + 32)},${Y - 40} ${f1(tx + 30)},${Y + 8} L${f1(tx + 17)},${Y + 8} C${f1(tx + 17)},${Y - 22} ${f1(tx - 17)},${Y - 22} ${f1(tx - 17)},${Y + 8}Z" fill="${TFD}" fill-opacity=".85" stroke="#0a1224" stroke-width="2.5" stroke-linejoin="round"/>`;
         fx += polII(P[0] + 6, Y, 72, 30, { col: POL, gul: 24, hoog: 3.6, vul: .35, achter: .6, uit: 1.3, seed: 120, label: 'Pol II', fs: 22, labelY: -58 });   // app-vorm (bio.js): het DNA loopt door de geul
         if (step === 0) fx += T(P[0] + 120, Y - 130, T2('traag…', 'slow…'), { size: 26, col: C.muted, op: ease(sub(p, .4, .7)) });
         if (kE > .01 && kL < .99) {
@@ -112,16 +117,22 @@ export default {
         if (step === 2) fx += T(E[0], Y - 120, T2('activatoren', 'activators'), { size: 26, col: ACT, w: 700, op: ease(sub(p, .5, .8)) });
         if (kM > .01) {
           const mx = (E[0] + P[0]) / 2;
-          fx += blob(mx, Y - 122, 100, 44, MED, T2('brug', 'bridge'), kM, 24);
+          fx += blob(mx, Y - 114, 104, 44, MED, T2('brug', 'bridge'), kM, 24);
         }
         if (kR > .01) {
-          // het RNA komt bovenaan achteraan uit Pol II (RNA-uitgang) en groeit naar achteren/omhoog, weg van het gen waar het enzym nog moet komen;
-          // "veel RNA" = eerdere kopieën die al los zijn en wegdrijven (schematisch)
-          const x0 = P[0] + 66, y0 = Y - 46;   // rechts uit Pol II: niet door het Mediator-label, binnen het beeld naast de lus
-          fx += `<path d="M${f1(x0)},${y0} C${f1(x0 + 26)},${Y - 80} ${f1(x0 + 40)},${Y - 115} ${f1(x0 + 38)},${Y - 150} S${f1(x0 + 22)},${Y - 205} ${f1(x0 + 14)},${Y - 228}" pathLength="1" stroke-dasharray="${f1(kR)} 1" stroke="${C.rna}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
-          const los = (x, y, o) => o <= .01 ? '' : `<path d="M${x},${y} q20,-16 40,0 t40,0 t40,0 t40,0" stroke="${C.rna}" stroke-width="7" fill="none" stroke-linecap="round" opacity="${f1(o)}"/>`;
-          fx += los(P[0] + 90, Y - 250, sub(kR, .5, .8)) + los(P[0] + 150, Y - 320, sub(kR, .7, 1));
-          fx += T(P[0] + 250, Y - 176, T2('✓ veel RNA', '✓ lots of RNA'), { size: 26, col: C.rna, w: 700, op: sub(kR, .6, 1) });
+          // veel aflezen = veel polymerasen na elkaar op het gen; elk trekt zijn RNA mee, hoe verder op het gen hoe langer
+          // (zoals de 'kerstboom' in elektronenmicroscopie, Miller 1970); klare RNA's (met kapje aan het 5′-uiteinde) komen los aan het einde
+          const g0 = P[0] + 84, g1 = P[0] + 360, cap = '#ffd166';
+          const rnaUp = (x, L) => { const ex = x - L * .3, ey = Y - 46 - L;
+            return `<path d="M${f1(x - 6)},${Y - 46} C${f1(x - 4)},${f1(Y - 46 - L * .35)} ${f1(ex + 14)},${f1(ey + L * .4)} ${f1(ex)},${f1(ey)}" stroke="${C.rna}" stroke-width="8" fill="none" stroke-linecap="round"/>` +
+              `<circle cx="${f1(ex)}" cy="${f1(ey)}" r="8" fill="${cap}" stroke="#0a1224" stroke-width="2"/>`; };
+          for (let i = 0; i < 5; i++) {
+            const u = kR * .96 - i * .23;   // na elkaar vertrokken; het voorste is bijna aan het einde van het gen
+            if (u <= 0) continue;
+            const x = lerp(g0, g1, u);
+            fx += rnaUp(x, 22 + u * 200) + polII(x, Y, 38, 16, { col: POL, gul: 13, hoog: 3.2, vul: .35, achter: .6, uit: 1.2, seed: 130 + i });
+          }
+          fx += T(P[0] + 230, Y + 70, T2('✓ veel RNA', '✓ lots of RNA'), { size: 26, col: C.rna, w: 700, op: sub(kR, .5, .9) });
         }
         // stap 5: hand met een extra vinger (schematisch)
         if (kF > .01) {
