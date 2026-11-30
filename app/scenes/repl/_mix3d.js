@@ -16,7 +16,7 @@
  * - In de testhulpmiddelen (tools/*.html, zonder api.node) wordt er geen 3D geladen: daar telt alleen de SVG.
  */
 import { L, SPIN } from '../../kit.js';
-import { load3Dmol, styleFor, authoredOf, isBackbone, lookOf, BB, NUCRES, fatOf, bandOf } from '../../kit3d.js';
+import { load3Dmol, styleFor, authoredOf, isBackbone, lookOf, BB, NUCRES, fatOf, bandOf, nucAtom, nucBall, spheresFit } from '../../kit3d.js';
 import { LOOK } from '../../look3d.js';
 import { pdbUrl } from '../../../shared/pdb.js';
 
@@ -80,6 +80,7 @@ export function with3d(scene, { models, after }) {
             if (P.m.up) orient(P.viewer, P.m.up);
             for (const [axis, deg] of P.m.rotate ?? []) P.viewer.rotate(deg, axis);
             P.el.querySelector('.load3d')?.remove();
+            P.fit = spheresFit(P.m, P.viewer, []);   // bollen enkel bij grote complexen (kit3d)
             P.ready = true; P.step = -1; P.w = P.v.clientWidth; P.h = P.v.clientHeight;
           }).catch(e => { const l = P.el.querySelector('.load3d'); if (l) l.textContent = L({ nl: `Structuur ${P.m.pdb} kon niet geladen worden (geen internet?)`, en: `Structure ${P.m.pdb} could not be loaded (offline?)` }) + ` · ${e.message}`; });
         }
@@ -106,7 +107,10 @@ export function with3d(scene, { models, after }) {
         V.setStyle({}, {});
         for (const f of st.show) {
           const st3 = styleFor(f.style, mode, auth, bbk);
-          if (st3.sphere?.bb && !f.sel.atom) { V.setStyle(f.sel, {}); V.setStyle({ ...f.sel, atom: BB }, st3); }   // gedimd omhulsel: enkel Cα/P
+          if (st3.sphere?.bb && !f.sel.atom && st3.sphere.auto) {   // bollen uit cartoon: Cα per aminozuur, RNA/DNA als gesloten wenteltrap (kit3d nucBall)
+            V.setStyle(f.sel, {}); V.setStyle({ ...f.sel, atom: 'CA' }, st3);
+            for (const at of ['P', "C1'", 'base']) V.setStyle({ ...f.sel, predicate: x => NUCRES.includes(x.resn) && nucAtom(x) && (at === 'base' ? x.atom !== 'P' && x.atom !== "C1'" : x.atom === at) }, nucBall(st3, at));
+          } else if (st3.sphere?.bb && !f.sel.atom) { V.setStyle(f.sel, {}); V.setStyle({ ...f.sel, atom: BB }, st3); }   // gedimd omhulsel: enkel Cα/P
           else if (st3.cartoon?.fat) { V.setStyle(f.sel, bandOf(st3, false)); V.setStyle({ ...f.sel, resn: NUCRES }, fatOf(st3)); }   // RNA/DNA: dikke buis
           else if (st3.cartoon && !f.sel.resn) { V.setStyle(f.sel, bandOf(st3, false)); V.setStyle({ ...f.sel, resn: NUCRES }, bandOf(st3, true)); }   // banddikte (kit3d BAND)
           else V.setStyle(f.sel, st3);
@@ -134,7 +138,7 @@ export function with3d(scene, { models, after }) {
             cover = Math.max(cover, k);
             if (!P.ready || k === 0) continue;
             // stijl van de stap: alleen als deze laag de huidige 3D-stap toont (anders blijft het laatste beeld staan tijdens het uitvloeien)
-            if (want && P.step !== s.step) { const animate = P.step >= 0 && k > .02; P.step = s.step; LOOK.want(me, lookOf(P.m, m.d3)); apply(P, m.d3, animate); }
+            if (want && P.step !== s.step) { const animate = P.step >= 0 && k > .02; P.step = s.step; LOOK.want(me, lookOf(P.m, m.d3), P.fit ?? true); apply(P, m.d3, animate); }
             if (P.v.clientWidth !== P.w || P.v.clientHeight !== P.h) { P.w = P.v.clientWidth; P.h = P.v.clientHeight; P.viewer.resize(); }
             const ds = now - lastSpin, spin = (m.d3?.spin ?? .012) * SPIN;
             if (ds >= 32 && ds < 200 && spin) P.viewer.rotate(ds * spin, 'y');
@@ -145,7 +149,7 @@ export function with3d(scene, { models, after }) {
           const hide = cover > .95 ? '0' : '';
           if (hide !== k2d) { k2d = hide; if (hide) g2d.setAttribute('opacity', hide); else g2d.removeAttribute('opacity'); }
           self.live = Object.values(panes).some(P => P.op > 0);
-          if (!m.d3) LOOK.want(me, null); else if (!LOOK.live) LOOK.want(me, lookOf(panes[m.d3.model]?.m, m.d3));
+          if (!m.d3) LOOK.want(me, null); else if (!LOOK.live) LOOK.want(me, lookOf(panes[m.d3.model]?.m, m.d3), panes[m.d3.model]?.fit ?? true);
         },
         destroy() {
           dead = true;

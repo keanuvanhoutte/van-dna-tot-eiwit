@@ -72,6 +72,15 @@ const up = p => String(p ?? '').toUpperCase();
 export const authoredOf = (pdb, o = {}) => o.authored ?? (CARTOON.has(up(pdb)) ? 'sphere' : 'cartoon');
 /* standaardvorm van een stap: st.look, anders o.look, anders cartoon (de vorm met de meeste uitleg over de vouwing) */
 export const lookOf = (o = {}, st = {}) => st?.look ?? o.look ?? 'cartoon';
+/* passen bollen bij deze figuur? Bollen tonen vooral vorm en volume: nuttig bij grote complexen (ribosoom, polymerase,
+ * nucleosoom, proteasoom), niet bij één RNA of een klein eiwit waar de vouwing (cartoon) de boodschap is.
+ * Ja als de scène het zelf zegt (o.spheres), in bollen begint of geschreven is, of als het molecuul ≥ 900 bouwstenen telt. */
+const SPH_MIN = 900;
+export function spheresFit(o, master, steps = o.steps) {
+  if (typeof o.spheres === 'boolean') return o.spheres;
+  if (o.look === 'sphere' || [].concat(steps ?? []).some(st => st?.look === 'sphere') || authoredOf(o.pdb, o) === 'sphere') return true;
+  try { return master.selectedAtoms({ atom: BB }).length >= SPH_MIN; } catch { return true; }
+}
 export function toCartoon(st) {
   const s = st?.sphere;
   if (!s || s.keep || st.stick) return st;
@@ -88,7 +97,7 @@ export function toSphere(st) {
   if (!c) return st;
   const { cartoon, ...rest } = st;
   if (rest.sphere) return rest;                       // al een bol (bv. merkteken met cartoon eronder)
-  const op = c.opacity ?? 1, s = { radius: op < .5 ? 3.2 : 2.3, bb: true };
+  const op = c.opacity ?? 1, s = { radius: op < .5 ? 3.2 : 2.3, bb: true, auto: true };   // auto: afgeleid uit cartoon (zie nucBall)
   if (c.colorfunc) s.colorfunc = c.colorfunc; else s.color = !c.color || c.color === 'spectrum' ? '#9aa8c8' : c.color;
   if (op < 1) s.opacity = op;
   return { ...rest, sphere: s };
@@ -104,6 +113,19 @@ export const NUCRES = ['A', 'C', 'G', 'U', 'DA', 'DC', 'DG', 'DT', 'DU'];
 const FAT = new WeakMap();
 export const fatOf = st => { let f = FAT.get(st); if (!f) { const { fat, ...c } = st.cartoon; FAT.set(st, f = { cartoon: { ...c, style: 'trace', thickness: 1.5 } }); } return f; };
 export const isBackbone = pdb => CARTOON.has(up(pdb));
+/* bollen voor RNA/DNA (30-11-2026): één bol op het fosfaat liet losse kralen met gaten zien (P's liggen ± 6,5 Å uit elkaar).
+ * Nu per nucleotide drie bollen: fosfaat (ruggengraat), C1' (suiker) en het atoom van de base dat naar de partner wijst
+ * (N1 bij A/G, N3 bij C/U/T). Zo wordt een dubbele helix een gesloten wenteltrap met sporten (de basenparen). Alleen voor
+ * bollen die uit een cartoon afgeleid zijn (auto); in bollen geschreven scènes (bv. het ribosoom) blijven zoals ontworpen. */
+const PUR = new Set(['A', 'G', 'DA', 'DG']);
+export const NUCBB = ['P', "C1'", 'N1', 'N3'];
+export const nucAtom = a => a.atom === 'P' || a.atom === "C1'" || a.atom === (PUR.has(a.resn) ? 'N1' : 'N3');
+const NUCB = new WeakMap();
+export const nucBall = (st, atom) => {
+  let m = NUCB.get(st); if (!m) NUCB.set(st, m = {});
+  const k = atom === 'P' ? 'p' : atom === "C1'" ? 's' : 'b', f = { p: 1.3, s: 1.0, b: 1.15 }[k];
+  return m[k] ??= { ...st, sphere: { ...st.sphere, radius: st.sphere.radius * f } };
+};
 /* banddikte van elke cartoon (30-11-2026, zoals de ribosoomfiguur): RNA/DNA een bredere en dikkere band (standaard 0,8 breed,
  * 0,4 dik: te dun in een overzicht); eiwitten dikkere linten. Geen width bij eiwitten (dan verdwijnt het verschil helix/lus) en
  * geen arrows: true (3Dmol loopt dan vast zodra een buur in de keten geen cartoon heeft: leeg beeld). Wat een scène zelf zet, wint. */
@@ -210,7 +232,8 @@ function makeStage(M, el, master, views, o) {
       const thin = st.sphere?.thin > 1 ? st.sphere.thin : 0, bb = !!st.sphere?.bb;
       let nb = 0;
       for (const a of sel) {
-        a.style = bb && !BB.includes(a.atom) ? EMPTY : thin && (bb ? nb++ : a.index) % thin ? EMPTY : st.cartoon?.fat && NUCRES.includes(a.resn) ? fatOf(st) : bandOf(st, NUCRES.includes(a.resn));   // gedeeld stijlobject (3Dmol muteert het niet); 'thin': de rest leeg
+        const nuc = NUCRES.includes(a.resn);
+        a.style = bb && st.sphere.auto && nuc ? (nucAtom(a) ? nucBall(st, a.atom) : EMPTY) : bb && !BB.includes(a.atom) ? EMPTY : thin && (bb ? nb++ : a.index) % thin ? EMPTY : st.cartoon?.fat && nuc ? fatOf(st) : bandOf(st, nuc);   // gedeeld stijlobject (3Dmol muteert het niet); 'thin': de rest leeg
         const c = a.chain ?? '';
         let e = per.get(c); if (!e) per.set(c, e = [0, 0]);
         e[0]++; e[1] += a.index;
@@ -364,7 +387,12 @@ export function makeLabels(host, viewer, onNode, fs) {
   host.append(wrap);
   const svg = wrap.firstChild;
   let items = [];
+  /* zelf zoomen (scrollwiel/knijpen): de kaartjes schalen mee, zoals de 3D-labels in de bibliotheek (begrensd, zodat ze
+   * leesbaar blijven); elke stap begint weer op ware grootte (de camera van de stap zelf telt niet mee) */
+  let k = 1, dPrev = 0, zoomed = false;
+  const dist = () => { try { return viewer.getPerceivedDistance?.() ?? 0; } catch { return 0; } };
   function set(list) {
+    k = 1; dPrev = 0;
     for (const it of items) it.el.remove();
     svg.innerHTML = '';
     items = list.filter(l => l.pos).map(l => {
@@ -374,7 +402,7 @@ export function makeLabels(host, viewer, onNode, fs) {
       const col = l.color ?? '#7cc4ff';
       el.textContent = l.text;
       el.style.cssText = `position:absolute;left:0;top:0;white-space:nowrap;font:600 ${fs}px/1.25 system-ui,sans-serif;color:#fff;text-decoration:none;background:rgba(11,18,36,.88);` +
-        `border:${l.color ? 2 : 1}px solid ${col};border-radius:7px;padding:3px 9px;visibility:hidden;pointer-events:auto;` + (l.node ? 'cursor:pointer;' : '');   // ook zonder link aanklikbaar: engine toont dan de uitleg (Wat zie je?)
+        `border:${l.color ? 2 : 1}px solid ${col};border-radius:7px;padding:3px 9px;visibility:hidden;transform-origin:0 0;pointer-events:auto;` + (l.node ? 'cursor:pointer;' : '');   // ook zonder link aanklikbaar: engine toont dan de uitleg (Wat zie je?)
       if (l.node) {
         el.title = '→';
         el.insertAdjacentHTML('beforeend', ' <span style="opacity:.75;font-weight:500">›</span>');
@@ -391,7 +419,7 @@ export function makeLabels(host, viewer, onNode, fs) {
       const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
       dot.setAttribute('r', '3.5'); dot.setAttribute('fill', col);
       svg.append(line, dot);
-      return { ...l, el, line, dot, w: 0, h: 0 };
+      return { ...l, el, line, dot, w: 0, h: 0, bw: 0, bh: 0 };
     });
   }
   /* plaatsen: anker + verschuiving, daarna binnen beeld houden en overlap wegduwen */
@@ -400,8 +428,13 @@ export function makeLabels(host, viewer, onNode, fs) {
     const W = wrap.clientWidth, H = wrap.clientHeight;
     if (!W || !H) return;
     const off = viewer.canvasOffset();                 // modelToScreen geeft paginacoördinaten; het canvas vult dezelfde ruimte als de labellaag
+    const d = dist();
+    if (d > 0 && dPrev > 0 && zoomed) k = Math.max(.65, Math.min(1.35, k * dPrev / d));
+    if (d > 0) dPrev = d;
+    zoomed = false;
     for (const it of items) {
-      if (!it.w) { it.w = it.el.offsetWidth; it.h = it.el.offsetHeight; }
+      if (!it.bw) { it.bw = it.el.offsetWidth; it.bh = it.el.offsetHeight; }
+      it.w = it.bw * k; it.h = it.bh * k;
       const s = viewer.modelToScreen(it.pos);
       it.ax = s.x - off.left; it.ay = s.y - off.top;
       it.x = it.ax + (it.off?.[0] ?? 0); it.y = it.ay - (it.off?.[1] ?? 0);
@@ -434,7 +467,7 @@ export function makeLabels(host, viewer, onNode, fs) {
       if (!moved) break;
     }
     for (const it of items) {
-      it.el.style.transform = `translate(${(it.x - it.w / 2).toFixed(1)}px,${(it.y - it.h / 2).toFixed(1)}px)`;
+      it.el.style.transform = `translate(${(it.x - it.w / 2).toFixed(1)}px,${(it.y - it.h / 2).toFixed(1)}px)` + (k !== 1 ? ` scale(${k.toFixed(3)})` : '');
       it.el.style.visibility = 'visible';
       // lijntje naar het onderdeel als het kaartje er niet meer op staat
       const dx = it.ax - it.x, dy = it.ay - it.y, far = Math.abs(dx) > it.w / 2 + 4 || Math.abs(dy) > it.h / 2 + 4;
@@ -454,7 +487,7 @@ export function makeLabels(host, viewer, onNode, fs) {
   const placeAt = avoid => { lastAvoid = avoid ?? []; place(lastAvoid); };
   const soon = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; place(lastAvoid); }); };
   const cv = viewer.getCanvas?.() ?? host.querySelector('canvas');
-  const evs = [['pointerdown', () => { drag = true; }], ['pointermove', () => { if (drag) soon(); }], ['wheel', soon], ['touchmove', soon]];
+  const evs = [['pointerdown', () => { drag = true; }], ['pointermove', () => { if (drag) soon(); }], ['wheel', () => { zoomed = true; soon(); }], ['touchmove', e => { if (e.touches?.length > 1) zoomed = true; soon(); }]];
   const up = () => { if (drag) { drag = false; soon(); } };
   for (const [n, f] of evs) cv?.addEventListener(n, f, { passive: true });
   window.addEventListener('pointerup', up);
@@ -540,11 +573,12 @@ export function structure3d(o) {
       const views = o.steps.map(st => ({ ops: viewOps(base, st.focus, o.dimOpacity, hide), focus: st.focus }));
       const MOT = o.steps.map(st => motion(st, o));
       const onNode = n => layer.querySelector(`[data-node="${n}"]`)?.click();
-      let want = 0;
+      let want = 0, fit = true;
       Promise.all([load3Dmol(), getModel(o.pdb, fmt)]).then(([M, master]) => new Promise(r => whenSettled(layer, () => r([M, master])))).then(async ([M, master]) => {
         if (dead) return;
         stage = makeStage(M, el, master, views, o);
-        LOOK.want(me, lookOf(o, o.steps[want])); stage.setMode(LOOK.mode);
+        fit = spheresFit(o, master);
+        LOOK.want(me, lookOf(o, o.steps[want]), fit); stage.setMode(LOOK.mode);
         await stage.buildView(want, () => dead);
         if (dead) return;
         labs = makeLabels(layer, stage.viewer, onNode, 15);
@@ -570,7 +604,7 @@ export function structure3d(o) {
       const offLook = LOOK.on(swap);
       function applyStep(i) {
         const st = o.steps[i], v = stage.viewer;
-        LOOK.want(me, lookOf(o, st));
+        LOOK.want(me, lookOf(o, st), fit);
         mode = LOOK.mode; stage.setMode(mode);
         const nNew = stage.show(i);
         if (first) {
@@ -639,7 +673,7 @@ export function inset3d(svg, o) {
   el.className = 'v3d-inset';
   el.style.cssText = 'position:absolute;left:0;top:0;width:10px;height:10px;opacity:0;pointer-events:none;z-index:2';
   host.append(el);
-  let stage = null, labs = null, spin = null, dead = false, ready = false, lastStep = -1, lastSize = '', first = true;
+  let stage = null, labs = null, spin = null, dead = false, ready = false, lastStep = -1, lastSize = '', first = true, fit = true;
   const fmt = o.format ?? 'pdb';
   const keys = Object.keys(o.steps).map(Number).sort((a, b) => a - b);
   const views = keys.map(k => ({ ops: viewOps(o.base, o.steps[k].focus, o.dimOpacity, WATER) }));
@@ -647,6 +681,7 @@ export function inset3d(svg, o) {
   Promise.all([load3Dmol(), getModel(o.pdb, fmt)]).then(([M, master]) => new Promise(r => whenSettled(host, () => r([M, master])))).then(async ([M, master]) => {
     if (dead) return;
     stage = makeStage(M, el, master, views, o);
+    fit = spheresFit(o, master, Object.values(o.steps));
     stage.setMode(LOOK.live ? LOOK.mode : lookOf(o, o.steps[keys[0]]));
     await stage.buildView(0, () => dead);
     if (dead) return;
@@ -675,7 +710,7 @@ export function inset3d(svg, o) {
     update(s) {
       const op = insetOp(o.steps, s);
       this.live = op > .005;
-      { const k = o.steps[s.step] ? s.step : null; LOOK.want(me, k !== null && op > .5 ? lookOf(o, o.steps[k]) : null); }
+      { const k = o.steps[s.step] ? s.step : null; LOOK.want(me, k !== null && op > .5 ? lookOf(o, o.steps[k]) : null, fit); }
       el.style.opacity = op.toFixed(3);
       el.style.visibility = op > .005 ? 'visible' : 'hidden';
       if (op <= .005) return op;
