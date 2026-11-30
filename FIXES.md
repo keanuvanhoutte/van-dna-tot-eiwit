@@ -271,7 +271,7 @@ Bevindingen per animatie (hoog = enzym raakt zijn doelwit niet / tekst noemt iet
 - [x] [laag] stap 7 — de ondertitel zegt dat RT beide strengen afmaakt, maar RT ontbreekt → RT op een van de gepaarde PBS-uiteinden tonen
 
 ### signaal
-- [~] Toelichting: signaal heeft `overview: { step: 4 }` — de engine toont altijd één eindbeeld; de stappen worden nooit afgespeeld. Bewust zo gelaten (ter beslissing van de maker).
+- [~] Toelichting: signaal heeft `overview: { step: 4 }` — de engine toont altijd één eindbeeld; de stappen worden nooit afgespeeld. Beslist 30-11: zo laten (overzichtsscène met één eindbeeld).
 - [~] [hoog] stap 4 — alle 8 stappen tonen exact hetzelfde eindbeeld; "cortisol glipt door het membraan" is niet te zien (cortisol zit al in GR, niets steekt het membraan over) → cortisolmolecule in/door de lipidenlaag tekenen en pas in deze stap in de GR laten aankomen
 - [~] [hoog] stap 7 — "in de kern zetten eiwitten op het DNA genen aan, mRNA" maar op het DNA onderaan zit geen enkel eiwit en er is geen mRNA → transcriptiefactor (bv. GR-dimeer) op de DNA-helix + Pol II met een mRNA-staart eraan
 - [~] [middel] stap 1 — HSP90-ring (teal) zweeft naast de GR in plaats van eromheen; GR bevat al cortisol vóór stap 4 → chaperonne rond de lege GR laten sluiten, cortisol pas later erin
@@ -601,4 +601,4 @@ Bevindingen per animatie (hoog = enzym raakt zijn doelwit niet / tekst noemt iet
 
 ### basenparing
 - [x] [laag] stap 6 — onderaan de stapel overlappen de basenparen (A–T over G–C), wat rommelig oogt → gelijke tussenafstand en draaiing aanhouden tot onderaan
-- [x] Eindcontrole ronde "niets mag zweven" (30-11): alle 828 stappen van de 2D-animaties opnieuw geladen, 0 consolefouten; 57 animaties zichtbaar aangepast. Open: adeno stap 3 (bestand bezet door een andere sessie); signaal/cel/kern zijn overzichtsscènes met één eindbeeld (ter beslissing).
+- [x] Eindcontrole ronde "niets mag zweven" (30-11): alle 828 stappen van de 2D-animaties opnieuw geladen, 0 consolefouten; 57 animaties zichtbaar aangepast. Open: adeno stap 3 (bestand bezet door een andere sessie); signaal/cel/kern zijn overzichtsscènes met één eindbeeld — beslist 30-11: zo laten.
