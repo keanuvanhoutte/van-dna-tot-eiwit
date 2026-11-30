@@ -16,7 +16,7 @@
  * - In de testhulpmiddelen (tools/*.html, zonder api.node) wordt er geen 3D geladen: daar telt alleen de SVG.
  */
 import { L, SPIN } from '../../kit.js';
-import { load3Dmol, styleFor, authoredOf, isBackbone, lookOf, BB, NUCRES, fatOf } from '../../kit3d.js';
+import { load3Dmol, styleFor, authoredOf, isBackbone, lookOf, BB, NUCRES, fatOf, bandOf } from '../../kit3d.js';
 import { LOOK } from '../../look3d.js';
 import { pdbUrl } from '../../../shared/pdb.js';
 
@@ -107,7 +107,8 @@ export function with3d(scene, { models, after }) {
         for (const f of st.show) {
           const st3 = styleFor(f.style, mode, auth, bbk);
           if (st3.sphere?.bb && !f.sel.atom) { V.setStyle(f.sel, {}); V.setStyle({ ...f.sel, atom: BB }, st3); }   // gedimd omhulsel: enkel Cα/P
-          else if (st3.cartoon?.fat) { V.setStyle(f.sel, st3); V.setStyle({ ...f.sel, resn: NUCRES }, fatOf(st3)); }   // RNA/DNA: dikke buis
+          else if (st3.cartoon?.fat) { V.setStyle(f.sel, bandOf(st3, false)); V.setStyle({ ...f.sel, resn: NUCRES }, fatOf(st3)); }   // RNA/DNA: dikke buis
+          else if (st3.cartoon && !f.sel.resn) { V.setStyle(f.sel, bandOf(st3, false)); V.setStyle({ ...f.sel, resn: NUCRES }, bandOf(st3, true)); }   // banddikte (kit3d BAND)
           else V.setStyle(f.sel, st3);
           if (f.label) P.labels.push(V.addLabel(L(f.label), { fontSize: 17, fontColor: 'white', backgroundColor: '#0b1224', backgroundOpacity: .85, borderThickness: 1, borderColor: '#7cc4ff', inFront: true }, f.sel));
         }

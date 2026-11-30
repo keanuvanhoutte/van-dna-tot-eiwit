@@ -9,7 +9,7 @@
 import { L, lang } from '../shared/i18n.js';
 import { NODES, title } from '../shared/content.js';
 import { localPdb, rcsbEntryUrl } from '../shared/pdb.js';
-import { load3Dmol } from './kit3d.js';
+import { load3Dmol, BAND, NUCRES } from './kit3d.js';
 import { inspect, analyseProtein, principalFrame, applyFrame, WATER_IONS, FAV, ALLOW, MAX_RES } from './atomic.js';
 
 const BG = '#0d1426';                                         // = var(--bg-2), de paneelkleur
@@ -205,7 +205,8 @@ export function createReal3D({ stage, button, pause, resume }) {
     v.setViewStyle(blobs ? { style: 'outline', color: '#04070f', width: .25 } : { style: '' });
     if (blobs) v.setStyle(info.coarse ? NOT_WATER : { atom: ['CA', 'P'], hetflag: false }, { sphere: { radius: info.nRes > 2500 ? 4.2 : 2.6, colorfunc: mol } });
     else if (style === 'cartoon') {
-      v.setStyle(NOT_WATER, { cartoon: { colorfunc: mol } });
+      v.setStyle(NOT_WATER, { cartoon: { ...BAND.prot, colorfunc: mol } });
+      v.setStyle({ resn: NUCRES, hetflag: false }, { cartoon: { ...BAND.nuc, colorfunc: mol } });   // banddikte zoals in de verhaal-app (kit3d BAND)
       v.addStyle({ hetflag: true, not: { resn: WATER_IONS } }, { stick: { radius: .16, colorfunc: elemCol } });
     } else if (style === 'stick') v.setStyle(NOT_WATER, { stick: { radius: .16, colorfunc: elemCol } });
     else v.setStyle(NOT_WATER, { sphere: { scale: .9, colorfunc: elemCol } });

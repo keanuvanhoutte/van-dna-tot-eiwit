@@ -104,6 +104,16 @@ export const NUCRES = ['A', 'C', 'G', 'U', 'DA', 'DC', 'DG', 'DT', 'DU'];
 const FAT = new WeakMap();
 export const fatOf = st => { let f = FAT.get(st); if (!f) { const { fat, ...c } = st.cartoon; FAT.set(st, f = { cartoon: { ...c, style: 'trace', thickness: 1.5 } }); } return f; };
 export const isBackbone = pdb => CARTOON.has(up(pdb));
+/* banddikte van elke cartoon (30-11-2026, zoals de ribosoomfiguur): RNA/DNA een bredere en dikkere band (standaard 0,8 breed,
+ * 0,4 dik: te dun in een overzicht); eiwitten dikkere linten. Geen width bij eiwitten (dan verdwijnt het verschil helix/lus) en
+ * geen arrows: true (3Dmol loopt dan vast zodra een buur in de keten geen cartoon heeft: leeg beeld). Wat een scène zelf zet, wint. */
+export const BAND = { nuc: { width: 1.7, thickness: .9 }, prot: { thickness: .7 } };
+const BANDC = new WeakMap();
+export const bandOf = (st, nuc) => {
+  if (!st?.cartoon || st.cartoon.style) return st;
+  let m = BANDC.get(st); if (!m) BANDC.set(st, m = {});
+  return m[nuc ? 'n' : 'p'] ??= { ...st, cartoon: { ...(nuc ? BAND.nuc : BAND.prot), ...st.cartoon } };
+};
 
 /* ---------- cache op moduleniveau: bestand + geparst model (nooit zelf getekend) ---------- */
 const TXT = new Map(), MOD = new Map(), MAXMOD = 4;
@@ -200,7 +210,7 @@ function makeStage(M, el, master, views, o) {
       const thin = st.sphere?.thin > 1 ? st.sphere.thin : 0, bb = !!st.sphere?.bb;
       let nb = 0;
       for (const a of sel) {
-        a.style = bb && !BB.includes(a.atom) ? EMPTY : thin && (bb ? nb++ : a.index) % thin ? EMPTY : st.cartoon?.fat && NUCRES.includes(a.resn) ? fatOf(st) : st;   // gedeeld stijlobject (3Dmol muteert het niet); 'thin': de rest leeg
+        a.style = bb && !BB.includes(a.atom) ? EMPTY : thin && (bb ? nb++ : a.index) % thin ? EMPTY : st.cartoon?.fat && NUCRES.includes(a.resn) ? fatOf(st) : bandOf(st, NUCRES.includes(a.resn));   // gedeeld stijlobject (3Dmol muteert het niet); 'thin': de rest leeg
         const c = a.chain ?? '';
         let e = per.get(c); if (!e) per.set(c, e = [0, 0]);
         e[0]++; e[1] += a.index;
