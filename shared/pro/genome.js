@@ -455,7 +455,7 @@ export default {
         'Elk basenpaar is ≈ 34° gedraaid ten opzichte van het vorige; na ≈ 10,5 bp is de winding rond.',
         'Each base pair is rotated ≈ 34° relative to the previous one; after ≈ 10.5 bp the turn is complete.', ['twist', 'twist']),
       S('Kristalstructuur', 'Crystal structure',
-        'Een B-DNA-fragment van 12 bp, opgelost met röntgenkristallografie. Elk bolletje is een atoom.',
+        'Een B-DNA-fragment van 12 bp, opgelost met röntgenkristallografie. Elke bol stelt een atoom voor.',
         'A 12 bp B-DNA fragment solved by X-ray crystallography. Each sphere is an atom.', ['1BNA', '1BNA']),
       null,
     ],

@@ -22,6 +22,7 @@ const withTags = steps => Object.fromEntries(Object.entries(steps).map(([id, arr
 export default {
   labels: {
     nl: {
+      'ifnb|klosje': 'nucleosoom',
       /* virus */
       'virus|sleutel en slot in 3D →': 'spike–ACE2 in 3D →',
       'virus|genoomtype → hoe maak je mRNA?': 'genoomtype → route naar mRNA',
@@ -146,6 +147,7 @@ export default {
       'dubbellaag|Suikers erop zetten': 'Glycosylering',
     },
     en: {
+      'ifnb|spool': 'nucleosome',
       'virus|key and lock in 3D →': 'spike–ACE2 in 3D →',
       'virus|genome type → how do you make mRNA?': 'genome type → route to mRNA',
       'virus|lysis: the cell bursts': 'lysis of the host cell',
@@ -260,6 +262,9 @@ export default {
       { title: { nl: 'De humane cel', en: 'The human cell' },
         text: { nl: 'Kies een route: virale infectie, een mRNA-vaccin of signaaltransductie naar genexpressie. Klik op een compartiment om in te zoomen.',
                 en: 'Choose a route: viral infection, an mRNA vaccine or signal transduction to gene expression. Click a compartment to zoom in.' } },
+      { title: { nl: 'Plasmamembraan en organellen', en: 'Plasma membrane and organelles' },
+        text: { nl: 'Het plasmamembraan omsluit het cytosol. Daarin liggen membraanomsloten organellen, zoals de kern.',
+                en: 'The plasma membrane encloses the cytosol. In it lie membrane-bound organelles, such as the nucleus.' } },
     ],
     virus: [
       S('Virussen zijn obligaat intracellulair', 'Viruses are obligate intracellular parasites',

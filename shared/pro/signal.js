@@ -4,6 +4,10 @@ const S = (tnl, ten, xnl, xen, tag) => ({ title: { nl: tnl, en: ten }, text: { n
 export default {
   labels: {
     nl: {
+      /* mmp1 */
+      'mmp1|knipdeel (Zn²⁺)': 'katalytisch domein (Zn²⁺)',
+      'mmp1|knipdeel': 'katalytisch domein',
+      'mmp1|grijper': 'hemopexinedomein',
       /* signaal */
       'signaal|3 doorgeven': '3 transductie',
       'signaal|+ versterken': '+ versterking',
@@ -39,6 +43,9 @@ export default {
       'srf|P eraf (fosfatase)': 'defosforylering (fosfatase)',
     },
     en: {
+      'mmp1|cutting part (Zn²⁺)': 'catalytic domain (Zn²⁺)',
+      'mmp1|cutting part': 'catalytic domain',
+      'mmp1|gripper': 'haemopexin domain',
       'signaal|3 relay': '3 transduction',
       'signaal|+ amplify': '+ amplification',
       'signaal|genes switch on → mRNA': 'target-gene transcription → mRNA',
@@ -220,7 +227,7 @@ export default {
       S('AP-1 activeert MMP1', 'AP-1 activates MMP1',
         'c-Fos/c-Jun (AP-1) bindt het TRE (TGAGTCA) rond −70 in de MMP1-promoter en activeert de transcriptie door RNA-polymerase II.',
         'c-Fos/c-Jun (AP-1) binds the TRE (TGAGTCA) around −70 in the MMP1 promoter and activates transcription by RNA polymerase II.'),
-      S('Het bouwplan: vier domeinen', 'The building plan: four domains',
+      S('Domeinopbouw van pre-pro-MMP-1', 'Domain structure of pre-pro-MMP-1',
         'Pre-pro-MMP-1: signaalpeptide, propeptide met cysteïneschakelaar (Cys92), katalytisch domein met Zn²⁺ en een hemopexinedomein dat collageen bindt.',
         'Pre-pro-MMP-1: signal peptide, propeptide with cysteine switch (Cys92), catalytic domain with Zn²⁺ and a haemopexin domain that binds collagen.'),
       S('Secretie via ER en Golgi', 'Secretion via the ER and Golgi',

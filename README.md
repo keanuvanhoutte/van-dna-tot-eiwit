@@ -25,4 +25,4 @@ python tools/serve.py 5173
 Open daarna http://localhost:5173 (of dubbelklik op `Start app.bat` op Windows).
 
 ## Techniek
-Vanilla JavaScript (ES-modules), SVG-animaties en [3Dmol.js](https://3dmol.csb.pitt.edu/) voor 3D. De PDB-coördinaten in `data/pdb/` komen van de [RCSB Protein Data Bank](https://www.rcsb.org/). Testhulpmiddelen staan in `tools/` (`check.html`, `text-check.html`, `blank-check.html`, `engine-test.html`).
+Vanilla JavaScript (ES-modules), SVG-animaties en [3Dmol.js](https://3dmol.csb.pitt.edu/) voor 3D. De PDB-coördinaten in `data/pdb/` komen van de [RCSB Protein Data Bank](https://www.rcsb.org/). Testhulpmiddelen staan in `tools/` (`check.html`, `text-check.html`, `blank-check.html`, `engine-test.html`). Niveaucontrole van teksten en figuurlabels per niveau: `py -3.12 tools/niveau-check.py` (zie `CLAUDE.md`).

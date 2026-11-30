@@ -1,0 +1,172 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>niveau-check</title>
+<body style="background:#0a1224;color:#ddd"><pre id="out">running…</pre><div id="stage" style="position:absolute;left:-99999px;width:1600px;height:900px"></div>
+<script type="module">
+/* Niveaucontrole: past elke tekst bij zijn niveau? Per animatie en per stap, voor hobby, secundair en hoger.
+ * Bekijkt (1) de titel en uitleg van elke stap zoals dat niveau ze toont (shared/simple, shared/pro of de basistekst)
+ * en (2) elke tekst IN de figuur na de labelvervanging van dat niveau (labels-*.js, labels-sec.js, PRO_LABELS).
+ *  - hobby     : geen vakjargon: afkortingen (IRF3, JAK, NF-κB), Griekse letters, 5′/3′, Å, PDB-codes, residunummers (Cys92),
+ *                aminozuurcodes (Ser, Lys), ladingen (K⁺), eiwitnamen als c-Fos/p53
+ *  - secundair : geen universitair detail: Å, PDB-codes, residunummers, afkortingen die nergens in de secundair-teksten van
+ *                die animatie (of in de lijst gekende termen) staan
+ *  - hoger     : geen verkleinde of kinderlijke woorden (fabriekje, postkantoor, adreslabel, klosje, …)
+ * Hobby en secundair: enkel de kernstappen (shared/levels.js); hoger: alle stappen.
+ * Gebruik: py -3.12 tools/niveau-check.py   (start zelf een server en een headless browser)
+ *      of: deze pagina openen met ?lang=nl|en[&ids=a,b] en window.__result lezen. */
+const out = document.getElementById('out'), stage = document.getElementById('stage');
+const q = new URLSearchParams(location.search), only = q.get('ids')?.split(',');
+const { SCENES } = await import('../app/scenes/index.js');
+const { L, lang } = await import('../shared/i18n.js');
+const { SIMPLE } = await import('../shared/simple/index.js');
+const { LABELS } = await import('../shared/simple/labels.js');
+const { SEC_LABELS } = await import('../shared/simple/labels-sec.js');
+const { PRO_LABELS, PRO_PATTERNS, PRO_STEPS } = await import('../shared/pro/index.js');
+const { STEP_LEVEL } = await import('../shared/levels.js');
+
+/* ---------- regels (hier aanvullen) ---------- */
+const HOBBY_OK = new Set(['DNA', 'RNA', 'ER', '3D', '2D', 'UV', 'pH', 'O₂', 'CO₂', 'OK', 'TV', 'DVD', 'STOP', 'START', 'COVID', 'HIV']);
+const SEC_OK = new Set([...HOBBY_OK, 'mRNA', 'tRNA', 'rRNA', 'pre-mRNA', 'ATP', 'ADP', 'GTP', 'GDP', 'AMP', 'NADH', 'NAD⁺', 'NADPH', 'FAD', 'FADH₂',
+  'H₂O', 'H₂', 'N₂', 'Na⁺', 'K⁺', 'Ca²⁺', 'Cl⁻', 'Mg²⁺', 'Fe²⁺', 'Zn²⁺', 'H⁺', 'OH⁻', 'HIV', 'AIDS', 'COVID', 'COVID-19', 'SARS-CoV-2', 'CRISPR', 'PCR',
+  'EN', 'NL', 'SARS', 'CoV', 'STOP', 'START', 'dsDNA', 'ssDNA', 'dsRNA', 'ssRNA', 'OH', 'CH₃', 'CH₂', 'NH₂', 'NH₃⁺', 'COOH', 'COO⁻', 'H₂O₂']);
+const AA = 'Ala|Arg|Asn|Asp|Cys|Gln|Glu|Gly|His|Ile|Leu|Lys|Met|Phe|Pro|Ser|Thr|Trp|Tyr|Val|Sec|Pyl';
+const RX = {
+  residu: new RegExp(`\\b(?:${AA})\\d{1,4}\\b`),
+  pdb: /\bPDB\b|\b[1-9](?=[A-Z0-9]{3}\b)[A-Z0-9]*[A-Z][A-Z0-9]*\b/,
+  angstrom: /Å/,
+  prime: /\d′|′-|′ /,
+  grieks: /[α-ωΑ-Ω]/,
+  lading: /[⁺⁻]/,
+  aminozuur: new RegExp(`(?<![\\p{L}])(?:${AA})(?![\\p{L}])`, 'u'),
+  eiwitnaam: /(?<![\p{L}])[a-z]-[A-Z][a-z]{2,}|(?<![\p{L}])p\d{2,3}(?![\p{L}\d])/u,
+};
+const KINDER = {
+  nl: ['fabriekje', 'fabriekjes', 'eiwitfabriekje', 'orgaantje', 'orgaantjes', 'klosje', 'klosjes', 'eiwitklosje', 'postkantoor', 'kopieermachine',
+    'kopieerder', 'adreslabel', 'bouwplan', 'bode', 'alarmeiwit', 'schaartje', 'touw', 'op slot', 'celvocht', 'boodschap', 'rna-boodschap', 'stofje',
+    'suikertje', 'bolletje', 'bolletjes', 'kapje', 'staartje', 'helpertje', 'doorgever', 'grijper', 'knipdeel'],
+  en: ['little factory', 'post office', 'copy machine', 'copier', 'address label', 'building plan', 'alarm protein', 'spool', 'rope', 'little bubbles',
+    'little sugar', 'little cap', 'little tail', 'gripper', 'cutting part'],
+};
+/* afkortingen: twee of meer hoofdletters, of hoofdletter + cijfer (IRF3, Pol II, NF-κB → NF, TFIID, IFNAR1) */
+const isAbbr = t => !/^[IVX]+$/.test(t) && t !== 'PDB' && !RX.pdb.test(t) && (/\p{Lu}.*\p{Lu}/u.test(t) || /\p{Lu}.*\d|\d.*\p{Lu}/u.test(t));
+/* secundair kent ook: sedimentatiewaarden van ribosomen (70S, 80S, 30S …) en chemische groepen */
+const secKnown = t => SEC_OK.has(t) || /^\d{1,2}S$/.test(t);
+/* woorden; samengestelde woorden (helper-RNA, NF-κB, pro-MMP-1) worden in hun delen bekeken. Codons en sequenties (AUG, TATA) tellen niet. */
+const tokens = s => s.split(/[\s,.;:!?()[\]{}«»"“”‘’'…→←↑↓·+=×/|]+/).flatMap(w => w.split(/[-–]/)).map(w => w.replace(/^[′']+/, '')).filter(w => w && !/^[ACGTUN]+$/.test(w));
+
+/* ---------- hulpjes ---------- */
+const tx = v => (v == null ? '' : typeof v === 'string' ? v : L(v) ?? '');
+const norm = s => s.replace(/\s+/g, ' ').trim();
+const MAPS = { hobby: LABELS[lang] ?? {}, secundair: SEC_LABELS[lang] ?? {}, hoger: PRO_LABELS[lang] ?? {} };
+const PAT = PRO_PATTERNS[lang] ?? [];
+function shown(k, lvl, id) {                       // zelfde logica als pickLabel in app/engine.js
+  const m = MAPS[lvl], sk = id + '|' + k;
+  if (sk in m) return m[sk];
+  if (k in m) return m[k];
+  if (lvl === 'hoger') for (const [pid, re, o] of PAT) if (pid === id && re.test(k)) return k.replace(re, o);
+  return k;
+}
+function hobbyFallback(x) {                        // zelfde logica als stepText in app/engine.js
+  const first = x.split(/(?<!\b(?:bv|vb|ca|nl|enz|o\.a|e\.g|i\.e|vs|resp|St))\.\s+(?=[A-ZÀ-Ý‘“'"(])/)[0];
+  const o = first.replace(/\s*\([^()]*\)/g, '').replace(/\s+([,.;:!?])/g, '$1').trim();
+  return /[.!?…→]$/.test(o) ? o : o + '.';
+}
+
+/* ---------- figuurteksten per stap verzamelen (zoals tools/label-dump.html) ---------- */
+function figureTexts(id, def) {
+  const per = new Map();                            // tekst → Set(stap)
+  const layer = document.createElement('div'); stage.append(layer);
+  const add = (s, k) => { s = norm(s); if (!s || /laden…|Loading|loading…/.test(s)) return;   // laadtekst van 3D: verdwijnt meteen
+    if (!per.has(s)) per.set(s, new Set()); per.get(s).add(k); };
+  /* enkel wat echt in beeld staat: geen tekst in een verborgen laag (opacity < 0,15, display none) */
+  const vis = el => {
+    let o = 1;
+    for (let e = el; e && e !== layer; e = e.parentNode) {
+      if (!e.getAttribute) break;
+      const a = e.getAttribute('opacity'); if (a !== null) o *= +a;
+      const fo = e.getAttribute('fill-opacity'); if (fo !== null && e.tagName === 'text') o *= +fo;
+      if (e.style?.opacity) o *= +e.style.opacity;
+      if (e.getAttribute('display') === 'none' || e.style?.display === 'none' || e.getAttribute('visibility') === 'hidden') return false;
+    }
+    return o >= .15;
+  };
+  const collect = k => {
+    const w = document.createTreeWalker(layer, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) if (!n.parentNode.closest('style,script,defs') && vis(n.parentNode)) add(n.nodeValue, k);
+    layer.querySelectorAll('[data-label]').forEach(e => { if (vis(e)) add(e.dataset.label, k); });
+  };
+  let errs = 0;
+  try {
+    const is3d = def.kind === '3d';
+    layer.innerHTML = is3d ? def.html() : def.svg();
+    const root = is3d ? layer : layer.querySelector('svg');
+    let api = null; try { api = def.init?.(root, { lang, L, node: id }) ?? null; } catch { errs++; }
+    let acc = 0; const total = def.steps.reduce((a, s) => a + s.dur, 0);
+    for (let k = 0; k < def.steps.length; k++) {
+      for (const p of [.02, .35, .7, .999]) {
+        const t = acc + def.steps[k].dur * p;
+        try { api?.update?.(t, { step: k, p, t, total }); } catch { errs++; }
+        collect(k);
+      }
+      acc += def.steps[k].dur;
+    }
+    try { api?.destroy?.(); } catch {}
+  } catch { errs++; }
+  layer.remove();
+  return { per, errs };
+}
+
+/* ---------- controle ---------- */
+const found = [];
+const flag = (id, step, lvl, waar, soort, tekst, detail) => found.push({ id, step, lvl, waar, soort, tekst, detail });
+function check(id, step, lvl, waar, s, explained) {
+  if (!s) return;
+  if (lvl === 'hoger') {
+    const low = ' ' + s.toLowerCase() + ' ';
+    for (const w of KINDER[lang]) if (new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, 'u').test(low)) flag(id, step, lvl, waar, 'kinderwoord', s, w);
+    return;
+  }
+  for (const [soort, re] of Object.entries(RX)) {
+    if (lvl === 'secundair' && !['residu', 'pdb', 'angstrom'].includes(soort)) continue;
+    if (soort === 'aminozuur' && waar !== 'figuur') continue;      // in zinnen: 'Met behulp…' is geen methionine
+    const m = s.match(re); if (m) flag(id, step, lvl, waar, soort, s, m[0]);
+  }
+  const known = lvl === 'hobby' ? t => HOBBY_OK.has(t) : secKnown;
+  for (const t of new Set(tokens(s))) if (isAbbr(t) && !known(t) && !explained.has(t)) flag(id, step, lvl, waar, 'afkorting', s, t);
+}
+let errs = 0, n = 0;
+for (const [id, def] of Object.entries(SCENES)) {
+  if (only && !only.includes(id)) continue;
+  if (def.alias || !def.steps?.length) continue;
+  n++;
+  const code = STEP_LEVEL[id] ?? '';
+  const core = i => code.length !== def.steps.length || code[i] === '1';
+  const fig = figureTexts(id, def); errs += fig.errs;
+  for (const lvl of ['hobby', 'secundair', 'hoger']) {
+    const sm = lvl === 'hoger' ? null : SIMPLE[id]?.[lvl];
+    /* "uitgelegd": afkortingen die in de eigen teksten van dit niveau of in de titel staan */
+    const own = [tx(def.title), tx(sm?.kort), ...(sm?.terms ?? []).flat().map(tx), ...Object.values(sm?.steps ?? {}).flatMap(x => [tx(x?.title), tx(x?.text)])].join(' ');
+    const explained = new Set(tokens(own).filter(isAbbr));
+    if (lvl !== 'hoger' && sm?.kort) check(id, -1, lvl, 'kort', tx(sm.kort), explained);
+    def.steps.forEach((st, i) => {
+      if (lvl !== 'hoger' && !core(i)) return;
+      const own = lvl === 'hoger' ? PRO_STEPS[id]?.[i] : sm?.steps?.[i];
+      const title = tx(own?.title) || tx(st.title);
+      let text = tx(own?.text);
+      if (!text) text = lvl === 'hobby' ? hobbyFallback(tx(st.text)) : tx(st.text);
+      check(id, i, lvl, 'titel', title, explained);
+      check(id, i, lvl, 'uitleg', text, explained);
+    });
+    for (const [t, steps] of fig.per) {
+      const st = [...steps].filter(i => lvl === 'hoger' || core(i));
+      if (!st.length) continue;
+      const v = shown(t, lvl, id); if (!v) continue;
+      check(id, st[0], lvl, 'figuur', norm(String(v)), explained);
+    }
+  }
+}
+/* dubbels weg: zelfde animatie, niveau, plaats, soort en woord */
+const seen = new Set(), rows = found.filter(f => { const k = [f.id, f.lvl, f.waar, f.soort, f.detail, f.waar === 'figuur' ? f.tekst : f.step].join('|'); if (seen.has(k)) return false; seen.add(k); return true; });
+window.__result = { lang, scenes: n, errors: errs, rows };
+out.textContent = `KLAAR ${n} animaties · ${rows.length} meldingen · ${errs} fouten bij het tekenen`;
+</script>

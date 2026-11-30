@@ -15,6 +15,7 @@
         "dist-files.json",
         "**/*.orig.js",
         "README.md",
+        "CLAUDE.md",
         "FIXES.md",
         "Start app.bat"
       ],

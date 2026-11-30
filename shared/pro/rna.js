@@ -44,6 +44,7 @@ const PROC = [
 export default {
   labels: {
     nl: withAlias({
+      'export|Adreslabel → naar een vaste plek': 'Lokalisatiesignaal → subcellulaire bestemming',
       /* rnaprocessing (+ aliassen capping, splicing, polya) */
       'rnaprocessing|Knipmachine (spliceosoom)': 'Spliceosoom',
       'rnaprocessing|Merkteken bij de naad (EJC)': 'Exon-junctiecomplex (EJC)',
@@ -154,6 +155,7 @@ export default {
       'riboswitch|landingsplaats vrij': 'SD vrij',
     }),
     en: withAlias({
+      'export|Address label → to a fixed place': 'Localisation signal → subcellular destination',
       'rnaprocessing|Cutting machine (spliceosome)': 'Spliceosome',
       'rnaprocessing|Seam marker (EJC)': 'Exon junction complex (EJC)',
       'rnaprocessing|cap first': '5′ cap first',
