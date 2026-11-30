@@ -479,7 +479,7 @@ Bevindingen per animatie (hoog = enzym raakt zijn doelwit niet / tekst noemt iet
 
 ### chaperones
 - [x] [middel] stap 4 — "een ander eiwit (NEF) ruilt ADP voor ATP": NEF is een vage vlek in de hoek, ver van het NBD → NEF tegen het NBD van Hsp70 leggen
-- [ ] [laag] stap 6/7/8 — label "GroEL: 2 ringen × 7 subeenheden" door de onderrand afgesneden → hoger plaatsen
+- [x] [laag] stap 6/7/8 — label "GroEL: 2 ringen × 7 subeenheden" door de onderrand afgesneden → hoger plaatsen
 
 ### vouwing
 - [x] [middel] stap 1 — Hsp70 zweeft onder de nieuwe keten zonder contact → Hsp70 op een waterschuw stuk van de keten laten zitten
@@ -524,7 +524,7 @@ Bevindingen per animatie (hoog = enzym raakt zijn doelwit niet / tekst noemt iet
 - [x] [middel] stap 5 — G-quadruplex zweeft los naast het telomeer, niet vast aan de 3'-overhang; "enzymen vouwen ze open" maar geen enzym → quadruplex als uiteinde van de enkelstrengige overhang + helicase ertegen
 
 ### herstel
-- [ ] [middel] stap 2–5 — de tekst noemt eiwitten/enzymen die knippen en vervangen, maar het beeld toont enkel de tabel met DNA-ladders, geen enzym op de schade → per gemarkeerde rij een klein enzym op de beschadigde plek (MMR: MutS op de mismatch; BER: glycosylase op de U; NER: knip aan beide kanten van de bult; DSB: Ku op de uiteinden)
+- [x] [middel] stap 2–5 — de tekst noemt eiwitten/enzymen die knippen en vervangen, maar het beeld toont enkel de tabel met DNA-ladders, geen enzym op de schade → per gemarkeerde rij een klein enzym op de beschadigde plek (MMR: MutS op de mismatch; BER: glycosylase op de U; NER: knip aan beide kanten van de bult; DSB: Ku op de uiteinden)
 
 ### rnastructuur
 - [x] [middel] stap 4 — Tat hangt aan een stokje boven de bulge i.p.v. erop te binden → Tat op de bulge en de grote groef van de stam leggen
@@ -601,3 +601,4 @@ Bevindingen per animatie (hoog = enzym raakt zijn doelwit niet / tekst noemt iet
 
 ### basenparing
 - [x] [laag] stap 6 — onderaan de stapel overlappen de basenparen (A–T over G–C), wat rommelig oogt → gelijke tussenafstand en draaiing aanhouden tot onderaan
+- [x] Eindcontrole ronde "niets mag zweven" (30-11): alle 828 stappen van de 2D-animaties opnieuw geladen, 0 consolefouten; 57 animaties zichtbaar aangepast. Open: adeno stap 3 (bestand bezet door een andere sessie); signaal/cel/kern zijn overzichtsscènes met één eindbeeld (ter beslissing).
