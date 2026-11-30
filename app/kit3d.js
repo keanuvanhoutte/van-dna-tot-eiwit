@@ -58,7 +58,7 @@ export const ghost = (r = 4.2, op = .1, color = RIBO3D.ghost, thin = 3) => ({ sp
 
 /* ---------- twee vormen: cartoon of bollen (schakelaar naast ⚙, zie look3d.js) ----------
  * Scènes schrijven hun stijlen in één vorm ("authored"); de andere vorm wordt hier afgeleid:
- * - cartoon: bollen → cartoon in dezelfde kleur (helices als spiralen, β-strengen als pijlen, RNA/DNA als band). Dikke bollen
+ * - cartoon: bollen → cartoon in dezelfde kleur (helices als spiralen, β-strengen als brede platte band zonder pijlpunt, RNA/DNA als band). Dikke bollen
  *   (straal 3–7: het onderdeel waar de stap over gaat) op RNA/DNA → dikke buis (fat), dunne bollen (< 1: achtergrond) → half
  *   doorschijnend. Doorschijnende (gedimde) bollen blijven een zacht omhulsel op Cα/P (bb: een doorschijnende cartoon is in
  *   3Dmol bijna onzichtbaar). Een bol met `keep: true` (merkteken, bv. een actieve plaats) en stokjes blijven.

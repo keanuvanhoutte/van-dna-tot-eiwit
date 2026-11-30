@@ -1,5 +1,5 @@
 /*
- * Weergave van echte moleculen: cartoon (linten, spiralen, pijlen) of bollen (één bol per bouwsteen).
+ * Weergave van echte moleculen: cartoon (linten met spiralen) of bollen (één bol per bouwsteen).
  * - Elke 3D-weergave (structure3d, inset3d, with3d, de ribosoomfiguur) meldt zolang ze in beeld is welke vorm op dat
  *   moment het best past (LOOK.want(id, 'cartoon' | 'sphere')): dat is de standaard, per scène en per stap gekozen.
  * - De engine toont dan naast ⚙ een tijdelijke schakelaar; de gebruiker kan altijd wisselen (LOOK.pick). Die keuze geldt

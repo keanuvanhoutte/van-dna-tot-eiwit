@@ -79,7 +79,7 @@ const UI2 = {
   speedLbl: { nl: 'Snelheid', en: 'Speed' }, settings: { nl: 'Instellingen', en: 'Settings' }, more: { nl: 'Verdieping', en: 'In depth' },
   pPlay: { nl: 'Vanzelf verder', en: 'Continue by itself' }, pRead: { nl: 'Leestijd na een stap', en: 'Reading time after a step' },
   look3d: { nl: 'Cartoon', en: 'Cartoon' }, look3dSph: { nl: 'Bollen', en: 'Spheres' },
-  look3dTip: { nl: 'Vorm van het echte molecuul. Cartoon: linten, spiralen en pijlen. Bollen: één bol per bouwsteen. De figuur kiest zelf de vorm die het best past; jouw keuze geldt tot de volgende figuur.', en: 'Shape of the real molecule. Cartoon: ribbons, spirals and arrows. Spheres: one ball per building block. The figure picks the shape that fits best; your choice holds until the next figure.' },
+  look3dTip: { nl: 'Vorm van het echte molecuul. Cartoon: de keten als lint, met spiralen voor de helices. Bollen: één bol per bouwsteen. De figuur kiest zelf de vorm die het best past; jouw keuze geldt tot de volgende figuur.', en: 'Shape of the real molecule. Cartoon: the chain as a ribbon, with spirals for the helices. Spheres: one ball per building block. The figure picks the shape that fits best; your choice holds until the next figure.' },
   pLevel: { nl: 'Niveau', en: 'Level' }, pCap: { nl: 'Uitleg bij de stap', en: 'Step explanation' }, pLabels: { nl: 'Labels in de figuur', en: 'Labels in the figure' },
   pReset: { nl: 'Uitlegvenster terug op zijn plaats', en: 'Put the explanation window back' },
   pKeys: { nl: 'Sneltoetsen: spatie ▶/⏸ · ← → stap · Esc uitzoomen · / zoeken · M kaart · C uitleg in-/uitklappen', en: 'Shortcuts: space ▶/⏸ · ← → step · Esc zoom out · / search · M map · C fold explanation' },
