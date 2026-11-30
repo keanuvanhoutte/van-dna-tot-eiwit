@@ -50,7 +50,7 @@ export function inspect(atoms) {
   const full = prot && prot.filter(r => r.at.N && r.at.C && r.at.O).length >= .8 * prot.length;
   const pairs = coarse ? [] : dnaPairs(chains);
   return {
-    coarse, nRna, nNuc,
+    coarse, nRna, nNuc, nRes,
     prot: !coarse && full && prot.length <= MAX_RES ? prot : null,
     protTooBig: !!(full && prot.length > MAX_RES),
     pairs: pairs.length >= 4 ? pairs : null,

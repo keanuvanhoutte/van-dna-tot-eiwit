@@ -31,6 +31,7 @@
  */
 import { L, C, SPIN, TRNA_SITE } from './kit.js';
 import { pdbUrl } from '../shared/pdb.js';
+import { LOOK } from './look3d.js';
 
 /* 3Dmol.js pas laden wanneer een 3D-scène het nodig heeft (anders wacht de hele app op ~1 MB van de CDN) */
 let lib = null;
@@ -55,37 +56,54 @@ export const blob = (color, r = 4.2) => ({ sphere: { color, radius: r } });
  * met iets grotere bollen — de omtrek blijft, de grafische kaart doet ≈ 3× minder (thin: zie prepare in makeStage) */
 export const ghost = (r = 4.2, op = .1, color = RIBO3D.ghost, thin = 3) => ({ sphere: { color, radius: r * (thin > 1 ? 1.25 : 1), opacity: op, thin } });
 
-/* ---------- cartoon i.p.v. bolletjes ----------
- * Deze lokale kopieën bevatten de ruggengraat (tools/pdb-ruggengraat.py): de bolletjesstijlen van hun scènes worden
- * automatisch een cartoon in dezelfde kleur (helices als spiralen, β-strengen als pijlen, RNA/DNA als band) — overzichtelijker
- * dan duizenden bollen. Gedimde (doorschijnende) bollen blijven een zacht bolletjesomhulsel, maar alleen op de Cα/P-atomen
- * (bb: true; een doorschijnende cartoon is in 3Dmol bijna onzichtbaar). Een bol met `keep: true` blijft een bol (merkteken,
- * bv. een actieve plaats); stokjes blijven stokjes. Ribosomen (6ZTJ, 5AFI; --licht: RNA als band zonder sporten): het
- * lichaam blijft een gesloten vorm uit grote bollen, tRNA/mRNA/EF-Tu worden cartoon. */
+/* ---------- twee vormen: cartoon of bollen (schakelaar naast ⚙, zie look3d.js) ----------
+ * Scènes schrijven hun stijlen in één vorm ("authored"); de andere vorm wordt hier afgeleid:
+ * - cartoon: bollen → cartoon in dezelfde kleur (helices als spiralen, β-strengen als pijlen, RNA/DNA als band). Dikke bollen
+ *   (straal 3–7: het onderdeel waar de stap over gaat) op RNA/DNA → dikke buis (fat), dunne bollen (< 1: achtergrond) → half
+ *   doorschijnend. Doorschijnende (gedimde) bollen blijven een zacht omhulsel op Cα/P (bb: een doorschijnende cartoon is in
+ *   3Dmol bijna onzichtbaar). Een bol met `keep: true` (merkteken, bv. een actieve plaats) en stokjes blijven.
+ * - bollen: cartoon → één bol per bouwsteen (Cα/P), in dezelfde kleur en doorzichtigheid.
+ * CARTOON: lokale kopieën die tot de ruggengraat ingekort zijn (tools/pdb-ruggengraat.py) en in bollen geschreven zijn;
+ * bollen tekenen we daar alleen op Cα/P (anders 4× zoveel bollen). Andere scènes zijn in cartoon geschreven, tenzij
+ * o.authored = 'sphere' (bv. dnahelix: alle atomen). De standaardvorm kiest de scène (o.look) of de stap (st.look). */
 export const CARTOON = new Set(['7QXA', '6RO4', '7W1Y', '7PFO', '8BQ2', '7W1M', '6MSB', '6M0J', '7RFW', '6ZTJ', '5AFI']);
 export const BB = ['CA', 'P'];
+const up = p => String(p ?? '').toUpperCase();
+export const authoredOf = (pdb, o = {}) => o.authored ?? (CARTOON.has(up(pdb)) ? 'sphere' : 'cartoon');
+/* standaardvorm van een stap: st.look, anders o.look, anders cartoon (de vorm met de meeste uitleg over de vouwing) */
+export const lookOf = (o = {}, st = {}) => st?.look ?? o.look ?? 'cartoon';
 export function toCartoon(st) {
   const s = st?.sphere;
   if (!s || s.keep || st.stick) return st;
   if ((s.opacity ?? 1) < 1) return { ...st, sphere: { ...s, bb: true } };
-  // grote vulbollen (straal ≥ 7, ribosoomstijl): het ribosoomlichaam blijft een gesloten vorm (als cartoon een warboel
-  // van draadjes); alleen de kleine onderdelen (tRNA, mRNA …) worden cartoon
-  if ((s.radius ?? 0) >= 7) return { ...st, sphere: { ...s, bb: true } };
   const c = { color: s.color ?? RIBO3D.ghost };
   if (s.colorfunc) { delete c.color; c.colorfunc = s.colorfunc; }
-  // bewust dikke bollen (straal ≥ 3: het onderdeel waar de stap over gaat): RNA/DNA wordt een dikke buis (fat), zodat een
-  // kort stuk tussen de eiwitlinten opvalt; eiwit blijft een gewone cartoon
-  if ((s.radius ?? 0) >= 3) c.fat = true;
-  // bewust dunne bollen (straal < 1: achtergrond waar je doorheen moet kijken) → half doorschijnende cartoon
+  if ((s.radius ?? 0) >= 3 && s.radius < 7) c.fat = true;
   else if (s.radius != null && s.radius < 1) c.opacity = .6;
   const { sphere, ...rest } = st;
   return { ...rest, cartoon: c };
+}
+export function toSphere(st) {
+  const c = st?.cartoon;
+  if (!c) return st;
+  const { cartoon, ...rest } = st;
+  if (rest.sphere) return rest;                       // al een bol (bv. merkteken met cartoon eronder)
+  const op = c.opacity ?? 1, s = { radius: op < .5 ? 3.2 : 2.3, bb: true };
+  if (c.colorfunc) s.colorfunc = c.colorfunc; else s.color = !c.color || c.color === 'spectrum' ? '#9aa8c8' : c.color;
+  if (op < 1) s.opacity = op;
+  return { ...rest, sphere: s };
+}
+const bbOnly = st => st?.sphere && !st.sphere.keep && !st.stick && !st.sphere.bb ? { ...st, sphere: { ...st.sphere, bb: true } } : st;
+/* de stijl in vorm `mode` voor een structuur die in `authored` geschreven is */
+export function styleFor(st, mode, authored, backbone) {
+  if (mode === 'sphere') return backbone ? bbOnly(toSphere(st)) : toSphere(st);     // ook losse cartoons in een bollenscène
+  return authored === 'cartoon' ? st : toCartoon(st);                                // in cartoon geschreven: merktekens blijven
 }
 export const NUCRES = ['A', 'C', 'G', 'U', 'DA', 'DC', 'DG', 'DT', 'DU'];
 /* de vorm voor RNA/DNA bij fat: dikke buis langs de fosfaten */
 const FAT = new WeakMap();
 export const fatOf = st => { let f = FAT.get(st); if (!f) { const { fat, ...c } = st.cartoon; FAT.set(st, f = { cartoon: { ...c, style: 'trace', thickness: 1.5 } }); } return f; };
-export const look = (pdb, st) => CARTOON.has(String(pdb).toUpperCase()) ? toCartoon(st) : st;
+export const isBackbone = pdb => CARTOON.has(up(pdb));
 
 /* ---------- cache op moduleniveau: bestand + geparst model (nooit zelf getekend) ---------- */
 const TXT = new Map(), MOD = new Map(), MAXMOD = 4;
@@ -143,7 +161,11 @@ function viewOps(base, focus, dimOpacity, hide) {
  *   views: [{ ops, labels: [{ text, color, node, sel, off }], zoom, spin, rock }]
  */
 function makeStage(M, el, master, views, o) {
-  if (o.pdb && CARTOON.has(o.pdb)) for (const v of views) for (const op of v.ops) op.style = toCartoon(op.style);
+  /* elke weergave in beide vormen: 0..n-1 cartoon, n..2n-1 bollen; setMode kiest welke helft show/plan/buildView gebruiken */
+  const nV = views.length, auth = authoredOf(o.pdb, o), bbk = isBackbone(o.pdb);
+  const conv = m => views.map(v => ({ ...v, ops: v.ops.map(op => ({ ...op, style: styleFor(op.style, m, auth, bbk) })) }));
+  views = [...conv('cartoon'), ...conv('sphere')];
+  let off = 0;
   const viewer = M.createViewer(el, { backgroundColor: '#0b1224', antialias: true });
   /* omlijning (handboekstijl) alleen in weergaven zonder doorschijnende delen: 3Dmol omlijnt anders elke doorschijnende bol zwart */
   const OUTLINE = o.outline ? { style: 'outline', color: '#04070f', width: o.outline.width ?? .3 } : null;
@@ -240,7 +262,7 @@ function makeStage(M, el, master, views, o) {
   /* op de achtergrond: weergaven in volgorde voorbereiden, een beperkt aantal atomen per beeld */
   function plan(from) {
     queue = [];
-    for (let d = 1; d < views.length; d++) queue.push((from + d) % views.length);
+    for (let d = 1; d < nV; d++) queue.push(off + (from + d) % nV);   // alleen de vorm die nu getoond wordt
   }
   function pump(budget = 10) {
     if (!queue.length) return 0;
@@ -315,7 +337,8 @@ function makeStage(M, el, master, views, o) {
     if (k >= 1) { const a = anim; anim = null; settle(a); }
     return true;
   }
-  return { viewer, proxy, show, plan, pump, buildView, render, centroid, stats, cam, tick, get moving() { return !!anim; }, get shown() { return shown; } };
+  return { viewer, proxy, show: i => show(i + off), plan, pump, buildView: (i, dead) => buildView(i + off, dead), render, centroid, stats, cam, tick,
+    setMode(m) { off = m === 'sphere' ? nV : 0; }, get moving() { return !!anim; }, get shown() { return shown; } };
 }
 
 /* HTML-naamkaartjes boven een 3D-beeld */
@@ -485,6 +508,7 @@ export function structure3d(o) {
       Promise.all([load3Dmol(), getModel(o.pdb, fmt)]).then(([M, master]) => new Promise(r => whenSettled(layer, () => r([M, master])))).then(async ([M, master]) => {
         if (dead) return;
         stage = makeStage(M, el, master, views, o);
+        LOOK.want(me, lookOf(o, o.steps[want])); stage.setMode(LOOK.mode);
         await stage.buildView(want, () => dead);
         if (dead) return;
         labs = makeLabels(layer, stage.viewer, onNode, 15);
@@ -503,8 +527,15 @@ export function structure3d(o) {
         .map(e => e.getBoundingClientRect()).filter(r => r.width && r.height).map(r => { const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; return { l: (r.left - h.left) / z, r: (r.right - h.left) / z, t: (r.top - h.top) / z, b: (r.bottom - h.top) / z }; }); };
       let av = [], avT = 0;
       const place = () => { const now = performance.now(); if (now - avT > 500) { av = avoid(); avT = now; } labs.place(av); };
+      /* vorm (cartoon/bollen): de stap meldt haar standaard; de schakelaar van de gebruiker wint (look3d.js) */
+      const me = {};
+      let mode = null;
+      const swap = () => { if (!ready || lastStep < 0 || LOOK.mode === mode) return; mode = LOOK.mode; stage.setMode(mode); stage.render(stage.show(lastStep)); stage.plan(lastStep); };
+      const offLook = LOOK.on(swap);
       function applyStep(i) {
         const st = o.steps[i], v = stage.viewer;
+        LOOK.want(me, lookOf(o, st));
+        mode = LOOK.mode; stage.setMode(mode);
         const nNew = stage.show(i);
         if (first) {
           stage.cam({}, 0);
@@ -533,6 +564,7 @@ export function structure3d(o) {
         },
         destroy() {
           dead = true;
+          offLook(); LOOK.want(me, null);
           labs?.remove();
           try { stage?.viewer.clear(); } catch {}
           // WebGL-geheugen meteen vrijgeven (anders stapelen de 3D-beelden zich op bij elke scènewissel)
@@ -579,14 +611,20 @@ export function inset3d(svg, o) {
   Promise.all([load3Dmol(), getModel(o.pdb, fmt)]).then(([M, master]) => new Promise(r => whenSettled(host, () => r([M, master])))).then(async ([M, master]) => {
     if (dead) return;
     stage = makeStage(M, el, master, views, o);
+    stage.setMode(LOOK.live ? LOOK.mode : lookOf(o, o.steps[keys[0]]));
     await stage.buildView(0, () => dead);
     if (dead) return;
     labs = makeLabels(el, stage.viewer, onNode, 16);
     spin = rotor(stage.viewer);
     ready = true; lastStep = -1;
   }).catch(e => console.warn(`[inset3d] ${o.pdb}: ${e.message}`));
+  const me = {};
+  let mode = null;
+  const swap = () => { if (!ready || lastStep < 0 || !o.steps[lastStep] || LOOK.mode === mode) return; mode = LOOK.mode; stage.setMode(mode); const i = keys.indexOf(lastStep); stage.render(stage.show(i)); stage.plan(i); };
+  const offLook = LOOK.on(swap);
   function applyStep(key) {
     const st = o.steps[key], v = stage.viewer, i = keys.indexOf(key);
+    mode = LOOK.mode; stage.setMode(mode);
     const nNew = stage.show(i);
     if (first) { stage.cam({}, 0); for (const [axis, deg] of o.rotate ?? []) v.rotate(deg, axis); if (FIXANG) v.rotate(FIXANG, 'y'); }   // o.rotate: beginoriëntatie zoals bij structure3d
     stage.cam(st.zoom ?? {}, first || FIXANG !== null ? 0 : 900, motion({ zoom: st.zoom ?? {}, ...st }, o).pad);
@@ -601,6 +639,7 @@ export function inset3d(svg, o) {
     update(s) {
       const op = insetOp(o.steps, s);
       this.live = op > .005;
+      { const k = o.steps[s.step] ? s.step : null; LOOK.want(me, k !== null && op > .5 ? lookOf(o, o.steps[k]) : null); }
       el.style.opacity = op.toFixed(3);
       el.style.visibility = op > .005 ? 'visible' : 'hidden';
       if (op <= .005) return op;
@@ -623,6 +662,7 @@ export function inset3d(svg, o) {
     },
     destroy() {
       dead = true;
+      offLook(); LOOK.want(me, null);
       labs?.remove();
       try { stage?.viewer.clear(); } catch {}
       try { for (const cv of el.querySelectorAll('canvas')) (cv.getContext('webgl2') ?? cv.getContext('webgl'))?.getExtension('WEBGL_lose_context')?.loseContext(); } catch {}

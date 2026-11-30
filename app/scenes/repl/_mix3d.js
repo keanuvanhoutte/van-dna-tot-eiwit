@@ -16,7 +16,8 @@
  * - In de testhulpmiddelen (tools/*.html, zonder api.node) wordt er geen 3D geladen: daar telt alleen de SVG.
  */
 import { L, SPIN } from '../../kit.js';
-import { load3Dmol, look, BB, NUCRES, fatOf } from '../../kit3d.js';
+import { load3Dmol, styleFor, authoredOf, isBackbone, lookOf, BB, NUCRES, fatOf } from '../../kit3d.js';
+import { LOOK } from '../../look3d.js';
 import { pdbUrl } from '../../../shared/pdb.js';
 
 const FADE = 700;                                  // ms in- of uitvloeien van de 3D-laag
@@ -94,12 +95,17 @@ export function with3d(scene, { models, after }) {
         const h = Math.sin(ang / 2) / s, view = V.getView();
         V.setView([...view.slice(0, 4), ax[0] * h, ax[1] * h, ax[2] * h, Math.cos(ang / 2)]);
       }
+      /* vorm (cartoon/bollen, zie look3d.js): de 3D-stap meldt haar standaard (st.look, anders models[…].look);
+       * wisselt de gebruiker, dan wordt de huidige 3D-stap opnieuw getekend */
+      const me = {};
+      const offLook = LOOK.on(() => { for (const P of Object.values(panes)) if (P.ready && P.cur && P.mode !== LOOK.mode) apply(P, P.cur, false); });
       function apply(P, st, animate) {
-        const V = P.viewer;
+        const V = P.viewer, mode = LOOK.mode, auth = authoredOf(P.m.pdb, P.m), bbk = isBackbone(P.m.pdb);
+        P.cur = st; P.mode = mode;
         P.labels.forEach(l => V.removeLabel(l)); P.labels = [];
         V.setStyle({}, {});
         for (const f of st.show) {
-          const st3 = look(P.m.pdb, f.style);
+          const st3 = styleFor(f.style, mode, auth, bbk);
           if (st3.sphere?.bb && !f.sel.atom) { V.setStyle(f.sel, {}); V.setStyle({ ...f.sel, atom: BB }, st3); }   // gedimd omhulsel: enkel Cα/P
           else if (st3.cartoon?.fat) { V.setStyle(f.sel, st3); V.setStyle({ ...f.sel, resn: NUCRES }, fatOf(st3)); }   // RNA/DNA: dikke buis
           else V.setStyle(f.sel, st3);
@@ -127,7 +133,7 @@ export function with3d(scene, { models, after }) {
             cover = Math.max(cover, k);
             if (!P.ready || k === 0) continue;
             // stijl van de stap: alleen als deze laag de huidige 3D-stap toont (anders blijft het laatste beeld staan tijdens het uitvloeien)
-            if (want && P.step !== s.step) { const animate = P.step >= 0 && k > .02; P.step = s.step; apply(P, m.d3, animate); }
+            if (want && P.step !== s.step) { const animate = P.step >= 0 && k > .02; P.step = s.step; LOOK.want(me, lookOf(P.m, m.d3)); apply(P, m.d3, animate); }
             if (P.v.clientWidth !== P.w || P.v.clientHeight !== P.h) { P.w = P.v.clientWidth; P.h = P.v.clientHeight; P.viewer.resize(); }
             const ds = now - lastSpin, spin = (m.d3?.spin ?? .012) * SPIN;
             if (ds >= 32 && ds < 200 && spin) P.viewer.rotate(ds * spin, 'y');
@@ -138,9 +144,11 @@ export function with3d(scene, { models, after }) {
           const hide = cover > .95 ? '0' : '';
           if (hide !== k2d) { k2d = hide; if (hide) g2d.setAttribute('opacity', hide); else g2d.removeAttribute('opacity'); }
           self.live = Object.values(panes).some(P => P.op > 0);
+          if (!m.d3) LOOK.want(me, null); else if (!LOOK.live) LOOK.want(me, lookOf(panes[m.d3.model]?.m, m.d3));
         },
         destroy() {
           dead = true;
+          offLook(); LOOK.want(me, null);
           for (const P of Object.values(panes)) {
             try { P.viewer?.clear(); } catch {}
             try { for (const cv of P.v.querySelectorAll('canvas')) (cv.getContext('webgl2') ?? cv.getContext('webgl'))?.getExtension('WEBGL_lose_context')?.loseContext(); } catch {}

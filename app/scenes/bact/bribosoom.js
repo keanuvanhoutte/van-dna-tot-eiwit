@@ -30,6 +30,7 @@ const base = [
 
 export default structure3d({
   id: 'bribosoom', pdb: '6ZTJ',
+  look: 'sphere',   // standaard bollen: de gesloten vorm toont de twee helften; tRNA/mRNA-stappen kiezen cartoon (look3d.js)
   title: L3('Het ribosoom rijdt vlak achter het RNA-polymerase', 'The ribosome rides right behind RNA polymerase'),
   scale: { nl: '70S ≈ 20 nm · ≈ 2,5 MDa', en: '70S ≈ 20 nm · ≈ 2.5 MDa' }, time: L3('≈ 10–20 aminozuren/s', '≈ 10–20 amino acids/s'),
   org: L3('bacterie (Escherichia coli) · PDB 6ZTJ', 'bacterium (Escherichia coli) · PDB 6ZTJ'),
@@ -86,20 +87,20 @@ export default structure3d({
         // peptidyltransferasecentrum: 23S-domein V (E. coli A2451, U2585, A2602 e.o.) — puur RNA; het ligt diep binnenin (kaartje met lijntje)
         { sel: { chain: 'BA', resi: [...range(2447, 2455), ...range(2500, 2506), ...range(2583, 2587), ...range(2600, 2605)] }, style: blob('#ffc247', 11), label: L3('koppelplaats: binnenin, van RNA', 'joining site: inside, made of RNA'), labelColor: '#ffc247', labelOff: [0, 110] }],
       text: L3('Ongeveer twee derde van het ribosoom is RNA. Het RNA doet ook het koppelen zelf.', 'About two thirds of the ribosome is RNA. The RNA also does the joining itself.') },
-    { dur: 9000, title: L3('Twee tRNA’s op het mRNA', 'Two tRNAs on the mRNA'), zoom: { chain: ['AW', 'AX'] }, pad: .62, rock: 40,
+    { dur: 9000, look: 'cartoon', title: L3('Twee tRNA’s op het mRNA', 'Two tRNAs on the mRNA'), zoom: { chain: ['AW', 'AX'] }, pad: .62, rock: 40,
       focus: [GH(S30, .3), GH(S50, .2), GH([...POL, 'CF', 'CN', 'CT'], .1),
         { sel: { chain: 'AW' }, style: TR(COL.tP), label: L3('start-tRNA (P)', 'start tRNA (P)'), labelColor: COL.tP, labelOff: [-130, 30], node: 'trna' },
         { sel: { chain: 'AX' }, style: TR(COL.tA), label: L3('tRNA (A)', 'tRNA (A)'), labelColor: COL.tA, labelOff: [130, 30], node: 'trna' },
         { sel: { chain: 'AV' }, style: THIN(COL.mrna), labelSel: { chain: 'AV', resi: range(14, 22) }, label: 'mRNA', labelColor: COL.mrna, labelOff: [0, -80], node: 'bmrna' }],
       text: L3('In de P-plaats zit het start-tRNA (tRNA-fMet), in de A-plaats het volgende tRNA.', 'The P site holds the start tRNA (tRNA-fMet), the A site holds the next tRNA.') },
-    { dur: 9000, title: L3('Het mRNA komt recht uit het polymerase', 'The mRNA comes straight out of the polymerase'), zoom: { chain: [...POL, 'AV'] }, rock: 45,
+    { dur: 9000, look: 'cartoon', title: L3('Het mRNA komt recht uit het polymerase', 'The mRNA comes straight out of the polymerase'), zoom: { chain: [...POL, 'AV'] }, rock: 45,
       // polymerase en 30S doorschijnend in hun eigen kleur, zodat mRNA en DNA erdoorheen te zien zijn
       focus: [GH(S50, .1), GH(['AW', 'AX', 'CF'], .1), { sel: { chain: S30 }, style: ghost(6, .22, COL.r16), label: L3('ribosoom (30S)', 'ribosome (30S)'), labelColor: COL.r16, labelOff: [0, -60] },
         { sel: { chain: POL }, style: ghost(6, .25, COL.pol), label: L3('RNA-polymerase', 'RNA polymerase'), labelColor: COL.pol, labelOff: [-90, -40], node: 'bpol' },
         { sel: { chain: 'AV' }, style: blob(COL.mrna, 3.6), label: 'mRNA', labelColor: COL.mrna, labelOff: [70, 40], node: 'bmrna' },
         { sel: { chain: ['CN', 'CT'] }, style: blob(COL.dna, 4.5), label: 'DNA', labelColor: COL.dna, labelOff: [-40, 50] }],
       text: L3('Het RNA-polymerase zit vlak voor het ribosoom. Het verse mRNA gaat er meteen in.', 'RNA polymerase sits right in front of the ribosome. The fresh mRNA goes straight in.') },
-    { dur: 9000, title: L3('NusG slaat een brug', 'NusG forms a bridge'), zoom: { chain: ['CF', 'AJ'] }, rock: 45, pad: .6,
+    { dur: 9000, look: 'cartoon', title: L3('NusG slaat een brug', 'NusG forms a bridge'), zoom: { chain: ['CF', 'AJ'] }, rock: 45, pad: .6,
       focus: [GH(S30, .14), GH(S50, .1), GH(['AV', 'AW', 'AX', 'CN', 'CT'], .1),
         { sel: { chain: POL }, style: ghost(6, .3, COL.pol), label: L3('RNA-polymerase', 'RNA polymerase'), labelColor: COL.pol, labelOff: [20, 90], node: 'bpol' },
         { sel: { chain: 'CF' }, style: blob(COL.nusg, 4.5), label: 'NusG', labelColor: COL.nusg, labelOff: [-30, 50] },

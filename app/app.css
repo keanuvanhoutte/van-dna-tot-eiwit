@@ -161,6 +161,11 @@ html, body { height: 100%; overflow: hidden; }
 .tbtn.rep { font-size: 15px; filter: grayscale(1); opacity: .65; }
 .tbtn.rep[aria-pressed=true] { filter: none; opacity: 1; background: rgba(124,196,255,.2); border-color: var(--accent); }
 /* ⚙: instellingen */
+.look3d { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px 0 9px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 17px; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; user-select: none; }
+.look3d[hidden] { display: none; }
+.look3d:hover { background: rgba(124,196,255,.15); color: var(--text); }
+.look3d.on { color: var(--text); border-color: rgba(124,196,255,.5); }
+.look3d input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); cursor: pointer; }
 .gear { position: relative; flex: none; }
 .gear > summary { list-style: none; font-size: 15px; color: var(--muted); }
 .gear > summary::-webkit-details-marker { display: none; }

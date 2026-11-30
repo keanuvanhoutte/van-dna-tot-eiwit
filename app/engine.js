@@ -25,6 +25,7 @@ import { LABELS, LEGEND } from '../shared/simple/labels.js';
 import { SEC_LABELS } from '../shared/simple/labels-sec.js';
 import { PRO_LABELS, PRO_STEPS, PRO_DETAILS, PRO_GLOSS, PRO_BRIDGE, PRO_META, PRO_PATTERNS } from '../shared/pro/index.js';   // hoger onderwijs: vaktaal-laag
 import { STEP_LEVEL } from '../shared/levels.js';
+import { LOOK } from './look3d.js';
 import { keyBold, whyBold } from '../shared/howkeys.js';   // 'Zo werkt het' en 'Waarom belangrijk': kernwoorden in het vet
 
 /* ---------- verhaallijnen ---------- */
@@ -76,6 +77,8 @@ const UI2 = {
   statePaused: { nl: '⏸ gepauzeerd · ▶ of spatie om verder te kijken', en: '⏸ paused · ▶ or space to continue' },
   speedLbl: { nl: 'Snelheid', en: 'Speed' }, settings: { nl: 'Instellingen', en: 'Settings' }, more: { nl: 'Verdieping', en: 'In depth' },
   pPlay: { nl: 'Vanzelf verder', en: 'Continue by itself' }, pRead: { nl: 'Leestijd na een stap', en: 'Reading time after a step' },
+  look3d: { nl: 'Cartoon', en: 'Cartoon' },
+  look3dTip: { nl: 'Vorm van het echte molecuul. Aan: linten, spiralen en pijlen (cartoon). Uit: één bolletje per bouwsteen. De figuur kiest zelf de vorm die het best past; jouw keuze geldt tot de volgende figuur.', en: 'Shape of the real molecule. On: ribbons, spirals and arrows (cartoon). Off: one ball per building block. The figure picks the shape that fits best; your choice holds until the next figure.' },
   pLevel: { nl: 'Niveau', en: 'Level' }, pCap: { nl: 'Uitleg bij de stap', en: 'Step explanation' }, pLabels: { nl: 'Labels in de figuur', en: 'Labels in the figure' },
   pReset: { nl: 'Uitlegvenster terug op zijn plaats', en: 'Put the explanation window back' },
   pKeys: { nl: 'Sneltoetsen: spatie ▶/⏸ · ← → stap · Esc uitzoomen · / zoeken · M kaart · C uitleg in-/uitklappen', en: 'Shortcuts: space ▶/⏸ · ← → step · Esc zoom out · / search · M map · C fold explanation' },
@@ -166,6 +169,7 @@ let camNow = FULL.slice(), camTarget = FULL.slice(), camSnap = false;
 /* ---------- vaste teksten ---------- */
 document.querySelectorAll('[data-u]').forEach(e => e.textContent = V(e.dataset.u));
 $('bHome').title = V('homeTip'); $('bUp').title = V('upTip'); $('bAtlas').title = V('atlas');
+$('look3d').title = V('look3dTip');
 $('tPrev').title = V('prevStep'); $('tNext').title = V('nextStep'); $('gearBtn').title = V('settings');
 for (const [id, k] of [['railBtn', 'railOpen'], ['railClose', 'railClose'], ['bMap', 'whereAmI'], ['sideClose', 'sideClose'], ['sideTab', 'sideOpen']]) { $(id).title = V(k); $(id).setAttribute('aria-label', V(k)); }
 $('rail').setAttribute('aria-label', V('railNav'));
@@ -540,6 +544,10 @@ $('pRead').onchange = e => { prefs.read = +e.target.value; savePrefs(); if (held
 $('speed').onchange = e => { speed = +e.target.value; prefs.speed = speed; savePrefs(); };
 $('pCap').onchange = e => setCapMode(e.target.value);
 $('pLabels').onchange = e => setLabels(e.target.checked);
+/* cartoon/bollen (look3d.js): de schakelaar staat er alleen zolang een echt molecuul in 3D te zien is */
+const syncLook = () => { $('look3d').hidden = !LOOK.live; $('lookChk').checked = LOOK.mode === 'cartoon'; $('look3d').classList.toggle('on', LOOK.mode === 'cartoon'); };
+LOOK.on(syncLook); syncLook();
+$('lookChk').onchange = e => LOOK.pick(e.target.checked ? 'cartoon' : 'sphere');
 /* niveau: andere stappen en uitleg → de huidige animatie opnieuw openen op het nieuwe niveau */
 function reopenAtLevel() {
   const u = new URL(location.href);
@@ -869,6 +877,7 @@ const lerpBox = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
 async function go(id, box, dir = 'in', push = true, back = false) {
   if (busy || !hasScene(id)) return id && !hasScene(id) ? showCard(id) : null;
   if (current && id === current.id) return showSelf();
+  LOOK.reset();                                   // cartoon/bollen: elke figuur begint weer met haar eigen standaard
   real3d.close();
   busy = true; hideOverlays(); labelsEl.classList.add('hide'); $('nextCh').classList.remove('show'); $('bBack').hidden = true; stage.classList.remove('hasback');
   const old = current;

@@ -8,6 +8,7 @@
 import { C, L, T2, svgOpen, txt, cam, FULL, sub, ease, lerp, f1, TRNA_SITE } from '../../kit.js';
 import { RIBO, LM } from './_ribo80s.js';
 import { hud, placeHud, stepVal, hex2rgb, rgb, mix, textBox } from './_tlkit.js';
+import { LOOK } from '../../look3d.js';
 
 const CATS = ['r18', 'p40', 'r28', 'r58', 'r5', 'p60'];
 const SUB40 = new Set(['r18', 'p40']);
@@ -50,35 +51,58 @@ function bodyRenderer(svg, live) {
     hit.setAttribute('x', f1(x0 - R)); hit.setAttribute('y', f1(y0 - R));
     hit.setAttribute('width', f1(x1 - x0 + 2 * R)); hit.setAttribute('height', f1(y1 - y0 + 2 * R));
   };
-  if (live) { const g = glRenderer(svg, hitBox); if (g) return g; }
+  const gl = live ? glRenderer(svg, hitBox) : null;
   const paths = {}; for (const c of CATS) for (let b = 0; b < NB; b++) paths[c + b] = $(`rb-${c}-${b}`);
-  return {
-    draw(P, proj, sep, col, alpha, R, op) {
-      const d = {}, ol = { 40: '', 60: '' }; for (const c of CATS) for (let b = 0; b < NB; b++) d[c + b] = '';
-      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-      for (const c of CATS) {
-        const dy = SUB40.has(c) ? -sep : sep, ok = SUB40.has(c) ? 40 : 60;
-        for (const p of P[c]) {
-          const [X, Y, Z] = proj(p, dy);
-          const b = Math.max(0, Math.min(NB - 1, Math.floor((Z + 150) / 300 * NB)));
+  let svgOn = false;
+  /* SVG: bollen (zonder WebGL) of, in cartoonvorm (schakelaar naast ⚙), een buis langs elke keten: opeenvolgende punten
+     van dezelfde soort die dicht bij elkaar liggen (< 24 Å; verder = een andere keten of een gat) worden verbonden. */
+  function svgDraw(P, proj, sep, col, alpha, R, op, trace) {
+    svgOn = true;
+    const d = {}, ol = { 40: '', 60: '' }; for (const c of CATS) for (let b = 0; b < NB; b++) d[c + b] = '';
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    const bin = Z => Math.max(0, Math.min(NB - 1, Math.floor((Z + 150) / 300 * NB)));
+    for (const c of CATS) {
+      const dy = SUB40.has(c) ? -sep : sep, ok = SUB40.has(c) ? 40 : 60, pts = P[c];
+      let prev = null;
+      for (let j = 0; j < pts.length; j++) {
+        const p = pts[j], q = proj(p, dy), [X, Y, Z] = q;
+        x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y);
+        if (!trace) {
           const m = `M${X.toFixed(0)},${Y.toFixed(0)}h0`;
           if (alpha[c] > .02) ol[ok] += m;
-          d[c + b] += m;
-          x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y);
+          d[c + bin(Z)] += m;
+        } else if (prev && Math.hypot(p[0] - pts[j - 1][0], p[1] - pts[j - 1][1], p[2] - pts[j - 1][2]) < 24) {
+          const m = `M${prev[0].toFixed(0)},${prev[1].toFixed(0)}L${X.toFixed(0)},${Y.toFixed(0)}`;
+          if (alpha[c] > .02) ol[ok] += m;
+          d[c + bin((Z + prev[2]) / 2)] += m;
         }
+        prev = q;
       }
-      for (const k of [40, 60]) { const el = $('rb-o' + k); el.setAttribute('d', ol[k]); el.setAttribute('stroke', '#04070f'); el.setAttribute('stroke-width', f1(2 * R + 7)); }
-      for (const c of CATS) for (let b = 0; b < NB; b++) {
-        const el = paths[c + b], shade = .32 - .32 * b / (NB - 1);
-        el.setAttribute('d', alpha[c] > .02 ? d[c + b] : '');
-        el.setAttribute('stroke', rgb(mix(col[c], BG, shade)));
-        el.setAttribute('stroke-width', f1(2 * R * (c[0] === 'p' ? .92 : 1)));
-        el.setAttribute('stroke-opacity', f1(alpha[c]));
-      }
-      hitBox(x0, y0, x1, y1, R);
-      $('rb-body').setAttribute('opacity', f1(op));
+    }
+    const w = c => trace ? R * (c[0] === 'p' ? .34 : .42) : 2 * R * (c[0] === 'p' ? .92 : 1);
+    for (const k of [40, 60]) { const el = $('rb-o' + k); el.setAttribute('d', ol[k]); el.setAttribute('stroke', '#04070f'); el.setAttribute('stroke-width', f1(trace ? R * .42 + 4 : 2 * R + 7)); }
+    for (const c of CATS) for (let b = 0; b < NB; b++) {
+      const el = paths[c + b], shade = .32 - .32 * b / (NB - 1);
+      el.setAttribute('d', alpha[c] > .02 ? d[c + b] : '');
+      el.setAttribute('stroke', rgb(mix(col[c], BG, shade)));
+      el.setAttribute('stroke-width', f1(w(c)));
+      el.setAttribute('stroke-opacity', f1(alpha[c]));
+    }
+    hitBox(x0, y0, x1, y1, R);
+    $('rb-body').setAttribute('opacity', f1(op));
+  }
+  function svgClear() {
+    if (!svgOn) return; svgOn = false;
+    for (const k of [40, 60]) $('rb-o' + k).setAttribute('d', '');
+    for (const c of CATS) for (let b = 0; b < NB; b++) paths[c + b].setAttribute('d', '');
+  }
+  return {
+    draw(P, proj, sep, col, alpha, R, op, trace = false) {
+      if (gl && !trace) { svgClear(); gl.draw(P, proj, sep, col, alpha, R, op); return; }
+      gl?.hide();
+      svgDraw(P, proj, sep, col, alpha, R, op, trace);
     },
-    destroy() {},
+    destroy() { gl?.destroy(); },
   };
 }
 
@@ -209,6 +233,7 @@ function glRenderer(svg, hitBox, cats = CATS, { radA = 9 } = {}) {
       cv.style.opacity = f1(op);
       hitBox(x0, y0, x1, y1, R);
     },
+    hide() { last = null; cv.style.opacity = '0'; },
     destroy() { mo.disconnect(); try { gl.getExtension('WEBGL_lose_context')?.loseContext(); } catch {} cv.remove(); },
   };
   return api;
@@ -283,7 +308,7 @@ export default {
     <g data-node="ribogenese" data-color="${C.rrna}" data-label="${T2('Hoe wordt een ribosoom gebouwd?', 'How is a ribosome built?')}"><g id="rb-body"><rect id="rb-hit" fill="transparent" rx="60"/><path id="rb-o40" fill="none" stroke-linecap="round"/><path id="rb-o60" fill="none" stroke-linecap="round"/>${bins.join('')}</g>
       <circle id="rb-bgA" data-anchor="ribogenese" r="1" fill="none"/></g>
     <g id="rb-tg" data-node="trna" data-color="${C.trna}" data-label="tRNA"><path id="rb-tPL" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path id="rb-tP" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path id="rb-tAL" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path id="rb-tA" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle id="rb-tAnc" data-anchor="trna" r="1" fill="none"/></g>
-    <g id="rb-mg" data-node="codon" data-color="${C.rna}" data-label="${T2('mRNA · codons', 'mRNA · codons')}"><path id="rb-mrna" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle id="rb-mA" data-anchor="codon" data-pos="below" r="1" fill="none"/></g>
+    <g id="rb-mg" data-node="codon" data-color="${C.rna}" data-label="${T2('mRNA · codons', 'mRNA · codons')}"><path id="rb-mrna" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g id="rb-mcod"></g><circle id="rb-mA" data-anchor="codon" data-pos="below" r="1" fill="none"/></g>
     <g id="rb-ov"></g>
     <g data-node="codon" data-color="${C.rna}" data-nolabel><g id="rb-dc"></g></g>
     <g data-node="peptide" data-color="${C.chain}" data-nolabel><g id="rb-ptc"></g></g>
@@ -305,19 +330,34 @@ export default {
        liggen (aminozuren in de koppelplaats, de tunnel met de keten), komt in een eigen doorzichtige SVG boven die lagen,
        met dezelfde camera. De gewone groepen blijven (onzichtbaar) als klikzone. */
     let top = null, topMo = null;
+    /* De SVG (mRNA, knoppen, labels, tekst) ligt bóven de WebGL-lagen: anders verdween het mRNA met zijn codons en de knoppen
+       linksboven achter de bollen. Het ribosoom zelf blijft eronder. */
+    if (api?.node) { svg.style.position = 'relative'; svg.style.zIndex = '1'; }
     if (api?.node && svg.parentNode) {
       top = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       top.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
       const sync = () => { const vb = svg.getAttribute('viewBox'); if (vb) top.setAttribute('viewBox', vb); };
+      top.style.zIndex = '2';
       sync(); svg.parentNode.insertBefore(top, svg.nextSibling);
       topMo = new MutationObserver(sync); topMo.observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
     }
     const P = {}; for (const k in RIBO) { const a = RIBO[k], out = []; for (let i = 0; i < a.length; i += 3) out.push([a[i], a[i + 1], a[i + 2]]); P[k] = out; }
     const cols = s => { const cur = PAL[K.pal[s.step]], prev = PAL[K.pal[Math.max(0, s.step - 1)]], k = ease(sub(s.p, 0, .3)); const o = {}; for (const c of CATS) o[c] = mix(hex2rgb(prev[c]), hex2rgb(cur[c]), k); return o; };
 
-    return {
+    /* vorm (look3d.js): standaard bollen (de gesloten vorm toont de twee helften); cartoon = een buis langs elke keten */
+    const me = {};
+    let lastArgs = null;
+    const offLook = api?.node ? LOOK.on(() => { if (lastArgs) self.update(...lastArgs); }) : () => {};
+    /* mRNA: codons (drie letters) om beurt donker- en lichtoranje; het leesraam valt samen met het codon in de A-plaats
+       (de drie nucleotiden die het dichtst bij het anticodon van het A-tRNA liggen) */
+    const near = P.mrna.map((p, j) => [Math.hypot(p[0] - LM.acA[0], p[1] - LM.acA[1], p[2] - LM.acA[2]), j]).sort((a, b) => a[0] - b[0])[0][1];
+    const frame = ((near - 1) % 3 + 3) % 3;
+    const self = {
       update(t, s) {
-        placeHud(svg, 'rb-hud', stepVal([.015, .015, .015, .63, .015, .015, .015, .015], s), .105, STEPS[s.step]?.cam);   // stap 3: de 60S ligt linksboven, dus de knoppen rechtsboven
+        lastArgs = [t, s];
+        if (api?.node) LOOK.want(me, 'sphere');
+        const trace = !!api?.node && LOOK.mode === 'cartoon';
+        placeHud(svg, 'rb-hud', stepVal([.015, .015, .015, .63, .63, .015, .015, .015], s), stepVal([.105, .105, .105, .105, .6, .105, .105, .105], s), STEPS[s.step]?.cam);   // stap 4–5: de 60S ligt linksboven → knoppen rechts (stap 5 onder het 60S-kader)   // stap 3: de 60S ligt linksboven, dus de knoppen rechtsboven
         const rock = .22 * Math.sin(Math.PI * sub(s.p, .3, 1));
         const th = stepVal(K.ang, s) + (s.step === 5 || s.step === 6 ? rock * .3 : rock), ph = stepVal(K.tilt, s);
         const pop = stepVal(K.pop, s), sep = stepVal(K.sep, s), op = stepVal(K.op, s), trOp = stepVal(K.trna, s), [cx, cy, sc] = stepVal(K.pos, s);
@@ -330,7 +370,7 @@ export default {
         // eiwitten: in stap 3 ("Vooral RNA") op dezelfde plaats laten vervagen en weer terugkomen
         const fadeP = s.step === 2 ? Math.max(0, 1 - ease(sub(s.p, .3, .48)) + ease(sub(s.p, .84, .97))) : 1;
         const alpha = {}; for (const c of CATS) alpha[c] = c[0] === 'p' ? (.35 + .65 * pop) * fadeP : 1;
-        body.draw(P, proj, sep, col, alpha, S * 9, op);
+        body.draw(P, proj, sep, col, alpha, S * 9, op, trace);
         // tRNA's en mRNA (bovenop)
         const line = pts => pts.map((p, i) => { const [X, Y] = proj(p); return `${i ? 'L' : 'M'}${X.toFixed(1)},${Y.toFixed(1)}`; }).join('');
         const avg = (arr, ix) => ix.reduce((a, j) => a.map((v, q) => v + arr[j][q] / ix.length), [0, 0, 0]);
@@ -338,10 +378,14 @@ export default {
            P geel, A lichtgeel; zoals in de 3D-scènes van de bacterie). Live in een eigen WebGL-laag boven het ribosoom; zonder
            WebGL (testhulpmiddelen) dezelfde bollen als SVG-paden. De onzichtbare lijn langs de L-vorm is de klikzone. */
         const TR = S * TR_R;
-        if (trGL) trGL.draw(P, proj, 0, TCOL, { tA: 1, tP: 1 }, TR, trOp);
+        if (trGL && !trace) trGL.draw(P, proj, 0, TCOL, { tA: 1, tP: 1 }, TR, trOp); else trGL?.hide();
         for (const [id, key] of [['rb-tA', 'tA'], ['rb-tP', 'tP']]) {
           const T = P[key], el = $(id + 'L'), e2 = $(id);
-          if (trGL) {
+          if (trace) {                                   // cartoon: buis langs de 76 nucleotiden (L-vorm)
+            const dl = line(T);
+            el.setAttribute('d', dl); el.setAttribute('stroke', '#04070f'); el.setAttribute('stroke-width', f1(S * 3.4 + 4));
+            e2.setAttribute('d', dl); e2.setAttribute('stroke', TRNA_SITE[key[1]]); e2.setAttribute('stroke-width', f1(S * 3.4));
+          } else if (trGL) {
             const Lp = [avg(T, [33, 34, 35]), avg(T, [17, 18, 54, 55]), T[75]].map(q => proj(q));
             el.setAttribute('d', Lp.map((q, j) => `${j ? 'L' : 'M'}${f1(q[0])},${f1(q[1])}`).join(''));
             el.setAttribute('stroke', 'transparent'); el.setAttribute('stroke-width', f1(S * 20)); e2.setAttribute('d', '');
@@ -352,7 +396,17 @@ export default {
           }
         }
         $('rb-tg').setAttribute('opacity', f1(trOp));
-        const m = $('rb-mrna'); m.setAttribute('d', line(P.mrna)); m.setAttribute('stroke', C.rna); m.setAttribute('stroke-width', f1(S * 4.5)); $('rb-mg').setAttribute('opacity', f1(stepVal(K.mrna, s)));
+        { // mRNA met donkere rand en codons in twee tinten, zodat je de leesrichting en de drietallen ziet
+          const m = $('rb-mrna'); m.setAttribute('d', line(P.mrna)); m.setAttribute('stroke', '#04070f'); m.setAttribute('stroke-width', f1(S * 6 + 5));
+          let cod = '';
+          for (let j = frame - 3; j < P.mrna.length; j += 3) {
+            const a = Math.max(0, j), b = Math.min(P.mrna.length - 1, j + 3);
+            if (b <= a) continue;
+            cod += `<path d="${line(P.mrna.slice(a, b + 1))}" stroke="${((j - frame) / 3) % 2 ? '#ffc08a' : C.rna}" stroke-width="${f1(S * 6)}" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>`;
+          }
+          $('rb-mcod').innerHTML = cod;
+          $('rb-mg').setAttribute('opacity', f1(stepVal(K.mrna, s)));
+        }
         const L2 = k => proj(LM[k]);
         const [tx, ty] = L2('elA'); $('rb-tAnc').setAttribute('cx', f1(tx + 110)); $('rb-tAnc').setAttribute('cy', f1(ty + 40));   // rechts naast het tRNA, niet onder de PTC-tekst
         const mEnd = proj(P.mrna[P.mrna.length - 1]); $('rb-mA').setAttribute('cx', f1(mEnd[0] + 30)); $('rb-mA').setAttribute('cy', f1(mEnd[1] + 16));
@@ -451,7 +505,8 @@ export default {
         $('rb-ov').innerHTML = o; $('rb-dc').innerHTML = dcS; $('rb-ptc').innerHTML = ptcS; $('rb-tun').innerHTML = tunS;
         if (top) { top.innerHTML = ptcS + tunS; $('rb-ptc').setAttribute('opacity', '0'); $('rb-tun').setAttribute('opacity', '0'); }
       },
-      destroy() { body.destroy(); trGL?.destroy(); topMo?.disconnect(); top?.remove(); },
+      destroy() { offLook(); LOOK.want(me, null); body.destroy(); trGL?.destroy(); topMo?.disconnect(); top?.remove(); },
     };
+    return self;
   },
 };

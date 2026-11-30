@@ -113,7 +113,7 @@ export default {
   init(svg, api) {
     const $ = id => svg.getElementById(id);
     let mol = null, err = null;
-    const v3 = inset3d(svg, { pdb: '1BNA', format: 'pdb', box: 'dh-box', base: DNA3, dimOpacity: false, off: !api?.node,
+    const v3 = inset3d(svg, { pdb: '1BNA', format: 'pdb', authored: 'sphere', look: 'sphere', box: 'dh-box', base: DNA3, dimOpacity: false, off: !api?.node,
       rotate: [['x', -90]], steps: { 7: { spin: .012, pad: .9, spinAxis: 'z' } } });   // na x −90° staat de helixas (z in 1BNA) verticaal: draai rond die as
     loadPDB('1BNA').then(m => { mol = m; }).catch(e => { err = e.message; });
     const setA = (id, q) => { const e = $(id); if (e && q) { e.setAttribute('cx', f1(q[0])); e.setAttribute('cy', f1(q[1])); } };

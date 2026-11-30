@@ -68,7 +68,7 @@ export default structure3d({
       p: { nl: 'Ubiquitine, gebonden aan de 19S-kap; een polyubiquitineketen is het signaal voor proteasomale afbraak.', en: 'Ubiquitin, bound to the 19S cap; a polyubiquitin chain is the signal for proteasomal degradation.' } },
   ],
   steps: [
-    { dur: 8000, title: L3('Een machine die eiwitten afbreekt', 'A machine that breaks proteins down'), focus: null, zoom: {}, tags: [TAG({ chain: CAP }, 'deksel met motor', 'lid with motor', COL.lid, [-160, 40]), TAG({ chain: CORE }, 'knipbuis', 'cutting barrel', COL.b, [-160, -40])], spin: .012,
+    { dur: 8000, look: 'sphere', title: L3('Een machine die eiwitten afbreekt', 'A machine that breaks proteins down'), focus: null, zoom: {}, tags: [TAG({ chain: CAP }, 'deksel met motor', 'lid with motor', COL.lid, [-160, 40]), TAG({ chain: CORE }, 'knipbuis', 'cutting barrel', COL.b, [-160, -40])], spin: .012,
       text: L3('Dit is het echte afbraakapparaat van de mens, het proteasoom. Het bestaat uit ruim 30 verschillende eiwitten.', 'This is the real human breakdown machine, the proteasome. It is built from more than 30 different proteins.') },
     { dur: 8500, title: L3('Een buis van vier ringen van zeven', 'A tube of four rings of seven'), zoom: { chain: CORE }, spin: .01,
       focus: [DIM(CAP), { sel: { chain: [...A1, ...A2] }, style: S(COL.a, 2.6) }, { sel: { chain: [...B1, ...B2] }, style: S(COL.b, 2.6) },
@@ -92,7 +92,7 @@ export default structure3d({
         { sel: { chain: 'c' }, style: S(COL.rpn11, 2.6), label: L3('knipt het label weg (Rpn11)', 'cuts the tag off (Rpn11)'), labelColor: COL.rpn11, labelOff: [170, 70] },
         { sel: { chain: 'u' }, style: S(COL.ub, 3.2), label: L3('ubiquitine (label)', 'ubiquitin (tag)'), labelColor: COL.ub, labelOff: [-150, -80] }],
       text: L3('Het deksel houdt de motor op zijn plek. Eén deel knipt het afbraaklabel los voordat het eiwit naar binnen gaat.', 'The lid holds the motor in place. One part cuts the breakdown tag loose before the protein goes in.') },
-    { dur: 9000, title: L3('Er komen korte stukjes uit', 'Short pieces come out'), focus: null, zoom: {}, tags: [TAG({ chain: CAP }, 'deksel met motor', 'lid with motor', COL.lid, [-160, 40]), TAG({ chain: CORE }, 'knipbuis: korte stukjes komen hier vrij', 'cutting barrel: short pieces come out here')], spin: .012,
+    { dur: 9000, look: 'sphere', title: L3('Er komen korte stukjes uit', 'Short pieces come out'), focus: null, zoom: {}, tags: [TAG({ chain: CAP }, 'deksel met motor', 'lid with motor', COL.lid, [-160, 40]), TAG({ chain: CORE }, 'knipbuis: korte stukjes komen hier vrij', 'cutting barrel: short pieces come out here')], spin: .012,
       text: L3('Uit de buis komen stukjes van 3 tot 22 bouwstenen. Die worden verder afgebroken en hergebruikt.', 'Pieces of 3 to 22 building blocks come out of the tube. They are broken down further and reused.') },
   ],
   hotspots: [

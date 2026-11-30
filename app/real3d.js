@@ -30,7 +30,7 @@ const T = {
   loadErr: { nl: 'De structuur kon niet geladen worden.', en: 'The structure could not be loaded.' },
   help: { nl: 'Sleep om te draaien · scroll om te zoomen · echte atoomcoördinaten uit de Protein Data Bank', en: 'Drag to rotate · scroll to zoom · real atomic coordinates from the Protein Data Bank' },
   src: { nl: 'Bronnen', en: 'Sources' },
-  coarse: { nl: 'Ingekorte kopie: één bolletje per bouwsteen (alleen de Cα- en P-atomen).', en: 'Trimmed copy: one bead per building block (only the Cα and P atoms).' },
+  coarse: { nl: 'Ingekorte kopie: alleen één atoom per bouwsteen (Cα of P). Bolletjes = de buitenvorm, cartoon = het verloop van de ketens.', en: 'Trimmed copy: only one atom per building block (Cα or P). Spheres = the outer shape, cartoon = the course of the chains.' },
   noCoarse: { nl: 'Deze kopie bevat alleen de Cα- en P-atomen (ingekort voor snelheid): te weinig om waterstofbruggen te berekenen.', en: 'This copy only contains the Cα and P atoms (trimmed for speed): too few to compute hydrogen bonds.' },
   noBig: { nl: `De eiwitketen is te groot (meer dan ${MAX_RES} bouwstenen) om hier snel door te rekenen.`, en: `The protein chain is too large (more than ${MAX_RES} building blocks) to compute here quickly.` },
   noRna: { nl: 'Voor RNA rekent de app geen bruggen uit: RNA vouwt op zichzelf met veel soorten paren. Bekijk het in de 3D-bibliotheek.', en: 'The app does not compute bonds for RNA: RNA folds onto itself with many kinds of pairs. Look at it in the 3D library.' },
@@ -118,6 +118,7 @@ export function createReal3D({ stage, button, pause, resume }) {
   const view = $('r3View'), side = $('r3Side');
   button.title = t('openTip');
 
+  let coarseBefore = false;
   let nodeId = null, codes = [], code = null, style = 'cartoon', atomic = false, mode = 'prot', isOpen = false, wasPlaying = false, token = 0;
   let v = null, atoms = [], info = null, prot = null, sel = null, dsel = 1, mol = null, lastFocus = null;
 
@@ -150,8 +151,38 @@ export function createReal3D({ stage, button, pause, resume }) {
       if (protChains.has(a.chain)) return ssCol(a);
       return '#c9d2e4';
     };
+    /* ribosoom (een rRNA-keten van ≥ 1400 nt): kleuren per helft zoals in de verhaal-app — kleine helft licht, grote helft
+       donker groenblauw, rRNA verzadigd, eiwitten grijziger; tRNA geel, mRNA oranje. De helft van een keten: de grootste
+       rRNA-keten (> 2500 nt) is de grote helft, een rRNA van 1400–2500 nt de kleine; 5S/5.8S en eiwitten horen bij de helft
+       waarvan het rRNA het dichtst bij hun zwaartepunt ligt. Een wolk oranje en paars zei niets over de bouw. */
+    const ntOf = new Map(), cen = new Map();
+    for (const k of nuc) if (rnaRes.has(k)) { const c = k.split('|')[0]; ntOf.set(c, (ntOf.get(c) ?? 0) + 1); }
+    const big = [...ntOf].filter(([, n]) => n > 2500).map(([c]) => c), small = [...ntOf].filter(([, n]) => n >= 1400 && n <= 2500).map(([c]) => c);
+    let ribo = null;
+    if (big.length || small.length) {
+      for (const a of atoms) { if (a.hetflag) continue; let e = cen.get(a.chain); if (!e) cen.set(a.chain, e = [0, 0, 0, 0]); e[0] += a.x; e[1] += a.y; e[2] += a.z; e[3]++; }
+      const pts = cs => atoms.filter(a => cs.includes(a.chain) && (a.atom === 'P' || a.atom === 'CA')).filter((_, i) => i % 4 === 0);
+      const P = { s: pts(small), l: pts(big) };
+      const near = (c, list) => { const e = cen.get(c); if (!e || !list.length) return 1e9; const x = e[0] / e[3], y = e[1] / e[3], z = e[2] / e[3]; let m = 1e9; for (const a of list) m = Math.min(m, (a.x - x) ** 2 + (a.y - y) ** 2 + (a.z - z) ** 2); return m; };
+      ribo = new Map();
+      for (const c of chainIdx.keys()) {
+        const n = ntOf.get(c) ?? 0;
+        if (n && n < 120 && n >= 60) { ribo.set(c, '#ffc247'); continue; }                    // tRNA
+        if (n && n < 60) { ribo.set(c, '#ff8a3d'); continue; }                                 // mRNA-stukje
+        const half = big.includes(c) ? 'l' : small.includes(c) ? 's' : near(c, P.s) < near(c, P.l) ? 's' : 'l';
+        ribo.set(c, n ? (half === 's' ? '#8df0dc' : '#23a88f') : (half === 's' ? '#b2d6cf' : '#5f9a90'));
+      }
+      mol = a => ribo.get(a.chain) ?? '#c9d2e4';
+    }
     /* legende bij de standaardweergave */
     const key = [];
+    if (ribo) {
+      const has = col => [...ribo.values()].includes(col);
+      for (const [col, nl, en] of [['#8df0dc', 'kleine helft: rRNA', 'small subunit: rRNA'], ['#b2d6cf', 'kleine helft: eiwitten', 'small subunit: proteins'], ['#23a88f', 'grote helft: rRNA', 'large subunit: rRNA'], ['#5f9a90', 'grote helft: eiwitten', 'large subunit: proteins'], ['#ffc247', 'tRNA', 'tRNA'], ['#ff8a3d', 'mRNA', 'mRNA']])
+        if (has(col)) key.push([col, L({ nl, en })]);
+      $('r3Key').innerHTML = `<b>${t('keyTitle')}</b>` + key.map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join('');
+      return;
+    }
     if (protChains.size) { if (coarse) key.push([SS.helix, t('keyProt')]); else for (const k of ['helix', 'sheet', 'other']) key.push([SS[k], t(k)]); }
     if (hasDna) key.push(['#4f8ff7', t('keyDna')]);
     if (hasRna) key.push([rnaCol, t(nodeId === 'trna' ? 'keyTrna' : 'keyRna')]);
@@ -163,7 +194,11 @@ export function createReal3D({ stage, button, pause, resume }) {
   /* ---------- weergave ---------- */
   function baseStyle() {
     v.setStyle({}, {});
-    if (info?.coarse) v.setStyle(NOT_WATER, { sphere: { radius: 1.9, colorfunc: mol } });   // ingekorte kopie: één bolletje per bouwsteen
+    /* ingekorte kopie (alleen Cα/P, bv. een heel ribosoom): kleine losse bolletjes waren een onleesbare wolk. Nu kies je:
+       bollen = grote bollen die samen een gesloten vorm geven (met omlijning, zoals in de verhaal-app), of cartoon = een buis
+       langs de keten (Cα/P volstaan daarvoor) */
+    v.setViewStyle(info?.coarse && style !== 'cartoon' ? { style: 'outline', color: '#04070f', width: .25 } : { style: '' });
+    if (info?.coarse) v.setStyle(NOT_WATER, style === 'cartoon' ? { cartoon: { style: 'trace', thickness: .9, colorfunc: mol } } : { sphere: { radius: info.nRes > 2500 ? 4.2 : 2.6, colorfunc: mol } });
     else if (style === 'cartoon') {
       v.setStyle(NOT_WATER, { cartoon: { colorfunc: mol } });
       v.addStyle({ hetflag: true, not: { resn: WATER_IONS } }, { stick: { radius: .16, colorfunc: elemCol } });
@@ -299,7 +334,9 @@ export function createReal3D({ stage, button, pause, resume }) {
     b.setAttribute('aria-disabled', String(!!why));
     b.title = why || t('atomicTip');
     b.setAttribute('aria-pressed', String(atomic));
-    $('r3Style').hidden = atomic || !!info?.coarse;
+    $('r3Style').hidden = atomic;
+    $('r3Style').querySelector('[data-v=stick]').hidden = !!info?.coarse;      // stokjes hebben geen zin zonder de andere atomen
+    $('r3Style').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === style)));
     $('r3Note').textContent = info?.coarse ? t('coarse') : '';
   }
   function setAtomic(on) {
@@ -346,6 +383,8 @@ export function createReal3D({ stage, button, pause, resume }) {
       /* langste as liggend in het brede venster (starre draaiing), behalve als de lokale kopie al bewust gedraaid is */
       if (!/star gedraaid|starre draaiing/i.test(txt.slice(0, 3000))) applyFrame(atoms, principalFrame(atoms.filter(a => !WATER_IONS.includes(a.resn))));
       info = inspect(atoms);
+      if (info.coarse) style = 'sphere'; else if (coarseBefore) style = 'cartoon';   // ingekorte kopie: standaard de gesloten vorm
+      coarseBefore = !!info.coarse;
       prot = info.prot ? analyseProtein(info.prot) : null;
       if (prot) { prot.multi = new Set(atoms.filter(a => a.atom === 'CA' && !a.hetflag).map(a => a.chain)).size > 1; ssOf.clear(); for (const r of prot.res) ssOf.set(r.resi, r.ss); }
       mode = info.pairs && (!prot || NODES[nodeId]?.stage === 'genome') ? 'dna' : 'prot';
