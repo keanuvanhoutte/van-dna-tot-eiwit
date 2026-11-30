@@ -32,3 +32,8 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
 a { color: var(--accent); }
+
+/* Brede schermen (bv. 2560 breed op 100 %): alles mee vergroten zodat tekst en knoppen niet piepklein worden (zoals Windows-schaling) */
+@media (min-width: 2100px) { html { zoom: 1.25; } }
+@media (min-width: 2400px) { html { zoom: 1.4; } }
+@media (min-width: 3200px) { html { zoom: 1.8; } }

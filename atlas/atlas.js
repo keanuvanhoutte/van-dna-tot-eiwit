@@ -552,10 +552,10 @@ function gripDrag(g, body) {
     const r = body.getBoundingClientRect(), w0 = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tblw')) || TBLW_DEF;
     let w = w0;
     g.onpointermove = e => {
-      w = r.right - e.clientX;
+      w = (r.right - e.clientX) / (parseFloat(getComputedStyle(document.documentElement).zoom) || 1);   // CSS-zoom op brede schermen
       if (w < 170) { g.classList.add('shut'); return; }
       g.classList.remove('shut');
-      w = Math.max(240, Math.min(r.width - 280, w)); setTblW(w);
+      w = Math.max(240, Math.min(r.width / (parseFloat(getComputedStyle(document.documentElement).zoom) || 1) - 280, w)); setTblW(w);
       SLOTS.forEach(s => { if (!s.el.hidden) { s.viewer.resize(); s.viewer.render(); } });
     };
     g.onpointerup = () => {
@@ -1138,7 +1138,9 @@ function showPop(s, a) {
   pop.innerHTML = `<button class="px" title="${pt('close')}" aria-label="${pt('close')}">×</button>` + popHTML(s, a).filter(Boolean).map(x => `<div>${x}</div>`).join('');
   pop.hidden = false; s.popT = performance.now();
   pop.querySelectorAll('[data-ccd]').forEach(fillCCD);
-  const r = s.stage.getBoundingClientRect(), x = (d?.x ?? r.left + r.width / 2) - r.left, y = (d?.y ?? r.top + r.height / 2) - r.top;
+  const zf = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;   // CSS-zoom op brede schermen: beeldpixels → CSS-pixels
+  const r0 = s.stage.getBoundingClientRect(), x = ((d?.x ?? r0.left + r0.width / 2) - r0.left) / zf, y = ((d?.y ?? r0.top + r0.height / 2) - r0.top) / zf;
+  const r = { width: r0.width / zf, height: r0.height / zf };
   const w = pop.offsetWidth, h = pop.offsetHeight;
   // rechts naast de klik; past het niet, dan links ervan — en altijd binnen het vak
   pop.style.left = `${Math.max(6, x + 16 + w > r.width - 6 ? x - 16 - w : x + 16)}px`;

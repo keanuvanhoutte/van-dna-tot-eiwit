@@ -118,9 +118,10 @@ export function atoms3d(svg, o) {
       el.style.visibility = this.live ? 'visible' : 'hidden';
       if (!this.live) { lastKey = ''; lastView = ''; return op; }
       ensure();
+      const zf = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;   // CSS-zoom op brede schermen: beeldpixels → CSS-pixels
       const hb = host.getBoundingClientRect(), bb = box.getBoundingClientRect();
-      el.style.left = `${(bb.left - hb.left).toFixed(1)}px`; el.style.top = `${(bb.top - hb.top).toFixed(1)}px`;
-      el.style.width = `${bb.width.toFixed(1)}px`; el.style.height = `${bb.height.toFixed(1)}px`;
+      el.style.left = `${((bb.left - hb.left) / zf).toFixed(1)}px`; el.style.top = `${((bb.top - hb.top) / zf).toFixed(1)}px`;
+      el.style.width = `${(bb.width / zf).toFixed(1)}px`; el.style.height = `${(bb.height / zf).toFixed(1)}px`;
       cap.textContent = spec?.cap ? (o.easy ? o.easy(L(spec.cap)) : L(spec.cap)) : ''; cap.style.opacity = spec?.cap ? 1 : 0;
       if (spec?.capColor) cap.style.color = spec.capColor;
       if (!viewer || !spec) return op;

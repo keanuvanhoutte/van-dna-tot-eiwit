@@ -621,18 +621,20 @@ function updateHot() {
   // onzichtbare hotspots (opacity < 0,1) niet klikbaar maken
   for (const el of hotEls) { const v = visible(el); if (el.__v !== v) { el.__v = v; el.style.pointerEvents = v ? '' : 'none'; } }
 }
+/* CSS-zoom op brede schermen (shared/theme.css): getBoundingClientRect/clientX zijn in beeldpixels, style-posities in CSS-pixels */
+const zoomF = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
 function updateLabels() {
   updateHot();
-  const s = stage.getBoundingClientRect();
+  const s = stage.getBoundingClientRect(), z = zoomF();
   for (const { lb, anchor } of labelItems) {
     const r = anchor.getBoundingClientRect();
-    const off = r.width === 0 && r.height === 0 || r.right < s.left || r.left > s.right || r.bottom < s.top + 40 || r.top > s.bottom - 120 || !visible(anchor);
+    const off = r.width === 0 && r.height === 0 || r.right < s.left || r.left > s.right || r.bottom < s.top + 40 * z || r.top > s.bottom - 120 * z || !visible(anchor);
     lb.style.display = off ? 'none' : '';
     const below = anchor.dataset.pos === 'below';
     /* binnen het beeld houden: een knop aan de rand schuift naar binnen in plaats van afgesneden te worden */
     const w = lb.__w || (lb.__w = lb.offsetWidth), h = lb.__h || (lb.__h = lb.offsetHeight), M = 6;   // maat één keer meten (tekst verandert niet)
-    const x = Math.max(w / 2 + M, Math.min(s.width - w / 2 - M, r.left - s.left + r.width / 2));
-    const y = below ? Math.min(s.height - h - M, r.bottom - s.top + 6) : Math.max(h + M, r.top - s.top - 6);
+    const x = Math.max(w / 2 + M, Math.min(s.width / z - w / 2 - M, (r.left - s.left + r.width / 2) / z));
+    const y = below ? Math.min(s.height / z - h - M, (r.bottom - s.top) / z + 6) : Math.max(h + M, (r.top - s.top) / z - 6);
     lb.style.left = x + 'px';
     lb.style.top = y + 'px';
   }
@@ -738,7 +740,7 @@ function capPos(k, b = capBounds()) {
  * voor meer dan 15 % onder het venster valt; zichtbaarheid = niet verborgen en niet (bijna) doorzichtig. */
 function textCover(x, y, w, h) {
   if (!current) return 0;
-  const sr = stage.getBoundingClientRect(), L0 = sr.left + x, T0 = sr.top + y, R0 = L0 + w, B0 = T0 + h;
+  const z = zoomF(), sr = stage.getBoundingClientRect(), L0 = sr.left + x * z, T0 = sr.top + y * z, R0 = L0 + w * z, B0 = T0 + h * z;
   const vis = el => { for (let e = el; e && e !== stage; e = e.parentElement) {
     const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .15) return false;
     const o = e.getAttribute?.('opacity'); if (o !== null && o !== undefined && +o < .15) return false; } return true; };
@@ -758,7 +760,7 @@ function busyness(x, y, w, h) {
   const sr = stage.getBoundingClientRect(), big = sr.width * sr.height * .3;
   let n = 0;
   for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) {
-    const px = sr.left + x + w * (i + .5) / 5, py = sr.top + y + h * (j + .5) / 4;
+    const z = zoomF(), px = sr.left + (x + w * (i + .5) / 5) * z, py = sr.top + (y + h * (j + .5) / 4) * z;
     for (const el of document.elementsFromPoint(px, py)) {
       if (el === cap || cap.contains(el)) continue;
       if (el.classList?.contains('lbl')) { n += 1.5; break; }
@@ -794,7 +796,7 @@ cap.addEventListener('pointerdown', e => {
 cap.addEventListener('pointermove', e => {
   if (!drag) return;
   const sr = stage.getBoundingClientRect();
-  drag.moved = true; capMove(e.clientX - sr.left - drag.dx, e.clientY - sr.top - drag.dy, false);
+  const z = zoomF(); drag.moved = true; capMove((e.clientX - sr.left - drag.dx) / z, (e.clientY - sr.top - drag.dy) / z, false);
 });
 const endDrag = () => {
   if (!drag) return;
@@ -1038,9 +1040,12 @@ function renderRail() {
     const deep = Math.max(1, trail.length - 1);
     h += `<div class="rnote">${V('jumpFrom')} ${lastChapter + 1} · ${deep} ${L(deep === 1 ? { nl: 'niveau dieper', en: 'level deeper' } : { nl: 'niveaus dieper', en: 'levels deeper' })}<button data-back="1">${V('backTo')} ${lastChapter + 1}</button></div>`;
   }
+  /* komt een fase twee keer voor (bv. translatie in het cytosol en daarna aan het ER)? zet er dan kort de plaats bij, zodat de kopjes niet dubbel staan */
+  const twice = g => groups.filter(o => o.stage === g.stage).length > 1;
+  const placeOf = g => { const w = STORY[g.from].waar; return w ? L(w).split(' →')[0].replace(/^(in|aan|at|outside) (het|de|the) /i, '') : ''; };
   groups.forEach((g, gi) => {
     const open = railOpenPh.has(gi), cur = here >= g.from && here <= g.to;
-    h += `<button class="rph ${cur ? 'cur' : ''}" style="--c:${phaseCol(g.stage)}" data-g="${gi}" aria-expanded="${open}"><span>${esc(phaseName(g.stage))}</span><span class="rr">${g.from + 1}${g.to > g.from ? '–' + (g.to + 1) : ''}</span></button>`;
+    h += `<button class="rph ${cur ? 'cur' : ''}" style="--c:${phaseCol(g.stage)}" data-g="${gi}" aria-expanded="${open}"><span>${esc(phaseName(g.stage))}${twice(g) ? `<em class="rw">${esc(placeOf(g))}</em>` : ''}</span><span class="rr">${g.from + 1}${g.to > g.from ? '–' + (g.to + 1) : ''}</span></button>`;
     if (!open) return;
     for (let i = g.from; i <= g.to; i++) {
       const cls = i === ci ? 'cur' : ci < 0 && i === lastChapter ? 'from' : '';

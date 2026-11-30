@@ -466,7 +466,7 @@ export function structure3d(o) {
       let first = true;
       // niet onder de hotspotknoppen, het PDB-label of het zwevende uitlegvenster van de engine (#caption) leggen
       const avoid = () => { const h = layer.getBoundingClientRect(); return [...layer.querySelectorAll('.h3wrap, .pdbtag'), document.querySelector('#caption.float:not([hidden])')].filter(Boolean)
-        .map(e => e.getBoundingClientRect()).filter(r => r.width && r.height).map(r => ({ l: r.left - h.left, r: r.right - h.left, t: r.top - h.top, b: r.bottom - h.top })); };
+        .map(e => e.getBoundingClientRect()).filter(r => r.width && r.height).map(r => { const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; return { l: (r.left - h.left) / z, r: (r.right - h.left) / z, t: (r.top - h.top) / z, b: (r.bottom - h.top) / z }; }); };
       let av = [], avT = 0;
       const place = () => { const now = performance.now(); if (now - avT > 500) { av = avoid(); avT = now; } labs.place(av); };
       function applyStep(i) {
@@ -571,10 +571,11 @@ export function inset3d(svg, o) {
       el.style.visibility = op > .005 ? 'visible' : 'hidden';
       if (op <= .005) return op;
       // het kader volgen (de engine kan de camera van de SVG veranderen)
-      const hb = host.getBoundingClientRect(), bb = box.getBoundingClientRect();
-      const size = `${Math.round(bb.width)}x${Math.round(bb.height)}`;
-      el.style.left = `${(bb.left - hb.left).toFixed(1)}px`; el.style.top = `${(bb.top - hb.top).toFixed(1)}px`;
-      el.style.width = `${bb.width.toFixed(1)}px`; el.style.height = `${bb.height.toFixed(1)}px`;
+      const zf = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;   // CSS-zoom op brede schermen: beeldpixels → CSS-pixels
+      const hb = host.getBoundingClientRect(), bb = box.getBoundingClientRect(), bw = bb.width / zf, bh = bb.height / zf;
+      const size = `${Math.round(bw)}x${Math.round(bh)}`;
+      el.style.left = `${((bb.left - hb.left) / zf).toFixed(1)}px`; el.style.top = `${((bb.top - hb.top) / zf).toFixed(1)}px`;
+      el.style.width = `${bw.toFixed(1)}px`; el.style.height = `${bh.toFixed(1)}px`;
       if (!ready) return op;
       if (size !== lastSize) { lastSize = size; stage.viewer.resize(); stage.render(0); labs.place(); }
       const key = o.steps[s.step] ? s.step : s.step - 1, st = o.steps[key];
