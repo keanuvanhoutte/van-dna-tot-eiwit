@@ -168,7 +168,7 @@ export default {
           amino += aa(ile[0], ile[1], 'I', 26);
           mol += atp(a[0] + 10 * react, a[1], react > .5 ? 1 : 3);
           if (react > 0) mol += `<circle cx="${SYN[0] + 20}" cy="${SYN[1] + 14}" r="${f1(30 + 40 * react)}" fill="none" stroke="#fff" stroke-width="3" opacity="${f1(1 - react)}"/>`;
-          mol += ppi(lerp(SYN[0] + 90, 1290, leave), lerp(SYN[1] + 40, 340, leave), sub(p, .6, .7));
+          mol += ppi(lerp(SYN[0] + 90, SYN[0] + 265, leave), lerp(SYN[1] + 40, SYN[1] - 50, leave), sub(p, .6, .7));   /* PPi komt net uit het actieve centrum, blijft naast het enzym */
           ov += `<g opacity="${f1(sub(p, .1, .3))}">` + txt(900, 225, T2('ATP geeft energie aan het aminozuur', 'ATP gives energy to the amino acid'), '#fff', 30, 'middle', 800) + '</g>';
           if (react > .5) ov += txt(SYN[0] + 14, SYN[1] - 70, T2('aminozuur klaar', 'amino acid ready'), '#fff', 24, 'middle', 800) + txt(SYN[0] + 14, SYN[1] - 48, '(Ile-AMP)', '#c9d2e6', 16, 'middle', 600);
           tr = '';
@@ -222,7 +222,7 @@ export default {
           if (hyd > 0 && hyd < 1) mol += `<circle cx="${EDIT[0]}" cy="${EDIT[1]}" r="${f1(30 + 40 * hyd)}" fill="none" stroke="#ff6b6b" stroke-width="3" opacity="${f1(1 - hyd)}"/>`;
           mol += `<g opacity="${f1(sub(p, .4, .5) * (1 - sub(p, .6, .7)))}">${pill(EDIT[0] + 92, EDIT[1] - 6, 60, 28, 'H₂O', '#4fb0ff', 1, 15)}</g>`;
           ov += `<g opacity="${f1(sub(p, .1, .3))}">` + textBox(1180, 360, 400, [T2('bijna-goed (valine) past hier', 'almost-right (valine) fits here'), T2('→ wordt eraf geknipt', '→ is cut off'), T2('isoleucine is te groot → blijft', 'isoleucine is too big → stays')], { title: T2('2e zeef: nalezen', '2nd sieve: checking'), col: '#ff6b6b', fs: 20 }) + '</g>';
-          ov += `<g opacity="${f1(sub(p, .7, .85))}">` + txt(1380, 300, T2('twee zeven → bijna geen fouten', 'two sieves → hardly any mistakes'), '#fff', 24, 'middle', 800) + '</g>';
+          ov += `<g opacity="${f1(sub(p, .7, .85))}">` + txt(1580, 565, T2('twee zeven → bijna geen fouten', 'two sieves → hardly any mistakes'), '#fff', 24, 'end', 800) + '</g>';
         }
         if (i === 7) {
           const go = ease(sub(p, .15, .8));

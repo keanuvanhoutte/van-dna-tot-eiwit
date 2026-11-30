@@ -207,7 +207,11 @@ export default {
           for (const l of LIPIDS) if (l.gsl) sg += gslGlycan(l.x + mv(l.x), TOP, kSug);      // suikers op glycosfingolipiden
           pr += `<g data-node="glyco" data-color="${SUGAR}" data-label="${T2('Suikers erop zetten', 'Adding the sugars')}">${sg}<circle data-anchor="glyco" cx="${f1(1470 + mv(1470))}" cy="${TOP - 60}" r="1" fill="none"/></g>`;
         }
+        /* in de ingezoomde stappen (2, 4, 5) vallen de eiwitten half buiten beeld: dan weglaten, vloeiend in/uit bij de stapwissel */
+        const ZM = [1, 3, 4], vz = i => ZM.includes(i) ? 0 : 1, pOp = step === 0 ? 1 : vz(step - 1) + (vz(step) - vz(step - 1)) * ease(sub(p, 0, .15));
         $('db-prot').innerHTML = pr;
+        $('db-prot').setAttribute('opacity', f1(pOp));
+        $('db-prot').style.pointerEvents = pOp < .1 ? 'none' : '';
         // ---- labels per stap ----
         let fx = '';
         if (fade0 > .01) {                                                           // stap 1: gebogen stukje celrand met inzoomkader

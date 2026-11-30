@@ -127,8 +127,9 @@ export default {
         if (step === 2) {
           const a = ease(sub(p, .1, .4)), cut = ease(sub(p, .45, .7));
           g += prot(420, 430, 110, 80, K.res, 1, 6, 'β-lactamase', 24);
-          const x = lerp(760, 560, a);
-          g += cut < .02 ? pill(x, 430, 1, 22) : half(x + 40 * cut, 430, 10 + 30 * cut, 1);
+          /* het antibioticum schuift in de holte van het enzym; na het knippen blijft de ene helft in de holte, de andere komt los */
+          const x = lerp(760, 536, a);
+          g += cut < .02 ? pill(x, 430, 1, 22) : `<path d="M${f1(x - 2 * cut)},408 a22,22 0 0,0 0,44 z" fill="${DRUG}" stroke="#fff" stroke-width="2.5"/><path d="M${f1(x + 2 + 34 * cut)},408 a22,22 0 0,1 0,44 z" fill="${DRUG}" stroke="#fff" stroke-width="2.5"/>`;
           g += `<g opacity="${f1(sub(p, .7, .9))}">` + txt(620, 560, T2('opengeknipt = werkt niet meer', 'cut open = no longer works'), C.ok, 24, 'middle', 800) + '</g>';
         }
         if (step === 3 || step === 4) {
@@ -156,7 +157,7 @@ export default {
             // pompdeel (AcrB): grote kop in het periplasma, smal deel door het binnenmembraan, nauwelijks iets in het cytoplasma (Murakami et al. 2002)
             g += `<rect x="498" y="${YI - 16}" width="44" height="28" rx="8" fill="${K.tra}" fill-opacity=".6" stroke="${K.tra}" stroke-width="2.5"/>` + eiwit(520, YI - 54, 52, 40, K.tra, { seed: 17, bumps: .06 }) + `<rect x="494" y="${YO + 70}" width="52" height="${YI - YO - 162}" rx="10" fill="${K.tra}" fill-opacity=".3" stroke="${K.tra}" stroke-width="2.5"/>` +
               `<rect x="488" y="250" width="64" height="${YO - 250 + 80}" rx="18" fill="#0b1224"/><rect x="488" y="250" width="64" height="${YO - 250 + 80}" rx="18" fill="${K.tra}" fill-opacity=".45" stroke="${K.tra}" stroke-width="3"/>` +
-              `<rect x="512" y="256" width="16" height="${YI - 286}" rx="8" fill="#0b1224" fill-opacity=".55"/>` + txt(620, 420, T2('pomp', 'pump'), K.tra, 26, 'start', 800);   // kanaal dicht naar het cytoplasma
+              `<rect x="512" y="256" width="16" height="${YI - 286}" rx="8" fill="#0b1224" fill-opacity=".55"/>` + txt(590, 488, T2('pomp', 'pump'), K.tra, 26, 'start', 800);   // kanaal dicht naar het cytoplasma
             // de bolletjes stappen in de pomp vanuit het periplasma of de buitenste laag van het binnenmembraan (Oswald et al. 2016)
             const IN = [[300, 455], [350, YI - 5], [400, 420]];
             for (let i = 0; i < 3; i++) {

@@ -49,7 +49,7 @@ export default {
       p: { nl: 'ATP-afhankelijke chromatine-remodeler (families SWI/SNF, ISWI, CHD, INO80): DNA-translocase die nucleosomen verschuift, uitstoot of histonen uitwisselt.', en: 'ATP-dependent chromatin remodeller (SWI/SNF, ISWI, CHD, INO80 families): DNA translocase that slides or evicts nucleosomes or exchanges histones.' } },
     { c: '#5fd3e6', t: 'ATP', m: ['ADP'], d: { nl: 'De energie die de machine gebruikt: ATP gaat erin, ADP komt eruit.', en: 'The energy the machine uses: ATP goes in, ADP comes out.' },
       p: { nl: 'ATP-hydrolyse door het Snf2-type ATPase-domein drijft de DNA-translocatie aan.', en: 'ATP hydrolysis by the Snf2-type ATPase domain drives DNA translocation.' } },
-    { c: C.histone, t: { nl: 'weggenomen kraal', en: 'removed bead' }, d: { nl: 'Een machine kan een kraal ook helemaal van het DNA tillen; de grijze schijf zweeft weg.', en: 'A machine can also lift a bead off the DNA completely; the grey disc floats away.' },
+    { c: C.histone, t: { nl: 'weggenomen kraal', en: 'removed bead' }, d: { nl: 'Een machine kan een kraal ook helemaal van het DNA tillen; ze houdt de grijze schijf vast en neemt ze mee.', en: 'A machine can also lift a bead off the DNA completely; it holds the grey disc and carries it away.' },
       p: { nl: 'Nucleosoomeviction: verwijdering van het histonoctameer van het DNA.', en: 'Nucleosome eviction: removal of the histone octamer from the DNA.' } },
     { c: READ, t: 'activator', m: ['?', '✓ gen kan aan', '✓ gene can switch on'], d: { nl: 'Een eiwit dat genen aanzet. Meestal kan het pas op het DNA gaan zitten als dat vrij ligt.', en: 'A protein that switches genes on. Usually it can only sit on the DNA once it is free.' },
       p: { nl: 'Sequentiespecifieke transcriptiefactor; de meeste (pionierfactoren uitgezonderd) binden vooral nucleosoomvrij DNA.', en: 'Sequence-specific transcription factor; most (pioneer factors excepted) bind mainly nucleosome-free DNA.' } },
@@ -91,8 +91,6 @@ export default {
         const x2 = lerp(N2, N2B, kSlide);
         let n = nucleo(N1, Y, R, { rot: -90 }).svg + nucleo(x2, Y, R, { rot: -90 + 140 * kSlide }).svg + nucleo(N4, Y, R, { rot: -90 }).svg;
         n += nucleo(N3, Y, R, { rot: -90, op: 1 - kLift }).svg;
-        // het opgetilde octameer verdwijnt niet ter plaatse maar wordt zichtbaar weggevoerd, uit beeld
-        if (kLift > .01 && step <= 3) n += `<circle cx="${f1(N3 + 320 * kLift)}" cy="${f1(Y - 520 * kLift)}" r="${R * .86}" fill="${C.histone}" stroke="#0a1224" stroke-width="2"/>`;
         $('rm-nuc').innerHTML = n;
         // begin van het gen: pijl onder het DNA, groen zodra het vrij ligt
         const free = kSlide;
@@ -105,15 +103,17 @@ export default {
         // machine: komt aan (stap 1), schuift mee (stap 2), gaat naar N3 (stap 3), verdwijnt (stap 4)
         let fx = '';
         const mx = step === 1 ? lerp(N2 - 260, N2, kGrab) : step <= 2 ? lerp(N2, N2B, kSlide) : lerp(N2B, N3, kMove);
-        const my = step === 1 ? lerp(Y - 190, Y, kGrab) : Y;
+        /* stap 3–4: de machine tilt het octameer van het DNA en houdt het vast (schuin omhoog, weg van de activator) */
+        const lift = step >= 3 ? kLift : 0;
+        const mx2 = mx + 150 * lift, my2 = (step === 1 ? lerp(Y - 190, Y, kGrab) : Y) - 200 * lift;
         const mop = step === 0 ? 0 : step === 1 ? ease(sub(p, 0, .3)) : step === 4 ? 1 - ease(sub(p, 0, .3)) : step > 4 ? 0 : 1;
-        fx += machine(mx, my, mop);
-        // ATP in, ADP uit (stap 1–3)
+        if (lift > .01 && mop > .01) fx += `<circle cx="${f1(mx2)}" cy="${f1(my2)}" r="${R * .86}" fill="${C.histone}" stroke="#0a1224" stroke-width="2" opacity="${f1(mop)}"/>`;
+        fx += machine(mx2, my2, mop);
+        /* ATP in, ADP uit (stap 1–3): één ATP schuift in de zak op de linkerschouder van de machine, wordt ADP en verlaat dezelfde zak */
         if (step >= 1 && step <= 3) {
-          for (let k = 0; k < 3; k++) {
-            const u = (p * 2.2 + k / 3) % 1, o = Math.sin(Math.PI * u) * mop;
-            fx += pill(mx - 190 + 60 * u, Y - 210 + 90 * u, 74, 34, 'ATP', '#5fd3e6', o, 20) + pill(mx + 130 + 60 * u, Y - 120 - 90 * u, 74, 34, 'ADP', '#3d4a66', o * .9, 20);
-          }
+          const u = (p * 2) % 1, bx = mx2 - 96, by = my2 - 30, dx = lerp(-130, -10, lift);   /* opgetild: recht van boven, weg van de activator */
+          if (u < .5) { const k = ease(sub(u, 0, .35)); fx += pill(lerp(bx + dx, bx, k), lerp(by - 150, by, k), 74, 34, 'ATP', '#5fd3e6', Math.min(1, u * 8) * mop, 20); }
+          else { const k = ease(sub(u, .62, 1)); fx += pill(lerp(bx, bx + dx, k), lerp(by, by - 150, k), 74, 34, 'ADP', '#3d4a66', (1 - k) * mop, 20); }
         }
         // activator: wacht boven (stap 0–3), gaat zitten (stap 4)
         const rx = lerp(1010, (GENE[0] + GENE[1]) / 2, kRead), ry = lerp(225, Y - 50, kRead);

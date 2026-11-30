@@ -1,5 +1,5 @@
 import { C, T2, svgOpen, txt, mono, cam, sub, ease, lerp, f1, nt } from '../../kit.js';
-import { polymerase } from '../../bio.js';
+import { polymerase, eiwit } from '../../bio.js';
 import { K, prot, panel, ribo } from './_bkit.js';
 
 /* trp-operon van E. coli: Trp-repressor (met tryptofaan als corepressor) en attenuatie via het leiderpeptide (twee Trp-codons).
@@ -104,7 +104,7 @@ export default {
         m += `<rect x="180" y="${YG - 20}" width="120" height="40" rx="6" fill="${K.sig}" fill-opacity=".18" stroke="${K.sig}" stroke-width="2.5"/>` + txt(240, YG + 60, T2('promoter + operator', 'promoter + operator'), K.sig, 22, 'middle', 700);
         m += `<rect x="320" y="${YG - 20}" width="180" height="40" rx="6" fill="#c9d2e4" fill-opacity=".12" stroke="#c9d2e4" stroke-width="2"/>` + txt(410, YG + 60, T2('leider', 'leader'), '#c9d2e4', 22, 'middle', 700);
         GENES.forEach(([g, a, b], i) => { m += `<rect x="${a}" y="${YG - 20}" width="${b - a}" height="40" rx="6" fill="#b98cff" fill-opacity="${step === 0 ? f1(.15 + .25 * sub(p, .2 + i * .1, .3 + i * .1)) : '.15'}" stroke="#b98cff" stroke-width="2"/>` + txt((a + b) / 2, YG + 8, `<tspan font-style="italic">${g}</tspan>`, C.text, 22, 'middle', 700); });
-        if (step === 0) m += `<g opacity="${f1(sub(p, .6, .8))}">` + txt(940, YG - 50, T2('→ enzymen die Trp maken', '→ enzymes that make Trp'), '#b98cff', 22, 'middle', 700) + [0, 1, 2, 3].map(i => trpMol(1180 + i * 34, YG - 80)).join('') + '</g>';
+        if (step === 0) m += `<g opacity="${f1(sub(p, .6, .8))}">` + txt(940, YG - 50, T2('→ enzymen die Trp maken', '→ enzymes that make Trp'), '#b98cff', 22, 'middle', 700) + eiwit(1140, YG - 80, 30, 21, '#b98cff', { seed: 31 }) + [0, 1, 2, 3].map(i => trpMol(1180 + i * 34, YG - 80)).join('') + '</g>';   // een Trp-makend enzym met zijn product eraan
         // repressor (stap 1, en zwak zichtbaar in stap 5)
         if (step === 1) {
           const b = ease(sub(p, .2, .6));

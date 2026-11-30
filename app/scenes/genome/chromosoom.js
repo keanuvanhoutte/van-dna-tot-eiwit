@@ -163,7 +163,7 @@ export default {
       txt(890, 840, "3′", C.text, 15, 'end') + txt(1398, 840, "5′", C.text, 15, 'start');
     // telomerase op het uitstekende 3′-uiteinde (verlengt het met nieuwe TTAGGG-herhalingen)
     tel += `<g id="cs-tert"><path d="${eiwitPad(1446, 774, 44, 15, 884, .07)}" fill="${C.prot}" stroke="#0a1224" stroke-width="1.5"/><path d="M1420,786 q10,-5 20,0 t20,0 t14,0" stroke="${C.rna}" stroke-width="2.2" fill="none"/>${txt(1446, 778, 'telomerase', '#0a1224', 13, 'middle', 700)}</g>`;   // lila eiwit (TERT) met oranje RNA-mal (hTR), zoals in de scène telomeren
-    tel += `<g id="cs-shel">${[960, 1100, 1240].map(x => `<path d="${eiwitPad(x, 775, 30, 12, 883, .07)}" fill="#c78bf0" opacity=".8"/>`).join('')}${txt(1330, 772, 'shelterin', '#c78bf0', 14, 'start')}</g>`;
+    tel += `<g id="cs-shel">${[960, 1100, 1240].map(x => `<path d="${eiwitPad(x, 778, 30, 13, 883, .07)}" fill="#c78bf0" opacity=".8"/>`).join('')}${txt(1330, 772, 'shelterin', '#c78bf0', 14, 'start')}</g>`;
 
     // ---- condensinelussen op een arm ----
     let loops = '';

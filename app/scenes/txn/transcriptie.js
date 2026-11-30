@@ -197,7 +197,7 @@ export default {
         $('tx-tata').setAttribute('opacity', step <= 3 ? 1 : 0);
         $('tx-ctdp').setAttribute('opacity', step === 5 ? 0 : 1);   // stap 6 (sterk ingezoomd): de pil viel half achter de stapbalk
         $('tx-ctdlab').setAttribute('opacity', step === 2 || step === 7 ? 1 : 0);
-        $('tx-ctdlab').setAttribute('transform', step === 7 ? 'translate(8 -34)' : '');   // stap 8: rechts naast de S5P-pilletjes, vrij van 'positieve supercoils (+)'
+        $('tx-ctdlab').setAttribute('transform', step === 7 ? 'translate(8 -34)' : step === 2 ? 'translate(0 -36)' : '');   // stap 3: hoger, anders valt het label tegen de onderrand   // stap 8: rechts naast de S5P-pilletjes, vrij van 'positieve supercoils (+)'
         $('tx-strandlab').setAttribute('opacity', step === 0 || step === 8 ? 1 : step === 4 ? f1(sub(p, .85, .95)) : 0);   // pas als Pol II voorbij is
         $('tx-strandlab').setAttribute('transform', step === 4 ? 'translate(-200 0)' : step === 0 ? 'translate(-150 0)' : '');   // stap 1: volledig in beeld; stap 5: links van Pol II   // in stap 5 links van Pol II en het RNA
 

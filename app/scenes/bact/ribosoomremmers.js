@@ -133,8 +133,8 @@ export default {
         if (step === 3) g += pill(SITE.P + 48, 232, fade, 15) + `<g opacity="${f1(stall)}">` + txt(SITE.P + 120, 165, T2('vast', 'stuck'), DRUG, 26, 'start', 800).replace(/<text/g, '<text paint-order="stroke" stroke="#0b1224" stroke-width="6" stroke-linejoin="round"') + '</g>';
         if (step === 4) {
           g += trna(SITE.A, 300, TRA, 1, CH);
-          g += prot(SITE.A + 120, 255, 70, 50, K.rnap, 1, 9, 'EF-Tu', 22) + pill(SITE.A + 150, 228, fade);
-          g += `<g opacity="${f1(sub(p, .5, .75))}">` + txt(SITE.A + 120, 340, T2('kan niet weg', 'cannot leave'), DRUG, 23, 'middle', 800).replace(/<text/g, '<text paint-order="stroke" stroke="#0b1224" stroke-width="6" stroke-linejoin="round"') + '</g>';
+          g += prot(SITE.A + 44, 262, 70, 50, K.rnap, 1, 9, 'EF-Tu', 22) + pill(SITE.A + 98, 236, fade);   // EF-Tu omvat het aminoacyl-uiteinde van het tRNA in de A-plaats
+          g += `<g opacity="${f1(sub(p, .5, .75))}">` + txt(SITE.A + 72, 196, T2('kan niet weg', 'cannot leave'), DRUG, 23, 'middle', 800).replace(/<text/g, '<text paint-order="stroke" stroke="#0b1224" stroke-width="6" stroke-linejoin="round"') + '</g>';
         }
         if (step === 5) {
           g += `<g opacity="${f1(fade)}"><circle cx="${SITE.A - 30}" cy="${MY + 42}" r="16" fill="none" stroke="${C.ok}" stroke-width="4"/><circle cx="${SITE.P + 48}" cy="232" r="18" fill="none" stroke="${C.ok}" stroke-width="4"/></g>`;

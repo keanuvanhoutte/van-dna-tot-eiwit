@@ -539,65 +539,65 @@ Bevindingen per animatie (hoog = enzym raakt zijn doelwit niet / tekst noemt iet
 - [x] [middel] stap 8 — prolyl-4-hydroxylase is enkel een tekstkader en raakt geen proline; de Gly-Pro-Hyp-keten zweeft los boven de triple helix → het enzym als vorm op één Pro tekenen (met Fe²⁺ en vitamine C erin) dat er Hyp van maakt; de keten laten aansluiten op een streng van de triple helix
 
 ### remodeler
-- [ ] [laag] stap 2 — ATP/ADP-stapels zweven boven de remodeler zonder contact → één ATP in de remodeler, ADP eruit
-- [ ] [laag] stap 4 — "tilt het nucleosoom eraf" maar het verwijderde nucleosoom verdwijnt boven uit beeld (afgesneden aan rand) → losgemaakte histonen zichtbaar in de remodeler/chaperonne houden
+- [x] [laag] stap 2 — ATP/ADP-stapels zweven boven de remodeler zonder contact → één ATP in de remodeler, ADP eruit
+- [x] [laag] stap 4 — "tilt het nucleosoom eraf" maar het verwijderde nucleosoom verdwijnt boven uit beeld (afgesneden aan rand) → losgemaakte histonen zichtbaar in de remodeler/chaperonne houden
 
 ### aars
-- [ ] [laag] stap 2 — PPi zweeft ver weg rechtsboven, ATP is nergens te zien → ATP in het actief centrum, PPi net eruit
-- [ ] [laag] stap 7 — tekst "dubbele zeef → zeer lage foutfrequentie" loopt tegen de rechterrand en wordt afgesneden → inkorten of verplaatsen
+- [x] [laag] stap 2 — PPi zweeft ver weg rechtsboven, ATP is nergens te zien → ATP in het actief centrum, PPi net eruit
+- [x] [laag] stap 7 — tekst "dubbele zeef → zeer lage foutfrequentie" loopt tegen de rechterrand en wordt afgesneden → inkorten of verplaatsen
 
 ### resistentie
-- [ ] [laag] stap 3 — β-lactamase "knipt" maar raakt het geknipte antibioticum niet → helften tegen het enzym
-- [ ] [laag] stap 5 — label "effluxpomp" valt over "dunne celwand" → label verplaatsen
+- [x] [laag] stap 3 — β-lactamase "knipt" maar raakt het geknipte antibioticum niet → helften tegen het enzym
+- [x] [laag] stap 5 — label "effluxpomp" valt over "dunne celwand" → label verplaatsen
 
 ### dsb
-- [ ] [laag] stap 4 — "rafelige uiteinden worden bijgeknipt": het knipenzym ontbreekt, de stukjes hangen los in het gat → nuclease (Artemis) tegen een uiteinde tekenen
-- [ ] [laag] stap 5 — XRCC4–LigIV hangt boven de letters, niet op de ruggengraat van de naad → ligase op de breuklijn leggen
+- [x] [laag] stap 4 — "rafelige uiteinden worden bijgeknipt": het knipenzym ontbreekt, de stukjes hangen los in het gat → nuclease (Artemis) tegen een uiteinde tekenen
+- [x] [laag] stap 5 — XRCC4–LigIV hangt boven de letters, niet op de ruggengraat van de naad → ligase op de breuklijn leggen
 
 ### bcel
-- [ ] [laag] stap 3 — label "ter" wordt bedekt door de knop "Replicatie van het chromosoom" → knop verschuiven
-- [ ] [laag] stap 5 — de knop "mRNA & 70S-ribosoom" ligt precies over de gekoppelde mRNA+ribosomen → knop verschuiven
+- [x] [laag] stap 3 — label "ter" wordt bedekt door de knop "Replicatie van het chromosoom" → knop verschuiven
+- [x] [laag] stap 5 — de knop "mRNA & 70S-ribosoom" ligt precies over de gekoppelde mRNA+ribosomen → knop verschuiven
 
 ### lysosoom
-- [ ] [laag] stap 4 — label "endosoom" afgesneden door de onderrand → hoger
-- [ ] [laag] stap 6 — de uitgescheiden enzymen buiten de cel zijn door de rechterrand afgesneden → binnen het kader houden
+- [x] [laag] stap 4 — label "endosoom" afgesneden door de onderrand → hoger
+- [x] [laag] stap 6 — de uitgescheiden enzymen buiten de cel zijn door de rechterrand afgesneden → binnen het kader houden
 
 ### integratie
-- [ ] [laag] stap 3 — de weggeknipte "GT"-dinucleotiden zweven ver onder het intasoom, zonder verband met de DNA-uiteinden → de twee GT's zichtbaar van de LTR-uiteinden in het intasoom laten loskomen
-- [ ] [laag] stap 6 — LEDGF/p75 wordt genoemd maar niet getekend → een klein LEDGF-eiwit op het chromatine naast het provirus, of de vermelding weglaten
+- [x] [laag] stap 3 — de weggeknipte "GT"-dinucleotiden zweven ver onder het intasoom, zonder verband met de DNA-uiteinden → de twee GT's zichtbaar van de LTR-uiteinden in het intasoom laten loskomen
+- [x] [laag] stap 6 — LEDGF/p75 wordt genoemd maar niet getekend → een klein LEDGF-eiwit op het chromatine naast het provirus, of de vermelding weglaten
 
 ### autofagie
-- [ ] [laag] stap 6 — mTORC1 staat als los vakje, niet op het lysosoom → sensor op het lysosoommembraan tekenen
+- [x] [laag] stap 6 — mTORC1 staat als los vakje, niet op het lysosoom → sensor op het lysosoommembraan tekenen
 
 ### btrp
-- [ ] [laag] stap 1 — Trp-zeshoeken zweven boven de genen zonder enzym dat ze maakt → kleine enzymvorm met Trp eraan
+- [x] [laag] stap 1 — Trp-zeshoeken zweven boven de genen zonder enzym dat ze maakt → kleine enzymvorm met Trp eraan
 
 ### nucleotide
-- [ ] [laag] stap 10 — "nucleotiden paren via hun basen" maar er staat één los nucleotide → tweede nucleotide met paringsstreepjes tegenover de base
+- [x] [laag] stap 10 — "nucleotiden paren via hun basen" maar er staat één los nucleotide → tweede nucleotide met paringsstreepjes tegenover de base
 
 ### ribosoomremmers
-- [ ] [laag] stap 5 — EF-Tu (met kirromycine) raakt het tRNA in de A-plaats niet duidelijk; label "geen dissociatie" valt over het tRNA → EF-Tu om het tRNA-uiteinde leggen, label verplaatsen
+- [x] [laag] stap 5 — EF-Tu (met kirromycine) raakt het tRNA in de A-plaats niet duidelijk; label "geen dissociatie" valt over het tRNA → EF-Tu om het tRNA-uiteinde leggen, label verplaatsen
 
 ### adeno
-- [ ] [laag] stap 3 — het virus hangt klein boven de CAR-receptoren; enkel het puntje van één vezel komt tot bij CAR → de knop van de onderste vezel duidelijk op de kop van CAR laten rusten
+- [!] [laag] stap 3 — het virus hangt klein boven de CAR-receptoren; enkel het puntje van één vezel komt tot bij CAR → de knop van de onderste vezel duidelijk op de kop van CAR laten rusten
 
 ### lokalisatie
-- [ ] [laag] stap 5 — "het eiwit laat het label los": ZBP1 is gewoon verdwenen → ZBP1 los naast het mRNA tonen, weg van de zipcode
+- [x] [laag] stap 5 — "het eiwit laat het label los": ZBP1 is gewoon verdwenen → ZBP1 los naast het mRNA tonen, weg van de zipcode
 
 ### chromosoom
-- [ ] [laag] stap 6 — shelterin-eiwitten hangen net boven de TTAGGG-blokken met een smal gat → op de blokken laten rusten
+- [x] [laag] stap 6 — shelterin-eiwitten hangen net boven de TTAGGG-blokken met een smal gat → op de blokken laten rusten
 
 ### transcriptie
-- [ ] [laag] stap 3 — het label "CTD (YSPTSPS)×52" wordt onderaan door de rand van het kader afgesneden → label hoger of naast de CTD zetten
+- [x] [laag] stap 3 — het label "CTD (YSPTSPS)×52" wordt onderaan door de rand van het kader afgesneden → label hoger of naast de CTD zetten
 
 ### perox
-- [ ] [laag] stap 4 — de drager met het eiwit staat al binnen, nergens bij de aanmeerplaats; het label "import in gevouwen toestand" wordt deels door het membraan bedekt → PEX5 + eiwit door de aanmeerplaats laten gaan; label buiten de cirkel zetten
+- [x] [laag] stap 4 — de drager met het eiwit staat al binnen, nergens bij de aanmeerplaats; het label "import in gevouwen toestand" wordt deels door het membraan bedekt → PEX5 + eiwit door de aanmeerplaats laten gaan; label buiten de cirkel zetten
 
 ### dubbellaag
-- [ ] [laag] stap 2 — een paars eiwit wordt rechts door de rand van het kader afgesneden (ook stap 4 en 5) → eiwit volledig in beeld of weglaten in de ingezoomde stappen
+- [x] [laag] stap 2 — een paars eiwit wordt rechts door de rand van het kader afgesneden (ook stap 4 en 5) → eiwit volledig in beeld of weglaten in de ingezoomde stappen
 
 ### lussen
-- [ ] [laag] stap 3 — het kader "Cryo-EM-structuur" is leeg in het vel (ook stap 5); mogelijk alleen een probleem bij het vastleggen van het beeld → nakijken of het 3D-model in de app wel laadt
+- [~] [laag] stap 3 — het kader "Cryo-EM-structuur" is leeg in het vel (ook stap 5); mogelijk alleen een probleem bij het vastleggen van het beeld → nakijken of het 3D-model in de app wel laadt
 
 ### basenparing
-- [ ] [laag] stap 6 — onderaan de stapel overlappen de basenparen (A–T over G–C), wat rommelig oogt → gelijke tussenafstand en draaiing aanhouden tot onderaan
+- [x] [laag] stap 6 — onderaan de stapel overlappen de basenparen (A–T over G–C), wat rommelig oogt → gelijke tussenafstand en draaiing aanhouden tot onderaan

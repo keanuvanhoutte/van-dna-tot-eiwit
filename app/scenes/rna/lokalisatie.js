@@ -196,7 +196,10 @@ export default {
             // aan de rand: eiwit laat los, mRNA gaat open, ribosomen lezen
             const kLet = ph(4, .05, .4), kOpen = ph(4, .25, .55);
             const [x, y] = along(1, .92);
-            o += packet(x, y - 78, 1.2, 1 - kLet, 1 - kOpen) + `<path d="${eiwitPad(x + 35 - 100 * kLet, y - 120 - 20 * kLet, 26, 18, 9, .1)}" fill="${HOLD}" opacity="${f1(kLet * (1 - ph(4, .6, .9)))}"/>`;
+            /* de lezer komt los van het adreslabel en blijft zichtbaar naast het mRNA liggen (in stap 5 vervaagt hij) */
+            const zx = lerp(x + 35, 1150, kLet), zy = lerp(y - 120, 264, kLet), zo = kLet * (1 - ph(5, 0, .3));
+            o += packet(x, y - 78, 1.2, 1 - kLet, 1 - kOpen) + `<path d="${eiwitPad(zx, zy, 30, 21, 9, .1)}" fill="${HOLD}" fill-opacity=".9" stroke="#0a1224" stroke-width="2" opacity="${f1(zo)}"/>` +
+              T(zx - 40, zy + 8, T2('lezer', 'reader'), { size: 24, col: HOLD, anchor: 'end', op: zo * ph(4, .35, .55) });
             // mRNA: cap · coderend deel tot het stopsein (rood) · 3′-UTR met adreslabel; ribosomen enkel op het coderende deel
             const mx0 = 1060, mx1 = 1320, my = 410, mStop = 1245;
             o += `<g opacity="${f1(kOpen)}"><line x1="${mx0}" y1="${my}" x2="${mx1}" y2="${my}" stroke="${C.rna}" stroke-width="9" stroke-linecap="round"/>` + capG(mx0 - 18, my, 18) +

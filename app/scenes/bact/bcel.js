@@ -95,10 +95,10 @@ export default {
     return svgOpen() + rodCell(...CELL) + `
     <g id="bc-nucout"></g>
     <g data-node="bnucleoid" data-color="${C.dna}" data-label="${T2('Nucleoïd van dichtbij (3D)', 'Nucleoid up close (3D)')}"><path id="bc-chrom" fill="none" stroke="${C.dna}" stroke-width="4" stroke-linejoin="round"/><circle data-anchor="bnucleoid" cx="${CX}" cy="${CY - RR - 4}" r="1" fill="none"/></g>
-    <g data-node="breplicatie" data-color="${K.ori}" data-label="${T2('Hoe het chromosoom gekopieerd wordt', 'How the chromosome is copied')}" data-pos="below"><circle data-anchor="breplicatie" cx="${CX}" cy="${CY + RR - 25}" r="1" fill="none"/><rect x="${CX}" y="${CY + RR - 26}" width="1" height="1" fill="none"/></g>
+    <g data-node="breplicatie" data-color="${K.ori}" data-label="${T2('Hoe het chromosoom gekopieerd wordt', 'How the chromosome is copied')}" data-pos="below"><circle data-anchor="breplicatie" cx="${CX}" cy="${CY + 70}" r="1" fill="none"/><rect x="${CX}" y="${CY + 69}" width="1" height="1" fill="none"/></g>
     <g id="bc-ring"></g>
     <g data-node="bplasmide" data-color="${K.plas}" data-label="${T2('Plasmiden', 'Plasmids')}"><g id="bc-plas"></g><circle data-anchor="bplasmide" cx="1270" cy="290" r="1" fill="none"/></g>
-    <g data-node="bmrna" data-color="${K.ribo}" data-label="${T2('mRNA & 70S-ribosoom', 'mRNA & 70S ribosome')}"><g id="bc-ribo"></g><g id="bc-mrna"></g><circle data-anchor="bmrna" cx="430" cy="585" r="1" fill="none"/></g>
+    <g data-node="bmrna" data-color="${K.ribo}" data-label="${T2('mRNA & 70S-ribosoom', 'mRNA & 70S ribosome')}"><g id="bc-ribo"></g><g id="bc-mrna"></g><circle data-anchor="bmrna" cx="720" cy="650" r="1" fill="none"/></g>
     <g data-node="cel" data-color="${C.text}" data-label="${T2('Vergelijk: menselijke cel', 'Compare: human cell')}" data-pos="below"><rect x="1330" y="720" width="1" height="1" fill="none"/><circle data-anchor="cel" cx="1330" cy="730" r="1" fill="none"/></g>
     <g id="bc-lab"></g>
     </svg>`;

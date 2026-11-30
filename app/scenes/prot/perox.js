@@ -126,7 +126,10 @@ export default {
         $('px-org').setAttribute('opacity', f1(1 - .65 * kZw));
         // het eiwit en de drager
         let mv = '';
-        const cx = lerp(START[0], INSIDE[0], kMove), cy = lerp(START[1], INSIDE[1], ease(sub(kMove, .8, 1)));   // recht door de aanmeerplaats
+        /* stap 3: naar de aanmeerplaats, er langzaam doorheen (drager vooraan), dan verder naar binnen */
+        const k1 = ease(sub(p, .05, .32)), k2 = ease(sub(p, .38, .72)), k3 = ease(sub(p, .74, .9));
+        const cx = step === 3 ? (k3 > 0 ? lerp(GATE[0] + 60, INSIDE[0], k3) : k2 > 0 ? lerp(GATE[0] - 120, GATE[0] + 60, k2) : lerp(START[0], GATE[0] - 120, k1)) : lerp(START[0], INSIDE[0], kMove);
+        const cy = step === 3 ? lerp(START[1], INSIDE[1], k3) : lerp(START[1], INSIDE[1], kMove);
         const cOp = 1 - kZw;
         mv += cargo(cx, cy, { op: cOp, letters: kLet * (1 - kRec) });
         // drager: komt van boven, klemt de staart, gaat mee naar binnen en daarna via de aanmeerplaats terug
@@ -135,7 +138,7 @@ export default {
         if (kBack > 0) { const B = BACK(tail), Lb = B.reduce((a, q, i) => i ? a + Math.hypot(q[0] - B[i - 1][0], q[1] - B[i - 1][1]) : 0, 0); [rx, ry] = at(B, Lb * kBack); }
         // aanmeerplaats gaat open als het eiwit (stap 3) of de drager (stap 4) erdoor gaat
         const win = (k, a, b, c, d) => ease(sub(k, a, b)) * (1 - ease(sub(k, c, d)));
-        const open = step === 3 ? win(kMove, .38, .55, .86, .99) : step === 4 ? win(kBack, .12, .3, .62, .8) : 0;
+        const open = step === 3 ? win(p, .3, .4, .76, .86) : step === 4 ? win(kBack, .12, .3, .62, .8) : 0;
         if (Math.abs(open - oPrev) > .004) {
           oPrev = open;
           const dy = DOCKY(open);
@@ -149,7 +152,7 @@ export default {
         if (step === 3) { const k = ease(sub(p, .85, 1)); mv += T(rx + 10, ry - 60, T2('drager', 'carrier'), { size: 26, col: RECV, op: k }) + T(cx + 20, cy + 75, T2('eiwit', 'protein'), { size: 26, col: C.chain, op: k }) + T(GATE[0] - 45, GATE[1] + 9, T2('aanmeerplaats', 'docking site'), { size: 26, col: DOCK, anchor: 'end', op: k }); }   // laatste beeld: elke vorm een naam
         $('px-mv').innerHTML = mv;
         let fx = '';
-        if (step === 3) fx += T(GATE[0] - 130, GATE[1] - 150, T2('gevouwen erdoor', 'through, folded'), { size: 26, col: C.text, op: ease(sub(p, .3, .6)) * (1 - ease(sub(p, .85, 1))) });
+        if (step === 3) fx += T(GATE[0] - 60, GATE[1] - 120, T2('gevouwen erdoor', 'through, folded'), { size: 26, col: C.text, anchor: 'end', op: ease(sub(p, .3, .5)) * (1 - ease(sub(p, .85, 1))) });   // links van het membraan, niet erover
         $('px-fx').innerHTML = fx;
         $('px-cmp').setAttribute('opacity', f1(kCmp));
       },

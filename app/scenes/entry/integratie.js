@@ -45,7 +45,7 @@ export default {
       p: { nl: 'Gastheerreparatie vult de gaps op en ligeert; resultaat is een duplicatie van 5 bp doel-DNA aan beide zijden.', en: 'Host repair fills the gaps and ligates; the result is a 5 bp duplication of target DNA on both sides.' } },
     { c: PINK, t: { nl: 'provirus — permanent deel van het genoom', en: 'provirus — a permanent part of the genome' }, d: { nl: 'Eenmaal ingebouwd heet het virus-DNA provirus. Het blijft voorgoed in het DNA van de cel en gaat mee bij elke deling.', en: 'Once built in, the virus DNA is called a provirus. It stays in the cell’s DNA for good and is passed on at every division.' },
       p: { nl: 'Geïntegreerd provirus, covalent verbonden met het gastheerchromosoom.', en: 'Integrated provirus, covalently joined to the host chromosome.' } },
-    { c: C.muted, t: 'LEDGF/p75', m: ['LEDGF/p75 stuurt HIV-1 naar actieve genen', 'LEDGF/p75 steers HIV-1 towards active genes'], d: { nl: 'Een eiwit van de cel dat het virus-DNA vooral naar genen leidt die aanstaan.', en: 'A cell protein that guides the virus DNA mainly to genes that are switched on.' },
+    { c: '#b4bfd3', t: 'LEDGF/p75', m: ['LEDGF/p75 stuurt HIV-1 naar actieve genen', 'LEDGF/p75 steers HIV-1 towards active genes'], d: { nl: 'Een eiwit van de cel (grijs klompje op het DNA) dat het virus-DNA vooral naar genen leidt die aanstaan.', en: 'A cell protein (grey blob on the DNA) that guides the virus DNA mainly to genes that are switched on.' },
       p: { nl: 'Chromatinegebonden cofactor die integrase bindt en integratie in actief getranscribeerde genen bevordert.', en: 'Chromatin-bound cofactor that binds integrase and favours integration into actively transcribed genes.' } },
     { c: C.prot, t: 'Pol II', d: { nl: 'Het kopieerenzym van de cel. Het leest het provirus af alsof het een eigen gen is.', en: 'The cell’s copying enzyme. It reads the provirus as if it were its own gene.' },
       p: { nl: 'RNA-polymerase II van de gastheer, gestart vanaf de promoter in de 5′-LTR.', en: 'Host RNA polymerase II, initiating from the promoter in the 5′ LTR.' } },
@@ -166,10 +166,10 @@ export default {
         let no = '';
         if (step === 0) no += `<g opacity="${f1(ease(sub(p, .3, .7)))}">${txt(800, Y0 + 90, T2('lineair dsDNA met twee LTR\'s (uit de reverse transcriptie)', 'linear dsDNA with two LTRs (from reverse transcription)'), C.text, 20)}</g>`;
         if (step === 2) {
-          // de twee weggeknipte letters (GT) springen van elk uiteinde weg
+          // de twee weggeknipte letters (GT) verschijnen op de uiteinden in het intasoom en komen er net onder los
           const k = ease(sub(p, .15, .35)), fly = ease(sub(p, .35, .8));
-          no += `<g opacity="${f1(k * (1 - .55 * fly))}">
-            ${txt(E1 - 20 - 120 * fly, Y0 + 30 + 70 * fly, 'GT', '#ff6b6b', 28, 'middle', 800)}${txt(E2 + 20 + 120 * fly, Y0 + 30 + 70 * fly, 'GT', '#ff6b6b', 28, 'middle', 800)}</g>
+          no += `<g opacity="${f1(k * (1 - .3 * fly))}">
+            ${txt(E1 - 8 - 30 * fly, Y0 + 12 + 74 * fly, 'GT', '#ff6b6b', 28, 'middle', 800)}${txt(E2 + 8 + 30 * fly, Y0 + 12 + 74 * fly, 'GT', '#ff6b6b', 28, 'middle', 800)}</g>
             <g opacity="${f1(sub(p, .5, .7))}">${txt(800, Y0 + 165, T2('2 letters eraf aan elk uiteinde', '2 letters off each end'), '#ff6b6b', 26, 'middle', 700)}</g>`;
         }
         if (step === 3) {
@@ -182,7 +182,7 @@ export default {
         if (step === 5) {
           const k = ease(sub(p, .2, .6));
           no += `<g opacity="${f1(k)}">${txt(800, HOST - H - 70, T2('provirus — permanent deel van het genoom', 'provirus — a permanent part of the genome'), PINK, 23)}
-            ${txt(800, HOST + 74, T2('LEDGF/p75 stuurt HIV-1 naar actieve genen', 'LEDGF/p75 steers HIV-1 towards active genes'), C.muted, 20)}</g>`;
+            ${eiwit(708, HOST + 36, 34, 21, '#b4bfd3', { seed: 23 })}${txt(752, HOST + 41, T2('LEDGF/p75 stuurt HIV-1 naar actieve genen', 'LEDGF/p75 steers HIV-1 towards active genes'), C.muted, 20, 'start')}</g>`;   // LEDGF/p75 zit vast op het chromatine naast het provirus
         }
         if (step === 6) no += `<g opacity="${f1(ease(sub(p, .45, .85)))}">${txt(1090, HOST + 60, T2('blijft het stil: slapend virus (latent)', 'if it stays silent: sleeping virus (latent)'), C.muted, 20)}</g>`;
         $('in-notes').innerHTML = no;

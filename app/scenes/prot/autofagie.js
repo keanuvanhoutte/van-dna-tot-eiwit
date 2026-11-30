@@ -108,7 +108,7 @@ export default {
       p: { nl: 'Autolysosoom: lysosomale hydrolasen breken de binnenmembraan en het ingesloten cargo af.', en: 'Autolysosome: lysosomal hydrolases degrade the inner membrane and the enclosed cargo.' } },
     { c: BB, t: { nl: 'bouwstenen', en: 'building blocks' }, m: ['bouwstenen terug naar het cytosol', 'building blocks back to the cytosol'], d: { nl: 'De groene bolletjes: kleine stukjes (o.a. aminozuren) die terug naar het celvocht gaan en opnieuw gebruikt worden.', en: 'The green dots: small pieces (e.g. amino acids) that go back to the cell fluid and are reused.' },
       p: { nl: 'Afbraakproducten (o.a. aminozuren) worden naar het cytosol geëxporteerd en gerecycleerd.', en: 'Breakdown products (e.g. amino acids) are exported to the cytosol and recycled.' } },
-    { c: C.ok, t: { nl: 'voedingssensor', en: 'nutrient sensor' }, m: ['aan', 'on', 'uit (honger)', 'off (hunger)'], d: { nl: 'Een meetpunt in de cel dat zegt of er genoeg voedsel is. Bij honger gaat hij uit en maakt de cel veel meer van deze blaasjes.', en: 'A checkpoint in the cell that tells whether there is enough food. In hunger it switches off and the cell makes many more of these vesicles.' },
+    { c: C.ok, t: { nl: 'voedingssensor', en: 'nutrient sensor' }, m: ['aan', 'on', 'uit (honger)', 'off (hunger)'], d: { nl: 'Een meetpunt op het lysosoom dat zegt of er genoeg voedsel is. Bij honger laat het los en valt het stil; dan maakt de cel veel meer van deze blaasjes.', en: 'A checkpoint on the lysosome that tells whether there is enough food. In hunger it lets go and goes quiet; then the cell makes many more of these vesicles.' },
       p: { nl: 'mTORC1: bij nutriëntengebrek laat het los van het lysosoom en wordt het inactief, wat de initiatie van autofagie vrijgeeft.', en: 'mTORC1: under nutrient shortage it dissociates from the lysosome and becomes inactive, which releases autophagy initiation.' } },
     { c: C.ok, t: { nl: 'dagelijkse schoonmaak', en: 'daily cleaning' }, m: ['✓ ook zonder honger: opruimen', '✓ even without hunger: tidying up'], d: { nl: 'Ook zonder honger maakt de cel af en toe zo’n blaasje om op te ruimen. Vooral zenuwcellen hebben dat nodig.', en: 'Even without hunger the cell now and then makes such a vesicle to tidy up. Nerve cells especially need it.' },
       p: { nl: 'Basale autofagie: constitutieve kwaliteitscontrole; uitschakelen in neuronen (Atg5) geeft eiwitophopingen en neurodegeneratie.', en: 'Basal autophagy: constitutive quality control; knocking it out in neurons (Atg5) causes protein inclusions and neurodegeneration.' } },
@@ -217,9 +217,11 @@ export default {
         if (step >= 5) {
           const sOn = step === 6 ? kDaily : 0;
           const sOp = step === 5 ? ease(sub(p, 0, .2)) : 1;
-          fx += `<g opacity="${f1(sOp)}"><rect x="60" y="130" width="330" height="96" rx="20" fill="rgba(13,20,38,.92)" stroke="#2a3550" stroke-width="2"/>` +
-            `<circle cx="110" cy="178" r="22" fill="${sOn > .5 ? C.ok : '#3a4560'}" stroke="${sOn > .5 ? C.ok : C.muted}" stroke-width="3"/>` +
-            T(150, 172, T2('voedingssensor', 'nutrient sensor'), { size: 24, anchor: 'start' }) + T(150, 204, sOn > .5 ? T2('aan', 'on') : T2('uit (honger)', 'off (hunger)'), { size: 22, anchor: 'start', col: sOn > .5 ? C.ok : C.danger }) + '</g>';
+          /* de voedingssensor (mTORC1) zit aan op het lysosoommembraan; bij honger laat hij los en valt stil, daarna zit hij weer vast */
+          const SA = -2.75, off = step === 5 ? ease(sub(p, .1, .5)) : 1 - kDaily, on = off < .5;
+          const sx = FUSE[0] + (RF + 22 + 80 * off) * Math.cos(SA), sy = by + (RF + 22 + 80 * off) * Math.sin(SA);
+          fx += `<g opacity="${f1(sOp)}"><path d="${eiwitPad(sx, sy, 26, 18, 77, .12)}" fill="${on ? C.ok : '#3a4560'}" fill-opacity=".85" stroke="${on ? C.ok : C.muted}" stroke-width="3"/>` +
+            T(sx - 40, sy - 6, T2('voedingssensor', 'nutrient sensor'), { size: 24, anchor: 'end' }) + T(sx - 40, sy + 24, on ? T2('aan', 'on') : T2('uit (honger)', 'off (hunger)'), { size: 22, anchor: 'end', col: on ? C.ok : C.danger }) + '</g>';
           SMALL.forEach(([x, y], i) => {
             const o = step === 5 ? ease(sub(p, .15 + i * .1, .35 + i * .1)) : (i < 2 ? 1 : 1 - kDaily);
             fx += blaasjeDubbel(x, y, 42, { w: 8, gap: 5, op: o * sOp }) + `<path d="${eiwitPad(x, y, 17, 14, 400 + i, .12)}" fill="${AGG}" opacity="${f1(.6 * o * sOp)}"/>`;

@@ -1,5 +1,5 @@
 import { C, BASE, L, T2, svgOpen, txt, cam, FULL, sub, ease, lerp, clamp, f1 } from '../../kit.js';
-import { BASEDEF, place, drawBase, ELCOL } from './_b_chem.js';
+import { BASEDEF, place, drawBase, ELCOL, dock, hbonds } from './_b_chem.js';
 
 /* ---- 2'-deoxyribose als vlakke vijfring (Haworth-achtig: ringzuurstof achteraan, C2'–C3' vooraan) ---- */
 const RING = { "O4'": [0, 1.28], "C1'": [1.217, .396], "C2'": [.752, -1.036], "C3'": [-.752, -1.036], "C4'": [-1.217, .396] };
@@ -166,6 +166,7 @@ export default {
       return { svg: s, rng, o3, o5, c5 };
     }
 
+    let tPair = null;                       // ligging van de gepaarde T in de laatste stap (één keer berekend)
     return {
       update(t, s) {
         const { step, p } = s;
@@ -284,8 +285,18 @@ export default {
           ann += txt(1030, 377, anti ? T2('standaard in A- en B-DNA', 'standard in A- and B-DNA') : T2('G in Z-DNA, Hoogsteen-paren', 'G in Z-DNA, Hoogsteen pairs'), C.muted, 20, 'start');
           ann += `<g opacity="${f1(ease(sub(p, .15, .35)))}">${txt(1030, 470, T2("χ = torsie O4′–C1′–N9–C4 (purine)", "χ = torsion O4′–C1′–N9–C4 (purine)"), '#fff', 20, 'start')}${txt(1030, 500, T2("of O4′–C1′–N1–C2 (pyrimidine)", "or O4′–C1′–N1–C2 (pyrimidine)"), C.muted, 19, 'start')}</g>`;
         } else if (step === 9) {
-          const nt = nucleotide({ S: 50, ox: 830, oy: 430 }, [0, 0], { base: 'A', nP: 1, num: 1 });
+          const v9 = { S: 50, ox: 830, oy: 430 };
+          const nt = nucleotide(v9, [0, 0], { base: 'A', nP: 1, num: 1 });
           m += nt.svg;
+          /* een tweede nucleotide (T) schuift aan en paart met A via twee waterstofbruggen (N3–H···N1, N6–H···O4) */
+          if (!tPair) {
+            const A = nt.pb.A, want = [['N3', A.N1, 2.9], ['O4', A.N6, 2.95], ["C1'", A["C1'"], 10.5]];
+            const a = dock(BASEDEF.T, want, { f: 1, init: [A.N1[0] + 4, A.N1[1], 0], avoid: Object.values(A) }), b = dock(BASEDEF.T, want, { f: -1, init: [A.N1[0] + 4, A.N1[1], 0], avoid: Object.values(A) });
+            tPair = a.cost <= b.cost ? a : b;
+          }
+          const kT = ease(sub(p, .1, .5)), d9 = tPair;
+          const pT = place(BASEDEF.T, { tx: d9.tx + 3.5 * (1 - kT), ty: d9.ty, rot: d9.rot, f: d9.f });
+          m += drawBase(pT, v9, { col: BASE.T, op: kT, sugarCol: '#c9a574', c1text: false, letter: 'T' }) + hbonds(pT, nt.pb, [['N3', 0, 'N1'], ['N6', 1, 'O4']], v9, ease(sub(p, .45, .6)));
         }
         $('nt-main').innerHTML = m; $('nt-ann').innerHTML = ann;
         vis('nt-hs-bp', step === 4 ? sub(p, .8, .9) : 0);

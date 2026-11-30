@@ -12,7 +12,7 @@ import { with3d } from './_mix3d.js';
 const SEQ = 'GATCCGTACGGATCCTA', N = SEQ.length, BP = 52, X0 = 100, Y1 = 270, GAP = 84, B = 9;   // breuk tussen 8 en 9
 const xi = i => X0 + BP / 2 + i * BP;
 const XA = 100, XB = 984, BX = 542, Y2 = 640, Y3 = 790, G = 44, RES = 150;                        // HR-paneel
-const KU = '#e0708f', LIG = '#3fb58f', RAD = '#3fd0c9', POL = C.prot2;
+const KU = '#e0708f', LIG = '#3fb58f', NUC = '#e8a03a', RAD = '#3fd0c9', POL = C.prot2;
 const camN = cam(550, 224, 1120), camH = cam(550, 650, 1120);
 
 const scene = {
@@ -27,8 +27,8 @@ const scene = {
     nl: '<p style="font-size:13px;color:#93a0bb">Boven: niet-homologe eindverbinding (NHEJ). Onder: homologe recombinatie (HR), hier als SDSA. De ring Ku70–Ku80 op een DNA-uiteinde (PDB 1JEY) en de RAD51-draad op een losse streng (PDB 8BQ2) zijn als echte structuur te zien in de 3D-stappen.</p>',
     en: '<p style="font-size:13px;color:#93a0bb">Top: non-homologous end joining (NHEJ). Bottom: homologous recombination (HR), shown here as SDSA. The Ku70–Ku80 ring on a DNA end (PDB 1JEY) and the RAD51 filament on a single strand (PDB 8BQ2) can be seen as real structures in the 3D steps.</p>' },
   simplified: {
-    nl: 'Schematisch en niet op schaal: DNA als ladder zonder draaiing, eiwitten als ovalen en ringen. Bij NHEJ ontbreken DNA-PKcs, Artemis en XLF als aparte figuren; hoeveel letters verloren gaan, verschilt per breuk (hier 2). HR is getoond als SDSA (synthese-afhankelijke strenghybridisatie); andere HR-varianten vormen Holliday-juncties. Het teruggeknipte stuk (resectie) is in werkelijkheid veel langer, en RPA bedekt de staarten eerst; RAD51 verdringt RPA daarna. De 3D-stappen tonen PDB 1JEY (Ku70–Ku80 op een DNA-uiteinde, röntgen; Walker et al., Nature 2001) en PDB 8BQ2 (een stuk RAD51-draad op enkelstrengig DNA, cryo-EM; Appleby et al., iScience 2023, als cartoon); de draad is in de cel veel langer.',
-    en: 'Schematic and not to scale: DNA as a ladder without twist, proteins as ovals and rings. In NHEJ, DNA-PKcs, Artemis and XLF are not drawn separately; how many letters are lost differs per break (here 2). HR is shown as SDSA (synthesis-dependent strand annealing); other HR variants form Holliday junctions. The resected stretch is really much longer, and RPA coats the tails first; RAD51 then displaces RPA. The 3D steps show PDB 1JEY (Ku70–Ku80 on a DNA end, X-ray; Walker et al., Nature 2001) and PDB 8BQ2 (a piece of RAD51 filament on single-stranded DNA, cryo-EM; Appleby et al., iScience 2023, as a cartoon); in the cell the filament is much longer.' },
+    nl: 'Schematisch en niet op schaal: DNA als ladder zonder draaiing, eiwitten als ovalen en ringen. Bij NHEJ ontbreken DNA-PKcs en XLF als aparte figuren, en het knipenzym (Artemis) staat als één figuur boven beide uiteinden; hoeveel letters verloren gaan, verschilt per breuk (hier 2). HR is getoond als SDSA (synthese-afhankelijke strenghybridisatie); andere HR-varianten vormen Holliday-juncties. Het teruggeknipte stuk (resectie) is in werkelijkheid veel langer, en RPA bedekt de staarten eerst; RAD51 verdringt RPA daarna. De 3D-stappen tonen PDB 1JEY (Ku70–Ku80 op een DNA-uiteinde, röntgen; Walker et al., Nature 2001) en PDB 8BQ2 (een stuk RAD51-draad op enkelstrengig DNA, cryo-EM; Appleby et al., iScience 2023, als cartoon); de draad is in de cel veel langer.',
+    en: 'Schematic and not to scale: DNA as a ladder without twist, proteins as ovals and rings. In NHEJ, DNA-PKcs and XLF are not drawn separately, and the cutting enzyme (Artemis) is shown as one figure above both ends; how many letters are lost differs per break (here 2). HR is shown as SDSA (synthesis-dependent strand annealing); other HR variants form Holliday junctions. The resected stretch is really much longer, and RPA coats the tails first; RAD51 then displaces RPA. The 3D steps show PDB 1JEY (Ku70–Ku80 on a DNA end, X-ray; Walker et al., Nature 2001) and PDB 8BQ2 (a piece of RAD51 filament on single-stranded DNA, cryo-EM; Appleby et al., iScience 2023, as a cartoon); in the cell the filament is much longer.' },
   /* "Wat zie je?" (zijpaneel): elk onderdeel van de figuur in één zin — d = eenvoudig, p = vaktaal (hoger) */
   parts: [
     { c: '#ff8a3d', t: { nl: '1 · Snel lijmen (NHEJ)', en: '1 · Glue fast (NHEJ)' }, d: { nl: 'Bovenste route: de twee uiteinden worden gewoon weer aan elkaar gelijmd. Snel en altijd mogelijk, maar soms gaan er letters verloren.', en: 'Top route: the two ends are simply glued back together. Fast and always possible, but letters are sometimes lost.' },
@@ -41,6 +41,8 @@ const scene = {
       p: { nl: 'Ku70–Ku80-heterodimeer; omsluit het DNA-uiteinde en rekruteert DNA-PKcs en de andere NHEJ-factoren.', en: 'Ku70–Ku80 heterodimer; encircles the DNA end and recruits DNA-PKcs and the other NHEJ factors.' } },
     { c: C.danger, t: { nl: '2 letterparen kwijt', en: '2 letter pairs lost' }, m: ['✂ weggeknipt', '✂ trimmed off'], d: { nl: 'Rafelige uiteinden worden bijgeknipt tot ze passen. Hier gaan zo 2 letterparen verloren (rood); dat aantal verschilt per breuk.', en: 'Ragged ends are trimmed until they fit. Here 2 letter pairs are lost (red); that number differs per break.' },
       p: { nl: 'Eindverwerking (o.a. Artemis) vóór ligatie; NHEJ laat zo vaak kleine deleties achter.', en: 'End processing (e.g. Artemis) before ligation; NHEJ thus often leaves small deletions.' } },
+    { c: NUC, t: { nl: 'knipper', en: 'cutter' }, d: { nl: 'Een knip-enzym (oranje) dat de rafelige uiteinden bijknipt tot ze passen.', en: 'A cutting enzyme (orange) that trims the ragged ends until they fit.' },
+      p: { nl: 'Artemis, een nuclease die door DNA-PKcs geactiveerd wordt en onverenigbare uiteinden bijwerkt.', en: 'Artemis, a nuclease activated by DNA-PKcs that processes incompatible ends.' } },
     { c: LIG, t: { nl: 'lijm', en: 'glue' }, d: { nl: 'Het lijm-eiwit (groen) dat de uiteinden weer aan elkaar zet.', en: 'The glue protein (green) that joins the ends again.' },
       p: { nl: 'XRCC4–DNA-ligase IV (met XLF) ligeert de uiteinden.', en: 'XRCC4–DNA ligase IV (with XLF) ligates the ends.' } },
     { c: '#9b7bff', t: { nl: '2 · Herstel met de kopie (HR)', en: '2 · Repair from the copy (HR)' }, d: { nl: 'Onderste route: het ontbrekende stuk wordt nagemaakt van een identieke kopie. Trager, maar nauwkeurig; kan alleen nadat het DNA gekopieerd is.', en: 'Bottom route: the missing stretch is remade from an identical copy. Slower but accurate; only possible after the DNA has been copied.' },
@@ -135,8 +137,10 @@ const scene = {
                 seg(x - BP / 2 + 6, Y1 - GAP / 2, x + BP / 2 - 6, Y1 - GAP / 2, C.danger, 6) + seg(x - BP / 2 + 6, Y1 + GAP / 2, x + BP / 2 - 6, Y1 + GAP / 2, C.danger, 6) +
                 txt(x, Y1 - GAP / 2 - 16, b, C.danger, 26, 'middle', 700, 'JetBrains Mono') + txt(x, Y1 + GAP / 2 + 38, m, C.danger, 26, 'middle', 700, 'JetBrains Mono') + '</g>';
             }
-            fx += `<g opacity="${f1(sub(p, .55, .75))}">` + txt(xi(B) - BP / 2, Y1 - GAP / 2 - 64, T2('✂ weggeknipt', '✂ trimmed off'), C.danger, 28, 'middle', 800) + '</g>';
+            fx += `<g opacity="${f1(sub(p, .55, .75))}">` + txt(xi(B) - BP / 2 + 76, Y1 - GAP / 2 - 46, T2('✂ weggeknipt', '✂ trimmed off'), C.danger, 28, 'start', 800) + '</g>';
           }
+          /* het knipenzym zakt op de opening tussen de uiteinden en knipt de rafelige paren weg (stap 2) */
+          if (step === 2) { const kn = ease(sub(p, .02, .3)); fx += prot(xi(B) - BP / 2, lerp(Y1 - GAP / 2 - 110, Y1 - GAP / 2 - 36, kn), 62, 28, NUC, T2('knipper', 'cutter'), 22, kn * (1 - .35 * sub(p, .85, 1)), '', 41); }
           // ringen
           const kuOp = kKu * (1 - ph(3, .55, .8));
           if (kuOp > .01) {
@@ -146,7 +150,8 @@ const scene = {
               txt(lx, Y1 + 116, T2('ring', 'ring'), KU, 24, 'middle', 700) + txt(rx, Y1 + 116, T2('ring', 'ring'), KU, 24, 'middle', 700) + `</g>`;
           }
           const xj = xi(B - 1) - gap / 2 + BP / 2 - (kTrim > .5 ? BP : 0);
-          fx += prot(xj, Y1 - GAP / 2 - 72, 90, 34, LIG, T2('lijm', 'glue'), 24, kLig);
+          /* de lijm klemt de naad: tussen beide ruggengraten op de breuklijn, naam erboven */
+          fx += prot(xj, Y1, 34, 50, LIG, '', 24, kLig, '', 23) + tag(xj, Y1 - GAP / 2 - 52, T2('lijm', 'glue'), LIG, 26, 'middle', kLig);
           if (kMark > .01) fx += `<g opacity="${f1(kMark)}"><line x1="${f1(xj)}" y1="${Y1 - GAP / 2 - 36}" x2="${f1(xj)}" y2="${Y1 + GAP / 2 + 46}" stroke="${C.danger}" stroke-width="4" stroke-dasharray="8 7"/>${txt(xj + 110, Y1 + GAP / 2 + 96, T2('2 letterparen kwijt', '2 letter pairs lost'), C.danger, 26, 'middle', 700)}</g>`;
           if (kBreak > .01 && kJoin < .5) fx += `<g opacity="${f1(kBreak * (1 - 2 * kJoin) * (step === 2 ? 1 - sub(p, .4, .55) : step === 3 ? 0 : 1))}">${txt(xi(B) - BP / 2, Y1 + GAP / 2 + 124, T2('breuk', 'break'), C.danger, 26, 'middle', 700)}</g>`;
           const L5 = X0 - 26 - gap / 2, R3 = X0 + N * BP + 26 + gap / 2 + (kTrim > .5 ? shiftR : 0);

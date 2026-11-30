@@ -166,8 +166,8 @@ export default {
             ${txt(1250, 470, T2('A + G = T + C', 'A + G = T + C'), C.muted, 30, 'middle', 700, 'JetBrains Mono')}${txt(1250, 530, T2('(purines = pyrimidines)', '(purines = pyrimidines)'), C.muted, 22)}</g>`;
           ann += txt(800, 190, T2('Basensamenstelling van het menselijk genoom', 'Base composition of the human genome'), C.text, 30);
         } else if (step === 5) {
-          // gestapelde basenparen als platen, schuin van boven bekeken; elk paar ≈ 34° gedraaid t.o.v. het vorige
-          const el = 22 * Math.PI / 180, SS = 34, cx = 760, cy = 470, pairs = ['GC', 'AT', 'TA', 'CG', 'GC'];
+          // gestapelde basenparen als platen, schuin van boven bekeken (15°: zo blijven de platen overal los van elkaar); elk paar ≈ 34° gedraaid t.o.v. het vorige
+          const el = 15 * Math.PI / 180, SS = 34, cx = 760, cy = 455, pairs = ['GC', 'AT', 'TA', 'CG', 'GC'];
           const spin = 20 + p * 50;
           for (let i = 0; i < pairs.length; i++) {
             const th = (spin + i * 34.3) * Math.PI / 180, z = (i - 2) * 3.4, c = Math.cos(th), sn = Math.sin(th);
