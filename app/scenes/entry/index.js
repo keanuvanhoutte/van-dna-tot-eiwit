@@ -17,4 +17,5 @@ import assemblage from './assemblage.js';
 import dubbellaag from './dubbellaag.js';
 /* slot van verhaal 1 (30-11-2026) */
 import ifnb from './ifnb.js';
-export default [cel, virus, adeno, lnp, endocytose, baltimore, rt, integratie, kernimport, sleutel, viruskopie, schaar, assemblage, dubbellaag, ifnb];
+import adenouit from './adenouit.js';
+export default [cel, virus, adeno, lnp, endocytose, baltimore, rt, integratie, kernimport, sleutel, viruskopie, schaar, assemblage, dubbellaag, ifnb, adenouit];

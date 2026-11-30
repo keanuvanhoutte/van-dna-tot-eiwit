@@ -3,6 +3,7 @@
 export const LINKS = {
   aars: ['aminozuren', 'codon', 'elongatie', 'rnastructuur', 'translatie', 'trna'],
   adeno: ['baltimore', 'dnahelix', 'endocytose', 'kern', 'kernimport', 'transcriptie'],
+  adenouit: ['adeno', 'er', 'golgi', 'kern'],
   aminozuren: ['codon', 'disulfide', 'peptide', 'seleno'],
   antibiotica: ['gyraseremmers', 'resistentie', 'ribosoomremmers', 'rifampicine'],
   assemblage: ['cel', 'er', 'faag', 'golgi', 'lysosoom', 'schaar', 'sleutel'],

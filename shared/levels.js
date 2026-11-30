@@ -127,5 +127,6 @@ export const STEP_LEVEL = {
   "resistentie": "111321",
   "bsecretie": "11112131",
   "mmp1": "11211111",
-  "ifnb": "11121111"
+  "ifnb": "11121111",
+  "adenouit": "11112111"
 };
