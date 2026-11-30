@@ -32,7 +32,7 @@ const SEC_OK = new Set([...HOBBY_OK, 'mRNA', 'tRNA', 'rRNA', 'pre-mRNA', 'ATP', 
 const AA = 'Ala|Arg|Asn|Asp|Cys|Gln|Glu|Gly|His|Ile|Leu|Lys|Met|Phe|Pro|Ser|Thr|Trp|Tyr|Val|Sec|Pyl';
 const RX = {
   residu: new RegExp(`\\b(?:${AA})\\d{1,4}\\b`),
-  pdb: /\bPDB\b|\b[1-9](?=[A-Z0-9]{3}\b)[A-Z0-9]*[A-Z][A-Z0-9]*\b/,
+  pdb: /\bPDB\b|\b[1-9](?=[A-Z0-9]{3}\b)(?=[A-Z0-9]*[A-Z][A-Z0-9]*[A-Z])[A-Z0-9]{3}\b/,   // cijfer + 3 tekens met ≥ 2 letters (1BNA, 6M0J; niet 100K)
   angstrom: /Å/,
   prime: /\d′|′-|′ /,
   grieks: /[α-ωΑ-Ω]/,
