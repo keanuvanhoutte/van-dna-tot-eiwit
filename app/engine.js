@@ -66,6 +66,8 @@ const UI2 = {
   srcHint: { nl: 'Waar de uitleg vandaan komt', en: 'Where the explanation comes from' },
   partsHint: { nl: 'Klik op een onderdeel hieronder, of op een woord in de figuur, voor de uitleg.', en: 'Click a part below, or a word in the figure, for its explanation.' },
   partsHintAll: { nl: 'Elk onderdeel van de figuur met één zin uitleg. Klik op een woord in de figuur om het hier terug te vinden.', en: 'Every part of the figure, explained in one sentence. Click a word in the figure to find it here.' },
+  hotShow: { nl: 'Toon wat klikbaar is', en: 'Show what you can click' }, hotHide: { nl: 'Verberg klikbare delen', en: 'Hide clickable parts' },
+  hotTip: { nl: 'Licht in de figuur alles op waarop je kunt klikken om in te zoomen of een zijsprong te maken', en: 'Highlights everything in the figure you can click to zoom in or take a side path' },
   partsMore: { nl: 'Toon alle uitleg onder elkaar', en: 'Show all explanations in a list' }, partsLess: { nl: 'Toon compact', en: 'Show compact' },
   simplified: { nl: 'Wat is hier vereenvoudigd?', en: 'What is simplified here?' },
   struct3d: { nl: '3D-structuren (PDB)', en: '3D structures (PDB)' }, mapTitle: { nl: 'Waar ben ik?', en: 'Where am I?' },
@@ -600,17 +602,19 @@ function placeLabels() {
   const seen = new Set();
   for (const el of current.root.querySelectorAll('[data-node]')) {
     const node = el.dataset.node;
-    if (seen.has(node) || el.dataset.nolabel !== undefined) continue;
-    seen.add(node);
-    if (level === 'hobby' && !hobbyLabel(node)) continue;   // hobbyist: minder labels (zie hobbyLabel); klikken blijft kunnen
+    const extra = el.dataset.nolabel !== undefined || (level === 'hobby' && !hobbyLabel(node));   // normaal zonder kaartje
+    if (seen.has(node) || (extra && !hotOn)) continue;
+    seen.add(node);   // hobbyist: minder labels (zie hobbyLabel); klikken blijft kunnen. "Toon wat klikbaar is" (hotOn) toont ze allemaal
     const anchor = current.root.querySelector(`[data-anchor="${node}"]`) ?? el;
     const href = el.closest('a[href]')?.getAttribute('href');   // doorklikbaar → echte link (rechtsklik → nieuw tabblad)
     const lb = document.createElement(href ? 'a' : 'div');
     if (href) lb.href = href;
     const kind = target(el);
-    lb.className = 'lbl' + (kind.type === 'card' ? ' leaf' : '') + (kind.type === 'url' ? ' ext' : '');
+    lb.className = 'lbl' + (kind.type === 'card' ? ' leaf' : '') + (kind.type === 'url' ? ' ext' : '') + (extra ? ' xtra' : '');
+    el.style.setProperty('--hc', el.dataset.color ?? '#7cc4ff');
     lb.style.setProperty('--dot', el.dataset.color ?? '#7cc4ff');
     lb.textContent = easyLabel(el.dataset.label ?? (NODES[node] ? title(NODES[node]) : node));
+    if (!lb.textContent && hotOn && NODES[node]) { const t = title(NODES[node]); lb.textContent = easyLabel(t) || t; lb.classList.add('xtra'); }
     if (!lb.textContent) continue;                          // hobbyist: verborgen label
     if (anchor.dataset.pos === 'below') lb.style.transform = 'translate(-50%, 0)';
     lb.onclick = e => { if (href && modClick(e)) return; e.preventDefault(); activate(el); };
@@ -620,7 +624,30 @@ function placeLabels() {
     labelItems.push({ lb, anchor });
   }
   updateLabels();
+  $('hotBtn').hidden = !hotEls.length;
 }
+/* "Toon wat klikbaar is" (knop bovenaan het uitlegpaneel): alles waarop je kunt klikken licht op in zijn eigen kleur en krijgt
+ * een kaartje, ook de zijsprongen zonder kaartje (hobbyniveau, data-nolabel). Blijft aan over scènes heen tot je hem uitzet;
+ * met de muis over de knop zie je het al even (voorproef). */
+let hotOn = false, hotPinned = false;
+function setHot(on) {
+  if (on === hotOn) return;
+  hotOn = on;
+  stage.classList.toggle('showhot', on);
+  labelsEl.classList.toggle('hide', !showLabels && !on);
+  placeLabels();
+}
+function hotSync() {
+  const b = $('hotBtn');
+  b.setAttribute('aria-pressed', String(hotPinned));
+  b.querySelector('span').textContent = V(hotPinned ? 'hotHide' : 'hotShow');
+  b.title = V('hotTip');
+}
+$('hotBtn').onclick = () => { hotPinned = !hotPinned; setHot(hotPinned); hotSync(); };
+$('hotBtn').onmouseenter = () => setHot(true);
+$('hotBtn').onmouseleave = () => setHot(hotPinned);
+$('hotBtn').onfocus = () => setHot(true);
+$('hotBtn').onblur = () => setHot(hotPinned);
 /* hobbyist: enkel labels naar hoofdstukken van de hoofdverhalen en naar het volgende hoofdstuk; zijsprongen blijven klikbaar zonder label */
 const MAIN_IDS = new Set(MAIN_KEYS.flatMap(k => LINES[k].chapters.map(c => c.id)));
 function hobbyLabel(node) {
@@ -703,7 +730,7 @@ for (const b of [$('bReal3d'), $('bOrg')]) new MutationObserver(() => appEl.clas
 new ResizeObserver(() => { labelsDirty = true; requestAnimationFrame(() => { placeLabels(); capPlace(); }); }).observe(stage);
 function setLabels(v) {
   showLabels = v; prefs.labels = v; savePrefs();
-  labelsEl.classList.toggle('hide', !v); stage.classList.toggle('nolab', !v); $('pLabels').checked = v;
+  labelsEl.classList.toggle('hide', !v && !hotOn); stage.classList.toggle('nolab', !v); $('pLabels').checked = v;
   if (v) labelsDirty = true;
 }
 // labels aan/uit enkel via de instellingen (⚙ → "Labels in de figuur"); geen aparte knop bovenaan
@@ -998,7 +1025,7 @@ async function go(id, box, dir = 'in', push = true, back = false) {
   const ci = STORY_IDS.indexOf(id); if (ci >= 0) lastChapter = ci;
   render(); drawTicks();
   busy = false; renderBack();
-  labelsEl.classList.toggle('hide', !showLabels);
+  labelsEl.classList.toggle('hide', !showLabels && !hotOn);
   requestAnimationFrame(placeLabels);
   history.replaceState(null, '', `?scene=${id}&story=${line}`);
 }
@@ -1275,7 +1302,7 @@ function render() {
   $('sideTabs').querySelectorAll('.tab').forEach(b => b.onclick = () => { prefs.tab = b.dataset.t; savePrefs(); selectTab(b.dataset.t); });
   selectTab(tabs.some(([k]) => k === prefs.tab) ? prefs.tab : tabs[0][0]);
   side.scrollTop = 0;
-  renderRail(); renderNext();
+  renderRail(); renderNext(); hotSync();
   onStep(stepInfo(t).step);
   real3d.sync(current.id, current.is3d); syncOrg();
 }
