@@ -136,13 +136,13 @@ export default {
         }
         // stap 5: hand met een extra vinger (schematisch)
         if (kF > .01) {
-          let h = `<g opacity="${f1(kF)}"><rect x="1080" y="130" width="480" height="270" rx="18" fill="rgba(13,20,38,.92)" stroke="${ENH}" stroke-width="2"/>`;
-          const hx = 1230, hy = 330;
+          let h = `<g opacity="${f1(kF)}"><rect x="1080" y="118" width="480" height="237" rx="18" fill="rgba(13,20,38,.92)" stroke="${ENH}" stroke-width="2"/>`;
+          const hx = 1230, hy = 300;   // kader hoger: het langste RNA van de polymerasen blijft eronder vrij
           h += `<rect x="${hx - 70}" y="${hy - 60}" width="140" height="110" rx="34" fill="#e8c4a8"/>`;
           [-52, -18, 18, 52].forEach((dx, i) => { h += `<rect x="${hx + dx - 15}" y="${hy - 150 + (i % 3 ? 0 : 14)}" width="30" height="100" rx="15" fill="#e8c4a8"/>`; });
           h += `<rect x="${hx - 140}" y="${hy - 40}" width="80" height="30" rx="15" fill="#e8c4a8" transform="rotate(-30 ${hx - 70} ${hy - 25})"/>`;
           h += `<rect x="${hx - 158}" y="${hy - 92}" width="70" height="28" rx="14" fill="#ffb27a" stroke="${C.danger}" stroke-width="3" transform="rotate(-45 ${hx - 100} ${hy - 78})"/>`;
-          h += '</g>' + T(1430, 260, T2('extra', 'extra'), { size: 26, col: C.danger, w: 700, op: kF }) + T(1430, 296, T2('vinger', 'finger'), { size: 26, col: C.danger, w: 700, op: kF });
+          h += '</g>' + T(1430, 230, T2('extra', 'extra'), { size: 26, col: C.danger, w: 700, op: kF }) + T(1430, 266, T2('vinger', 'finger'), { size: 26, col: C.danger, w: 700, op: kF });
           fx += h;
         }
         $('en-fx').innerHTML = fx;

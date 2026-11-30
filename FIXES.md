@@ -221,3 +221,382 @@
 
 - [x] Op vraag van de gebruiker: de hertekeningen van 28-11 (helixkrulletjes, strengpijltjes, blokken in domeinen opgesplitst) brachten geen meerwaarde en zijn teruggedraaid. Behouden: de motieven-tekening in tertiair (β-barrel e.a.), de tekenhulpen in app/bio.js (bsecretie gebruikt vouwing()), tekstcorrecties uit de verificatieronde en de fixes van andere sessies. Ook teruggedraaid: de fix-ronde-aanpassingen die enkel bij die hertekeningen hoorden. Behouden als losse fixes: enhancer stap 6 (label vrij van het extra-vingerkader), ubiquitine (19S meteen gedimd). Gecontroleerd: 48 stappen × 2 momenten, 0 consolefouten.
 - [x] Drie oude overlappen (30-11, na het terugdraaien): enhancer — RNA vertrekt rechts uit Pol II, niet meer door het Mediator-label; aaRS — op hoger «geactiveerd aminozuur» (Ile-AMP stond er dubbel); ubiquitine — eerste Ub-lijntje begint aan de rand van het K-bolletje. Beeldcontrole NL/EN, niveaucontrole 0 nieuwe meldingen.
+
+## Ronde "niets mag zweven" (30-11-2026) — alle 2D-animaties nagekeken (828 stappen, 4 controleurs)
+
+Bevindingen per animatie (hoog = enzym raakt zijn doelwit niet / tekst noemt iets dat ontbreekt). Werkregel: wat bindt, raakt elkaar; producten hangen aan hun bron; geen versiering (zie FIXES-afspraak 30-11).
+
+### rnaprocessing
+- [ ] [hoog] stap 8 — CPSF zweeft een flink eind boven AAUAAA (gat met het RNA), CstF hangt ook net boven het GU-rijke stuk → CPSF met zijn onderkant op de AAUAAA-letters op het RNA zetten, CstF op het GU-rijke stuk, eventueel tegen elkaar en tegen de Pol II-staart
+- [ ] [middel] stap 1 — het cap-enzym (RNGTT·RNMT) zweeft vervaagd boven het RNA en raakt het m7G-kapje niet → het enzym op het 5'-uiteinde tekenen met het kapje in zijn greep
+- [ ] [middel] stap 10 — CPSF zweeft boven AAUAAA; PAP hangt boven het staarteinde in plaats van erop → PAP op het 3'-uiteinde van de groeiende poly(A)-staart zetten, CPSF op het RNA ernaast
+- [ ] [middel] stap 4 — U6·U5 zweeft boven het intron; nergens zichtbaar dat U6 de plaats van U1 op de GU (5'-splitsplaats) inneemt; ook het GU-label ontbreekt → U6·U5 op de GU-plek van exon 1/intron zetten, tegen U2 op de A
+- [ ] [middel] stap 5 — U6·U5 hangt los links in het spliceosoom en houdt het vrijgekomen uiteinde van exon 1 niet vast → U5 tegen het 3'-uiteinde van exon 1 leggen zodat duidelijk is dat het vastgehouden wordt voor de tweede knip
+- [ ] [middel] stap 6 — EJC zweeft boven de naad exon 1/exon 2 en raakt het mRNA niet; CBC hangt los boven het m7G → EJC op het mRNA net vóór de naad zetten, CBC tegen het kapje
+- [ ] [middel] stap 7 — "het tweede intron gaat eruit": er is geen intron, lasso of spliceosoom in beeld (alleen het badge-label); de EJC's en CBC zweven boven het RNA → het tweede intron als lus met spliceosoom tonen die vertrekt, EJC's op de naden op het RNA zetten
+- [ ] [middel] stap 9 — CPSF zweeft opnieuw boven AAUAAA → CPSF op het RNA laten zitten tot na de knip
+- [ ] [laag] stap 2 — capbinding CBC hangt net boven het m7G met een gat → CBC tegen het kapje
+
+### export
+- [ ] [hoog] stap 1 — "ingepakt met eiwitten op kapje, naden en staart" maar CBC, beide EJC's en PABPN1 zweven allemaal los naast het mRNA → CBC op m7G, EJC's op de naden, PABPN1 op de poly(A) leggen
+- [ ] [hoog] stap 2 — TREX (UAP56, THO, ALYREF) zweeft als wolk boven het mRNA en "hecht zich aan het mRNA" niet → TREX-blokken tegen het mRNA bij het kapje
+- [ ] [middel] stap 3 — ALYREF zweeft boven het mRNA; twee roze ellipsen onder het mRNA zonder label/contact → ALYREF tegen mRNA en NXF1, roze ellipsen benoemen of laten vastzitten
+- [ ] [middel] stap 6 — DDX19 "trekt het transporteiwit los" maar zit naast de porie, raakt mRNA noch NXF1; losse donkere ellips rechtsboven; label "ATP" valt over "DDX19" → DDX19 op het mRNA bij NXF1, losgetrokken NXF1 ernaast, ATP-label verplaatsen
+- [ ] [laag] stap 7 — EJC's en PABPN1 zweven boven het mRNA i.p.v. erop → op het mRNA leggen
+- [ ] [laag] stap 8 — label "stopcodon" valt over de kleine ribosoomeenheid → label onder het mRNA
+- [ ] [laag] stap 9 — gesloten lus als stippellijn; PABPC1 zweeft net boven poly(A) → eIF4G via een echte brug laten raken met PABPC1 op de staart
+
+### promoter
+- [ ] [hoog] stap 9 — tekst: een enzym zet fosfaten op de staart én de pauze-eiwitten, maar P-TEFb (CDK9) zweeft hoog boven DSIF en raakt noch DSIF noch de CTD; DSIF zweeft zelf boven Pol II → P-TEFb tegen DSIF en met een arm/kinase-contact bij de CTD; DSIF op het oppervlak van Pol II
+- [ ] [middel] stap 3 — TFIIB ("overbrugt naar Pol II") zweeft boven het DNA en raakt TBP noch DNA; TFIIA ("stabiliseert TBP") hangt los links van TBP → TFIIB tegen TBP en op BREd; TFIIA tegen TBP
+- [ ] [middel] stap 4 — TFIIB zweeft nog steeds tussen TBP en Pol II zonder één van beide te raken, dus de "brug" is niet zichtbaar → TFIIB laten raken aan TBP én aan Pol II
+- [ ] [middel] stap 8 — "twee eiwitten houden het enzym vast": DSIF en NELF hangen los boven Pol II met een gat ertussen → DSIF en NELF op Pol II leggen, NELF tegen DSIF
+- [ ] [laag] stap 4 — pijltje "activatoren" wijst naar leegte; de activatoren zelf ontbreken → klein activatoreiwit op een (verre) DNA-plek tekenen waar Mediator tegenaan ligt, of de pijl weglaten
+- [ ] [laag] stap 8 — Pol II valt over de labels MTE/DPE en loopt tegen de rechterrand → figuur iets naar links of labels verbergen onder Pol II
+
+### histonmod
+- [ ] [hoog] stap 3 — de schrijver (HAT) ligt als vage vlek onder de staart, ver van elke lysine, terwijl er acetyl op vijf lysines komt → HAT tegen de lysine die op dat moment acetyl krijgt (bv. K14), met het nieuwe ac-vlagje direct op het contactpunt
+- [ ] [middel] stap 4 — wisser (HDAC) zweeft onder K18 zonder contact → HDAC op de lysine leggen waar het ac-vlagje verdwijnt
+- [ ] [middel] stap 5 — schrijver (KMT) zweeft rechts onder de staart, niet bij K4 waar me3 verschijnt → KMT tegen K4
+- [ ] [middel] stap 6 — PRC2 en SUV39H1 liggen ver onder de staart, zonder contact met K27 en K9 → PRC2 tegen K27 en SUV39H1 tegen K9, onder hun me3-vlagje
+- [ ] [middel] stap 7 — de lezers (bromodomein, PHD-vinger) hangen met een gat onder K14 en K4 → het "kommetje" van elke lezer rond het ac- resp. me3-merkteken laten sluiten
+- [ ] [laag] stap 1 — label "nucleosoom met 8 N-staarten" wordt door de onderrand afgesneden → hoger plaatsen
+
+### rt
+- [ ] [hoog] stap 2 — RT (paarse klomp) hangt los linksonder, onder het R-blok, en raakt noch het tRNA-startstukje noch het groeiende (−)-DNA → RT op de plek leggen waar het roze DNA groeit (3'-uiteinde van de nieuwe streng op het RNA), met het tRNA tegen zich aan
+- [ ] [hoog] stap 3 — RT + RNase H zweven linksboven, boven de stippellijn van afgebroken RNA; ze raken het RNA/DNA-hybride niet → het RNase H-deel moet op het hybride liggen, precies op de plek waar het RNA in stippen uiteenvalt
+- [ ] [middel] stap 1 — de ondertitel noemt twee RNA-kopieën en het enzym RT, maar het beeld toont één RNA-streng en geen RT → tweede (kleinere/vage) RNA-kopie en de RT-klomp tonen, of de ondertitel aanpassen
+- [ ] [middel] stap 5 — RT zweeft links naast het begin van de (−)-DNA-streng, zonder contact → RT op het uiteinde van de streng zetten (of op het overgebleven PPT-stukje, dat de volgende stap nodig heeft)
+- [ ] [middel] stap 6 — de (+)-DNA-streng groeit vanaf de PPT, maar er is geen RT in beeld die hem maakt → RT op het groeiende uiteinde van de lichtroze (+)-streng leggen
+- [ ] [laag] stap 7 — de ondertitel zegt dat RT beide strengen afmaakt, maar RT ontbreekt → RT op een van de gepaarde PBS-uiteinden tonen
+
+### signaal
+- [ ] [hoog] stap 4 — alle 8 stappen tonen exact hetzelfde eindbeeld; "cortisol glipt door het membraan" is niet te zien (cortisol zit al in GR, niets steekt het membraan over) → cortisolmolecule in/door de lipidenlaag tekenen en pas in deze stap in de GR laten aankomen
+- [ ] [hoog] stap 7 — "in de kern zetten eiwitten op het DNA genen aan, mRNA" maar op het DNA onderaan zit geen enkel eiwit en er is geen mRNA → transcriptiefactor (bv. GR-dimeer) op de DNA-helix + Pol II met een mRNA-staart eraan
+- [ ] [middel] stap 1 — HSP90-ring (teal) zweeft naast de GR in plaats van eromheen; GR bevat al cortisol vóór stap 4 → chaperonne rond de lege GR laten sluiten, cortisol pas later erin
+- [ ] [middel] stap 6 — "eiwitten geven het signaal door als estafette" maar er gebeurt niets onder de receptoren (geen keten van eiwitten die elkaar raken) → korte keten kinasen die elkaar raken van receptor naar kernporie, of verwijzen naar mapk
+- [ ] [middel] stap 8 — "kettingreactie tot het gen FOS" niet in beeld; FOS-gen ontbreekt → FOS-gen op het DNA markeren met ERK/Elk-1 erop
+
+### mapk
+- [ ] [hoog] stap 4 — Raf zet fosfaten op MEK maar MEK zweeft ver onder Raf; ADP hangt los in de lucht → MEK tegen Raf aanleggen tijdens fosforylering, ADP vlak naast Raf
+- [ ] [hoog] stap 5 — MEK zet fosfaten op ERK maar MEK en ERK raken elkaar niet (duidelijk gat), ADP zweeft los → MEK moet tegen ERK liggen met de P-overdracht op de T/Y; ADP aan MEK laten vrijkomen
+- [ ] [middel] stap 2 — SOS "wrikt GDP los" maar SOS raakt Ras niet (gat tussen SOS en Ras-GTP) → SOS tegen Ras aanleggen
+- [ ] [middel] stap 7 — "zet het fosfaat op gen-schakelaars" maar in de kern is geen DNA/Elk-1 te zien, ERK stopt net onder de porie → Elk-1 op een stukje DNA tekenen met ERK ertegen
+- [ ] [middel] stap 8 — GAP zweeft onder Ras-GDP zonder contact; fosfatase zweeft los en raakt geen ERK; label "Raf dissocieert" valt over GAP-label → GAP op Ras leggen, fosfatase tegen een ERK-P-P met een P eraf; label verschuiven
+
+### adenouit
+- [ ] [hoog] stap 3 — het label "ribosomen" wijst naar niets (geen ribosomen in beeld); pentonbasis, vezel en het hexontrimeer zweven los in cytosol en kern; de helper 100K ontbreekt → ribosomen op een mRNA in het cytosol met de nieuwe eiwitten eraan; 100K als eiwit dat het hexontrimeer vasthoudt
+- [ ] [middel] stap 2 — de late mRNA's hangen als losse krullen boven het virus-DNA; ze zitten niet vast aan het DNA en er is geen polymerase → Pol II-bolletjes op het virus-DNA achter de late promoter, met elk mRNA aan zijn eigen polymerase (kerstboom)
+- [ ] [middel] stap 4 — "een schaar van het virus knipt" (adenaïne) is enkel een label, dat over het kernmembraan valt; ook "virion in assemblage" ligt op het membraan; het hexontrimeer zweeft naast het partikel → adenaïne als klein eiwit in/op het partikel tonen, het trimeer tegen het partikel zetten, labels van het membraan af
+- [ ] [laag] stap 1 — de chip "Golgi" valt over het label "Golgi" (ook in stap 6 en 8) → één van beide weghalen of verplaatsen
+- [ ] [laag] stap 6 — de route ER → Golgi → kernmembraan is niet zichtbaar (geen ADP in ER of Golgi); de virions linksboven botsen tegen de rand van het kader → ADP ook in het ER- en Golgi-membraan tonen of met een pijl volgen; virions binnen het kader houden
+
+### rnai
+- [ ] [hoog] stap 2 — Drosha zweeft links van de haarspeld en de twee DGCR8's zweven rechtsonder; niemand raakt de voet van de stam; het label "Drosha–DGCR8" valt over de stam; de afgeknipte flanken ontbreken → Drosha en DGCR8 als één complex om de voet van de stam leggen, de losgeknipte flankstukken ernaast, label naast de stam
+- [ ] [hoog] stap 7 — CCR4-NOT en GW182 zweven boven AGO2 zonder contact; de stippellijn eindigt aan een 3'-uiteinde zonder poly(A)-staart → GW182 tegen AGO2, CCR4-NOT aan GW182 én op een zichtbare poly(A)-staart die korter wordt
+- [ ] [middel] stap 3 — Exportin-5 is een ovaal boven de haarspeld in plaats van eromheen; Ran zweeft er los links naast; de haarspeld zit al ver voorbij de porie → Exportin-5 om de haarspeld, Ran-GTP eraan vast, het geheel in of net uit de kernporie
+- [ ] [middel] stap 5 — "de andere streng wordt verwijderd": er is maar één streng in beeld, de passagiersstreng ontbreekt → de tweede streng even aan AGO2 laten zitten en van AGO2 laten wegdrijven
+- [ ] [laag] stap 4 — TRBP zweeft onder Dicer zonder contact; de afgeknipte lus is niet te zien → TRBP tegen Dicer zetten; de lus kort los naast Dicer tonen
+
+### bgen
+- [ ] [hoog] stap 5 — titel "hier landt het ribosoom" en ondertitel "daar bindt het ribosoom", maar er is geen ribosoom in beeld; het mRNA-stukje (AGGAGG…AUG) zweeft bovendien los boven het DNA, zonder bron → kleine ribosoomsubeenheid tekenen die met zijn RNA op de AGGAGG-reeks zit, met het AUG in de startpositie; het mRNA laten vertrekken van een RNA-polymerase op het DNA (of het DNA hier weglaten)
+- [ ] [middel] stap 4 — activator (CAP) zweeft linksboven naast het DNA, niet op het DNA en niet bij de promoter → CAP op het DNA vlak vóór −35 zetten (raakt het DNA), eventueel met contact naar de σ-factor/polymerase
+- [ ] [middel] stap 6 — de RNA-haarspeld staat rechtop op het DNA en hangt aan geen RNA of polymerase → de haarspeld vormen in een RNA-streng die uit een RNA-polymerase op de terminator komt (UUUU-stuk aan het DNA)
+- [ ] [laag] stap 2 — de σ-factor staat alleen op de promoter, zonder RNA-polymerase → de σ-factor als deel van een (vage) RNA-polymerasevorm tekenen
+- [ ] [laag] stap 8 — DnaA wordt genoemd maar niet getekend → kleine DnaA-eiwitten op oriC
+
+### nmd
+- [ ] [hoog] stap 5 — de tekst zegt dat het controle-eiwit (UPF1) het achtergebleven merkteken raakt, maar UPF1 zit los naast het 80S en raakt UPF2 niet (enkel een stippellijn); UPF2/UPF3B zweven boven de EJC met een gat ertussen → UPF1 aan het 80S, UPF2 op UPF1, UPF3B op UPF2 en de EJC tegen UPF3B: één aaneengesloten brug 80S–UPF1–UPF2–UPF3B–EJC
+- [ ] [middel] stap 6 — dezelfde losse keten: UPF2 hangt enkel via een stippellijn aan UPF1, UPF3B raakt de EJC niet → de brug UPF1–UPF2–UPF3B–EJC van stap 5 laten staan; SMG1 tegen UPF1 waar de P's verschijnen
+- [ ] [middel] stap 7 — "vlak bij het foute stopsein doorgeknipt": het knipenzym (SMG6) en de knip zelf zijn niet in beeld, enkel exosoom en XRN1 aan de uiteinden → SMG6 op het mRNA bij het vroege stopcodon tekenen, met de breuk op die plek, en exosoom/XRN1 aan de twee nieuwe uiteinden
+- [ ] [laag] stap 8 — los paars bolletje boven het mutante mRNA (tussen exon 2 en 3) zonder label of functie → weglaten of als EJC op het mRNA leggen met label
+
+### mrnaafbraak
+- [ ] [hoog] stap 3 — CCR4-NOT (deadenylering) zweeft boven het staarteinde; miRNA·AGO2 zweeft onder het mRNA, los van het 3'-UTR → CCR4-NOT op het poly(A)-uiteinde laten zitten (staart in het enzym), miRNA·AGO2 met zijn miRNA op een plekje in het 3'-UTR en via een lijn/contact aan CCR4-NOT
+- [ ] [middel] stap 4 — DCP2 (onder het 5'-uiteinde) raakt het RNA niet; het label "DCP2" staat er dubbel (pil + losse tekst) → DCP2 tegen het 5'-uiteinde leggen waar het kapje net af is; de losse tekst "DCP2" weghalen
+- [ ] [laag] stap 1 — de gesloten lus is enkel een stippellijn; eIF4G en PABPC1 raken elkaar niet → aanvaardbaar als schema, eventueel eIF4G-arm tot tegen PABPC1 laten reiken
+- [ ] [laag] stap 7 — DDX6, XRN1 en LSm1-7 in de P-body raken de mRNA's niet → elk eiwit op een mRNA-draad leggen
+
+### ner
+- [ ] [hoog] stap 6 — ERCC1-XPF en XPG zweven boven de streng; de schaartjes staan los van de enzymen → beide nucleasen op de knipplaatsen leggen, schaar in het enzym
+- [ ] [hoog] stap 8 — "een polymerase vult het gat" maar er is geen polymerase; de ligase zweeft boven de streng zonder de naad te raken → polymerase op het gat + ligase op de laatste naad
+- [ ] [laag] stap 3 — TFIIH hangt boven de beschadigde base i.p.v. op de splitsing van de strengen → TFIIH op de vork tussen open en dicht DNA
+
+### viruskopie
+- [ ] [hoog] stap 6 — "nieuw viraal RNA" = vier losse oranje krulletjes rechtsboven die nergens aan vastzitten en niet uit de porie komen → nieuwe RNA-strengen laten uitlopen vanuit de nsp3-porie, met één streng op een ribosoom en één bij een (verwijzing naar) nieuw virusdeeltje
+- [ ] [middel] stap 4 — "de stukken bouwen een kopieermachine": de RTC (nsp12) zweeft los rechts, de stukken blijven ver weg boven het RNA; er is geen verband tussen stukken en machine → enkele gekleurde stukken tegen/in de RTC tekenen (zelfde kleuren als de nsp-streepjes) en de RTC tegen het RNA-uiteinde leggen
+- [ ] [laag] stap 4 — het RTC-bolletje valt over het label "S·E·M·N: later, via subgenomische mRNA's" → RTC iets lager of label verschuiven
+
+### assemblage
+- [ ] [hoog] stap 4 — "een blaasje met virussen versmelt met het celmembraan": er is geen blaasje; één los virion staat zomaar buiten de cel en het ERGIC is leeg → een blaasje met virions tonen dat aan de binnenkant tegen het celmembraan ligt en opengaat, het vrijgekomen virion aan die opening
+- [ ] [middel] stap 3 — het nieuwe virion staat al kant-en-klaar in het ERGIC; er is geen afknoppend membraan en de RNA+N-kluwens zweven onveranderd in het cytosol → een kluwen tegen het ERGIC-membraan leggen met het membraan dat er (met spikes) omheen naar binnen afknopt
+- [ ] [laag] stap 2 — de RNA+N-kluwens zweven los tussen ER en Golgi, zonder bron → kluwen vanaf een replicatieplek of vlak bij het ER-membraan laten ontstaan
+
+### replisoom
+- [ ] [hoog] stap 8 — Ligase I zweeft hoog boven het DNA, met een duidelijk gat; het enzym dat het flapje wegknipt (FEN1) ontbreekt helemaal → Ligase I op de naad tussen twee Okazaki-stukken leggen; FEN1 even op het flapje laten zitten voor het verdwijnt
+- [ ] [laag] stap 4 — een losse "5'" rechts (x≈1555) hangt boven niets → label weghalen of bij een strenguiteinde zetten
+- [ ] [laag] stap 9 — de foute base die weggeknipt wordt, is niet te zien (geen losgeknipte base) → de verkeerde base kort los naast het knippende deel van Pol ε tonen
+
+### glyco
+- [ ] [hoog] stap 4 — "een enzym zet de hele boom op de asparagine": OST zit ≈200 px hoger in het membraan en raakt de keten of de Asn niet; de boom staat al op de Asn → OST tegen de keten op de Asn-plek, met de boom op weg van dolichol-PP naar de Asn
+- [ ] [middel] stap 6 — "het eiwit laat even los": het zit nog vast aan calnexine; UGGT is enkel tekst → het eiwit los van calnexine tonen; UGGT als eiwit dat de glucose terugzet op de boom
+- [ ] [laag] stap 5 — de enzymen die 2 glucoses wegknippen en de weggeknipte glucoses ontbreken → twee losse blauwe glucosebolletjes bij een glucosidase naast de boom
+
+### seleno
+- [ ] [hoog] stap 3 — eEFSec·GTP zweeft als los ovaal boven tRNA-Sec en SBP2 en raakt geen van beide; de tekst zegt dat de lus via SBP2 "een speciale helper met het tRNA" roept → eEFSec moet het tRNA-Sec vasthouden (aan de acceptorarm/Sec) en zelf tegen SBP2 op de SECIS-lus aanliggen
+- [ ] [middel] stap 4 — "de speciale helper levert het tRNA af": eEFSec is in beeld verdwenen; alleen een stippellijn van SBP2 naar het ribosoom → eEFSec met tRNA-Sec bij de A-plaats tonen (tegen het ribosoom), contact met SBP2 via de stippellijn
+- [ ] [laag] stap 2 — de twee enzymen (PSTK, SepSecS) en SerRS zijn enkel pijllabels, geen vormen die het tRNA raken → kleine enzymvorm op de acceptorarm bij elke pijl
+
+### disulfide
+- [ ] [hoog] stap 4 — PDI geeft de brug door, maar het hangt ~100 px boven het eiwit; de actieve plaatsen (SH SH) raken Cys 12/Cys 58 niet → het a-domein van PDI met zijn actieve plaats tegen het Cys–Cys-paar leggen (in de eindstand mag het pas net loskomen)
+- [ ] [middel] stap 5 — Ero1 zweeft naast PDI zonder de actieve plaats van het a'-domein te raken; "O2 → H2O2" hangt los rechtsboven → Ero1 tegen de actieve plaats van PDI leggen en O2 → H2O2 aan Ero1 (FAD) koppelen
+- [ ] [laag] stap 3 — "naar een acceptor": er is geen acceptor te zien → verwijzen naar PDI van stap 4 of een vage acceptorvorm tonen
+
+### er
+- [ ] [hoog] stap 7 — schaartje staat aan het N-uiteinde ver in het lumen, terwijl signaalpeptidase (SPC) aan het membraan zit; het afgeknipte label "blijft in het membraan" is niet te zien → knip ter hoogte van SPC aan het kanaal, signaalpeptide als stukje in het membraan
+- [ ] [middel] stap 1 — SRα zweeft boven SRβ zonder contact (ook stap 2, 3, 6, 7, 8) → SRα op SRβ laten zitten
+
+### idp
+- [ ] [hoog] stap 5 — PKA zweeft vaag ver boven de KID-keten, met "ATP → ADP" ernaast; het fosfaat zit al op Ser133 zonder dat het enzym die serine raakt → PKA op Ser133 leggen (met ATP/ADP in PKA), fosfaat overdragen
+- [ ] [laag] stap 1 — het label "ongeordende regio (IDR)" staat ver rechtsboven, los van de groene staart → label bij de staart zetten
+
+### vergelijk
+- [ ] [hoog] stap 7 — "één mRNA, drie eiwitten": de drie eiwitketens zweven tussen DNA en mRNA, er staat geen ribosoom op het mRNA → per gen een 70S-ribosoom op het oranje mRNA tekenen, met elk eiwit uit zijn eigen ribosoom (zoals in stap 6)
+- [ ] [laag] stap 2 — splicing is alleen een woord; geen intron dat eruit gaat → een kleine intronlus die van het mRNA loskomt
+
+### ifnb
+- [ ] [middel] stap 2 — tekst noemt boodschapper (cGAMP) en STING die IRF3 activeren, maar cGAMP ontbreekt en IRF3-P zweeft bovenaan, ver van STING (dat half onder de rand valt) → cGAMP-bolletje van cGAS naar STING, IRF3 tegen STING (via TBK1) en daarna pijl naar de kern; STING volledig in beeld
+- [ ] [middel] stap 3 — het mRNA (oranje) hangt los in de kern en begint niet aan de polymerase op het IFNB1-gen; CBP is enkel een vage ellips achter de labels → mRNA laten vertrekken uit Pol II op het startpunt; CBP als eiwit tegen het enhanceosoom
+- [ ] [middel] stap 5 — "blaasjes brengen IFN-β naar buiten" maar er zijn geen blaasjes; IFN-β staat al buiten zonder weg vanaf het Golgi → één of twee blaasjes met IFN-β tussen Golgi en celmembraan, één dat met het membraan versmelt
+- [ ] [middel] stap 7 — de drie mRNA's van de afweergenen zweven los boven het DNA; geen polymerase → mRNA's laten vertrekken uit een Pol II net na de startpijl van het ISRE-gen
+- [ ] [laag] stap 3 — het adenovirus botst tegen de kernenvelop en de rechterrand → virus kleiner of weg uit dit zoombeeld
+- [ ] [laag] stap 5 — cGAS hangt nog half in beeld bovenaan zonder functie → weglaten in dit zoombeeld
+
+### mmp1
+- [ ] [middel] stap 2 — "daarna wordt het gen afgelezen": mRNA vertrekt vanuit de startvlag zonder RNA-polymerase → Pol II op het MMP1-gen na de vlag, mRNA uit Pol II
+- [ ] [middel] stap 3 — labels "propeptide" en "katalytisch domein (Zn²⁺)" overlappen ("propeptickatalytisch") → labels uit elkaar zetten
+- [ ] [middel] stap 4 — "blaasjes brengen MMP-1 via het Golgi naar buiten": geen blaasjes in beeld; pro-MMP-1 staat al klein buiten → blaasjes ER→Golgi→membraan met MMP-1 erin
+- [ ] [middel] stap 6 — "een ander knipenzym, zoals MMP-3, knipt het propeptide weg": MMP-3 ontbreekt en het propeptide verdwijnt gewoon → MMP-3 tegen het propeptide tekenen en het geknipte propeptide wegdrijven
+- [ ] [laag] stap 5 — het hemopexinedomein ligt los van het verbindingsstukje (klein gat) → linker tot aan het hemopexinedomein laten doorlopen
+- [ ] [laag] stap 7 — het katalytisch domein raakt het collageen net niet op de knipplek (Gly-Ile) → katalytisch domein met het zink op de knipplek leggen
+
+### kernimport
+- [ ] [middel] stap 1 — "motoreiwit heeft het virus gesleept" maar er is geen motoreiwit; microtubulus eindigt los naast de capside → dyneïne tussen microtubulus en capside tekenen
+- [ ] [middel] stap 8 — label "vast aan Nup358 én aan het capside" maar kinesine verbindt enkel microtubulus en capsidebrokken; Nup358 (porievezel) wordt niet geraakt → kinesine-arm laten vastzitten aan een cytoplasmatisch filament van de porie
+- [ ] [laag] stap 3 — grote oranje bol "groot" zweeft los boven de porie zonder receptor → laten botsen tegen de FG-laag of NLS-label tonen
+- [ ] [laag] stap 9 — label "Viraal dsDNA — in 3D" valt over de onderkant van het kernmandje → label naast het virale DNA zetten
+
+### genregulatie
+- [ ] [middel] stap 4 — p300/CBP zweeft boven het DNA en raakt geen nucleosoom of activator, terwijl hij acetylgroepen aanhangt → p300/CBP op de activator en tegen een nucleosoom
+- [ ] [middel] stap 5 — "seint door naar het enzym dat RNA maakt" maar Pol II ontbreekt aan de promoter → Pol II op TATA/+1 tekenen
+- [ ] [middel] stap 6 — Mediator overbrugt de lus maar raakt aan promoterzijde niets (geen Pol II/TFIID) → Mediator tegen Pol II op de promoter
+- [ ] [middel] stap 7 — in de silencer-inzet zweeft de repressor boven zijn bindplaats en zweeft HDAC los met een pijl → repressor op het gestippelde vak, HDAC tegen repressor en nucleosoom
+
+### steroid
+- [ ] [middel] stap 5 — "transporteiwitten (importine) herkennen het label": importine is enkel een vaag label, geen eiwit; receptor zakt bovendien onder de onderrand → importine α/β als eiwit op het NLS-blokje tekenen, samen in de kernporie; figuur hoger
+- [ ] [middel] stap 7 — het helper-eiwit heet in beeld "chaperones (co-activatoren)", terwijl chaperones in stap 4 net loslieten; het raakt Pol II niet → label "co-activatoren" en de co-activator laten raken aan receptor én Pol II
+- [ ] [laag] stap 4 — NLS-blokje zweeft boven de receptor in plaats van eraan vast → NLS als deel van de receptor tekenen
+- [ ] [laag] stap 6 — label "responselement (GRE)" staat dubbel met "(GRE)" eronder → één label
+
+### virus
+- [ ] [middel] stap 6 — "DNA-virussen gaan naar de kern": er is geen kern in beeld, enkel een knop "kernporie" → stuk kernenvelop met porie tekenen en het virale DNA ernaartoe laten wijzen
+- [ ] [laag] stap 2 — de receptoren steken dwars door de adenovirus-capside en de HIV-envelop i.p.v. dat de vezeltop/spike erop landt → vezeltop van het adenovirus en een spike van HIV op de top van de receptor laten eindigen
+- [ ] [laag] stap 6 — losse receptorstaartjes hangen bovenaan in beeld zonder membraan → weglaten of membraan mee in beeld
+- [ ] [laag] stap 7 — "de cel bouwt nieuwe virussen" maar oud capside, viraal DNA en RNA hangen nog los in het cytosol zonder verband met de nieuwe deeltjes → nieuwe capsiden in de cel laten vullen met DNA/RNA vóór ze vrijkomen
+
+### misvouwing
+- [ ] [middel] stap 1 — de ubiquitineketen (Ub-Ub-Ub-Ub) zweeft los rechts; het misgevouwen eiwit krijgt ze niet; proteasoom ontbreekt → Ub-keten aan het misgevouwen eiwit hangen en het geheel tegen een proteasoom tekenen
+- [ ] [middel] stap 6 — "de foute vorm zet de normale vorm om": er zijn enkel twee PrPSc, geen normaal PrPC dat omgezet wordt → een PrPC (groen, andere vorm) tegen een PrPSc tekenen dat halverwege omklapt
+- [ ] [laag] stap 3 — labels "kern" en "met zaadkern (seed)" overlappen → uit elkaar
+- [ ] [laag] stap 7 — los paars eiwit rechts naast het ATF6-blaasje zonder label of verbinding → als vrijgekomen ATF6-stuk met pijl naar de kern labelen, of weglaten
+
+### supercoiling
+- [ ] [middel] stap 5 — "vooral rond de nucleosomen" staat enkel in een legendekader; op het DNA zelf zit geen nucleosoom → één of twee nucleosomen op de DNA-lijn zelf (DNA om een histonschijf gewikkeld)
+- [ ] [middel] stap 8 — TOP2 zit op het DNA, maar het "andere DNA" dat er doorgehaald wordt en de dubbelstrengsknip zijn niet te zien; ATP ontbreekt → een tweede DNA-segment dat door de geopende TOP2-poort steekt, met een zichtbare knip in de eerste helix
+- [ ] [laag] stap 3 — "na een knip twee slagen terugdraaien": geen knip of enzym in beeld, enkel een stippelcirkel rond het anker → kleine onderbreking in één streng tonen
+- [ ] [laag] stap 7 — TOP1 zit op het DNA, maar de knip in één streng is niet zichtbaar → een korte onderbreking in één streng onder TOP1 tonen
+
+### ribogenese
+- [ ] [middel] stap 5 — "het RNA wordt geknipt, opvulstukken worden afgebroken": geen knip of spacerstukjes; het label "SSU-processoom (90S) + U3" hangt boven niets → het 47S-RNA met knippen en losse spacerstukjes tonen; het SSU-processoom als complex om het pre-18S-deel
+- [ ] [middel] stap 6 — "≈80 eiwitten worden binnengebracht": enkel een label, er komen geen r-eiwitten door de kernporiën; het 5S-RNA heeft geen zichtbare weg van het 5S-gen naar de pre-60S → enkele r-eiwitbolletjes door een porie naar de pre-subeenheden; het 5S-RNA aan Pol III op het 5S-gen laten ontstaan
+- [ ] [middel] stap 7 — de pre-40S en pre-60S zweven al ver buiten de kern; ze gaan niet door een porie en de transporteiwitten ontbreken → een pre-subeenheid in een kernporie tonen met een exportine eraan vast
+- [ ] [laag] stap 4 — de chip "Nucleolus" valt over het label "C/D-box-snoRNA" → chip verplaatsen
+
+### cel
+- [ ] [middel] stap 4 — "virus reist langs sporen naar de kern" maar het virus ligt nog in het blaasje bij het centrosoom, niet op een microtubulus of aan de kern → virus op een microtubulus tot aan de kernporie
+- [ ] [middel] stap 7 — "mRNA verlaat de kern, ribosomen lezen het" maar beeld identiek aan stap 1; geen mRNA dat uit een kernporie komt → mRNA-draad van kernporie naar de ribosoomgroepjes
+- [ ] [laag] stap 3 — alle 7 stappen tonen hetzelfde eindbeeld; opname door blaasje niet herkenbaar anders dan stap 1 → per stap het genoemde object uitlichten/bewegen
+
+### endocytose
+- [ ] [middel] stap 2 — "klathrine vormt een gebogen mandje" maar de triskelions zweven los rond de put, raken het membraan niet en vormen geen rooster → triskelions als aaneengesloten mantel tegen de cytosolkant van de put
+- [ ] [middel] stap 6 — "proteïne VI steekt in het membraan" maar de oranje boogjes zweven in het gat, niet in de membraanwand; capside staat er los naast → boogjes in de gescheurde membraanrand plaatsen, vast aan de capside
+- [ ] [laag] stap 9 — capside zweeft los richting een vak "kernporie" zonder spoor → capside op een microtubulus naar de porie
+
+### replicatie
+- [ ] [middel] stap 3 — korte cyaan stukjes nieuw DNA zweven midden in de bel, los van de matrijsstrengen; geen polymerase → nieuwe stukjes tegen de matrijs aan met een polymerase eraan
+- [ ] [laag] stap 2 — ORC/Cdc6 staan gestapeld bovenop MCM i.p.v. op het origin-DNA → ORC op het DNA naast de MCM-ringen
+- [ ] [laag] stap 4 — strengen "groeien" maar er is geen polymerase aan de vork → polymerase achter de CMG op elke streng
+
+### golgi
+- [ ] [middel] stap 5 — suikers (blauw vierkant, gele bol, paarse ruit) zweven los naast het TGN, niet aan een eiwit; enzymen per schijf niet getoond; tekstvakken liggen over de cisternen → suikers aan het groene vrachteiwit hangen in de schijf, tekstvakken naast de stapel
+- [ ] [middel] stap 7 — "opslagkorrels wachten op een signaal" maar er ligt geen korrel aan het membraan; roze bolletjes zweven buiten de cel naast Ca²⁺ → korrel tegen het membraan, Ca²⁺ ertegen, inhoud pas dan naar buiten
+- [ ] [middel] stap 8 — label "M6P-receptor + enzym" wijst naar niets; geen blaasje met receptor+enzym dat naar het endosoom gaat → blaasje met receptor en oranje enzym dat aan het endosoom raakt
+
+### kern
+- [ ] [middel] stap 4 — "de twee delen van het ribosoom ontstaan hier": het beeld is identiek aan stap 1–3; er komen geen subeenheden uit de nucleolus → kleine en grote subeenheid vanuit de nucleolus naar een kernporie laten bewegen
+- [ ] [middel] stap 6 — "het mRNA verlaat de kern via een kernporie": er gaat geen mRNA door een porie, het beeld is weer identiek aan de vorige stappen → een mRNA van de kerstboom door een kernporie naar de ribosomen laten gaan
+- [ ] [laag] stap 7 — virus-DNA "wordt gewoon afgelezen", maar er hangt geen polymerase of RNA aan de roze virus-DNA-lijn → één polymerase met een kort RNA op het virus-DNA zetten
+
+### translatie
+- [ ] [middel] stap 15 — ABCE1 zweeft in de lege ruimte tussen de 60S en de 40S en raakt geen van beide → ABCE1 op het grensvlak van de subeenheden, tegen de 40S of de 60S aan
+- [ ] [middel] stap 2 — het tRNA met eIF2-GTP hangt boven het mRNA; het anticodon raakt het mRNA en de 40S niet; eIF4F raakt de 5'-cap net niet → eIF4F op de m7G-cap, tRNA + eIF2 vast op de 40S over het mRNA
+- [ ] [middel] stap 9 — "een hulpeiwit schuift het ribosoom" (eEF2) ontbreekt → eEF2 in plaats A van het ribosoom tonen
+
+### mito
+- [ ] [middel] stap 3 — het kader voor het TOM-complex (PDB 7CP9) is helemaal leeg; er is geen structuur te zien (ook in stap 4) → nakijken of het 3D-model laadt; anders een eenvoudige tekening van het TOM-complex als terugvaloptie
+- [ ] [middel] stap 7 — MPP hangt onder het uiteinde van de keten zonder het knippunt te raken; het afgeknipte label zweeft los en vaag → MPP op de keten op de overgang groen/rood, het label net los ervan
+- [ ] [middel] stap 8 — "een helper trekt de rest van de keten naar binnen": mtHsp70 zit los in de matrix met een al gevouwen eiwit, ver van TIM → mtHsp70 aan TIM op de matrixkant, op de keten die nog door de poort loopt
+
+### crispr
+- [ ] [middel] stap 1 — "ze knippen een stukje uit het faag-DNA": er is geen eiwit dat knipt; het stukje zweeft los boven het faag-DNA → Cas1–Cas2 als complex dat het uitgeknipte stukje vasthoudt
+- [ ] [middel] stap 3 — de crRNA's zweven als losse krulletjes; er is geen overschrijving van de rij en geen knip → een lang RNA vanaf de CRISPR-rij, dat in gidsen geknipt wordt (gidsen eerst nog aan elkaar)
+- [ ] [laag] stap 5 — Cas zit op het faag-DNA, maar het DNA is niet doorgeknipt → een onderbreking in het faag-DNA bij Cas tonen
+
+### gpcr
+- [ ] [middel] stap 5 — "ATP → cAMP": er is geen ATP te zien en de cAMP-wolk begint niet aan adenylylcyclase maar hangt los in het cytosol → een ATP-molecuul in de onderkant van adenylylcyclase tekenen en de cAMP-stroom vanaf dat enzym laten vertrekken
+- [ ] [middel] stap 8 — co-activator CBP hangt boven CREB-P met een gat ertussen, en raakt Pol II ook niet → CBP met de onderkant op het fosfaat van CREB leggen en de andere kant tegen Pol II (brug), zodat zichtbaar is dat het fosfaat de helper aantrekt
+- [ ] [middel] stap 9 — PDE zweeft alleen in het cytosol zonder cAMP of AMP; er wordt niets afgebroken; het losse mRNA-krulletje rechtsonder hangt nergens aan → PDE met een cAMP in zijn opening en een AMP dat eruit komt; het mRNA weglaten of laten vervagen bij het gen
+
+### nucleolus
+- [ ] [middel] stap 5 — de twee snoRNP's (box C/D en H/ACA) zweven onder het 47S pre-rRNA en raken de gemarkeerde modificatieplekken niet → elk snoRNP met zijn gids-RNA tegen het pre-rRNA leggen, precies onder één van de gele/rode spelden
+- [ ] [middel] stap 6 — de geknipte 18S/5.8S/28S/5S-stukken zweven als losse balkjes boven pre-40S/pre-60S, zonder verband met die deeltjes → de rRNA-stukken in of tegen de juiste deeltjes laten zakken (18S in pre-40S, 5.8S+28S+5S in pre-60S), met de eiwitten eromheen
+- [ ] [middel] stap 7 — "exportine CRM1" is een groot label/pil op het membraan en houdt geen enkel ribosoomdeel vast; pre-40S en pre-60S hangen los onder de porie → CRM1 als eiwit tekenen dat aan pre-60S (en pre-40S) vasthangt terwijl het deeltje door de kernporie gaat
+
+### ubiquitine
+- [ ] [middel] stap 3 — "E1 geeft het label door aan E2" maar E1 hangt ver van E2; label "E2~Ub" afgesneden aan de onderrand → E1 tegen E2 met Ub op de overgang; label hoger
+- [ ] [laag] stap 2 — "met energie uit ATP" maar geen ATP in beeld → ATP/AMP bij E1
+
+### chaperones
+- [ ] [middel] stap 4 — "een ander eiwit (NEF) ruilt ADP voor ATP": NEF is een vage vlek in de hoek, ver van het NBD → NEF tegen het NBD van Hsp70 leggen
+- [ ] [laag] stap 6/7/8 — label "GroEL: 2 ringen × 7 subeenheden" door de onderrand afgesneden → hoger plaatsen
+
+### vouwing
+- [ ] [middel] stap 1 — Hsp70 zweeft onder de nieuwe keten zonder contact → Hsp70 op een waterschuw stuk van de keten laten zitten
+- [ ] [laag] stap 8 — de chaperonine (TRiC) is leeg; aggregaat los ernaast → keten in de kooi tekenen
+
+### bsecretie
+- [ ] [middel] stap 5 — signaalpeptidase zweeft naast SecYEG en raakt de keten niet; het afgeknipte label is nergens te zien → peptidase op de knipplek aan de periplasmakant, en het losse signaalpeptide in het membraan laten achterblijven
+- [ ] [laag] stap 7 — het type I-product (groene keten) hangt los boven TolC → keten laten uitkomen uit de top van TolC
+
+### mutaties
+- [ ] [middel] stap 4 — "hemoglobines klitten aaneen tot vezels": er zijn enkel een tekstkader en een chip, geen vezel → een kleine rij aaneengeklitte hemoglobinebolletjes (HbS-vezel) of een sikkelvormige rode bloedcel tonen
+- [ ] [laag] stap 6 — het mRNA valt in stukjes uiteen zonder dat iets het afbreekt; de EJC's zweven boven de stukjes → EJC's op het mRNA laten zitten en een afbrekend enzym (bv. aan een uiteinde) tonen
+
+### breplicatie
+- [ ] [middel] stap 3 — de ondertitel noemt DNA-polymerase III, maar in de close-up van de vork staat enkel de helicase → Pol III op elk van de twee nieuwe strengen achter de helicase tonen
+- [ ] [laag] stap 5 — "elke dochtercel krijgt er één", maar beide ringen zitten in één onverdeelde cel → een insnoering tussen de twee ringen tonen
+
+### gyraseremmers
+- [ ] [middel] stap 1 — "haalt een ander stuk DNA door de opening": er is maar één DNA-lijn, er wordt niets doorgehaald en de knip is niet zichtbaar → een tweede DNA-segment dat door de open gyrasepoort steekt
+- [ ] [middel] stap 4 — "het chromosoom valt in stukken", maar de ring is nog heel → de ring onderbroken tonen bij elk vastgezet gyrase (losse stukken)
+
+### srf
+- [ ] [middel] stap 8 — c-Fos/c-Jun (AP-1) zweven net boven de TGA(C/G)TCA-plek in het kader; gat met het DNA → het dimeer met beide eiwitten op de geel omkaderde DNA-plek zetten
+- [ ] [middel] stap 9 — de tekst noemt een fosfatase (label "defosforylering (fosfatase)"), maar er is geen fosfatase; ERK zweeft los linksboven → een fosfatase tekenen dat op de Elk-1-staart zit waar de P's verdwijnen
+
+### polymerasen
+- [ ] [middel] stap 2 — de 47S-voorloper en de geknipte 18S/5,8S/28S zweven als losse streepjes onder Pol I, zonder verbinding met het enzym of met rDNA → het 47S-RNA uit de uitgang van Pol I laten komen (Pol I op een stukje rDNA) en daaronder het knippen in drie stukken tonen
+- [ ] [middel] stap 5 — de transcriptiefactoren (TFIIIA, TFIIIB, TFIIIC; bij type 3 Oct-1, SNAPc, TFIIIB) hangen als pilletjes boven het DNA en raken hun box (A, IE, C, B, DSE, PSE, TATA) niet → elke factor met de onderkant op zijn eigen box laten zitten, TFIIIB tegen Pol III
+
+### telomeren
+- [ ] [middel] stap 11 — TRF2 hangt onder de T-lus/D-lus en raakt het DNA niet; de G-quadruplex zweeft los rechts zonder verbinding met de staart → TRF2 op het dubbelstrengige DNA aan de voet van de lus zetten; de G-quadruplex als vouwvorm aan het 3'-uiteinde tekenen of weglaten
+- [ ] [middel] stap 9 — "CST·Pol α-primase" zweeft vervaagd onder de strengen en raakt het DNA niet, terwijl de tekst zegt dat het de tweede streng aanvult met een startstukje → het complex op het 5'-einde van de C-streng zetten, bij het oranje startstukje
+
+### lnp
+- [ ] [middel] stap 5 — "slechts een klein deel van het mRNA raakt eruit": er komt geen mRNA uit het blaasje; enkel een opening en een stippellijn naar de ribosomen → één mRNA-draadje door de opening laten komen dat doorloopt tot op de ribosomen op het ruwe ER
+- [ ] [laag] stap 4 — "de cel pompt zuur in het blaasje": geen pomp of H⁺ te zien → een protonpomp (V-ATPase) in de wand van het blaasje met H⁺ die naar binnen gaan
+
+### gen
+- [ ] [middel] stap 6 — "RNA wordt geknipt en krijgt een staart van A's" maar er is geen RNA en geen A-staart in beeld, enkel DNA → RNA-draad met knip en poly(A)-staart onder het DNA tekenen
+
+### noncanon
+- [ ] [middel] stap 5 — G-quadruplex zweeft los naast het telomeer, niet vast aan de 3'-overhang; "enzymen vouwen ze open" maar geen enzym → quadruplex als uiteinde van de enkelstrengige overhang + helicase ertegen
+
+### herstel
+- [ ] [middel] stap 2–5 — de tekst noemt eiwitten/enzymen die knippen en vervangen, maar het beeld toont enkel de tabel met DNA-ladders, geen enzym op de schade → per gemarkeerde rij een klein enzym op de beschadigde plek (MMR: MutS op de mismatch; BER: glycosylase op de U; NER: knip aan beide kanten van de bult; DSB: Ku op de uiteinden)
+
+### rnastructuur
+- [ ] [middel] stap 4 — Tat hangt aan een stokje boven de bulge i.p.v. erop te binden → Tat op de bulge en de grote groef van de stam leggen
+
+### bplasmide
+- [ ] [middel] stap 3 — β-lactamase zweeft los en de ampicillinemoleculen zweven er los naast; het enzym raakt er geen; er is geen geopende ring te zien → één ampicilline in β-lactamase, met daarnaast een geopende (gebroken) ring als product
+
+### sortering
+- [ ] [middel] stap 1 — de eiwitketen ligt los onder het ribosoom, niet aan de uitgang (geldt voor stap 1–7) → de keten met zijn C-kant uit het ribosoom laten komen (groeiende keten), N-kant vooraan
+
+### ptm
+- [ ] [middel] stap 8 — prolyl-4-hydroxylase is enkel een tekstkader en raakt geen proline; de Gly-Pro-Hyp-keten zweeft los boven de triple helix → het enzym als vorm op één Pro tekenen (met Fe²⁺ en vitamine C erin) dat er Hyp van maakt; de keten laten aansluiten op een streng van de triple helix
+
+### remodeler
+- [ ] [laag] stap 2 — ATP/ADP-stapels zweven boven de remodeler zonder contact → één ATP in de remodeler, ADP eruit
+- [ ] [laag] stap 4 — "tilt het nucleosoom eraf" maar het verwijderde nucleosoom verdwijnt boven uit beeld (afgesneden aan rand) → losgemaakte histonen zichtbaar in de remodeler/chaperonne houden
+
+### aars
+- [ ] [laag] stap 2 — PPi zweeft ver weg rechtsboven, ATP is nergens te zien → ATP in het actief centrum, PPi net eruit
+- [ ] [laag] stap 7 — tekst "dubbele zeef → zeer lage foutfrequentie" loopt tegen de rechterrand en wordt afgesneden → inkorten of verplaatsen
+
+### resistentie
+- [ ] [laag] stap 3 — β-lactamase "knipt" maar raakt het geknipte antibioticum niet → helften tegen het enzym
+- [ ] [laag] stap 5 — label "effluxpomp" valt over "dunne celwand" → label verplaatsen
+
+### dsb
+- [ ] [laag] stap 4 — "rafelige uiteinden worden bijgeknipt": het knipenzym ontbreekt, de stukjes hangen los in het gat → nuclease (Artemis) tegen een uiteinde tekenen
+- [ ] [laag] stap 5 — XRCC4–LigIV hangt boven de letters, niet op de ruggengraat van de naad → ligase op de breuklijn leggen
+
+### bcel
+- [ ] [laag] stap 3 — label "ter" wordt bedekt door de knop "Replicatie van het chromosoom" → knop verschuiven
+- [ ] [laag] stap 5 — de knop "mRNA & 70S-ribosoom" ligt precies over de gekoppelde mRNA+ribosomen → knop verschuiven
+
+### lysosoom
+- [ ] [laag] stap 4 — label "endosoom" afgesneden door de onderrand → hoger
+- [ ] [laag] stap 6 — de uitgescheiden enzymen buiten de cel zijn door de rechterrand afgesneden → binnen het kader houden
+
+### integratie
+- [ ] [laag] stap 3 — de weggeknipte "GT"-dinucleotiden zweven ver onder het intasoom, zonder verband met de DNA-uiteinden → de twee GT's zichtbaar van de LTR-uiteinden in het intasoom laten loskomen
+- [ ] [laag] stap 6 — LEDGF/p75 wordt genoemd maar niet getekend → een klein LEDGF-eiwit op het chromatine naast het provirus, of de vermelding weglaten
+
+### autofagie
+- [ ] [laag] stap 6 — mTORC1 staat als los vakje, niet op het lysosoom → sensor op het lysosoommembraan tekenen
+
+### btrp
+- [ ] [laag] stap 1 — Trp-zeshoeken zweven boven de genen zonder enzym dat ze maakt → kleine enzymvorm met Trp eraan
+
+### nucleotide
+- [ ] [laag] stap 10 — "nucleotiden paren via hun basen" maar er staat één los nucleotide → tweede nucleotide met paringsstreepjes tegenover de base
+
+### ribosoomremmers
+- [ ] [laag] stap 5 — EF-Tu (met kirromycine) raakt het tRNA in de A-plaats niet duidelijk; label "geen dissociatie" valt over het tRNA → EF-Tu om het tRNA-uiteinde leggen, label verplaatsen
+
+### adeno
+- [ ] [laag] stap 3 — het virus hangt klein boven de CAR-receptoren; enkel het puntje van één vezel komt tot bij CAR → de knop van de onderste vezel duidelijk op de kop van CAR laten rusten
+
+### lokalisatie
+- [ ] [laag] stap 5 — "het eiwit laat het label los": ZBP1 is gewoon verdwenen → ZBP1 los naast het mRNA tonen, weg van de zipcode
+
+### chromosoom
+- [ ] [laag] stap 6 — shelterin-eiwitten hangen net boven de TTAGGG-blokken met een smal gat → op de blokken laten rusten
+
+### transcriptie
+- [ ] [laag] stap 3 — het label "CTD (YSPTSPS)×52" wordt onderaan door de rand van het kader afgesneden → label hoger of naast de CTD zetten
+
+### perox
+- [ ] [laag] stap 4 — de drager met het eiwit staat al binnen, nergens bij de aanmeerplaats; het label "import in gevouwen toestand" wordt deels door het membraan bedekt → PEX5 + eiwit door de aanmeerplaats laten gaan; label buiten de cirkel zetten
+
+### dubbellaag
+- [ ] [laag] stap 2 — een paars eiwit wordt rechts door de rand van het kader afgesneden (ook stap 4 en 5) → eiwit volledig in beeld of weglaten in de ingezoomde stappen
+
+### lussen
+- [ ] [laag] stap 3 — het kader "Cryo-EM-structuur" is leeg in het vel (ook stap 5); mogelijk alleen een probleem bij het vastleggen van het beeld → nakijken of het 3D-model in de app wel laadt
+
+### basenparing
+- [ ] [laag] stap 6 — onderaan de stapel overlappen de basenparen (A–T over G–C), wat rommelig oogt → gelijke tussenafstand en draaiing aanhouden tot onderaan
