@@ -1040,12 +1040,9 @@ function renderRail() {
     const deep = Math.max(1, trail.length - 1);
     h += `<div class="rnote">${V('jumpFrom')} ${lastChapter + 1} · ${deep} ${L(deep === 1 ? { nl: 'niveau dieper', en: 'level deeper' } : { nl: 'niveaus dieper', en: 'levels deeper' })}<button data-back="1">${V('backTo')} ${lastChapter + 1}</button></div>`;
   }
-  /* komt een fase twee keer voor (bv. translatie in het cytosol en daarna aan het ER)? zet er dan kort de plaats bij, zodat de kopjes niet dubbel staan */
-  const twice = g => groups.filter(o => o.stage === g.stage).length > 1;
-  const placeOf = g => { const w = STORY[g.from].waar; return w ? L(w).split(' →')[0].replace(/^(in|aan|at|outside) (het|de|the) /i, '') : ''; };
   groups.forEach((g, gi) => {
     const open = railOpenPh.has(gi), cur = here >= g.from && here <= g.to;
-    h += `<button class="rph ${cur ? 'cur' : ''}" style="--c:${phaseCol(g.stage)}" data-g="${gi}" aria-expanded="${open}"><span>${esc(phaseName(g.stage))}${twice(g) ? `<em class="rw">${esc(placeOf(g))}</em>` : ''}</span><span class="rr">${g.from + 1}${g.to > g.from ? '–' + (g.to + 1) : ''}</span></button>`;
+    h += `<button class="rph ${cur ? 'cur' : ''}" style="--c:${phaseCol(g.stage)}" data-g="${gi}" aria-expanded="${open}"><span>${esc(phaseName(g.stage))}</span><span class="rr">${g.from + 1}${g.to > g.from ? '–' + (g.to + 1) : ''}</span></button>`;
     if (!open) return;
     for (let i = g.from; i <= g.to; i++) {
       const cls = i === ci ? 'cur' : ci < 0 && i === lastChapter ? 'from' : '';
