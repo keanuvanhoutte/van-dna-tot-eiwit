@@ -181,8 +181,8 @@ const scene = {
             const dom = (x, y, rx, ry, sd, lab, lx, ly) => `<path d="${eiwitPad(x, y, rx, ry, sd, .08)}" fill="${C.prot}" fill-opacity=".2" stroke="#b39dff" stroke-width="2.5"/>` + txt(lx ?? x, ly ?? y + 6, lab, '#d6ccff', 17, 'middle', 700);
             const tert = `<g opacity="${f1(kIn)}"><path d="${eiwitPad(cx, cy + 20, 250, 160, 33, .06)}" fill="${C.prot}" fill-opacity=".08" stroke="${C.prot}" stroke-width="3"/>` +
               // ring TRBD–RT–CTE rond het DNA:RNA-hybride; RT (actieve plaats) recht onder het 3′-uiteinde van het DNA; TEN bij het DNA stroomopwaarts
-              dom(xOf(jStart) - 88, YB + 16, 30, 32, 34, 'TEN') + dom(cx - 165, YB + BH + 46, 52, 26, 35, 'TRBD', cx - 165, YB + BH + 92) +
-              dom(xOf(jStart + 7), YB + BH + 44, 78, 22, 36, T2('RT (hand)', 'RT (hand)'), xOf(jStart + 7), YB + BH + 86) + dom(cx + 172, YB + BH + 40, 40, 30, 37, 'CTE') +
+              dom(xOf(jStart) - 88, YB + 16, 30, 32, 34, 'TEN') + dom(cx - 165, YB + BH + 46, 52, 26, 35, 'TRBD', cx - 148, YB + BH + 52) +
+              dom(xOf(jStart + 7), YB + BH + 44, 78, 22, 36, T2('RT (hand)', 'RT (hand)'), xOf(jStart + 7), YB + BH + 86) + dom(cx + 172, YB + BH + 40, 40, 30, 37, 'CTE', cx + 186) +
               `<circle cx="${f1(clamp(xOf(nT), xOf(jStart + 2), xOf(jStart + 10)))}" cy="${f1(YB + BH + 14)}" r="5" fill="#ffd36b"/>`   /* actieve plaats: waar de volgende letter bijkomt */ +
               txt(cx + 120, cy + 136, 'TERT', '#fff', 22, 'middle', 700) + '</g>';   // binnen de rand, rechts naast de RNA-lus
             tertS = tert;
@@ -201,7 +201,7 @@ const scene = {
             if (step === 3) m += tag(xOf(TOP.length - 3), YT - 90, T2('5 nt paren: …GTTAG-3′', '5 nt base-pair: …GTTAG-3′'), C.text, 17, 'middle', sub(p, .45, .65));
             if (step === 4) m += tag(xOf(TOP.length + 3), YT - 90, T2('+ GGTTAG (DNA van een RNA-matrijs)', '+ GGTTAG (DNA from an RNA template)'), NEW, 17, 'middle', sub(p, .1, .25));
             if (step === 5) m += arrow(xOf(TOP.length) - 40, YT - 90, xOf(TOP.length) + 120, YT - 90, C.text, 4, sub(p, .05, .2)) + tag(xOf(TOP.length) + 40, YT - 76 - 30, T2('translocatie: 6 nt', 'translocation: 6 nt'), C.text, 17, 'middle', sub(p, .05, .2));
-            if (step <= 5) place('tl-rta', cx + 250, cy + 118); else place('tl-rta', -99, -99);
+            if (step <= 5) place('tl-rta', cx + 320, cy + 95); else place('tl-rta', -99, -99);
           } else place('tl-rta', -99, -99);
           // CST / Pol α-primase (stap 6)
           if (step === 6) {
