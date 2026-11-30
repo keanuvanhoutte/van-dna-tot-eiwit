@@ -50,7 +50,10 @@ const VIRUS = [
   { id: 'er', waar: ER,
     bridge: { nl: 'Vanuit het ER reizen eiwitten in blaasjes via het Golgi-apparaat naar buiten.', en: 'From the ER, proteins travel in vesicles via the Golgi apparatus to the outside.' } },
   { id: 'golgi', waar: GOLGI,
-    bridge: { nl: 'Einde van het hoofdverhaal: het eiwit is de cel uit. Verken nu de zijtakken via de kaart.', en: 'End of the main story: the protein has left the cell. Explore the side paths via the map.' } },
+    bridge: { nl: 'Buiten de cel: welk eiwit stuurt een besmette cel naar buiten, en waarom?', en: 'Outside the cell: which protein does an infected cell send out, and why?' } },
+  /* 30-11-2026: eigen slotanimatie: de besmette cel stuurt interferon-β naar buiten */
+  { id: 'ifnb', waar: BUITEN,
+    bridge: { nl: 'Einde van het hoofdverhaal: het virus-DNA leidde tot een eiwit dat de cel verlaat. Verken nu de zijtakken of verhaal 2 via de kaart.', en: 'End of the main story: the viral DNA led to a protein that leaves the cell. Now explore the side paths or story 2 via the map.' } },
 ];
 
 /* Verhaallijn 2: een signaalmolecule (EGF) zet een gen aan (FOS) → het eiwit c-Fos wordt gemaakt, gevouwen en afgebroken.

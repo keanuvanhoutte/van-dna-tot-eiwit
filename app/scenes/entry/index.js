@@ -15,4 +15,6 @@ import schaar from './schaar.js';
 import assemblage from './assemblage.js';
 /* detailronde (15-11-2026) */
 import dubbellaag from './dubbellaag.js';
-export default [cel, virus, adeno, lnp, endocytose, baltimore, rt, integratie, kernimport, sleutel, viruskopie, schaar, assemblage, dubbellaag];
+/* slot van verhaal 1 (30-11-2026) */
+import ifnb from './ifnb.js';
+export default [cel, virus, adeno, lnp, endocytose, baltimore, rt, integratie, kernimport, sleutel, viruskopie, schaar, assemblage, dubbellaag, ifnb];

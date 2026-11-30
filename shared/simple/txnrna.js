@@ -564,4 +564,37 @@ export default {
       },
     },
   },
+  /* 30-11-2026: interferon-β, slot van verhaal 1 */
+  'ifnb': {
+    hobby: {
+      kort: { nl: 'De cel merkt dat er vreemd DNA van een virus rondzwerft. Ze maakt dan een alarmeiwit (interferon) en stuurt het naar buiten. De cellen ernaast worden gewaarschuwd en zetten hun afweer klaar.', en: 'The cell notices foreign virus DNA floating around. It then makes an alarm protein (interferon) and sends it outside. The cells next door are warned and get their defences ready.' },
+      steps: {
+        0: { tag: ['overzicht', 'overview'], title: { nl: 'De cel slaat alarm', en: 'The cell raises the alarm' }, text: { nl: 'De cel merkt het DNA van het virus op. Ze maakt een alarmeiwit dat naar buiten gaat en de buren waarschuwt.', en: 'The cell notices the virus DNA. It makes an alarm protein that goes outside and warns the neighbours.' } },
+        1: { tag: ['sensor', 'sensor'], title: { nl: 'Een sensor vindt vreemd DNA', en: 'A sensor finds foreign DNA' }, text: { nl: 'Een sensor vindt DNA op een plek waar het niet hoort. Via een paar doorgevers gaat een bode naar de kern.', en: 'A sensor finds DNA in a place where it does not belong. Through a few relays, a messenger goes to the nucleus.' } },
+        2: { tag: ['gen aan', 'gene on'], title: { nl: 'Acht eiwitten zetten het gen aan', en: 'Eight proteins switch the gene on' }, text: { nl: 'Acht eiwitten gaan samen op het DNA zitten. Helpers schuiven een klosje opzij, en het alarmgen wordt gelezen.', en: 'Eight proteins sit down together on the DNA. Helpers push a spool aside, and the alarm gene is read.' } },
+        4: { tag: ['naar buiten', 'outside'], title: { nl: 'In blaasjes naar buiten', en: 'Outside in little bubbles' }, text: { nl: 'Een adreslabel stuurt het eiwit de fabriek in. Het krijgt een suikertje, en blaasjes brengen het naar buiten.', en: 'An address label sends the protein into the factory. It gets a little sugar, and bubbles take it outside.' } },
+        5: { tag: ['ontvanger', 'receiver'], title: { nl: 'De buurcel vangt het signaal', en: 'The neighbour catches the signal' }, text: { nl: 'Het alarmeiwit past op een ontvanger van de buurcel. Twee delen komen samen, en binnenin gaat een schakelaar om.', en: 'The alarm protein fits onto a receiver of the neighbouring cell. Two parts come together, and inside a switch flips.' } },
+        6: { tag: ['afweergenen', 'defence genes'], title: { nl: 'De buurcel maakt zich klaar', en: 'The neighbour gets ready' }, text: { nl: 'Drie boodschappers gaan naar de kern van de buurcel. Daar zetten ze honderden afweergenen aan.', en: 'Three messengers go to the nucleus of the neighbouring cell. There they switch on hundreds of defence genes.' } },
+        7: { tag: ['beschermd', 'protected'], title: { nl: 'Gewaarschuwd, en het einde', en: 'Warned, and the end' }, text: { nl: 'De buurcel maakt eiwitten die virussen tegenhouden. Zo werd het virus-DNA een eiwit dat de cel verlaat.', en: 'The neighbouring cell makes proteins that stop viruses. So the virus DNA became a protein that leaves the cell.' } },
+      },
+    },
+    secundair: {
+      kort: { nl: 'De sensor cGAS herkent virus-DNA in het cytosol. Via STING gaat IRF3 naar de kern en zet met andere eiwitten het gen voor interferon-β aan. IFN-β gaat via ER en Golgi naar buiten en waarschuwt buurcellen.', en: 'The sensor cGAS recognises viral DNA in the cytosol. Via STING, IRF3 goes to the nucleus and, with other proteins, switches on the gene for interferon-β. IFN-β leaves via the ER and Golgi and warns neighbouring cells.' },
+      terms: [
+        [{ nl: 'interferon', en: 'interferon' }, { nl: 'Signaaleiwit dat cellen waarschuwt voor een virus.', en: 'Signalling protein that warns cells about a virus.' }],
+        [{ nl: 'transcriptiefactor', en: 'transcription factor' }, { nl: 'Eiwit dat op het DNA bindt en een gen aan- of uitzet.', en: 'Protein that binds the DNA and switches a gene on or off.' }],
+        [{ nl: 'receptor', en: 'receptor' }, { nl: 'Eiwit in het celmembraan dat een signaal van buiten opvangt.', en: 'Protein in the cell membrane that catches a signal from outside.' }],
+        [{ nl: 'afweergenen', en: 'defence genes' }, { nl: 'Genen voor eiwitten die virussen tegenwerken.', en: 'Genes for proteins that work against viruses.' }],
+      ],
+      steps: {
+        0: { tag: ['overzicht', 'overview'], title: { nl: 'Een besmette cel slaat alarm', en: 'An infected cell raises the alarm' }, text: { nl: 'De cel herkent het virus-DNA en maakt interferon-β. Dat signaaleiwit gaat naar buiten en waarschuwt de buurcellen.', en: 'The cell recognises the viral DNA and makes interferon-β. This signalling protein goes outside and warns the neighbouring cells.' } },
+        1: { tag: ['sensor', 'sensor'], title: { nl: 'Een sensor vindt vreemd DNA', en: 'A sensor finds foreign DNA' }, text: { nl: 'cGAS herkent virus-DNA in het cytosol en maakt een boodschapper. Via STING gaat de transcriptiefactor IRF3 naar de kern.', en: 'cGAS recognises viral DNA in the cytosol and makes a messenger. Via STING, the transcription factor IRF3 goes to the nucleus.' } },
+        2: { tag: ['enhanceosoom', 'enhanceosome'], title: { nl: 'Acht eiwitten zetten het gen aan', en: 'Eight proteins switch the gene on' }, text: { nl: 'IRF3, NF-κB en ATF-2/c-Jun binden samen vóór het gen. Een nucleosoom schuift weg en het IFNB1-gen wordt afgeschreven.', en: 'IRF3, NF-κB and ATF-2/c-Jun bind together in front of the gene. A nucleosome moves away and the IFNB1 gene is transcribed.' } },
+        4: { tag: ['secretie', 'secretion'], title: { nl: 'Via ER en Golgi naar buiten', en: 'Via the ER and Golgi to the outside' }, text: { nl: 'Het signaalpeptide brengt de keten het ER in en wordt afgeknipt. Na een suikerketen gaat IFN-β in blaasjes naar buiten.', en: 'The signal peptide brings the chain into the ER and is cut off. After a sugar chain is added, IFN-β leaves in vesicles.' } },
+        5: { tag: ['receptor', 'receptor'], title: { nl: 'De buurcel vangt het signaal', en: 'The neighbouring cell catches the signal' }, text: { nl: 'IFN-β bindt de twee delen van de receptor (IFNAR1 en IFNAR2). Daardoor worden de JAK-enzymen binnenin actief.', en: 'IFN-β binds the two parts of the receptor (IFNAR1 and IFNAR2). This activates the JAK enzymes inside.' } },
+        6: { tag: ['ISGF3', 'ISGF3'], title: { nl: 'De buurcel maakt zich klaar', en: 'The neighbouring cell gets ready' }, text: { nl: 'STAT1, STAT2 en IRF9 vormen samen ISGF3. Dat zet in de kern honderden afweergenen aan.', en: 'STAT1, STAT2 and IRF9 together form ISGF3. In the nucleus it switches on hundreds of defence genes.' } },
+        7: { tag: ['beschermd', 'protected'], title: { nl: 'Gewaarschuwd, en het einde', en: 'Warned, and the end' }, text: { nl: 'De buurcel maakt afweereiwitten. Zo leidde het virus-DNA tot een eiwit dat de cel verlaat.', en: 'The neighbouring cell makes defence proteins. So the viral DNA led to a protein that leaves the cell.' } },
+      },
+    },
+  },
 };

@@ -53,6 +53,7 @@ export const LINKS = {
   herstel: ['ber', 'dnahelix', 'dsb', 'integratie', 'mmr', 'mutaties', 'ner', 'p53', 'replisoom'],
   histonmod: ['chromatine', 'dnahelix', 'genregulatie', 'nucleosoom', 'ptm'],
   idp: ['genregulatie', 'gpcr', 'misvouwing', 'primair', 'ptm', 'tertiair', 'vouwing'],
+  ifnb: ['adeno', 'er', 'genregulatie', 'golgi'],
   imprinting: ['dnamethyl', 'enhancer'],
   initiatie: ['aars', 'basenparing', 'capping', 'codon', 'elongatie', 'peptide', 'polya', 'ribosoom', 'terminatie', 'trna', 'vouwing'],
   integratie: ['chromatine', 'herstel', 'rnapol', 'rt', 'transcriptie'],

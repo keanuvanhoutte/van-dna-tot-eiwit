@@ -126,5 +126,6 @@ export const STEP_LEVEL = {
   "gyraseremmers": "112123",
   "resistentie": "111321",
   "bsecretie": "11112131",
-  "mmp1": "11211111"
+  "mmp1": "11211111",
+  "ifnb": "11121111"
 };
