@@ -77,8 +77,8 @@ const UI2 = {
   statePaused: { nl: '⏸ gepauzeerd · ▶ of spatie om verder te kijken', en: '⏸ paused · ▶ or space to continue' },
   speedLbl: { nl: 'Snelheid', en: 'Speed' }, settings: { nl: 'Instellingen', en: 'Settings' }, more: { nl: 'Verdieping', en: 'In depth' },
   pPlay: { nl: 'Vanzelf verder', en: 'Continue by itself' }, pRead: { nl: 'Leestijd na een stap', en: 'Reading time after a step' },
-  look3d: { nl: 'Cartoon', en: 'Cartoon' },
-  look3dTip: { nl: 'Vorm van het echte molecuul. Aan: linten, spiralen en pijlen (cartoon). Uit: één bolletje per bouwsteen. De figuur kiest zelf de vorm die het best past; jouw keuze geldt tot de volgende figuur.', en: 'Shape of the real molecule. On: ribbons, spirals and arrows (cartoon). Off: one ball per building block. The figure picks the shape that fits best; your choice holds until the next figure.' },
+  look3d: { nl: 'Cartoon', en: 'Cartoon' }, look3dSph: { nl: 'Bollen', en: 'Spheres' },
+  look3dTip: { nl: 'Vorm van het echte molecuul. Cartoon: linten, spiralen en pijlen. Bollen: één bol per bouwsteen. De figuur kiest zelf de vorm die het best past; jouw keuze geldt tot de volgende figuur.', en: 'Shape of the real molecule. Cartoon: ribbons, spirals and arrows. Spheres: one ball per building block. The figure picks the shape that fits best; your choice holds until the next figure.' },
   pLevel: { nl: 'Niveau', en: 'Level' }, pCap: { nl: 'Uitleg bij de stap', en: 'Step explanation' }, pLabels: { nl: 'Labels in de figuur', en: 'Labels in the figure' },
   pReset: { nl: 'Uitlegvenster terug op zijn plaats', en: 'Put the explanation window back' },
   pKeys: { nl: 'Sneltoetsen: spatie ▶/⏸ · ← → stap · Esc uitzoomen · / zoeken · M kaart · C uitleg in-/uitklappen', en: 'Shortcuts: space ▶/⏸ · ← → step · Esc zoom out · / search · M map · C fold explanation' },
@@ -545,9 +545,12 @@ $('speed').onchange = e => { speed = +e.target.value; prefs.speed = speed; saveP
 $('pCap').onchange = e => setCapMode(e.target.value);
 $('pLabels').onchange = e => setLabels(e.target.checked);
 /* cartoon/bollen (look3d.js): de schakelaar staat er alleen zolang een echt molecuul in 3D te zien is */
-const syncLook = () => { $('look3d').hidden = !LOOK.live; $('lookChk').checked = LOOK.mode === 'cartoon'; $('look3d').classList.toggle('on', LOOK.mode === 'cartoon'); };
+const syncLook = () => {
+  $('look3d').hidden = !LOOK.live;
+  for (const b of $('look3d').querySelectorAll('[data-look]')) { const on = b.dataset.look === LOOK.mode; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }
+};
 LOOK.on(syncLook); syncLook();
-$('lookChk').onchange = e => LOOK.pick(e.target.checked ? 'cartoon' : 'sphere');
+for (const b of $('look3d').querySelectorAll('[data-look]')) { b.onclick = () => LOOK.pick(b.dataset.look); b.setAttribute('aria-label', V(b.dataset.look === 'cartoon' ? 'look3d' : 'look3dSph')); }
 /* niveau: andere stappen en uitleg → de huidige animatie opnieuw openen op het nieuwe niveau */
 function reopenAtLevel() {
   const u = new URL(location.href);

@@ -4,11 +4,13 @@
  * Draaien en uit elkaar schuiven gebeurt in update(t, s).
  * Tekenen: in de app een <canvas> onder de SVG (bollen als voorgetekende, belichte sprites, van achter naar voor: vlot, ook bij
  * 60 beelden/s); in de testhulpmiddelen (init zonder api.node) dezelfde bollen als SVG-paden, zodat die de figuur blijven zien.
+ * Cartoonvorm (schakelaar naast ⚙): een echte 3Dmol-cartoon van dezelfde structuur, zie cartoonLayer().
  */
 import { C, L, T2, svgOpen, txt, cam, FULL, sub, ease, lerp, f1, TRNA_SITE } from '../../kit.js';
 import { RIBO, LM } from './_ribo80s.js';
 import { hud, placeHud, stepVal, hex2rgb, rgb, mix, textBox } from './_tlkit.js';
 import { LOOK } from '../../look3d.js';
+import { load3Dmol, getModel } from '../../kit3d.js';
 
 const CATS = ['r18', 'p40', 'r28', 'r58', 'r5', 'p60'];
 const SUB40 = new Set(['r18', 'p40']);
@@ -54,33 +56,24 @@ function bodyRenderer(svg, live) {
   const gl = live ? glRenderer(svg, hitBox) : null;
   const paths = {}; for (const c of CATS) for (let b = 0; b < NB; b++) paths[c + b] = $(`rb-${c}-${b}`);
   let svgOn = false;
-  /* SVG: bollen (zonder WebGL) of, in cartoonvorm (schakelaar naast ⚙), een buis langs elke keten: opeenvolgende punten
-     van dezelfde soort die dicht bij elkaar liggen (< 24 Å; verder = een andere keten of een gat) worden verbonden. */
-  function svgDraw(P, proj, sep, col, alpha, R, op, trace) {
+  /* SVG: dezelfde bollen als dikke ronde paden (zonder WebGL, bv. in de testhulpmiddelen) */
+  function svgDraw(P, proj, sep, col, alpha, R, op) {
     svgOn = true;
     const d = {}, ol = { 40: '', 60: '' }; for (const c of CATS) for (let b = 0; b < NB; b++) d[c + b] = '';
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     const bin = Z => Math.max(0, Math.min(NB - 1, Math.floor((Z + 150) / 300 * NB)));
     for (const c of CATS) {
       const dy = SUB40.has(c) ? -sep : sep, ok = SUB40.has(c) ? 40 : 60, pts = P[c];
-      let prev = null;
-      for (let j = 0; j < pts.length; j++) {
-        const p = pts[j], q = proj(p, dy), [X, Y, Z] = q;
+      for (const p of pts) {
+        const [X, Y, Z] = proj(p, dy);
         x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y);
-        if (!trace) {
-          const m = `M${X.toFixed(0)},${Y.toFixed(0)}h0`;
-          if (alpha[c] > .02) ol[ok] += m;
-          d[c + bin(Z)] += m;
-        } else if (prev && Math.hypot(p[0] - pts[j - 1][0], p[1] - pts[j - 1][1], p[2] - pts[j - 1][2]) < 24) {
-          const m = `M${prev[0].toFixed(0)},${prev[1].toFixed(0)}L${X.toFixed(0)},${Y.toFixed(0)}`;
-          if (alpha[c] > .02) ol[ok] += m;
-          d[c + bin((Z + prev[2]) / 2)] += m;
-        }
-        prev = q;
+        const m = `M${X.toFixed(0)},${Y.toFixed(0)}h0`;
+        if (alpha[c] > .02) ol[ok] += m;
+        d[c + bin(Z)] += m;
       }
     }
-    const w = c => trace ? R * (c[0] === 'p' ? .34 : .42) : 2 * R * (c[0] === 'p' ? .92 : 1);
-    for (const k of [40, 60]) { const el = $('rb-o' + k); el.setAttribute('d', ol[k]); el.setAttribute('stroke', '#04070f'); el.setAttribute('stroke-width', f1(trace ? R * .42 + 4 : 2 * R + 7)); }
+    const w = c => 2 * R * (c[0] === 'p' ? .92 : 1);
+    for (const k of [40, 60]) { const el = $('rb-o' + k); el.setAttribute('d', ol[k]); el.setAttribute('stroke', '#04070f'); el.setAttribute('stroke-width', f1(2 * R + 7)); }
     for (const c of CATS) for (let b = 0; b < NB; b++) {
       const el = paths[c + b], shade = .32 - .32 * b / (NB - 1);
       el.setAttribute('d', alpha[c] > .02 ? d[c + b] : '');
@@ -97,10 +90,16 @@ function bodyRenderer(svg, live) {
     for (const c of CATS) for (let b = 0; b < NB; b++) paths[c + b].setAttribute('d', '');
   }
   return {
-    draw(P, proj, sep, col, alpha, R, op, trace = false) {
-      if (gl && !trace) { svgClear(); gl.draw(P, proj, sep, col, alpha, R, op); return; }
-      gl?.hide();
-      svgDraw(P, proj, sep, col, alpha, R, op, trace);
+    draw(P, proj, sep, col, alpha, R, op) {
+      if (gl) { svgClear(); gl.draw(P, proj, sep, col, alpha, R, op); return; }
+      svgDraw(P, proj, sep, col, alpha, R, op);
+    },
+    /* cartoonvorm: de bollen weg, maar de klikzone blijft rond het ribosoom */
+    off(P, proj, sep, R) {
+      gl?.hide(); svgClear();
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      for (const c of CATS) for (const p of P[c]) { const [X, Y] = proj(p, SUB40.has(c) ? -sep : sep); if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y; }
+      hitBox(x0, y0, x1, y1, R);
     },
     destroy() { gl?.destroy(); },
   };
@@ -239,6 +238,117 @@ function glRenderer(svg, hitBox, cats = CATS, { radA = 9 } = {}) {
   return api;
 }
 
+/*
+ * Cartoonvorm (schakelaar naast ⚙, look3d.js): een echte 3Dmol-cartoon van 6Y0G — eiwitten met spiralen (α-helix) en pijlen
+ * (β-streng), rRNA als band langs de fosfaten. Bron: de ruggengraatkopie data/pdb/6Y0G.cif (eiwit N/CA/C/O, nucleotiden P + OP2;
+ * tools/pdb-ruggengraat.py --licht). FRAME zet die coördinaten in het assenstelsel van RIBO (draaiing + verschuiving, gepast op
+ * de P-atomen van het 18S rRNA; afwijking 0,5 Å = de afronding van RIBO), zodat de cartoon precies ligt waar de bollen lagen.
+ * - Elke soort (r18, p40, r28, ...) is een eigen 3Dmol-model: een nieuwe kleur = de kleurbuffer overschrijven (geen nieuwe
+ *   geometrie); uit elkaar schuiven = het model verplaatsen (renderedMolObj.position).
+ * - Twee lagen onder de SVG: het ribosoom en, erboven, de tRNA's (eigen dekking), met dezelfde camera als proj():
+ *   orthografisch, draaiing th rond y en ph rond x, S px per Å, oorsprong op (cx, cy) in SVG-eenheden.
+ */
+const FRAME = { R: [[0.707941, 0.678678, 0.195491], [0.074259, -0.346784, 0.935001], [0.702357, -0.647408, -0.2959]], t: [-377.5831, -143.2166, 50.9426] };
+const CAT_OF = c => c === 'S2' ? 'r18' : c === 'L5' ? 'r28' : c === 'L8' ? 'r58' : c === 'L7' ? 'r5' : c === 'D4' ? 'tA' : c === 'B4' ? 'tP' : c === 'A4' ? null : c[0] === 'S' ? 'p40' : 'p60';
+/* quaternion van de draaiing in proj(): eerst rond y over th, dan kantelen rond x over ph (rijen van de matrix) */
+function quat(th, ph) {
+  const ct = Math.cos(th), st = Math.sin(th), cp = Math.cos(ph), sp = Math.sin(ph);
+  const m = [[ct, 0, st], [st * sp, cp, -ct * sp], [-st * cp, sp, ct * cp]];
+  const tr = m[0][0] + m[1][1] + m[2][2];
+  if (tr > 0) { const s = .5 / Math.sqrt(tr + 1); return [(m[2][1] - m[1][2]) * s, (m[0][2] - m[2][0]) * s, (m[1][0] - m[0][1]) * s, .25 / s]; }
+  if (m[0][0] > m[1][1] && m[0][0] > m[2][2]) { const s = 2 * Math.sqrt(1 + m[0][0] - m[1][1] - m[2][2]); return [.25 * s, (m[0][1] + m[1][0]) / s, (m[0][2] + m[2][0]) / s, (m[2][1] - m[1][2]) / s]; }
+  if (m[1][1] > m[2][2]) { const s = 2 * Math.sqrt(1 + m[1][1] - m[0][0] - m[2][2]); return [(m[0][1] + m[1][0]) / s, .25 * s, (m[1][2] + m[2][1]) / s, (m[0][2] - m[2][0]) / s]; }
+  const s = 2 * Math.sqrt(1 + m[2][2] - m[0][0] - m[1][1]); return [(m[0][2] + m[2][0]) / s, (m[1][2] + m[2][1]) / s, .25 * s, (m[1][0] - m[0][1]) / s];
+}
+function cartoonLayer(svg, onReady) {
+  const mk = () => { const b = document.createElement('div'); b.style.cssText = 'position:absolute;inset:0;pointer-events:none;opacity:0'; svg.parentNode.insertBefore(b, svg); return b; };
+  const boxes = [mk(), mk()];                     // 0 = ribosoom, 1 = tRNA's (erboven)
+  let views = null, models = null, last = null, dead = false, failed = false, started = false;
+  const shown = new Map();                        // model → laatst gezette kleur en zichtbaarheid
+  /* opbouwen pas bij de eerste cartoonvraag (3Dmol + 4,7 MB); één model per beeld, zodat de figuur blijft lopen */
+  async function start() {
+    if (started) return; started = true;
+    try {
+      const M = await load3Dmol();
+      const master = await getModel('6Y0G');
+      if (dead) return;
+      const vs = boxes.map(b => {
+        const v = M.createViewer(b, { backgroundColor: 'black', backgroundAlpha: 0, antialias: true, disableFog: true, orthographic: true });
+        for (const c of b.querySelectorAll('canvas')) c.style.pointerEvents = 'none';
+        v.setSlab(-500, 500);
+        return v;
+      });
+      const by = {};
+      for (const a of master.atoms) { const k = CAT_OF(a.chain ?? ''); if (k) (by[k] ??= []).push(a); }
+      const [[a, b, c], [d, e, f], [g, h, i]] = FRAME.R, [tx, ty, tz] = FRAME.t;
+      const ms = {};
+      for (const k of [...CATS, 'tA', 'tP']) {
+        if (!by[k]) continue;
+        await new Promise(r => requestAnimationFrame(r));
+        if (dead) return;
+        const v = vs[k[0] === 't' ? 1 : 0];
+        const m = v.addModel(undefined, '', { cartoonQuality: 6 });
+        m.addAtoms(by[k]);
+        const st = { cartoon: k[0] === 't' ? { color: '#ffffff', width: 2.2, thickness: .8 } : { color: '#ffffff' } };   // tRNA's (waar de stappen 6–8 over gaan): bredere band
+        for (const at of m.atoms) { const { x, y, z } = at; at.x = a * x + b * y + c * z + tx; at.y = d * x + e * y + f * z + ty; at.z = g * x + h * y + i * z + tz; at.style = st; }
+        v.render();                                 // geometrie maken (één keer)
+        ms[k] = m;
+      }
+      views = vs; models = ms;
+      onReady?.();                                 // de scène tekent opnieuw (ook als de figuur gepauzeerd staat): bollen weg, cartoon erin
+    } catch (e) { failed = true; console.warn('[ribosoom] cartoon:', e); onReady?.(); }   // mislukt: weer bollen
+  }
+  /* kleur van één model: alle hoekpunten dezelfde kleur (rgb 0–255) */
+  function paint(m, c) {
+    const walk = o => {
+      const g = o.geometry;
+      if (g?.geometryGroups) {
+        for (const gg of g.geometryGroups) { const arr = gg.colorArray; if (!arr) continue; for (let j = 0; j < arr.length; j += 3) { arr[j] = c[0] / 255; arr[j + 1] = c[1] / 255; arr[j + 2] = c[2] / 255; } }
+        g.colorsNeedUpdate = true;
+      }
+      for (const ch of o.children ?? []) walk(ch);
+    };
+    walk(m.renderedMolObj);
+  }
+  /* de engine zet de camera (viewBox) ná update(): dan opnieuw tekenen met de laatste gegevens */
+  const mo = new MutationObserver(() => { if (last && views) api.draw(...last); });
+  mo.observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
+  const api = {
+    get failed() { return failed; },
+    /* true = de cartoon staat in beeld; false = (nog) niet klaar: de scène tekent dan de bollen */
+    draw(th, ph, cx, cy, S, sep, col, alpha, op, trCol, trOp) {
+      last = [th, ph, cx, cy, S, sep, col, alpha, op, trCol, trOp];
+      start();
+      if (!views) return false;
+      const W = boxes[0].clientWidth, H = boxes[0].clientHeight;
+      if (!W || !H) return true;
+      const vb = svg.viewBox.baseVal, sw = svg.clientWidth || W, sh = svg.clientHeight || H;
+      const k = Math.min(sw / vb.width, sh / vb.height), ox = (sw - vb.width * k) / 2 - vb.x * k, oy = (sh - vb.height * k) / 2 - vb.y * k;
+      const ppa = S * k, q = quat(th, ph);                    // ppa: schermpixels per Å
+      views.forEach((v, vi) => {
+        for (const [key, m] of Object.entries(models)) {
+          const tr = key[0] === 't';
+          if (tr !== (vi === 1) || !m.renderedMolObj) continue;
+          const a = tr ? 1 : alpha[key], vis = a > .5;
+          const c = tr ? trCol[key] : mix(col[key], BG, 1 - Math.min(1, a)), ck = c.map(Math.round).join();
+          const was = shown.get(m) ?? {};
+          if (was.vis !== vis) { if (vis) m.show(); else m.hide(); }
+          if (was.ck !== ck) paint(m, c);
+          m.renderedMolObj.position.y = tr ? 0 : SUB40.has(key) ? -sep : sep;
+          shown.set(m, { vis, ck });
+        }
+        const center = (W / 2) / ppa / Math.tan(Math.PI / 180 * v.camera.fov);
+        v.setView([0, 0, 0, v.camera.position.z - center, q[0], q[1], q[2], q[3], (ox + cx * k - W / 2) / ppa, -(oy + cy * k - H / 2) / ppa]);
+      });
+      boxes[0].style.opacity = f1(op); boxes[1].style.opacity = f1(trOp);
+      return true;
+    },
+    hide() { last = null; for (const b of boxes) b.style.opacity = '0'; },
+    destroy() { dead = true; mo.disconnect(); for (const v of views ?? []) try { v.clear(); } catch {} for (const b of boxes) b.remove(); },
+  };
+  return api;
+}
+
 export default {
   id: 'ribosoom',
   title: { nl: 'Ribosoom (80S)', en: 'Ribosome (80S)' },
@@ -247,8 +357,8 @@ export default {
   org: { nl: 'mens (vergelijking met bacterie)', en: 'human (compared with bacteria)' },
   legend: [[C.rrna, 'rRNA'], [C.prot, { nl: 'ribosomale eiwitten', en: 'ribosomal proteins' }], ['#8df0dc', '40S'], ['#23a88f', '60S'], [TRNA_SITE.P, { nl: 'tRNA (P-plaats)', en: 'tRNA (P site)' }], [TRNA_SITE.A, { nl: 'tRNA (A-plaats)', en: 'tRNA (A site)' }], [C.rna, 'mRNA']],
   extra: {
-    nl: '<p style="font-size:13px;color:#93a0bb">De vorm is getekend uit echte atoomposities in PDB 6Y0G (humaan 80S-ribosoom met tRNA in A- en P-plaats, cryo-EM 3,2 Å): één P-atoom per 2–3 nucleotiden en één Cα per 4 aminozuren, elk als dikke bol, zodat ze samen de buitenvorm van elke helft geven. Flexibele rRNA-uitsteeksels die niet gemodelleerd zijn, ontbreken.</p>',
-    en: '<p style="font-size:13px;color:#93a0bb">The shape is drawn from real atom positions in PDB 6Y0G (human 80S ribosome with tRNA in the A and P sites, cryo-EM 3.2 Å): one P atom per 2–3 nucleotides and one Cα per 4 amino acids, each drawn as a thick ball so that together they give the outer shape of each half. Flexible rRNA expansion segments that were not modelled are missing.</p>' },
+    nl: '<p style="font-size:13px;color:#93a0bb">De vorm is getekend uit echte atoomposities in PDB 6Y0G (humaan 80S-ribosoom met tRNA in A- en P-plaats, cryo-EM 3,2 Å): één P-atoom per 2–3 nucleotiden en één Cα per 4 aminozuren, elk als dikke bol, zodat ze samen de buitenvorm van elke helft geven. Flexibele rRNA-uitsteeksels die niet gemodelleerd zijn, ontbreken. Met de knop Cartoon zie je dezelfde structuur als ketens: eiwitten met spiralen en pijlen, rRNA en tRNA als band.</p>',
+    en: '<p style="font-size:13px;color:#93a0bb">The shape is drawn from real atom positions in PDB 6Y0G (human 80S ribosome with tRNA in the A and P sites, cryo-EM 3.2 Å): one P atom per 2–3 nucleotides and one Cα per 4 amino acids, each drawn as a thick ball so that together they give the outer shape of each half. Flexible rRNA expansion segments that were not modelled are missing. With the Cartoon button you see the same structure as chains: proteins with spirals and arrows, rRNA and tRNA as a band.</p>' },
   simplified: {
     nl: 'Grofkorrelig model (steekproef van de atomen, als gesloten vorm getekend; geen echt berekend oppervlak). De E-plaats is in deze structuur leeg en wordt aangeduid met een label. De afstand tot de tunneluitgang is gemeten in dit model (≈ 90 Å; literatuur: ≈ 80–100 Å). Massa\'s en S-waarden zijn afgerond.',
     en: 'Coarse-grained model (a sample of the atoms, drawn as a closed shape; not a true computed surface). The E site is empty in this structure and is marked with a label. The distance to the tunnel exit was measured in this model (≈ 90 Å; literature: ≈ 80–100 Å). Masses and S values are rounded.' },
@@ -324,6 +434,7 @@ export default {
     const STEPS = this?.steps ?? [];
     const body = bodyRenderer(svg, !!api?.node);
     const trGL = api?.node ? glRenderer(svg, () => {}, ['tA', 'tP'], { radA: TR_R }) : null;   // tRNA-laag boven het ribosoom
+    let toon = null;                                 // cartoonvorm (echte 3Dmol-cartoon): pas aangemaakt bij de eerste vraag
     const TCOL = { tA: hex2rgb(TRNA_SITE.A), tP: hex2rgb(TRNA_SITE.P) };
     const $ = id => svg.getElementById(id);
     /* Bovenlaag: de WebGL-lagen liggen (absoluut gepositioneerd) boven de SVG. Wat bovenop het ribosoom en de tRNA's moet
@@ -344,7 +455,7 @@ export default {
     const P = {}; for (const k in RIBO) { const a = RIBO[k], out = []; for (let i = 0; i < a.length; i += 3) out.push([a[i], a[i + 1], a[i + 2]]); P[k] = out; }
     const cols = s => { const cur = PAL[K.pal[s.step]], prev = PAL[K.pal[Math.max(0, s.step - 1)]], k = ease(sub(s.p, 0, .3)); const o = {}; for (const c of CATS) o[c] = mix(hex2rgb(prev[c]), hex2rgb(cur[c]), k); return o; };
 
-    /* vorm (look3d.js): standaard bollen (de gesloten vorm toont de twee helften); cartoon = een buis langs elke keten */
+    /* vorm (look3d.js): standaard bollen (de gesloten vorm toont de twee helften); cartoon = de ketens zelf (cartoonLayer) */
     const me = {};
     let lastArgs = null;
     const offLook = api?.node ? LOOK.on(() => { if (lastArgs) self.update(...lastArgs); }) : () => {};
@@ -356,7 +467,8 @@ export default {
       update(t, s) {
         lastArgs = [t, s];
         if (api?.node) LOOK.want(me, 'sphere');
-        const trace = !!api?.node && LOOK.mode === 'cartoon';
+        if (api?.node && !toon && LOOK.mode === 'cartoon' && svg.parentNode) toon = cartoonLayer(svg, () => { if (lastArgs) self.update(...lastArgs); });
+        const wantToon = !!toon && !toon.failed && LOOK.mode === 'cartoon';
         placeHud(svg, 'rb-hud', stepVal([.015, .015, .015, .63, .63, .015, .015, .015], s), stepVal([.105, .105, .105, .105, .6, .105, .105, .105], s), STEPS[s.step]?.cam);   // stap 4–5: de 60S ligt linksboven → knoppen rechts (stap 5 onder het 60S-kader)   // stap 3: de 60S ligt linksboven, dus de knoppen rechtsboven
         const rock = .22 * Math.sin(Math.PI * sub(s.p, .3, 1));
         const th = stepVal(K.ang, s) + (s.step === 5 || s.step === 6 ? rock * .3 : rock), ph = stepVal(K.tilt, s);
@@ -370,7 +482,9 @@ export default {
         // eiwitten: in stap 3 ("Vooral RNA") op dezelfde plaats laten vervagen en weer terugkomen
         const fadeP = s.step === 2 ? Math.max(0, 1 - ease(sub(s.p, .3, .48)) + ease(sub(s.p, .84, .97))) : 1;
         const alpha = {}; for (const c of CATS) alpha[c] = c[0] === 'p' ? (.35 + .65 * pop) * fadeP : 1;
-        body.draw(P, proj, sep, col, alpha, S * 9, op, trace);
+        const trace = wantToon && toon.draw(th, ph, cx, cy, S, sep, col, alpha, op, TCOL, trOp);   // false zolang de cartoon laadt: bollen
+        if (!wantToon) toon?.hide();
+        if (trace) body.off(P, proj, sep, S * 9); else body.draw(P, proj, sep, col, alpha, S * 9, op);
         // tRNA's en mRNA (bovenop)
         const line = pts => pts.map((p, i) => { const [X, Y] = proj(p); return `${i ? 'L' : 'M'}${X.toFixed(1)},${Y.toFixed(1)}`; }).join('');
         const avg = (arr, ix) => ix.reduce((a, j) => a.map((v, q) => v + arr[j][q] / ix.length), [0, 0, 0]);
@@ -381,11 +495,7 @@ export default {
         if (trGL && !trace) trGL.draw(P, proj, 0, TCOL, { tA: 1, tP: 1 }, TR, trOp); else trGL?.hide();
         for (const [id, key] of [['rb-tA', 'tA'], ['rb-tP', 'tP']]) {
           const T = P[key], el = $(id + 'L'), e2 = $(id);
-          if (trace) {                                   // cartoon: buis langs de 76 nucleotiden (L-vorm)
-            const dl = line(T);
-            el.setAttribute('d', dl); el.setAttribute('stroke', '#04070f'); el.setAttribute('stroke-width', f1(S * 3.4 + 4));
-            e2.setAttribute('d', dl); e2.setAttribute('stroke', TRNA_SITE[key[1]]); e2.setAttribute('stroke-width', f1(S * 3.4));
-          } else if (trGL) {
+          if (trGL || trace) {                           // live (bollen of cartoon in een eigen laag): enkel een klikzone langs de L-vorm
             const Lp = [avg(T, [33, 34, 35]), avg(T, [17, 18, 54, 55]), T[75]].map(q => proj(q));
             el.setAttribute('d', Lp.map((q, j) => `${j ? 'L' : 'M'}${f1(q[0])},${f1(q[1])}`).join(''));
             el.setAttribute('stroke', 'transparent'); el.setAttribute('stroke-width', f1(S * 20)); e2.setAttribute('d', '');
@@ -505,7 +615,7 @@ export default {
         $('rb-ov').innerHTML = o; $('rb-dc').innerHTML = dcS; $('rb-ptc').innerHTML = ptcS; $('rb-tun').innerHTML = tunS;
         if (top) { top.innerHTML = ptcS + tunS; $('rb-ptc').setAttribute('opacity', '0'); $('rb-tun').setAttribute('opacity', '0'); }
       },
-      destroy() { offLook(); LOOK.want(me, null); body.destroy(); trGL?.destroy(); topMo?.disconnect(); top?.remove(); },
+      destroy() { offLook(); LOOK.want(me, null); body.destroy(); trGL?.destroy(); toon?.destroy(); topMo?.disconnect(); top?.remove(); },
     };
     return self;
   },

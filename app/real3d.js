@@ -30,7 +30,7 @@ const T = {
   loadErr: { nl: 'De structuur kon niet geladen worden.', en: 'The structure could not be loaded.' },
   help: { nl: 'Sleep om te draaien · scroll om te zoomen · echte atoomcoördinaten uit de Protein Data Bank', en: 'Drag to rotate · scroll to zoom · real atomic coordinates from the Protein Data Bank' },
   src: { nl: 'Bronnen', en: 'Sources' },
-  coarse: { nl: 'Ingekorte kopie: alleen één atoom per bouwsteen (Cα of P). Bolletjes = de buitenvorm, cartoon = het verloop van de ketens.', en: 'Trimmed copy: only one atom per building block (Cα or P). Spheres = the outer shape, cartoon = the course of the chains.' },
+  coarse: { nl: 'Ingekorte kopie: alleen één atoom per bouwsteen (Cα of P). Genoeg voor de buitenvorm (bollen), te weinig voor een echte cartoon met spiralen en pijlen.', en: 'Trimmed copy: only one atom per building block (Cα or P). Enough for the outer shape (spheres), too few for a real cartoon with spirals and arrows.' },
   noCoarse: { nl: 'Deze kopie bevat alleen de Cα- en P-atomen (ingekort voor snelheid): te weinig om waterstofbruggen te berekenen.', en: 'This copy only contains the Cα and P atoms (trimmed for speed): too few to compute hydrogen bonds.' },
   noBig: { nl: `De eiwitketen is te groot (meer dan ${MAX_RES} bouwstenen) om hier snel door te rekenen.`, en: `The protein chain is too large (more than ${MAX_RES} building blocks) to compute here quickly.` },
   noRna: { nl: 'Voor RNA rekent de app geen bruggen uit: RNA vouwt op zichzelf met veel soorten paren. Bekijk het in de 3D-bibliotheek.', en: 'The app does not compute bonds for RNA: RNA folds onto itself with many kinds of pairs. Look at it in the 3D library.' },
@@ -118,7 +118,8 @@ export function createReal3D({ stage, button, pause, resume }) {
   const view = $('r3View'), side = $('r3Side');
   button.title = t('openTip');
 
-  let coarseBefore = false;
+  let coarseBefore = false, skeleton = false;
+  const SIDE = new Set(['CB', 'C5', 'C6', 'C8', 'N7']);   // zijketen (Cβ) of base-atomen: ontbreken in een ruggengraatkopie
   let nodeId = null, codes = [], code = null, style = 'cartoon', atomic = false, mode = 'prot', isOpen = false, wasPlaying = false, token = 0;
   let v = null, atoms = [], info = null, prot = null, sel = null, dsel = 1, mol = null, lastFocus = null;
 
@@ -129,8 +130,9 @@ export function createReal3D({ stage, button, pause, resume }) {
       if (!chainIdx.has(a.chain)) chainIdx.set(a.chain, chainIdx.size);
       if (a.atom === "C4'") nuc.add(a.chain + '|' + a.resi);
       if (a.atom === "O2'") rnaRes.add(a.chain + '|' + a.resi);
-      // ingekorte kopie (één P per nucleotide): P telt als nucleotide; RNA/DNA uit de residunaam (A/C/G/U vs DA/DC/DG/DT)
-      if (info?.coarse && a.atom === 'P' && !a.hetflag) { nuc.add(a.chain + '|' + a.resi); if (!/^D[ACGTU]$/.test(a.resn)) rnaRes.add(a.chain + '|' + a.resi); }
+      // ingekorte kopie (één P per nucleotide) of lichte ruggengraatkopie (P + OP2, bv. ribosomen): P telt als nucleotide;
+      // RNA/DNA uit de residunaam (A/C/G/U vs DA/DC/DG/DT)
+      if (a.atom === 'P' && !a.hetflag && (info?.coarse || /^D?[ACGTUI]$/.test(a.resn))) { nuc.add(a.chain + '|' + a.resi); if (!/^D[ACGTU]$/.test(a.resn)) rnaRes.add(a.chain + '|' + a.resi); }
       if (a.atom === 'CA' && !a.hetflag) protChains.add(a.chain);
     }
     /* standaardweergave volgt dezelfde kleurafspraak als Atoomniveau en de 2D-scènes: α-helix paars, β-blad geel, rest grijs;
@@ -194,11 +196,14 @@ export function createReal3D({ stage, button, pause, resume }) {
   /* ---------- weergave ---------- */
   function baseStyle() {
     v.setStyle({}, {});
-    /* ingekorte kopie (alleen Cα/P, bv. een heel ribosoom): kleine losse bolletjes waren een onleesbare wolk. Nu kies je:
-       bollen = grote bollen die samen een gesloten vorm geven (met omlijning, zoals in de verhaal-app), of cartoon = een buis
-       langs de keten (Cα/P volstaan daarvoor) */
-    v.setViewStyle(info?.coarse && style !== 'cartoon' ? { style: 'outline', color: '#04070f', width: .25 } : { style: '' });
-    if (info?.coarse) v.setStyle(NOT_WATER, style === 'cartoon' ? { cartoon: { style: 'trace', thickness: .9, colorfunc: mol } } : { sphere: { radius: info.nRes > 2500 ? 4.2 : 2.6, colorfunc: mol } });
+    /* ingekorte kopie (alleen Cα/P, bv. een heel ribosoom): kleine losse bolletjes waren een onleesbare wolk; nu grote bollen
+       die samen een gesloten vorm geven (met omlijning, zoals in de verhaal-app). Geen cartoon: zonder N, C en O kan 3Dmol
+       geen spiralen en pijlen tekenen, alleen een lijn door de bolletjes (dat is geen cartoon). */
+    /* ruggengraatkopie (geen zijketens, geen basen: tools/pdb-ruggengraat.py): cartoon kan wel, maar bollen op elk atoom van de
+       ruggengraat gaven weer zo'n wolk. Daar zijn de bollen dus ook één grote bol per bouwsteen (Cα/P), in de kleuren per deel. */
+    const blobs = info?.coarse || (skeleton && style === 'sphere');
+    v.setViewStyle(blobs ? { style: 'outline', color: '#04070f', width: .25 } : { style: '' });
+    if (blobs) v.setStyle(info.coarse ? NOT_WATER : { atom: ['CA', 'P'], hetflag: false }, { sphere: { radius: info.nRes > 2500 ? 4.2 : 2.6, colorfunc: mol } });
     else if (style === 'cartoon') {
       v.setStyle(NOT_WATER, { cartoon: { colorfunc: mol } });
       v.addStyle({ hetflag: true, not: { resn: WATER_IONS } }, { stick: { radius: .16, colorfunc: elemCol } });
@@ -334,8 +339,8 @@ export function createReal3D({ stage, button, pause, resume }) {
     b.setAttribute('aria-disabled', String(!!why));
     b.title = why || t('atomicTip');
     b.setAttribute('aria-pressed', String(atomic));
-    $('r3Style').hidden = atomic;
-    $('r3Style').querySelector('[data-v=stick]').hidden = !!info?.coarse;      // stokjes hebben geen zin zonder de andere atomen
+    $('r3Style').hidden = atomic || !!info?.coarse;      // ingekorte kopie: alleen bollen (cartoon en stokjes hebben de andere atomen nodig)
+    $('r3Style').querySelector('[data-v=stick]').hidden = skeleton;   // ruggengraatkopie: stokjes = enkel de keten, zonder zijketens of basen
     $('r3Style').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === style)));
     $('r3Note').textContent = info?.coarse ? t('coarse') : '';
   }
@@ -383,6 +388,8 @@ export function createReal3D({ stage, button, pause, resume }) {
       /* langste as liggend in het brede venster (starre draaiing), behalve als de lokale kopie al bewust gedraaid is */
       if (!/star gedraaid|starre draaiing/i.test(txt.slice(0, 3000))) applyFrame(atoms, principalFrame(atoms.filter(a => !WATER_IONS.includes(a.resn))));
       info = inspect(atoms);
+      skeleton = !info.coarse && !atoms.some(a => !a.hetflag && SIDE.has(a.atom));
+      if (skeleton && style === 'stick') style = 'cartoon';
       if (info.coarse) style = 'sphere'; else if (coarseBefore) style = 'cartoon';   // ingekorte kopie: standaard de gesloten vorm
       coarseBefore = !!info.coarse;
       prot = info.prot ? analyseProtein(info.prot) : null;

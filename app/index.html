@@ -86,7 +86,10 @@ if (/\.github\.io$/.test(location.hostname)) location.replace('https://dogma-bio
       <span class="dsp"></span>
       <button class="tbtn rep" id="tRepeat" title="" aria-pressed="false">🔁</button>
       <!-- tijdelijk, alleen bij een echt molecuul in 3D: cartoon of bollen (app/look3d.js) -->
-      <label class="look3d" id="look3d" hidden><input type="checkbox" id="lookChk"><span data-u="look3d"></span></label>
+      <div class="look3d" id="look3d" role="radiogroup" hidden>
+        <button type="button" data-look="cartoon" role="radio"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 10 C4 1 6 1 8 7 S12 13 14 6 S18 2 19 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span data-u="look3d"></span></button>
+        <button type="button" data-look="sphere" role="radio"><svg viewBox="0 0 20 14" aria-hidden="true"><circle cx="5" cy="9" r="4" fill="currentColor"/><circle cx="12" cy="5" r="4" fill="currentColor" opacity=".75"/><circle cx="15" cy="10" r="3.4" fill="currentColor" opacity=".9"/></svg><span data-u="look3dSph"></span></button>
+      </div>
       <details class="gear" id="gear">
         <summary class="tbtn" id="gearBtn" title="">⚙</summary>
         <div class="gearbox">

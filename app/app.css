@@ -161,11 +161,16 @@ html, body { height: 100%; overflow: hidden; }
 .tbtn.rep { font-size: 15px; filter: grayscale(1); opacity: .65; }
 .tbtn.rep[aria-pressed=true] { filter: none; opacity: 1; background: rgba(124,196,255,.2); border-color: var(--accent); }
 /* ⚙: instellingen */
-.look3d { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px 0 9px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 17px; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; user-select: none; }
+/* cartoon | bollen: twee knoppen in één pil; de gekozen vorm is vol gekleurd */
+.look3d { flex: none; display: inline-flex; align-items: center; gap: 2px; height: 34px; padding: 2px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 17px; user-select: none; }
 .look3d[hidden] { display: none; }
-.look3d:hover { background: rgba(124,196,255,.15); color: var(--text); }
-.look3d.on { color: var(--text); border-color: rgba(124,196,255,.5); }
-.look3d input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.look3d button { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px 0 9px; border-radius: 14px; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; transition: background .15s, color .15s, box-shadow .15s; }
+.look3d button svg { width: 18px; height: 13px; flex: none; }
+.look3d button:hover { color: var(--text); background: rgba(124,196,255,.15); box-shadow: 0 0 0 1px rgba(124,196,255,.45); }
+.look3d button.on { background: var(--accent); color: #0a1224; box-shadow: none; }
+.look3d button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* smaller scherm: enkel de pictogrammen (de naam staat in de tooltip), zodat de tijdlijn niet in de knoop raakt */
+@media (max-width: 1500px) { .look3d button { padding: 0 9px; } .look3d button span { display: none; } }
 .gear { position: relative; flex: none; }
 .gear > summary { list-style: none; font-size: 15px; color: var(--muted); }
 .gear > summary::-webkit-details-marker { display: none; }
