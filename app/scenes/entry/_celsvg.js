@@ -74,7 +74,7 @@ export function sceneCel() {
       eiwit(1, -24, 8, 11, C.prot, { seed: 21 + k, bumps: .08 }) + eiwit(1, 21, 8.5, 8, '#b9a6ff', { seed: 24 + k, bumps: .08 }) + '</g>';
   };
 
-  const [px, py] = P(215, nr + 4);
+  const [px, py] = P(210, nr + 4);   // eindigt aan de kernporie op 210° (poriën op 10°, 30°, … 350°)
   const vPath = `M395,300 C470,300 520,315 ${mtoc[0] - 20},${mtoc[1] + 10} S${px - 30},${py - 20} ${px - 16},${py - 10}`;
   const lPath = `M400,650 C470,640 520,610 560,600 S650,640 700,690`;
   // mRNA-export: vertrekt uit een kernporie (hoek 290°, buiten het ER-gebied −50…124°) en loopt boven het ER om naar de polysomen
@@ -119,6 +119,7 @@ export function sceneCel() {
       <circle data-anchor="adeno" cx="200" cy="222" r="1" fill="none"/>
       ${virion(200, 270)}
       <path d="${vPath}" stroke="transparent" stroke-width="28" fill="none"/>
+      <path d="${vPath}" stroke="#7c8aa8" stroke-width="2.2" fill="none" opacity=".7"/><!-- microtubulus: het spoor waarlangs het virus naar de kernporie reist -->
       <path d="${vPath}" stroke="${C.tdna}" stroke-width="1" stroke-dasharray="3 6" fill="none" opacity=".45"/>
       <g><g transform="scale(.55)">${virion(0, 0)}</g><animateMotion dur="7s" repeatCount="indefinite" path="${vPath}"/></g>
     </g>

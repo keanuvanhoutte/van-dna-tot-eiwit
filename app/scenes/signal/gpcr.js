@@ -183,13 +183,13 @@ export default {
         if (g > 4.05 && g < 4.95) {
           for (let i = 0; i < 4; i++) {
             const g0 = 4.08 + i * .2, k = K(g, g0, g0 + .16);
-            if (g >= g0 && g < g0 + .16) A += tag(930 - 125 * k, 590 - 175 * k, 'ATP', GTPC, { fs: 14, op: 1 - K(g, g0 + .12, g0 + .16) });
+            if (g >= g0 && g < g0 + .16) A += tag(930 - 127 * k, 590 - 206 * k, 'ATP', GTPC, { fs: 14, op: 1 - K(g, g0 + .12, g0 + .16) });   // in de spleet tussen C1 en C2 (katalytisch centrum) en daar omgezet
           }
         }
         CLOUD.forEach(([x, y], i) => {
           if (i >= nMade && g < 4.9) return;
           const born = 4.1 + (i / 18) * .8, kb = K(g, born, born + .1);
-          let px = 805 + (x - 805) * kb, py = 420 + (y - 420) * kb;
+          let px = 803 + (x - 803) * kb, py = 388 + (y - 388) * kb;   // elk cAMP vertrekt uit het katalytisch centrum van adenylylcyclase
           px += Math.sin(tt * 1.1 + i) * 3; py += Math.cos(tt * .9 + i * 1.7) * 3;
           if (i < 4) {                                     // deze vier binden aan R (2 per R); boven PKA getekend
             const kr = K(g, 5.05 + i * .06, 5.3 + i * .06);
@@ -200,8 +200,18 @@ export default {
           const col = deg > .5 ? AMPC : GTPC;
           A += cAMP(px, py, 1 - K(g, 8.4 + (i % 5) * .08, 8.6 + (i % 5) * .08), 10, col);
         });
-        if (pde > .01) A += `<g opacity="${f1(pde)}">${eiwit(940, 585, 40, 28, '#ff9d5c', { seed: 43 })}` +
-          `<text x="940" y="592" font-size="18" text-anchor="middle" fill="#fff" font-family="Inter" font-weight="700">PDE</text></g>`;
+        if (pde > .01) {
+          A += `<g opacity="${f1(pde)}">${eiwit(940, 585, 40, 28, '#ff9d5c', { seed: 43 })}` +
+            `<text x="940" y="600" font-size="18" text-anchor="middle" fill="#fff" font-family="Inter" font-weight="700">PDE</text></g>`;
+          /* PDE breekt cAMP af: telkens gaat een cAMP in de opening bovenaan PDE en komt er een AMP (grijs) uit */
+          const cyc = clamp((g - 8.25) / .6) * 3, ci = Math.floor(cyc), cu = cyc - ci;
+          if (g > 8.25 && ci < 3) {
+            const a = cu < .5 ? cu / .5 : 1, b = cu < .5 ? 0 : (cu - .5) / .5;
+            if (cu < .5) A += cAMP(lerp(905 - ci * 12, 938, a), lerp(520, 566, a), pde, 10);
+            else A += cAMP(lerp(950, 1010, b), lerp(570, 606 + ci * 6, b), pde * (1 - .4 * b), 10, AMPC);
+          } else if (g >= 8.85) A += cAMP(1010, 618, pde * .6, 10, AMPC);
+          A += T(1012, 646, 'AMP', { size: 18, col: AMPC, op: pde * K(g, 8.5, 8.6) * (1 - K(g, 9.5, 9.6)) });
+        }
         $('gp-camp').innerHTML = A;
         $('gp-campR').innerHTML = AR;
 
@@ -221,13 +231,14 @@ export default {
         const pS = K(g, 6.55, 6.72) * (1 - K(g, 8.5, 8.8));
         N += `<g>${eiwit(CRX - 22, DY - 38, 24, 22, CREBC, { seed: 47 })}${eiwit(CRX + 22, DY - 38, 24, 22, CREBC, { seed: 48 })}` +
           `<path d="M${CRX - 14},${DY - 18} l-6,26 M${CRX + 14},${DY - 18} l6,26" stroke="${CREBC}" stroke-width="6" stroke-linecap="round"/></g>`;
-        N += phos(CRX - 40, DY - 58, 15, pS);
         /* CBP/p300 is een kerneiwit: verschijnt in het nucleoplasma en gaat daar ook weer weg */
-        const cbp = track(g, [[7.05, 1400, 750, 0], [7.4, CRX + 8, DY - 112, 1], [8.55, CRX + 8, DY - 112, 1], [8.9, 1400, 750, 0]]);
-        if (cbp[2] > .01) N += eiwit(cbp[0], cbp[1], 62, 34, CBPC, { seed: 49, op: cbp[2] });
+        /* CBP ligt met zijn onderkant op het fosfaat van CREB en reikt met de andere kant tot Pol II (brug tussen schakelaar en polymerase) */
+        const cbp = track(g, [[7.05, 1400, 750, 0], [7.4, CRX + 22, DY - 84, 1], [8.55, CRX + 22, DY - 84, 1], [8.9, 1400, 750, 0]]);
+        if (cbp[2] > .01) N += eiwit(cbp[0], cbp[1], 80, 30, CBPC, { seed: 49, op: cbp[2] });
+        N += phos(CRX - 40, DY - 58, 15, pS);   // fosfaat boven op CBP getekend: het contactpunt blijft zichtbaar
         const pol = K(g, 7.3, 7.5) * (1 - K(g, 8.55, 8.9));
         if (pol > .01) N += polII(1335, DY, 56, 24, { op: pol, gul: 12, hoog: 2.4, vul: .4, achter: .5, uit: 1.2, seed: 50, label: 'Pol II', fs: 21, labelY: -26 });   // app-vorm (bio.js): DNA door de geul
-        N += mrna(1318, DY - 54, K(g, 7.5, 7.95), 170);   // RNA verlaat Pol II bovenaan aan de achterkant (stroomopwaarts)
+        N += mrna(1318, DY - 54, K(g, 7.5, 7.95), 170, 1 - K(g, 8.55, 8.9));   // vervaagt samen met Pol II (geen los krulletje in de laatste stap)   // RNA verlaat Pol II bovenaan aan de achterkant (stroomopwaarts)
         // CRE-sequentie
         N += `<text x="${CRX}" y="${DY + 48}" font-size="24" text-anchor="middle" fill="#cfe0ff" font-family="JetBrains Mono" font-weight="700" letter-spacing="2">TGACGTCA</text>`;
         $('gp-nuc').innerHTML = N;

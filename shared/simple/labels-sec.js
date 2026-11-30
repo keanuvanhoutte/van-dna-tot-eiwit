@@ -2,6 +2,7 @@
  * Uit de beeldcontrole op secundair. Niet vermeld = de gewone label van de tekening. */
 export const SEC_LABELS = {
   nl: {
+    "crispr|Cas1–Cas2": "knip- en inbouweiwitten",
     "aars|(editeerplaats, CP1)": "(naleesplaats)",
     "aars|IleRS": "synthetase",
     "aars|eEF1A → ribosoom (elongatie)": "hulpeiwit → ribosoom",
@@ -1117,6 +1118,7 @@ export const SEC_LABELS = {
     "xinact|RNA dat het stille X bedekt": "XIST-RNA bedekt het stille X",
   },
   en: {
+    "crispr|Cas1–Cas2": "cutting and insertion proteins",
     "aars|(editing site, CP1)": "(checking site)",
     "aars|IleRS": "synthetase",
     "aars|eEF1A → ribosome (elongation)": "helper protein → ribosome",

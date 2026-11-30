@@ -201,10 +201,10 @@ export default {
           const pre = P.slice(0, NPRE), rest = P.slice(NPRE);
           if (rest.length) ch += beadsAt(rest, () => C.chain, R);
           if (pre.length) {
-            const off = [lerp(0, 120, kAway), lerp(0, 60, kAway)];
+            const off = [lerp(0, 46, kAway), lerp(0, 40, kAway)];   // het afgeknipte label blijft net naast de keten liggen
             const preP = pre.map(q => [q[0] + off[0] * (kCut > .99 ? 1 : 0), q[1] + off[1] * (kCut > .99 ? 1 : 0)]);
             if (kCut < .99 && rest.length) ch += `<line x1="${f1(pre[pre.length - 1][0])}" y1="${f1(pre[pre.length - 1][1])}" x2="${f1(rest[0][0])}" y2="${f1(rest[0][1])}" stroke="${C.chain}" stroke-width="5"/>`;
-            ch += beadsAt(preP, () => PRE, R, (1 - kAway * .8) * (1 - ph(7, 0, .3)), PRE);   // het losse label verdwijnt (wordt afgebroken)
+            ch += beadsAt(preP, () => PRE, R, (1 - kAway * .45) * (1 - ph(7, 0, .3)), PRE);   // het losse label verdwijnt (wordt afgebroken)
           }
           // wat nog in het cytosol als kluwen zit
           const left = NB - nIn;
@@ -215,13 +215,15 @@ export default {
         if (step === 6 || (step === 7 && p < .2)) {
           const o = step === 6 ? ease(sub(p, 0, .15)) : 1 - ease(sub(p, 0, .2));
           const q = at(FP, Lpush - NPRE * SP + SP / 2);
-          fx += `<g opacity="${f1(o)}"><path d="${eiwitPad(q[0] - 60, q[1] + 10, 54, 32, 77, .08)}" fill="#0b1224" fill-opacity=".5"/><path d="${eiwitPad(q[0] - 60, q[1] + 10, 54, 32, 77, .08)}" fill="${MPP}" fill-opacity=".3" stroke="${MPP}" stroke-width="3"/>` + T(q[0] - 60, q[1] + 18, T2('schaar', 'scissors'), { size: 22 }) + '</g>' +
+          // MPP ligt OP de keten, met zijn rechterrand over het knippunt (overgang label → rest van de keten)
+          fx += `<g opacity="${f1(o)}"><path d="${eiwitPad(q[0] - 38, q[1] + 6, 54, 32, 77, .08)}" fill="#0b1224" fill-opacity=".35"/><path d="${eiwitPad(q[0] - 38, q[1] + 6, 54, 32, 77, .08)}" fill="${MPP}" fill-opacity=".3" stroke="${MPP}" stroke-width="3"/>` + T(q[0] - 50, q[1] + 14, T2('schaar', 'scissors'), { size: 22 }) + '</g>' +
             (kCut > .5 ? T(q[0] + 10, q[1] - 26, '✂', { size: 34, op: o * (1 - kAway) }) : '');
         }
         if (step === 7) {
           const o = ease(sub(p, .05, .25));
           // helper (mtHsp70) zit eerst via Tim44 vast aan de binnenkant van TIM23 en trekt daar de keten binnen (Wiedemann & Pfanner 2017)
-          const hx = kFold > 0 ? FOLD[0] + 110 : lerp(IX + 70, IX + 52, kIn), hy = kFold > 0 ? FOLD[1] : IM + MH / 2 + 40;
+          // stap 8: op de keten die nog door TIM loopt, tegen de matrixkant van TIM; daarna schuift hij mee naar het vouwende eiwit
+          const kH = ease(sub(p, .3, .5)), hx = lerp(IX + 40, FOLD[0] + 110, kH), hy = lerp(IM + MH / 2 + 30, FOLD[1], kH);   // volgt het einde van de keten zodra die binnen is
           fx += `<g opacity="${f1(o)}"><path d="${eiwitPad(hx, hy, 60, 36, 78, .08)}" fill="#0b1224" fill-opacity=".5"/><path d="${eiwitPad(hx, hy, 60, 36, 78, .08)}" fill="${HSP}" fill-opacity=".3" stroke="${HSP}" stroke-width="3"/>` + T(hx, hy + 8, T2('helper', 'helper'), { size: 22 }) + '</g>';
           fx += T(FOLD[0], FOLD[1] + 110, T2('✓ opgevouwen', '✓ folded'), { size: 26, col: C.ok, op: ease(sub(p, .85, 1)) });
         }

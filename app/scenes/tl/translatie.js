@@ -184,7 +184,7 @@ export default {
       $('tl-mrna').innerHTML = m;
       $('tl-mrnaA').setAttribute('cx', f1(clamp(ntX(S0 + 3 * (c + 2), c, v, scan), 150, 1450))); $('tl-mrnaA').setAttribute('cy', YM + 82 + 150 * ov);
       const capX = ntX(0, c, v, scan) - NT / 2 - 22;
-      $('tl-cap').innerHTML = `<circle cx="${f1(capX)}" cy="${YM}" r="23" fill="${C.cap}" stroke="${C.rna}" stroke-width="2"/><text x="${f1(capX)}" y="${YM + 5}" font-size="15" text-anchor="middle" fill="#3a1a05" font-family="Inter" font-weight="700" opacity="${f1(lo)}">m⁷G</text>` + txt(capX - 50 * ov, YM - 34 + 10 * ov, "5′", C.text, f1(18 + 70 * ov));
+      $('tl-cap').innerHTML = `<circle cx="${f1(capX)}" cy="${YM}" r="23" fill="${C.cap}" stroke="${C.rna}" stroke-width="2"/><text x="${f1(capX)}" y="${YM + 5}" font-size="15" text-anchor="middle" fill="#3a1a05" font-family="Inter" font-weight="700" opacity="${f1(lo)}">m⁷G</text>` + txt(capX - 50 * ov - 30 * (1 - ov), YM - 34 + 10 * ov, "5′", C.text, f1(18 + 70 * ov));   // ingezoomd: linksboven de cap (eIF4F zit op de cap)
       const aS = ntX(MRNA.length - POLYA.length, c, v, scan) - NT / 2, aE = x1;
       $('tl-polya').innerHTML = `<rect x="${f1(aS)}" y="${YM - 16}" width="${f1(aE - aS)}" height="70" fill="transparent"/>` + (lo > .01 ? `<g opacity="${f1(lo)}"><path d="M${f1(aS + 4)},${YM + 76} v10 H${f1(aE - 4)} v-10" stroke="${C.rna}" stroke-width="2" fill="none"/>` +
         (kortA === 2 ? txt(aS - 8, YM + 112, 'poly(A) →', C.rna, 24, 'end', 700) :   // links van de staart: niet tegen de rechterrand kortA === 1 ? txt(aS - 8, YM + 112, 'poly(A) →', C.rna, 24, 'end', 700) :   // stopstappen: het midden van de staart valt buiten beeld
@@ -284,11 +284,14 @@ export default {
 
         // initiatiefactoren
         let eif = '';
-        if (step >= 1 && step <= 2) eif += factor(capX + 80, YM - 56, 118, 44, 'eIF4F', C.prot2, step === 1 ? sub(p, 0, .3) : 1 - sub(p, .6, 1), 23);
+        /* scannen (stap 2–3): het tRNA ligt met zijn anticodon tegen het mRNA in de P-plaats van de 40S; bij het AUG (stap 4)
+           komt het iets omhoog en verschijnen de waterstofbruggen (zelfde hoogte als in de elongatie) */
+        const dyT = step === 1 || step === 2 ? 20 : step === 3 ? 20 * (1 - ease(sub(p, 0, .12))) : 0;
+        if (step >= 1 && step <= 2) eif += factor(capX + 50, YM - 34, 118, 44, 'eIF4F', C.prot2, /* op de m⁷G-cap en het mRNA */ step === 1 ? sub(p, 0, .3) : 1 - sub(p, .6, 1), 23);
         if (step >= 1 && step <= 4) {
           const o1 = step === 1 ? sub(p, .3, .6) : 1;
           eif += factor(880, 705, 106, 44, 'eIF3', C.prot3, step === 4 ? o1 * (1 - sub(p, .4, .8)) : o1, 23);
-          eif += factor(SITE.P - 60, YM - 52 - 190, 170, 44, 'eIF2·GTP',   // ternair complex: eIF2·GTP houdt het Met-tRNA vast (Hinnebusch 2014)
+          eif += factor(SITE.P - 60, YM - 52 - 190 + dyT, 170, 44, 'eIF2·GTP',   // ternair complex: eIF2·GTP houdt het Met-tRNA vast (Hinnebusch 2014)
              C.prot2, step === 3 ? o1 * (1 - sub(p, .5, .9)) : step === 4 ? 0 : o1, 23);
           eif += factor(SITE.P - 190, 705, 100, 44, 'eIF1', C.prot3, step === 3 ? o1 * (1 - sub(p, .5, .9)) : step === 4 ? 0 : o1, 23);
           if (step === 1) eif += `<g opacity="${f1(sub(p, .45, .7))}">` + txt(515, 716, T2('hulpeiwitten (eIF)', 'helper proteins (eIF)'), C.prot, 24, 'end', 800) + '</g>';
@@ -307,7 +310,7 @@ export default {
         const yDock = YM - 52;
         if (phase === 'init') {
           const op = step === 1 ? sub(p, .2, .6) : step === 0 ? 0 : 1;
-          tr += trna(SITE.P, yDock, 0, 'M', op, step === 3);
+          tr += trna(SITE.P, yDock + dyT, 0, 'M', op, step === 3);
           if (step === 3) pairs += pairLines(SITE.P, CODONS[0], sub(p, .1, .4));
         } else if (phase === 'elong') {
           // tRNA in P (codon c): draagt de keten tot de peptidebinding
@@ -330,10 +333,12 @@ export default {
           const ix = aX, iy = yDock, kIn = 1 - arr;               // aa-tRNA·eEF1A komt van vóór de A-plaats binnen (factorkant rechts)
           const carriesOwnAa = bond < .5;
           inc += front(trna(ix, iy, c + 1, carriesOwnAa ? AAS[c + 1] : null, 1, step === 6, hexMix(TRNA_SITE.A, TRNA_SITE.P, clamp(v))), ix, iy, kIn, 60, -30);
-          const eA = u < .4 && arr > .5 ? [ix + 250, iy - 140] : u >= .62 && u < .82 ? [SITE.A + 190 - shift, 352] : [-9999, 0];
+          /* eEF2 schuift in de A-plaats terwijl de tRNA's opschuiven (domein IV duwt tegen het tRNA in A) */
+          const k2 = ease(sub(u, .6, .74)), e2x = lerp(SITE.A + 110, SITE.A + 8, k2), e2y = lerp(330, YM - 102, k2);
+          const eA = u < .4 && arr > .5 ? [ix + 250, iy - 140] : u >= .62 && u < .82 ? [e2x + 130, e2y - 12] : [-9999, 0];
           $('tl-eefA').setAttribute('cx', f1(eA[0])); $('tl-eefA').setAttribute('cy', f1(eA[1]));
           if (u < .45) eef = front(factor(ix + 84, iy - 150, 150, 34, 'eEF1A·GTP', C.prot2, 1 - sub(u, .38, .45), 19), ix, iy, kIn, 60, -30);
-          if (u >= .6 && u < .85) eef = factor(SITE.A + 70 - shift, 360, 136, 34, 'eEF2·GTP', C.prot2, sub(u, .6, .64) * (1 - sub(u, .76, .82)), 19);
+          if (u >= .6 && u < .85) eef = factor(e2x, e2y, 136, 34, 'eEF2·GTP', C.prot2, sub(u, .6, .64) * (1 - sub(u, .76, .82)), 19);
           pairs += pairLines(aX, CODONS[c + 1], sub(u, .3, .38));
           if (u < .85) pairs += pairLines(pX, CODONS[c], .55);
           // keten: vóór binding aan P-tRNA (c+1 residuen), erna aan het nieuwe tRNA (c+2 residuen)
@@ -374,7 +379,8 @@ export default {
             ptc += `<g opacity="${f1(sub(p, .05, .2))}">` + txt(an[0] + 260, an[1] - 160, T2('water (H₂O)', 'water (H₂O)'), '#4fb0ff', 30, 'start', 800) +
               `<g opacity="${f1(sub(p, .3, .42))}">` + txt(an[0] + 260, an[1] - 128, T2('knipt de keten los', 'cuts the chain free'), '#fff', 24, 'start', 700) + '</g></g>';
           }
-          if (step === 14) abce += factor(SITE.P, 505, 110, 38, 'ABCE1', C.prot2, sub(p, .2, .45), 22);
+          // ABCE1 bindt de 40S (zoals eIF1/eIF3, op de kleine subeenheid getekend) en blijft erop zitten wanneer de 60S loslaat
+          if (step === 14) abce += factor(SITE.A + 30, 700 + 90 * ease(sub(p, .3, .8)), 110, 38, 'ABCE1', C.prot2, sub(p, .1, .3), 22);
         }
         $('tl-trnas').innerHTML = tr; $('tl-inc').innerHTML = inc; $('tl-eef').innerHTML = eef; $('tl-rf').innerHTML = rf;
         $('tl-pairs').innerHTML = pairs; $('tl-ptc').innerHTML = ptc; $('tl-abce').innerHTML = abce; $('tl-chain').innerHTML = chain;

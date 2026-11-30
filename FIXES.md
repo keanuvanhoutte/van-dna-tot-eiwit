@@ -424,49 +424,49 @@ Bevindingen per animatie (hoog = enzym raakt zijn doelwit niet / tekst noemt iet
 - [x] [laag] stap 4 — de chip "Nucleolus" valt over het label "C/D-box-snoRNA" → chip verplaatsen
 
 ### cel
-- [ ] [middel] stap 4 — "virus reist langs sporen naar de kern" maar het virus ligt nog in het blaasje bij het centrosoom, niet op een microtubulus of aan de kern → virus op een microtubulus tot aan de kernporie
-- [ ] [middel] stap 7 — "mRNA verlaat de kern, ribosomen lezen het" maar beeld identiek aan stap 1; geen mRNA dat uit een kernporie komt → mRNA-draad van kernporie naar de ribosoomgroepjes
-- [ ] [laag] stap 3 — alle 7 stappen tonen hetzelfde eindbeeld; opname door blaasje niet herkenbaar anders dan stap 1 → per stap het genoemde object uitlichten/bewegen
+- [~] [middel] stap 4 — "virus reist langs sporen naar de kern" maar het virus ligt nog in het blaasje bij het centrosoom, niet op een microtubulus of aan de kern → virus op een microtubulus tot aan de kernporie
+- [~] [middel] stap 7 — "mRNA verlaat de kern, ribosomen lezen het" maar beeld identiek aan stap 1; geen mRNA dat uit een kernporie komt → mRNA-draad van kernporie naar de ribosoomgroepjes
+- [~] [laag] stap 3 — alle 7 stappen tonen hetzelfde eindbeeld; opname door blaasje niet herkenbaar anders dan stap 1 → per stap het genoemde object uitlichten/bewegen
 
 ### endocytose
-- [ ] [middel] stap 2 — "klathrine vormt een gebogen mandje" maar de triskelions zweven los rond de put, raken het membraan niet en vormen geen rooster → triskelions als aaneengesloten mantel tegen de cytosolkant van de put
-- [ ] [middel] stap 6 — "proteïne VI steekt in het membraan" maar de oranje boogjes zweven in het gat, niet in de membraanwand; capside staat er los naast → boogjes in de gescheurde membraanrand plaatsen, vast aan de capside
-- [ ] [laag] stap 9 — capside zweeft los richting een vak "kernporie" zonder spoor → capside op een microtubulus naar de porie
+- [x] [middel] stap 2 — "klathrine vormt een gebogen mandje" maar de triskelions zweven los rond de put, raken het membraan niet en vormen geen rooster → triskelions als aaneengesloten mantel tegen de cytosolkant van de put
+- [x] [middel] stap 6 — "proteïne VI steekt in het membraan" maar de oranje boogjes zweven in het gat, niet in de membraanwand; capside staat er los naast → boogjes in de gescheurde membraanrand plaatsen, vast aan de capside
+- [x] [laag] stap 9 — capside zweeft los richting een vak "kernporie" zonder spoor → capside op een microtubulus naar de porie
 
 ### replicatie
-- [ ] [middel] stap 3 — korte cyaan stukjes nieuw DNA zweven midden in de bel, los van de matrijsstrengen; geen polymerase → nieuwe stukjes tegen de matrijs aan met een polymerase eraan
-- [ ] [laag] stap 2 — ORC/Cdc6 staan gestapeld bovenop MCM i.p.v. op het origin-DNA → ORC op het DNA naast de MCM-ringen
-- [ ] [laag] stap 4 — strengen "groeien" maar er is geen polymerase aan de vork → polymerase achter de CMG op elke streng
+- [x] [middel] stap 3 — korte cyaan stukjes nieuw DNA zweven midden in de bel, los van de matrijsstrengen; geen polymerase → nieuwe stukjes tegen de matrijs aan met een polymerase eraan
+- [x] [laag] stap 2 — ORC/Cdc6 staan gestapeld bovenop MCM i.p.v. op het origin-DNA → ORC op het DNA naast de MCM-ringen
+- [x] [laag] stap 4 — strengen "groeien" maar er is geen polymerase aan de vork → polymerase achter de CMG op elke streng
 
 ### golgi
-- [ ] [middel] stap 5 — suikers (blauw vierkant, gele bol, paarse ruit) zweven los naast het TGN, niet aan een eiwit; enzymen per schijf niet getoond; tekstvakken liggen over de cisternen → suikers aan het groene vrachteiwit hangen in de schijf, tekstvakken naast de stapel
-- [ ] [middel] stap 7 — "opslagkorrels wachten op een signaal" maar er ligt geen korrel aan het membraan; roze bolletjes zweven buiten de cel naast Ca²⁺ → korrel tegen het membraan, Ca²⁺ ertegen, inhoud pas dan naar buiten
-- [ ] [middel] stap 8 — label "M6P-receptor + enzym" wijst naar niets; geen blaasje met receptor+enzym dat naar het endosoom gaat → blaasje met receptor en oranje enzym dat aan het endosoom raakt
+- [x] [middel] stap 5 — suikers (blauw vierkant, gele bol, paarse ruit) zweven los naast het TGN, niet aan een eiwit; enzymen per schijf niet getoond; tekstvakken liggen over de cisternen → suikers aan het groene vrachteiwit hangen in de schijf, tekstvakken naast de stapel
+- [x] [middel] stap 7 — "opslagkorrels wachten op een signaal" maar er ligt geen korrel aan het membraan; roze bolletjes zweven buiten de cel naast Ca²⁺ → korrel tegen het membraan, Ca²⁺ ertegen, inhoud pas dan naar buiten
+- [x] [middel] stap 8 — label "M6P-receptor + enzym" wijst naar niets; geen blaasje met receptor+enzym dat naar het endosoom gaat → blaasje met receptor en oranje enzym dat aan het endosoom raakt
 
 ### kern
-- [ ] [middel] stap 4 — "de twee delen van het ribosoom ontstaan hier": het beeld is identiek aan stap 1–3; er komen geen subeenheden uit de nucleolus → kleine en grote subeenheid vanuit de nucleolus naar een kernporie laten bewegen
-- [ ] [middel] stap 6 — "het mRNA verlaat de kern via een kernporie": er gaat geen mRNA door een porie, het beeld is weer identiek aan de vorige stappen → een mRNA van de kerstboom door een kernporie naar de ribosomen laten gaan
-- [ ] [laag] stap 7 — virus-DNA "wordt gewoon afgelezen", maar er hangt geen polymerase of RNA aan de roze virus-DNA-lijn → één polymerase met een kort RNA op het virus-DNA zetten
+- [~] [middel] stap 4 — "de twee delen van het ribosoom ontstaan hier": het beeld is identiek aan stap 1–3; er komen geen subeenheden uit de nucleolus → kleine en grote subeenheid vanuit de nucleolus naar een kernporie laten bewegen
+- [~] [middel] stap 6 — "het mRNA verlaat de kern via een kernporie": er gaat geen mRNA door een porie, het beeld is weer identiek aan de vorige stappen → een mRNA van de kerstboom door een kernporie naar de ribosomen laten gaan
+- [x] [laag] stap 7 — virus-DNA "wordt gewoon afgelezen", maar er hangt geen polymerase of RNA aan de roze virus-DNA-lijn → één polymerase met een kort RNA op het virus-DNA zetten
 
 ### translatie
-- [ ] [middel] stap 15 — ABCE1 zweeft in de lege ruimte tussen de 60S en de 40S en raakt geen van beide → ABCE1 op het grensvlak van de subeenheden, tegen de 40S of de 60S aan
-- [ ] [middel] stap 2 — het tRNA met eIF2-GTP hangt boven het mRNA; het anticodon raakt het mRNA en de 40S niet; eIF4F raakt de 5'-cap net niet → eIF4F op de m7G-cap, tRNA + eIF2 vast op de 40S over het mRNA
-- [ ] [middel] stap 9 — "een hulpeiwit schuift het ribosoom" (eEF2) ontbreekt → eEF2 in plaats A van het ribosoom tonen
+- [x] [middel] stap 15 — ABCE1 zweeft in de lege ruimte tussen de 60S en de 40S en raakt geen van beide → ABCE1 op het grensvlak van de subeenheden, tegen de 40S of de 60S aan
+- [x] [middel] stap 2 — het tRNA met eIF2-GTP hangt boven het mRNA; het anticodon raakt het mRNA en de 40S niet; eIF4F raakt de 5'-cap net niet → eIF4F op de m7G-cap, tRNA + eIF2 vast op de 40S over het mRNA
+- [x] [middel] stap 9 — "een hulpeiwit schuift het ribosoom" (eEF2) ontbreekt → eEF2 in plaats A van het ribosoom tonen
 
 ### mito
-- [ ] [middel] stap 3 — het kader voor het TOM-complex (PDB 7CP9) is helemaal leeg; er is geen structuur te zien (ook in stap 4) → nakijken of het 3D-model laadt; anders een eenvoudige tekening van het TOM-complex als terugvaloptie
-- [ ] [middel] stap 7 — MPP hangt onder het uiteinde van de keten zonder het knippunt te raken; het afgeknipte label zweeft los en vaag → MPP op de keten op de overgang groen/rood, het label net los ervan
-- [ ] [middel] stap 8 — "een helper trekt de rest van de keten naar binnen": mtHsp70 zit los in de matrix met een al gevouwen eiwit, ver van TIM → mtHsp70 aan TIM op de matrixkant, op de keten die nog door de poort loopt
+- [~] [middel] stap 3 — het kader voor het TOM-complex (PDB 7CP9) is helemaal leeg; er is geen structuur te zien (ook in stap 4) → nakijken of het 3D-model laadt; anders een eenvoudige tekening van het TOM-complex als terugvaloptie
+- [x] [middel] stap 7 — MPP hangt onder het uiteinde van de keten zonder het knippunt te raken; het afgeknipte label zweeft los en vaag → MPP op de keten op de overgang groen/rood, het label net los ervan
+- [x] [middel] stap 8 — "een helper trekt de rest van de keten naar binnen": mtHsp70 zit los in de matrix met een al gevouwen eiwit, ver van TIM → mtHsp70 aan TIM op de matrixkant, op de keten die nog door de poort loopt
 
 ### crispr
-- [ ] [middel] stap 1 — "ze knippen een stukje uit het faag-DNA": er is geen eiwit dat knipt; het stukje zweeft los boven het faag-DNA → Cas1–Cas2 als complex dat het uitgeknipte stukje vasthoudt
-- [ ] [middel] stap 3 — de crRNA's zweven als losse krulletjes; er is geen overschrijving van de rij en geen knip → een lang RNA vanaf de CRISPR-rij, dat in gidsen geknipt wordt (gidsen eerst nog aan elkaar)
-- [ ] [laag] stap 5 — Cas zit op het faag-DNA, maar het DNA is niet doorgeknipt → een onderbreking in het faag-DNA bij Cas tonen
+- [x] [middel] stap 1 — "ze knippen een stukje uit het faag-DNA": er is geen eiwit dat knipt; het stukje zweeft los boven het faag-DNA → Cas1–Cas2 als complex dat het uitgeknipte stukje vasthoudt
+- [x] [middel] stap 3 — de crRNA's zweven als losse krulletjes; er is geen overschrijving van de rij en geen knip → een lang RNA vanaf de CRISPR-rij, dat in gidsen geknipt wordt (gidsen eerst nog aan elkaar)
+- [x] [laag] stap 5 — Cas zit op het faag-DNA, maar het DNA is niet doorgeknipt → een onderbreking in het faag-DNA bij Cas tonen
 
 ### gpcr
-- [ ] [middel] stap 5 — "ATP → cAMP": er is geen ATP te zien en de cAMP-wolk begint niet aan adenylylcyclase maar hangt los in het cytosol → een ATP-molecuul in de onderkant van adenylylcyclase tekenen en de cAMP-stroom vanaf dat enzym laten vertrekken
-- [ ] [middel] stap 8 — co-activator CBP hangt boven CREB-P met een gat ertussen, en raakt Pol II ook niet → CBP met de onderkant op het fosfaat van CREB leggen en de andere kant tegen Pol II (brug), zodat zichtbaar is dat het fosfaat de helper aantrekt
-- [ ] [middel] stap 9 — PDE zweeft alleen in het cytosol zonder cAMP of AMP; er wordt niets afgebroken; het losse mRNA-krulletje rechtsonder hangt nergens aan → PDE met een cAMP in zijn opening en een AMP dat eruit komt; het mRNA weglaten of laten vervagen bij het gen
+- [x] [middel] stap 5 — "ATP → cAMP": er is geen ATP te zien en de cAMP-wolk begint niet aan adenylylcyclase maar hangt los in het cytosol → een ATP-molecuul in de onderkant van adenylylcyclase tekenen en de cAMP-stroom vanaf dat enzym laten vertrekken
+- [x] [middel] stap 8 — co-activator CBP hangt boven CREB-P met een gat ertussen, en raakt Pol II ook niet → CBP met de onderkant op het fosfaat van CREB leggen en de andere kant tegen Pol II (brug), zodat zichtbaar is dat het fosfaat de helper aantrekt
+- [x] [middel] stap 9 — PDE zweeft alleen in het cytosol zonder cAMP of AMP; er wordt niets afgebroken; het losse mRNA-krulletje rechtsonder hangt nergens aan → PDE met een cAMP in zijn opening en een AMP dat eruit komt; het mRNA weglaten of laten vervagen bij het gen
 
 ### nucleolus
 - [ ] [middel] stap 5 — de twee snoRNP's (box C/D en H/ACA) zweven onder het 47S pre-rRNA en raken de gemarkeerde modificatieplekken niet → elk snoRNP met zijn gids-RNA tegen het pre-rRNA leggen, precies onder één van de gele/rode spelden

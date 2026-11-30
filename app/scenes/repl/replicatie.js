@@ -93,6 +93,8 @@ export default {
       p: { nl: 'Continu 5′→3′ gesynthetiseerd in de richting van de vorkbeweging.', en: 'Synthesised continuously 5′→3′ in the direction of fork movement.' } },
     { c: NEW, t: { nl: 'Okazaki-fragmenten', en: 'Okazaki fragments' }, d: { nl: 'De andere nieuwe streng groeit in korte stukjes, telkens met een klein startstukje (RNA-primer, oranje uiteinde).', en: 'The other new strand grows in short pieces, each with a small starter piece (RNA primer, orange end).' },
       p: { nl: 'Volgende streng, discontinu gesynthetiseerd in fragmenten van ≈ 200 nt, elk met een RNA-primer.', en: 'Lagging strand, synthesised discontinuously in fragments of ≈ 200 nt, each with an RNA primer.' } },
+    { c: C.prot2, t: { nl: 'DNA-polymerase', en: 'DNA polymerase' }, d: { nl: 'De kleine paarse bolletjes aan het groeiende uiteinde van elke nieuwe streng, vlak achter de ritsmachine: zij plakken de nieuwe letters aan.', en: 'The small purple blobs at the growing end of each new strand, just behind the unzipping machine: they add the new letters.' },
+      p: { nl: 'Replicatieve polymerasen aan de vork: Pol ε op de leidende streng (vlak achter de CMG), Pol δ op het nieuwste Okazaki-fragment.', en: 'Replicative polymerases at the fork: Pol ε on the leading strand (right behind CMG), Pol δ on the newest Okazaki fragment.' } },
     { c: C.ok, t: 'ligase', m: ['lijm-enzym (ligase) dicht de laatste naden', 'glue enzyme (ligase) seals the last nicks'], d: { nl: 'Het lijm-enzym dat de laatste naden tussen de stukjes nieuw DNA dichtplakt.', en: 'The glue enzyme that seals the last seams between the pieces of new DNA.' },
       p: { nl: 'DNA-ligase I sluit de nicks tussen Okazaki-fragmenten en bij de terminatie.', en: 'DNA ligase I seals the nicks between Okazaki fragments and at termination.' } },
     { c: C.histone, t: { nl: 'nucleosomen', en: 'nucleosomes' }, d: { nl: 'De grijze bolletjes: eiwitspoelen waar het nieuwe DNA meteen weer omheen gewikkeld wordt.', en: 'The grey blobs: protein spools that the new DNA is wrapped around again straight away.' },
@@ -214,7 +216,7 @@ export default {
                  endl(X0 - 26, yl1 + 8, "3′", C.dna2, 16) + endl(X1 + 26, yr1 + 8, "5′", C.dna2, 16);
           // nieuwe strengen per bel
           const ligAll = step >= 6 || (step === 5 && p > .72);
-          const yTopNew = x => ys(sepAt(x, b))[0] + 14, yBotNew = x => ys(sepAt(x, b))[1] - 14;
+          const yTopNew = x => ys(sepAt(x, b))[0] + 9, yBotNew = x => ys(sepAt(x, b))[1] - 9;   // nieuwe streng tegen zijn matrijs aan
           const line = (xa, xb, yf, col) => { const pts = []; for (let x = xa; x <= xb; x += 4) pts.push([x, yf(x)]); pts.push([xb, yf(xb)]); return pth(pts, col, 5); };
           for (const q of b) {
             if (!q.on) continue;
@@ -224,9 +226,11 @@ export default {
             const lx0 = Math.max(X0, L0), rx1 = Math.min(X1, R0);
             if (q.o > lx0) dna += line(lx0, Math.min(q.o, rx1), yTopNew, NEW);
             const topLagEnd = Math.min(X1, q.xr - (q.mr ? 0 : LAGGAP));
+            let topA = null, botE = null;          // 3′-uiteinde van het nieuwste Okazaki-fragment (daar zit de polymerase)
             for (let k = 0; ; k++) {
               const a = q.o + k * PER, e = a + PER - (ligAll ? 0 : 8);
               if (a >= topLagEnd) break;
+              topA = a;
               const ee = Math.min(e, topLagEnd);
               if (ee - a < 10) continue;
               const full = e <= topLagEnd || q.mr;
@@ -239,11 +243,20 @@ export default {
             for (let k = 0; ; k++) {
               const e = q.o - k * PER, a = e - PER + (ligAll ? 0 : 8);
               if (e <= botLagEnd) break;
+              botE = e;
               const aa = Math.max(a, botLagEnd);
               if (e - aa < 10) continue;
               const full = a >= botLagEnd || q.ml;
               dna += line(aa, e, yBotNew, NEW);
               if (!ligAll && full) dna += line(aa, Math.min(e, aa + 10), yBotNew, PRIMER);
+            }
+            /* DNA-polymerasen aan de vork, op het groeiende 3′-uiteinde van elke nieuwe streng, achter de CMG:
+               leidende streng vlak achter de CMG, volgende streng op het nieuwste Okazaki-fragment */
+            const qi = b.indexOf(q);
+            if (!ligAll && tau - FIRE[qi] >= .4 && R0 - L0 > 40) {
+              const pol = (x, y, sd) => `<path d="${eiwitPad(x, y, 12, 10, sd, .1)}" fill="${C.prot2}" fill-opacity=".9" stroke="#b9a6ff" stroke-width="1.5"/>`;
+              if (!q.mr && q.xr < X1) { dna += pol(rx1, yBotNew(rx1) + 4, 51); if (topA !== null && topA > q.o) dna += pol(topA, yTopNew(topA) - 4, 52); }
+              if (!q.ml && q.xl > X0) { dna += pol(lx0, yTopNew(lx0) - 4, 53); if (botE !== null && botE < q.o) dna += pol(botE, yBotNew(botE) + 4, 54); }
             }
           }
           // vorken: CMG op de leidende-streng-matrijs
@@ -285,9 +298,10 @@ export default {
             const q = b[i];
             // ORC/Cdc6/Cdt1 verdwijnen na licentie
             const preOp = step === 1 ? 1 - (main ? sub(p, .86, 1) * .75 : .75) : fired ? 0 : !main && step === 3 ? .25 * (1 - sub(p, 0, .2)) : !main && step === 4 ? .25 * sub(p, 0, .2) : .25;   // in de ingezoomde bel (stap 3) geen half afgesneden labels van de buren
-            pr += ePill(o - 70, CY - 44, 62, 28, 'ORC', C.prot3, kO * preOp * lic, 15);
-            pr += ePill(o - 70, CY - 78, 66, 26, 'Cdc6', C.prot2, kC6 * preOp, 14);
-            pr += ePill(o + 78, CY - 60, 66, 26, 'Cdt1', C.prot2, (step === 1 && main ? sub(p, .35, .45) * (1 - sub(p, .8, .95)) : 0), 14);
+            /* ORC en Cdc6 zitten OP het origin-DNA, naast de MCM-ringen (ORC raakt de linkerring); Cdt1 begeleidt de rechterring */
+            pr += ePill(o - 72, CY - 26, 62, 28, 'ORC', C.prot3, kO * preOp * lic, 15);
+            pr += ePill(o - 140, CY - 25, 66, 26, 'Cdc6', C.prot2, kC6 * preOp, 14);
+            pr += ePill(o + 76, CY - 28, 66, 26, 'Cdt1', C.prot2, (step === 1 && main ? sub(p, .35, .45) * (1 - sub(p, .8, .95)) : 0), 14);
             // MCM-hexameren
             const hex = (x, y, col, op, lbl) => op <= .01 ? '' : `<g opacity="${f1(op)}"><path d="${eiwitPad(x, y, 20, 33, 9, .07)}" fill="${col}" fill-opacity=".28" stroke="${col}" stroke-width="3"/>${lbl ? txt(x, y + 5, lbl, '#fff', 12) : ''}</g>`;
             if (!fired || k < 1) {
@@ -325,7 +339,7 @@ export default {
           pr += tag(fL - 40, CY - 128, T2('vork', 'fork'), C.text, 20, 'middle', ka) + arrow(fL - 90, CY - 100, fL - 10, CY - 100, C.text, 3.5, ka);
           pr += tag(fR + 40, CY - 128, T2('vork', 'fork'), C.text, 20, 'middle', ka) + arrow(fR + 90, CY - 100, fR + 10, CY - 100, C.text, 3.5, ka);
           pr += tag(XM, CY - 150, T2('de vorken raken elkaar: kopiëren stopt', 'the forks meet: copying stops'), C.text, 21, 'middle', ease(sub(p, .4, .5)));
-          const kg = ease(sub(p, .48, .6)) * (1 - .6 * sub(p, .8, .95)), yT = CY - G / 2 - H + 14, yB = CY + G / 2 + H - 14;
+          const kg = ease(sub(p, .48, .6)) * (1 - .6 * sub(p, .8, .95)), yT = CY - G / 2 - H + 9, yB = CY + G / 2 + H - 9;   // naad op de nieuwe streng (die ligt 9 px van de matrijs)
           for (const [y, dy] of [[yT, 1], [yB, -1]]) {
             pr += prot(XM, y + dy * 21, 46, 16, C.ok, T2('ligase', 'ligase'), 15, kg);
             pr += `<g opacity="${f1(ease(sub(p, .6, .72)))}"><circle cx="${XM}" cy="${y}" r="9" fill="none" stroke="${C.ok}" stroke-width="3"/></g>`;

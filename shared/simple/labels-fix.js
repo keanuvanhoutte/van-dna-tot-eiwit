@@ -2,6 +2,8 @@
  * Uit de beeldcontroles (overlap, afgesneden, lege pillen, vaktermen) en voor woorden die per figuur iets anders betekenen. */
 export default {
   nl: {
+    "crispr|Cas1–Cas2": "knip-eiwitten",
+    "endocytose|microtubulus": "spoor",
     "mmp1|propeptide (slot)": "slot",
     "mmp1|Cys92": "",
     "mmp1|Zn²⁺": "zink",
@@ -774,6 +776,8 @@ export default {
     "tertiair|Structuur 1BBB laden uit de Protein Data Bank…": "3D-figuur laden…",
   },
   en: {
+    "crispr|Cas1–Cas2": "cutting proteins",
+    "endocytose|microtubule": "track",
     "mmp1|propeptide (lock)": "lock",
     "mmp1|Cys92": "",
     "mmp1|Zn²⁺": "zinc",

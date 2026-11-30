@@ -104,6 +104,8 @@ export function sceneKern() {
       <!-- lineair dubbelstrengs genoom met aan elk uiteinde het terminale eiwit -->
       <path d="M520,575 q20,40 60,30 q40,-10 50,30 q8,30 40,28" stroke="${C.tdna}" stroke-width="3.5" fill="none" opacity=".85" filter="url(#glow)"/>
       <circle cx="520" cy="575" r="6" fill="${C.prot}"/><circle cx="670" cy="663" r="6" fill="${C.prot}"/>
+      <!-- de cel leest het virus-DNA af: één Pol II op het virus-DNA met een kort RNA (zelfde tekening als de kerstboom) -->
+      <path d="M601,597 q-8,-14 0,-28" stroke="${C.rna}" stroke-width="3" fill="none" opacity=".95"/><path d="${eiwitPad(601, 603, 9, 7.5, 41, .1)}" fill="${C.prot}"/>
       <circle data-anchor="adeno" cx="555" cy="560" r="1" fill="none"/>
     </g>
     <text x="${cx}" y="${cy + R - 60}" fill="${C.muted}" font-size="22" text-anchor="middle" font-family="Inter" opacity=".75">${L({ nl: 'nucleoplasma', en: 'nucleoplasm' })}</text>

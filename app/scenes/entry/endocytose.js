@@ -96,6 +96,11 @@ export default {
     <g id="en-rec"></g>
     <g id="en-vatp"></g>
 
+    <g id="en-mt" opacity="0"><!-- stap 9: microtubulus, het spoor waarlangs het capside naar de kernporie reist -->
+      <line x1="770" y1="533" x2="470" y2="672" stroke="#7c8aa8" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+      <line x1="770" y1="533" x2="470" y2="672" stroke="#b4c0da" stroke-width="2" stroke-dasharray="7 5" opacity=".8"/>
+      ${txt(700, 628, T2('microtubulus', 'microtubule'), '#9aa6c2', 20)}
+    </g>
     <g data-node="adeno" data-color="${PINK}" data-label="${T2('Adenovirus-capside', 'Adenovirus capsid')}">
       <g id="en-virus"></g><circle id="en-virus-a" data-anchor="adeno" cx="${PX}" cy="250" r="1" fill="none"/>
     </g>
@@ -162,16 +167,18 @@ export default {
           : step === 2 ? 1 : step === 3 ? 1 - ease(sub(p, 0, .35)) : 0;
         if (clOn > .01) {
           if (step <= 1 || (step === 2 && p < .5)) {
-            for (let i = -4; i <= 4; i++) {
-              // ver genoeg van het membraan dat de poten (≈ 26 px) nooit tot aan de buitenkant reiken: klathrine zit enkel aan de cytosolkant
-              const [x, y, a] = opKnop(i * 48, 42, kn);
-              cl += triskelion(x, y, i * 27 + a, .86, '#8fa8ff', clOn * clamp(1.15 - Math.abs(i) / 5.5) * clamp((y - MEM - 30) / 15));
+            /* aaneengesloten mantel tegen de cytosolkant van de kuil: naburige triskelions grijpen in elkaar (34 px uit elkaar, poten ≈ 26 px)
+               en één poot wijst naar het membraan en raakt het; de poten reiken nooit tot de buitenkant (klathrine zit enkel aan de cytosolkant).
+               De adaptoren (AP-2, op ±50) liggen in de opening tussen de triskelions op ±34 en ±68. */
+            for (let i = -6; i <= 6; i++) {
+              const [x, y, a] = opKnop(i * 34, 34, kn);
+              cl += triskelion(x, y, a - 90 + (i % 2 ? 22 : -22), .86, '#8fa8ff', clOn * clamp(1.2 - Math.abs(i) / 8) * clamp((y - MEM - 26) / 15));
             }
           } else {
-            for (let i = 0; i < 7; i++) {
-              const a = i * 51 + 20;
-              const tx = cx + Math.cos(a * Math.PI / 180) * (cr + 42), ty = cy + Math.sin(a * Math.PI / 180) * (cr + 42);
-              cl += triskelion(tx, ty, a, .9, '#8fa8ff', clOn * clamp((ty - MEM - 45) / 20));   // nooit boven het plasmamembraan (buiten de cel)
+            for (let i = 0; i < 18; i++) {   // gesloten mantel rond het losse blaasje, één poot naar het membraan
+              const a = i * 20 + 10;
+              const tx = cx + Math.cos(a * Math.PI / 180) * (cr + 34), ty = cy + Math.sin(a * Math.PI / 180) * (cr + 34);
+              cl += triskelion(tx, ty, a + 180 + (i % 2 ? 22 : -22), .9, '#8fa8ff', clOn * clamp((ty - MEM - 40) / 20));   // nooit boven het plasmamembraan (buiten de cel)
             }
           }
         }
@@ -237,7 +244,9 @@ export default {
         // in het losse blaasje iets kleiner getekend, zodat virus en LNP elkaar niet overlappen
         const VR = !los ? 36 : step === 2 ? lerp(36, 31, uL) : 31;
         let [vx, vy] = vrachtXY(-1), esc = 0;
-        if (step === 5 && p > .5) { esc = ease(sub(p, .5, 1)); vx = lerp(cx - off, cx - cr - 95, esc); vy = lerp(cy, cy - 30, esc); }
+        const vWand = cx - cr + VR + 12;     // stap 6: het capside schuift eerst tegen de wand van het blaasje (daar komt proteïne VI vrij)
+        if (step === 5) vx = lerp(cx - off, vWand, ease(sub(p, .05, .3)));
+        if (step === 5 && p > .5) { esc = ease(sub(p, .5, 1)); vx = lerp(vWand, cx - cr - 95, esc); vy = lerp(cy, cy - 30, esc); }
         if (step >= 6) { vx = LE[0] - LE[2] - 95; vy = LE[1] - 30; }
         if (step === 8) { const u = ease(sub(p, .15, .85)); vx = lerp(LE[0] - LE[2] - 95, 560, u); vy = lerp(LE[1] - 30, 630, u); }
         const vOp = 1;                       // het ontsnapte virus blijft in beeld (het wordt niet afgebroken)
@@ -278,6 +287,7 @@ export default {
         } else $('en-ribo-body').innerHTML = '';
 
         $('en-tonuc').setAttribute('opacity', f1(step === 8 ? ease(sub(p, .3, .7)) : 0));
+        $('en-mt').setAttribute('opacity', f1(step === 8 ? ease(sub(p, 0, .15)) : 0));
 
         /* notities */
         let no = '';
@@ -287,7 +297,17 @@ export default {
           <line x1="${PX - 170}" y1="${MEM + 86}" x2="${PX - 66}" y2="${MEM + 38}" stroke="#8fa8ff" stroke-width="2"/></g>`;
         if (step === 5) {
           no += `<g opacity="${f1(ease(sub(p, .15, .5)))}">${txt(LE[0] - 240, LE[1] + 190, T2('proteïne VI steekt in het membraan', 'protein VI inserts into the membrane'), '#ff9d5c', 22)}
-            ${[0, 1, 2, 3].map(i => `<path d="M${LE[0] - LE[2] - 4 + i * 6},${LE[1] - 70 + i * 26} q14,-8 26,2" stroke="#ff9d5c" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
+            </g>`;
+          /* proteïne VI: komt vrij uit het capside dat tegen de wand ligt, steekt in het membraan (korte helixjes dwars in de dubbellaag)
+             en blijft in de gescheurde randen zitten wanneer het gat opengaat (gat = 185° ± 34°, zie hierboven) */
+          const kG = ease(sub(p, .4, .55)), uIn = ease(sub(p, .18, .38));
+          [[-1, 24, 14], [-1, 8, 5], [1, 8, 5], [1, 24, 14]].forEach(([sg, b0, o1], i) => {
+            const ang = (185 + sg * lerp(b0, 34 + o1, kG)) * Math.PI / 180, ca = Math.cos(ang), sa = Math.sin(ang);
+            const mx = cx + ca * cr, my = cy + sa * cr;                       // plaats in de wand
+            const sx = vx - VR * .4, sy = vy + (i - 1.5) * 12;                  // vertrekpunt: aan het capside (vx/vy: huidige plaats van het virus)
+            const x = lerp(sx, mx, uIn), y = lerp(sy, my, uIn);
+            no += `<path d="M${f1(x + ca * 13)},${f1(y + sa * 13)} q${f1(-ca * 13 - sa * 6)},${f1(-sa * 13 + ca * 6)} ${f1(-ca * 26)},${f1(-sa * 26)}" stroke="#ff9d5c" stroke-width="5" fill="none" stroke-linecap="round" opacity="${f1(ease(sub(p, .12, .22)))}"/>`;
+          });
         }
         if (step === 6) no += `<g opacity="${f1(ease(sub(p, .2, .55)))}">${txt(LE[0] + 110, LE[1] + 175, T2('slechts enkele procenten van het mRNA ontsnapt', 'only a few per cent of the mRNA escapes'), LIP, 21)}</g>`;
         if (step === 8) {

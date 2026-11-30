@@ -211,7 +211,8 @@ export default {
             const arrive = step === 5 ? ease(sub(p, .3 + k * .1, .6 + k * .1)) : 1;
             const gx = lerp(TGN[0] + 30, x, arrive), gy = lerp(GY - 110, y, arrive);
             // na het Ca²⁺-signaal: naar het membraan, dan versmelten (knop die openvloeit) en de inhoud komt buiten de cel
-            const go = step === 6 ? ease(sub(p, .6, .72)) : step === 7 ? 1 : 0, kf = step === 6 ? ease(sub(p, .72, .9)) : step === 7 ? 1 : 0;
+            /* stap 7: de korrels liggen eerst aangemeerd tegen het membraan en wachten; pas na het Ca²⁺-signaal versmelten ze */
+            const go = step === 6 ? ease(sub(p, .05, .3)) : step === 7 ? 1 : 0, kf = step === 6 ? ease(sub(p, .66, .86)) : step === 7 ? 1 : 0;
             const dy = lerp(gy, DOCKY[k], go), m = [pmX(DOCKY[k]), DOCKY[k]], dock = [m[0] - 22 - 14, DOCKY[k]];
             if (arrive > 0) {
               if (kf <= 0) v += blaasje(lerp(gx, dock[0], go), dy, 22, { w: 8, lumen: 'rgba(240,107,192,.3)', rand: GRAN }) + `<circle cx="${f1(lerp(gx, dock[0], go))}" cy="${f1(dy)}" r="11" fill="${GRAN}"/>`;
@@ -220,14 +221,21 @@ export default {
                 const c = [lerp(kb.c[0], m[0] + 40 + k * 14, ease(sub(kf, .45, 1))), m[1]];
                 v += kb.svg + `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="9" fill="${GRAN}"/>`;
               }
+              // Ca²⁺ in het cytosol bindt op de aangemeerde korrel (cytosolkant) → signaal om te versmelten
+              const kCa = step === 6 ? ease(sub(p, .42, .56)) * (1 - ease(sub(p, .86, .96))) : 0;
+              if (kCa > .01) [150, 210].forEach(a => { const ar = a * Math.PI / 180; v += `<circle cx="${f1(dock[0] + Math.cos(ar) * 27)}" cy="${f1(DOCKY[k] + Math.sin(ar) * 27)}" r="5.5" fill="#ffe08a" opacity="${f1(kCa)}"/>`; });
             }
           });
-          if (step === 6) v += T(1540, 400, 'Ca²⁺', { size: 26, col: '#ffe08a', w: 800, op: sub(p, .5, .6) * (1 - sub(p, .9, 1)) }) + (p > .5 && p < .9 ? `<circle cx="1540" cy="392" r="${f1(20 + 40 * ((p - .5) / .4))}" fill="none" stroke="#ffe08a" stroke-width="3" opacity="${f1(1 - (p - .5) / .4)}"/>` : '');
+          if (step === 6) v += T(1382, 312, 'Ca²⁺', { size: 26, col: '#ffe08a', w: 800, op: sub(p, .42, .52) * (1 - sub(p, .9, 1)) });   // in het cytosol, links naast de aangemeerde korrels
           // lysosomaal: TGN → endosoom (clathrine) → lysosoom; receptor terug
           const lp = step === 7 ? p : step === 5 ? p * .5 : 0;
+          /* clathrineblaasje met M6P-receptor (paars, in de wand) die het enzym (rood) vasthoudt; het raakt het endosoom en versmelt ermee */
+          const dE = [-.625, -.781], mE = [ENDO[0] + dE[0] * 44, ENDO[1] + dE[1] * 44], tE = [ENDO[0] + dE[0] * 64, ENDO[1] + dE[1] * 64];
+          const m6p = (x, y) => ves(x, y, CLATH, null, 16) + `<path d="${eiwitPad(x, y + 8, 4, 7, 12, .08)}" fill="${C.prot}"/><circle cx="${f1(x)}" cy="${f1(y - 1)}" r="5" fill="#ff6b6b"/>`;
           for (let k = 0; k < 2; k++) {
             const u = clamp(lp * 1.6 - k * .3);
-            if (u > 0 && u < 1) { const pos = qb([TGN[0] + 20, GY + 150], [1060, 640], [ENDO[0] - 30, ENDO[1] - 20], u); v += ves(pos[0], pos[1], CLATH, '#ff6b6b', 16); }
+            if (u > 0 && u < .85) { const pos = qb([TGN[0] + 20, GY + 150], [1060, 640], tE, u / .85); v += m6p(pos[0], pos[1]); }
+            else if (u >= .85 && u < 1) v += knop(mE, dE, 16, 1 - (u - .85) / .15, { w: 7, lumen: 'rgba(201,165,116,.18)' }).svg;
           }
           if (step === 7) {
             const rel = sub(p, .55, .75), toL = ease(sub(p, .7, .92)), back = ease(sub(p, .6, .95));
@@ -264,8 +272,21 @@ export default {
         if (step === 4) {
           const k = sub(p, .05, .25);
           const rows = [[0, T2('cis: M6P op', 'cis: M6P on'), T2('lysosomale enzymen', 'lysosomal enzymes')], [1.5, T2('medial: Man eraf,', 'medial: Man off,'), T2('GlcNAc erbij', 'GlcNAc on')], [3, T2('trans: Gal, Sia', 'trans: Gal, Sia'), T2('(ook op O-glycanen)', '(also on O-glycans)')]];
-          rows.forEach(([i, a, b], j) => { const kk = sub(p, .05 + j * .2, .25 + j * .2), y0 = GY - 150 + j * 110; lb += panel(X0 + i * SPC - 100, y0, 200, 76, { op: kk, fill: 'rgba(13,20,38,.9)' }) + T(X0 + i * SPC, y0 + 32, a, { size: 18, op: kk }) + T(X0 + i * SPC, y0 + 58, b, { size: 18, op: kk }); });
-          lb += `<g opacity="${f1(sub(p, .6, .8))}">${sugar('GlcNAc', X0 + 3 * SPC + 130, GY + 70, 12)}${sugar('Gal', X0 + 3 * SPC + 158, GY + 70, 12)}${sugar('Sia', X0 + 3 * SPC + 186, GY + 70, 12)}</g>`;
+          /* tekstvakken in een kolom links naast de stapel (niet over de cisternen); elk vak begint met de naam van zijn schijf */
+          rows.forEach(([i, a, b], j) => { const kk = sub(p, .05 + j * .2, .25 + j * .2), y0 = GY - 300 + j * 86, xm = 462; lb += panel(xm - 100, y0, 200, 76, { op: kk, fill: 'rgba(13,20,38,.9)' }) + T(xm, y0 + 32, a, { size: 18, op: kk }) + T(xm, y0 + 58, b, { size: 18, op: kk }); });
+          /* in elke schijf: een Golgi-enzym (paars) in de wand dat het vrachteiwit in het midden raakt; de suikers hangen AAN dat
+             vrachteiwit. cis: M6P op een lysosomaal enzym (rood); medial: GlcNAc; trans: + Gal en siaalzuur */
+          for (let i = 0; i < 4; i++) {
+            const xc = X0 + i * SPC - 16, row = i === 0 ? 0 : i === 3 ? 2 : 1, kk = sub(p, .05 + row * .2, .25 + row * .2), cy = GY;
+            lb += `<path d="${eiwitPad(xc + 5, cy + 13, 6, 9, 60 + i, .1)}" fill="${C.prot}" opacity="${f1(sub(p, 0, .1))}"/>`;
+            if (i === 0) lb += `<circle cx="${f1(xc + 2)}" cy="${cy}" r="8" fill="#ff6b6b" opacity="${f1(kk)}"/>` + `<line x1="${f1(xc + 1)}" y1="${cy - 7}" x2="${f1(xc - 2)}" y2="${cy - 14}" stroke="#c8d2e6" stroke-width="1.6" opacity="${f1(kk)}"/>` +
+              sugar('Man', xc - 2, cy - 17, 5, kk) + `<circle cx="${f1(xc - 2)}" cy="${cy - 28}" r="4.5" fill="#ffc247" stroke="#0a1224" stroke-width="1.2" opacity="${f1(kk)}"/>`;
+            else {
+              const chainS = i === 3 ? ['GlcNAc', 'Gal', 'Sia'] : ['GlcNAc'];
+              lb += `<line x1="${f1(xc + 1)}" y1="${cy - 7}" x2="${f1(xc - 2)}" y2="${f1(cy - 14 - 12 * (chainS.length - 1))}" stroke="#c8d2e6" stroke-width="1.6" opacity="${f1(kk)}"/>`;
+              chainS.forEach((sg, k) => lb += sugar(sg, xc - 2, cy - 15 - 12 * k, 5, kk));
+            }
+          }
         }
         if (step === 5) {
           lb += T(1320, 540, T2('constitutief', 'constitutive'), { size: 20, col: C.mem, op: sub(p, .1, .3) });
@@ -274,7 +295,9 @@ export default {
         }
         if (step === 6) lb += T(1440, 580, T2('continu', 'continuously'), { size: 20, col: C.mem, anchor: 'end' }) + T(1380, 178, T2('op signaal', 'on signal'), { size: 20, col: GRAN, op: sub(p, .55, .7), anchor: 'end' });
         if (step === 7) {
-          lb += T(1040, 700, T2('M6P-receptor + enzym', 'M6P receptor + enzyme'), { size: 19, col: '#ff6b6b', anchor: 'end', op: sub(p, 0, .15) });
+          { const kM = sub(p, 0, .15) * (1 - sub(p, .78, .88));   // naam + lijntje naar de blaasjes op weg naar het endosoom
+            lb += T(1040, 704, T2('M6P-receptor + enzym', 'M6P receptor + enzyme'), { size: 19, col: '#ff6b6b', anchor: 'end', op: kM }) +
+              `<line x1="1044" y1="694" x2="1062" y2="662" stroke="#ff6b6b" stroke-width="2" opacity="${f1(kM)}"/>`; }
           lb += T(ENDO[0] + 60, ENDO[1] + 146, T2('zuur → enzym laat los', 'acidic → enzyme released'), { size: 20, col: '#ff6b6b', op: sub(p, .5, .6), anchor: 'end' });
           lb += T(1110, 578, T2('receptor terug', 'receptor returns'), { size: 18, col: C.mem, op: sub(p, .6, .7), anchor: 'start' });
         }
