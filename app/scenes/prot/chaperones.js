@@ -166,7 +166,8 @@ export default {
         let bind = 0, lid = 0, nuc = 'ATP', h40 = 0, nef = 0, rel = 0;       // lid: 0 open, 1 dicht
         if (step === 1) { bind = ease(sub(p, .2, .75)); h40 = ease(sub(p, 0, .35)); }
         if (step === 2) { bind = 1; h40 = 1 - ease(sub(p, .6, .9)); lid = ease(sub(p, .3, .7)); nuc = p > .3 ? 'ADP' : 'ATP'; }
-        if (step === 3) { nef = ease(sub(p, 0, .3)) * (1 - ease(sub(p, .8, 1))); nuc = p < .35 ? 'ADP' : p < .5 ? '' : 'ATP'; lid = 1 - ease(sub(p, .5, .75)); bind = 1 - ease(sub(p, .65, 1)); rel = sub(p, .65, 1); }
+        let nefOp = 0;
+        if (step === 3) { nef = ease(sub(p, 0, .3)); nefOp = nef * (1 - ease(sub(p, .85, 1))); nuc = p < .35 ? 'ADP' : p < .5 ? '' : 'ATP'; lid = 1 - ease(sub(p, .5, .75)); bind = 1 - ease(sub(p, .65, 1)); rel = sub(p, .65, 1); }
         if (step >= 4) { bind = 0; }
         const pts = lerpPts(CH_FREE, CH_BOUND, bind);
         let cs = chain(pts, { w: 8 });
@@ -179,8 +180,9 @@ export default {
         let hs = enz(760, 560, 130, 95, 'NBD', { fs: 24, dy: 20 }) + enz(930, 470, 78, 55, 'SBDβ', { fs: 21, dy: 30 });
         hs += tag(760, 530, nuc || '·', ATPC, { fs: 20, op: nuc ? 1 : 0 });
         if (step === 2) hs += spark(760, 530, sub(p, .25, .5));
-        if (step === 3 && p > .3 && p < .55) hs += tag(lerp(760, 600, sub(p, .3, .5)), lerp(530, 700, sub(p, .3, .5)), 'ADP', ATPC, { fs: 18, op: 1 - sub(p, .45, .55) });
-        if (step === 3 && p > .4 && p < .6) hs += tag(lerp(560, 760, sub(p, .4, .5)), lerp(720, 530, sub(p, .4, .5)), 'ATP', ATPC, { fs: 18 });
+        /* NEF ligt tegen het NBD: ADP gaat eruit (naar onder), nieuw ATP komt binnen (van rechtsonder) */
+        if (step === 3 && p > .3 && p < .55) hs += tag(lerp(760, 720, sub(p, .3, .5)), lerp(530, 740, sub(p, .3, .5)), 'ADP', ATPC, { fs: 18, op: 1 - sub(p, .45, .55) });
+        if (step === 3 && p > .4 && p < .6) hs += tag(lerp(880, 760, sub(p, .4, .5)), lerp(740, 530, sub(p, .4, .5)), 'ATP', ATPC, { fs: 18 });
         hs += T(615, 480, 'Hsp70', { size: 30, col: C.prot, w: 800, anchor: 'end' }) + T(615, 514, T2('bacterie: DnaK', 'bacteria: DnaK'), { size: 22, col: C.muted, anchor: 'end' });
         $('ch-hsp').innerHTML = step <= 3 ? hs : hs.replace('<g ', '<g ');
         // deksel (SBDα, helixdomein) hangt met zijn scharnier aan SBDβ; open (ATP) = weggeklapt naar rechtsonder,
@@ -193,7 +195,7 @@ export default {
         // co-chaperones
         let co = '';
         if (h40 > .01) co += enz(lerp(700, 850, h40), lerp(300, 380, h40), 70, 36, 'Hsp40', { col: C.prot2, fs: 20, op: h40, fillOp: .5 });
-        if (nef > .01) co += enz(lerp(420, 610, nef), lerp(660, 600, nef), 70, 36, 'NEF', { col: C.prot2, fs: 20, op: nef, fillOp: .5 });
+        if (nefOp > .01) co += enz(lerp(420, 618, nef) - 40 * sub(p, .85, 1), lerp(700, 650, nef) + 20 * sub(p, .85, 1), 70, 36, 'NEF', { col: C.prot2, fs: 20, op: nefOp, fillOp: .5 });
         $('ch-co').innerHTML = co;
         // labels
         let lb = '';
@@ -244,7 +246,7 @@ export default {
         }
         if (step === 7) { const y = lerp(EQ - 110, 110, ease(sub(p, .55, .9))); g += folded(CX, y, 1); g += T(CX + 250, 130, T2('natief eiwit vrij', 'native protein released'), { size: 20, col: C.chain, op: sub(p, .8, .95), anchor: 'start' }); }
         // labels paneel B
-        g += T(CX, 760, T2('GroEL: 2 ringen × 7 subeenheden (doorsnede)', 'GroEL: 2 rings × 7 subunits (cross-section)'), { size: 22, col: C.prot });
+        g += T(CX, 735, T2('GroEL: 2 ringen × 7 subeenheden (doorsnede)', 'GroEL: 2 rings × 7 subunits (cross-section)'), { size: 22, col: C.prot });
         if (step === 4) g += TL(CX, 830, [T2('mens: TRiC/CCT (2 × 8 verschillende subeenheden, ingebouwd deksel)', 'human: TRiC/CCT (2 × 8 different subunits, built-in lid)')], { size: 20, col: '#c9d2e4', w: 500 });
         if (step === 5) g += T(CX + 290, EQ - 190, T2('hydrofobe plaatsen', 'hydrophobic sites'), { size: 20, col: HYD, anchor: 'start' });
         if (step === 6) g += T(CX + 330, EQ - 150, T2('hydrofiele wand', 'hydrophilic wall'), { size: 20, col: '#5fd3e6', anchor: 'start', op: sub(p, .35, .5) });

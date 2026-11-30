@@ -221,11 +221,14 @@ export default {
           g += hPlus(X0 + 250, E(.3, .5));
         }
         if (step === 4) {
-          const cut = p > .35, fold = E(.42, .85), sOp = cut ? 1 - E(.45, .8) : 1;
+          /* signaalpeptidase zit op het membraan aan de periplasmakant, tegen de knipplek (tussen bolletje 7 en 8);
+             het afgeknipte signaalpeptide blijft in het membraan achter */
+          const cut = p > .35, fold = E(.42, .85), sOp = cut ? 1 - .3 * E(.45, .8) : 1;
           const P = layTrans(M), Pm = P.map((q, i) => i < S ? q : [lerp(q[0], FOLD.cx, fold * .7), lerp(q[1], FOLD.cy, fold * .7)]);
-          g += `<g opacity="${f1(E(.05, .25))}">` + eiwit(X0 - 76, YI - 22, 22, 15, K.res, { seed: 44 }) + txt(X0 - 104, YI - 48, 'signaalpeptidase', K.res, 21, 'end', 800) + '</g>';
-          if (p > .25 && p < .5) g += txt(X0 - 52, YI - 34, '✂', '#fff', 26, 'middle', 800);
+          g += `<g opacity="${f1(E(.05, .25))}">` + eiwit(X0 - 58, YI - 34, 22, 18, K.res, { seed: 44 }) + txt(X0 - 90, YI - 50, T2('signaalpeptidase', 'signal peptidase'), K.res, 21, 'end', 800) + '</g>';
+          if (p > .25 && p < .5) g += txt(X0 - 92, YI - 20, '✂', '#fff', 26, 'middle', 800);
           g += keten(Pm, { sigOp: sOp, matOp: 1 - fold, cut });
+          g += `<g opacity="${f1(E(.5, .7))}"><line x1="${X0 - 96}" y1="${YI + 32}" x2="${X0 - 42}" y2="${YI + 8}" stroke="${SIGH}" stroke-width="2"/>` + txt(X0 - 100, YI + 46, T2('signaalpeptide', 'signal peptide'), SIGH, 21, 'end', 700) + '</g>';
           g += vouwing(FOLD.cx, FOLD.cy, 60, 52, { col: C.chain, op: fold });
         }
         // gevouwen Sec-eiwit blijft in het periplasma (stap 5) en gaat in stap 6 via type II naar buiten
@@ -274,7 +277,7 @@ export default {
             `<rect x="${T1X - 26}" y="170" width="52" height="${YO + 82 - 170}" rx="16" fill="#0b1224"/><rect x="${T1X - 26}" y="170" width="52" height="${YO + 82 - 170}" rx="16" fill="${T1C}" fill-opacity=".45" stroke="${T1C}" stroke-width="3"/>` +
             `<rect x="${T1X - 7}" y="176" width="14" height="${YI - 196}" rx="7" fill="#0b1224" fill-opacity=".6"/>` + '</g>';
           // eiwit door type I: ontvouwen keten, label vooraan (C-terminaal)
-          const N = 18, prog = step === 6 ? E(.2, .95) : 1, head = lerp(YI + 260, 165 - N * D - 20, prog);
+          const N = 18, prog = step === 6 ? E(.2, .95) : 1, head = lerp(YI + 260, 205 - (N - 1) * D, prog);   // eind: de staart zit nog in de top van TolC, de rest komt eruit
           const B = Array.from({ length: N }, (_, i) => { const y = head + i * D; return y < 165 ? [T1X - (165 - y), 160 + Math.sin(i) * 4] : [T1X + (y > YI + 40 ? Math.sin(i) * 8 : 0), y]; });
           if (step === 6 ? p > .15 : true) g += `<g opacity="${f1(step === 6 ? E(.15, .25) : dim)}"><path d="M${B.map(q => f1(q[0]) + ',' + f1(q[1])).join(' L')}" stroke="${C.chain}" stroke-width="3" fill="none"/>` +
             B.map(([a, b], i) => `<circle cx="${f1(a)}" cy="${f1(b)}" r="6" fill="${i < 3 ? SIGH : C.chain}" stroke="#0a1224" stroke-width="1.5"/>`).join('') + '</g>';

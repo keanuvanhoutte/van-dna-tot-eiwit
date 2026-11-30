@@ -1,5 +1,6 @@
 import { C, T2, svgOpen, txt, cam, sub, ease, lerp, f1 } from '../../kit.js';
-import { K, prot, panel, arcPath, onCircle, rodCell } from './_bkit.js';
+import { K, prot, panel, arcPath, onCircle, rodCell, rodInner } from './_bkit.js';
+import { LIPID } from '../../bio.js';
 
 /* Bacteriële replicatie: één oorsprong (oriC, DnaA), twee vorken in tegengestelde richting, ≈ 1 000 nt/s per vork (DNA-polymerase III),
  * ontmoeting in de ter-zone (Tus–ter), twee dochterchromosomen. Bronnen: Katayama et al. 2010, Alberts MBoC 4e (DNA Replication Mechanisms),
@@ -31,6 +32,8 @@ export default {
       p: { nl: 'Twee replisomen die bidirectioneel van oriC naar ter lopen.', en: 'Two replisomes moving bidirectionally from oriC to ter.' } },
     { c: K.rnap, t: 'helicase', d: { nl: 'Het enzym aan de spits van de vork dat de twee DNA-strengen uit elkaar haalt.', en: 'The enzyme at the tip of the fork that pulls the two DNA strands apart.' },
       p: { nl: 'DnaB, een hexamere 5′→3′-helicase op de achterblijvende matrijsstreng.', en: 'DnaB, a hexameric 5′→3′ helicase on the lagging-strand template.' } },
+    { c: '#5fd3e6', t: 'Pol III', d: { nl: 'Het kopieer-enzym: één zit op elke nieuwe streng, vlak achter de helicase, en bouwt die streng verder.', en: 'The copying enzyme: one sits on each new strand, just behind the helicase, and builds that strand further.' },
+      p: { nl: 'DNA-polymerase III-kern op leidende en achterblijvende streng, gekoppeld in het replisoom (τ-complex) achter DnaB.', en: 'DNA polymerase III core on leading and lagging strand, coupled in the replisome (τ complex) behind DnaB.' } },
     { c: NEW, t: { nl: 'in één stuk', en: 'in one piece' }, d: { nl: 'Op de ene streng kan het nieuwe DNA in één doorlopend stuk mee groeien met de vork.', en: 'On one strand the new DNA can grow in one continuous piece along with the fork.' },
       p: { nl: 'Leidende streng, continu gesynthetiseerd door DNA-polymerase III in 5′→3′-richting.', en: 'Leading strand, synthesised continuously by DNA polymerase III in the 5′→3′ direction.' } },
     { c: NEW, t: { nl: 'in brokjes', en: 'in chunks' }, d: { nl: 'Op de andere streng gaat het in de andere richting, dus in korte brokjes die later aan elkaar worden geplakt.', en: 'On the other strand it runs the other way, so in short chunks that are later joined together.' },
@@ -60,7 +63,7 @@ export default {
     return svgOpen() + `
     <g id="br-ring"></g>
     <g id="br-side"></g>
-    <g data-node="replicatie" data-color="${C.dna}" data-label="${T2('Vergelijk: replicatie bij de mens', 'Compare: replication in humans')}"><circle data-anchor="replicatie" cx="1250" cy="700" data-pos="below" r="1" fill="none"/><rect x="1249" y="734" width="2" height="2" fill="none"/></g>
+    <g data-node="replicatie" data-color="${C.dna}" data-label="${T2('Vergelijk: replicatie bij de mens', 'Compare: replication in humans')}"><circle data-anchor="replicatie" cx="1250" cy="742" data-pos="below" r="1" fill="none"/><rect x="1249" y="776" width="2" height="2" fill="none"/></g>
     <g data-node="bplasmide" data-color="${K.plas}" data-label="${T2('Plasmiden kopiëren zich ook', 'Plasmids copy themselves too')}"><circle data-anchor="bplasmide" cx="940" cy="790" data-pos="below" r="1" fill="none"/><rect x="249" y="734" width="2" height="2" fill="none"/></g>
     </svg>`;
   },
@@ -99,6 +102,13 @@ export default {
             const cx = CX + sd * lerp(0, 160, sep), cy = CY;
             g += ring(cx, cy, r) + `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(r - 14)}" fill="none" stroke="${NEW}" stroke-width="6"/>`;
           }
+          /* insnoering: de envelop groeit tussen de twee ringen naar binnen (deling in twee dochtercellen) */
+          { const { cy, r, d } = rodInner(140, 130, 760, 680), dep = 120 * sep;
+            for (const sg of [-1, 1]) {
+              const yOut = cy + sg * (r + d + 2), yIn = cy + sg * (r - dep), w0 = 24 + 46 * sep;   /* zachte, ronde insnoering i.p.v. een V */
+              const yE = cy + sg * (r + d - 4), side = `M${f1(CX - w0)},${f1(yE)} C${f1(CX - w0 * .45)},${f1(yE)} ${f1(CX - 16)},${f1(yIn + sg * 34)} ${f1(CX)},${f1(yIn)} C${f1(CX + 16)},${f1(yIn + sg * 34)} ${f1(CX + w0 * .45)},${f1(yE)} ${f1(CX + w0)},${f1(yE)}`;
+              g += `<path d="${side} L${f1(CX + w0 + 6)},${f1(yOut)} L${f1(CX - w0 - 6)},${f1(yOut)}Z" fill="${C.bg}"/><path d="${side}" fill="none" stroke="${LIPID.head}" stroke-width="5" stroke-linejoin="round"/>`;
+            } }
           g += `<g opacity="${f1(sub(p, .6, .8))}">` + txt(CX - 160, CY - 6, T2('dochter-', 'daughter'), C.text, 23, 'middle', 700) + txt(CX - 160, CY + 22, T2('chromosoom 1', 'chromosome 1'), C.text, 23, 'middle', 700) + txt(CX + 160, CY - 6, T2('dochter-', 'daughter'), C.text, 23, 'middle', 700) + txt(CX + 160, CY + 22, T2('chromosoom 2', 'chromosome 2'), C.text, 23, 'middle', 700) + '</g>';
         }
         $('br-ring').innerHTML = g;
@@ -117,8 +127,14 @@ export default {
           { const g0 = .25 + .75 * k; sd += `<line x1="${X0 + 40}" y1="${Yf - 112}" x2="${f1(lerp(X0 + 40, hx - 30, g0))}" y2="${f1(lerp(Yf - 112, Yf - 26, g0))}" stroke="${NEW}" stroke-width="5" marker-end="url(#arrow)"/>`; }   // leidende streng groeit mee naar de vork (helicase)
           for (let i = 0; i < 3; i++) { const x1 = hx - 60 - i * 105, x0 = x1 - 75; /* drie brokjes, binnen hun matrijs en het paneel */ const y1 = Yf + 26 + (hx - x1) * .28, y0 = Yf + 26 + (hx - x0) * .28; sd += `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x0)}" y2="${f1(y0)}" stroke="${NEW}" stroke-width="5" opacity="${f1(sub(k, i * .25, i * .25 + .2))}" marker-end="url(#arrow)"/>`; }
           sd += `<circle cx="${hx}" cy="${Yf}" r="26" fill="${K.rnap}" fill-opacity=".45" stroke="${K.rnap}" stroke-width="2.5"/>` + txt(hx + 4, Yf - 42, T2('helicase', 'helicase'), K.rnap, 22, 'middle', 700);
-          sd += txt(1080, Yf - 150, T2('in één stuk', 'in one piece'), NEW, 22, 'middle', 700) + txt(1040, Yf + 160, T2('in brokjes', 'in chunks'), NEW, 22, 'middle', 700);
-          sd += txt(1250, 690, T2('≈ 1 000 nt/s per vork → ≈ 40 min', '≈ 1,000 nt/s per fork → ≈ 40 min'), C.text, 22, 'middle', 700) + '</g>';
+          /* DNA-polymerase III achter de helicase, op elke nieuwe streng: één aan de groeiende punt van de leidende streng,
+             één op het brokje dat nu groeit op de achterblijvende streng */
+          { const g0 = .25 + .75 * k, lx = lerp(X0 + 40, hx - 30, g0) - 14, ly = lerp(Yf - 112, Yf - 26, g0) - 4;
+            const iC = Math.min(2, Math.floor(k / .25)), x1 = hx - 60 - iC * 105, gr = sub(k, iC * .25, iC * .25 + .2), tx = lerp(x1, x1 - 75, gr), ty = Yf + 26 + (hx - tx) * .28;
+            sd += prot(lx, ly - 6, 30, 20, '#5fd3e6', 1, 7, '') + prot(tx + 6, ty + 6, 30, 20, '#5fd3e6', 1, 8, '') +
+              txt(lx - 30, ly - 40, 'Pol III', '#5fd3e6', 20, 'end', 700) + txt(tx + 6, ty + 46, 'Pol III', '#5fd3e6', 20, 'middle', 700); }
+          sd += txt(1080, Yf - 150, T2('in één stuk', 'in one piece'), NEW, 22, 'middle', 700) + txt(1040, Yf + 200, T2('in brokjes', 'in chunks'), NEW, 22, 'middle', 700);
+          sd += txt(1250, 712, T2('≈ 1 000 nt/s per vork → ≈ 40 min', '≈ 1,000 nt/s per fork → ≈ 40 min'), C.text, 22, 'middle', 700) + '</g>';
         }
         $('br-side').innerHTML = sd;
       },

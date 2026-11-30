@@ -233,8 +233,11 @@ export default {
           ch += `<path d="M560,170 L${pts.slice().reverse().map(q => f1(q[0]) + ',' + f1(q[1])).join(' L')}" stroke="${C.chain}" stroke-width="5" fill="none"/>`;
           ch += pts.map(([x, y, a]) => bead(x, y, a, 15)).join('');
           ch += txt(pts[0][0] + 20, pts[0][1] - 95, T2('N-terminus', 'N-terminus'), '#6fa8ff', 22);
-          hsp = eiwit(760, 265, 60, 36, C.prot, { seed: 70, label: 'Hsp70', fs: 21, op: sub(p, .4, .7) });
-          $('vo-hspA').setAttribute('cx', 760); $('vo-hspA').setAttribute('cy', 302);
+          /* Hsp70 klemt een waterschuw stuk (W15 in de keten, index 14) vlak na de tunnel en rijdt mee naar buiten */
+          const wi = 14, wq = pts[wi];
+          const hx = wq ? wq[0] - 12 : 0, hy = wq ? wq[1] + 44 : 0;
+          if (wq) hsp = eiwit(hx, hy, 52, 34, C.prot, { seed: 70, label: 'Hsp70', fs: 21, op: sub(p, .6, .8) });
+          $('vo-hspA').setAttribute('cx', f1(wq ? hx : 760)); $('vo-hspA').setAttribute('cy', f1(wq ? hy + 38 : -9999));
         } else if (step >= 1 && step <= 3) {
           let u, jitter = 0, push = 1;
           if (step === 1) u = iCollapse * .25 * ease(p);
@@ -326,6 +329,9 @@ export default {
           // chaperonine-kooi (TRiC/CCT)
           tric += `<g opacity="${f1(ease(sub(p, .3, .6)))}"><path d="${eiwitPad(845, 365, 88, 56, 81, .06)}" fill="${C.prot}" fill-opacity=".2" stroke="${C.prot}" stroke-width="4"/><path d="${eiwitPad(845, 475, 88, 56, 82, .06)}" fill="${C.prot}" fill-opacity=".2" stroke="${C.prot}" stroke-width="4"/>` +
             `<rect x="805" y="330" width="80" height="180" rx="34" fill="#0b1224" fill-opacity=".6" stroke="${C.prot}" stroke-width="2" stroke-dasharray="6 6"/>`   /* twee ringen op elkaar met een holte in het midden (zijaanzicht) */ +
+            /* een keten die in de holte vouwt (zelfde bolletjes als de keten links) */
+            (() => { const q = [[828, 378], [852, 362], [866, 386], [842, 404], [826, 428], [850, 444], [868, 466], [844, 484]], ii = [3, 7, 10, 13, 17, 19, 22, 23];
+              return `<path d="M${q.map(v => v.join(',')).join(' L')}" stroke="${C.chain}" stroke-width="4" fill="none" stroke-linejoin="round" opacity=".85"/>` + q.map((v, j) => bead(v[0], v[1], SEQ[ii[j]], 10, 1, false)).join(''); })() +
             txt(845, 285, T2('chaperonine (TRiC)', 'chaperonin (TRiC)'), C.prot, 25) + '</g>';
           // aggregaat
           const ar = rng(3);

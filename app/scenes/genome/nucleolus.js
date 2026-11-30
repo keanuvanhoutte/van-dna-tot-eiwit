@@ -164,7 +164,7 @@ export default {
     </g>
     <g data-node="ribogenese" data-color="${C.rrna}" data-label="${T2('Ribosoombiogenese', 'Ribosome biogenesis')}"><g id="nl-exp"></g><circle data-anchor="ribogenese" cx="560" cy="640" r="1" fill="none"/></g>
     <g data-node="polymerasen" data-color="${C.prot}" data-label="${T2('RNA-polymerase I', 'RNA polymerase I')}" data-nolabel id="nl-mil">${mil}<g id="nl-tree"></g></g>
-    <g data-node="ribosoom" data-color="${C.rrna}" data-label="${T2('Ribosoom', 'Ribosome')}" id="nl-pre">${pre}<circle data-anchor="ribosoom" cx="1150" cy="708" r="1" fill="none"/></g>
+    <g data-node="ribosoom" data-color="${C.rrna}" data-label="${T2('Ribosoom', 'Ribosome')}" id="nl-pre">${pre}<circle data-anchor="ribosoom" cx="1048" cy="800" r="1" fill="none"/></g>
     </svg>`;
   },
   init(svg) {
@@ -209,10 +209,16 @@ export default {
 
         // snoRNP-modificaties op het 47S
         let mods = '';
-        /* snoRNP = gids-RNA (haarspeld die met het rRNA paart) + eiwitten, onder de balk zodat de paneltitel vrij blijft */
-        const snoRNP = (x, y, col, lab, seed) => `<path d="M${x - 26},${y - 8} C${x - 30},${y - 50} ${x - 4},${y - 70} ${x + 6},${y - 46} C${x + 14},${y - 30} ${x + 2},${y - 18} ${x + 22},${y - 8}" stroke="${col}" stroke-width="6" fill="none" stroke-linecap="round"/>` +
-          eiwit(x, y + 6, 34, 18, C.prot, { seed, bumps: .1 }) + eiwit(x + 30, y - 10, 13, 11, C.prot2, { seed: seed + 9 }) +
-          txt(x + 54, y + 4, lab[0], C.text, 17, 'start', 700) + txt(x + 54, y + 24, lab[1], '#b9c4dc', 14, 'start', 600);
+        /* snoRNP = gids-RNA + eiwitten, tegen de onderkant van de balk: het gids-stuk paart met het rRNA (streepjes = basenparen)
+           precies onder de plek die het merkt (grotere speld erboven); de rest van het snoRNA zit in de eiwitten */
+        const yb = PRE.y + 18;
+        const snoRNP = (x, col, lab, seed) => {
+          let bp = ''; for (let k = -24; k <= 24; k += 8) bp += `<line x1="${x + k}" y1="${yb}" x2="${x + k}" y2="${yb + 5}" stroke="${col}" stroke-width="2"/>`;
+          return `<line x1="${x}" y1="${PRE.y - 18}" x2="${x}" y2="${PRE.y - 34}" stroke="${col}" stroke-width="3"/><circle cx="${x}" cy="${PRE.y - 38}" r="6" fill="${col}" stroke="#fff" stroke-width="1.5"/>` +
+            bp + `<path d="M${x - 30},${yb + 7} H${x + 22} C${x + 46},${yb + 7} ${x + 44},${yb + 44} ${x + 14},${yb + 44}" stroke="${col}" stroke-width="6" fill="none" stroke-linecap="round"/>` +
+            eiwit(x - 4, yb + 44, 34, 18, C.prot, { seed, bumps: .1 }) + eiwit(x + 30, yb + 30, 13, 11, C.prot2, { seed: seed + 9 }) +
+            txt(x + 52, yb + 52, lab[0], C.text, 17, 'start', 700) + txt(x + 52, yb + 72, lab[1], '#b9c4dc', 14, 'start', 600);
+        };
         const mk = step === 4 ? ease(sub(p, .3, .8)) : step > 4 && step < 7 ? 1 : step === 7 ? 1 : 0;
         if (mk > .01) {
           const rr = rng(12);
@@ -222,7 +228,7 @@ export default {
             const x = x0 + 6 + rr() * (seg[1] - 12), me = rr() < .55;
             mods += `<g opacity="${f1(mk * (i / 26 < mk ? 1 : 0))}"><line x1="${f1(x)}" y1="${PRE.y - 18}" x2="${f1(x)}" y2="${PRE.y - 30}" stroke="${me ? C.trna : '#ff8a8a'}" stroke-width="2"/><circle cx="${f1(x)}" cy="${PRE.y - 33}" r="3.5" fill="${me ? C.trna : '#ff8a8a'}"/></g>`;
           }
-          mods += `<g opacity="${f1(step === 4 ? mk : step === 5 ? 1 - ease(sub(p, 0, .3)) : 0)}">${snoRNP(860, 760, C.trna, [T2('gids-RNA', 'guide RNA'), T2('zet een methylgroep (box C/D)', 'adds a methyl group (box C/D)')], 41)}${snoRNP(1190, 760, '#ff8a8a', [T2('gids-RNA', 'guide RNA'), T2('verbouwt een U tot Ψ (box H/ACA)', 'turns a U into Ψ (box H/ACA)')], 42)}</g>`;
+          mods += `<g opacity="${f1(step === 4 ? mk : step === 5 ? 1 - ease(sub(p, 0, .3)) : 0)}">${snoRNP(900, C.trna, [T2('gids-RNA', 'guide RNA'), T2('zet een methylgroep (box C/D)', 'adds a methyl group (box C/D)')], 41)}${snoRNP(1205, '#ff8a8a', [T2('gids-RNA', 'guide RNA'), T2('verbouwt een U tot Ψ (box H/ACA)', 'turns a U into Ψ (box H/ACA)')], 42)}</g>`;
         }
         $('nl-mods').innerHTML = mods;
 
@@ -230,18 +236,24 @@ export default {
         let pr = '';
         const cut = step === 5 ? ease(sub(p, .05, .45)) : step > 5 ? 1 : 0;
         if (cut > .01) {
-          const y = 740;
-          pr += `<g opacity="${f1(cut)}">` +
-            `<rect x="800" y="${y - 16}" width="170" height="32" fill="${C.rrna}"/>` + K(txt(885, y + 6, '18S', '#0a1224', 17, 'middle', 700)) +
-            `<rect x="1060" y="${y - 16}" width="40" height="32" fill="#7fe0c8"/>` + txt(1080, y + 6, '5.8S', '#0a1224', 12, 'middle', 700) +
-            `<rect x="1110" y="${y - 16}" width="290" height="32" fill="#1fa38a"/>` + K(txt(1255, y + 6, '28S', '#0a1224', 17, 'middle', 700)) +
-            `<rect x="1410" y="${y - 16}" width="36" height="32" fill="#bfeee2"/>` + txt(1428, y + 6, '5S', '#0a1224', 13, 'middle', 700) +
-            txt(1428, y + 40, T2('(Pol III, chr 1)', '(Pol III, chr 1)'), C.muted, 13) + '</g>';
+          /* de geknipte rRNA's zakken (p .5–.9) in hun deeltje: 18S in pre-40S, 5.8S + 28S + 5S in pre-60S, met de eiwitten eromheen */
           const as = step === 5 ? ease(sub(p, .5, .9)) : 1;
+          const bar = (x0, y0, w0, x1, w1, col, lab, fs, keep) => {
+            const x = lerp(x0, x1, as), w = lerp(w0, w1, as), y = lerp(740, 802, as), h = lerp(32, 20, as);
+            return `<rect x="${f1(x)}" y="${f1(y - h / 2)}" width="${f1(w)}" height="${f1(h)}" rx="3" fill="${col}" stroke="#0a1224" stroke-width="1.5"/>` +
+              (keep ? K : s => s)(txt(x + w / 2, y + fs * .36, lab, '#0a1224', fs, 'middle', 700));
+          };
           pr += `<g opacity="${f1(as)}">` +
-            eiwit(885, 820, 78, 30, C.rrna, { seed: 40, bumps: .07 }) + eiwit(820, 842, 13, 10, C.prot, { seed: 3 }) + eiwit(952, 838, 12, 10, C.prot, { seed: 4 }) + K(txt(885, 827, 'pre-40S', '#fff', 21, 'middle', 700)) +
-            eiwit(1250, 820, 118, 34, '#1fa38a', { seed: 60, bumps: .07 }) + eiwit(1150, 796, 13, 10, C.prot, { seed: 5 }) + eiwit(1352, 800, 13, 10, C.prot, { seed: 6 }) + eiwit(1260, 848, 12, 10, C.prot, { seed: 7 }) + K(txt(1250, 827, 'pre-60S', '#fff', 21, 'middle', 700)) +
-            txt(1480, 812, T2('+ ~80 ribosomale', '+ ~80 ribosomal'), C.muted, 15) + txt(1480, 832, T2('eiwitten (import)', 'proteins (imported)'), C.muted, 15) + '</g>';
+            eiwit(885, 818, 82, 36, C.rrna, { seed: 40, bumps: .07 }) + eiwit(808, 842, 13, 10, C.prot, { seed: 3 }) + eiwit(962, 838, 12, 10, C.prot, { seed: 4 }) + eiwit(890, 784, 12, 9, C.prot, { seed: 8 }) +
+            eiwit(1255, 818, 126, 38, '#1fa38a', { seed: 60, bumps: .07 }) + eiwit(1140, 800, 13, 10, C.prot, { seed: 5 }) + eiwit(1372, 804, 13, 10, C.prot, { seed: 6 }) + eiwit(1265, 852, 12, 10, C.prot, { seed: 7 }) + eiwit(1210, 781, 11, 9, C.prot, { seed: 9 }) + '</g>';
+          pr += `<g opacity="${f1(cut)}">` +
+            bar(800, 740, 170, 830, 110, C.rrna, '18S', lerp(17, 14, as), true) +
+            bar(1060, 740, 40, 1160, 30, '#7fe0c8', '5.8S', lerp(12, 10, as)) +
+            bar(1110, 740, 290, 1194, 140, '#1fa38a', '28S', lerp(17, 14, as), true) +
+            bar(1410, 740, 36, 1338, 24, '#bfeee2', '5S', lerp(13, 11, as)) +
+            txt(lerp(1454, 1392, as), lerp(745, 790, as), T2('(Pol III, chr 1)', '(Pol III, chr 1)'), C.muted, 13, 'start') + '</g>';
+          pr += `<g opacity="${f1(as)}">` + K(txt(885, 841, 'pre-40S', '#fff', 20, 'middle', 700)) + K(txt(1255, 843, 'pre-60S', '#fff', 20, 'middle', 700)) +
+            txt(1500, 836, T2('+ ~80 ribosomale', '+ ~80 ribosomal'), C.muted, 15) + txt(1500, 856, T2('eiwitten (import)', 'proteins (imported)'), C.muted, 15) + '</g>';
         }
         $('nl-prod').innerHTML = pr;
         $('nl-pre').querySelectorAll('#nl-47s text, #nl-prod text').forEach(t => { if (+t.getAttribute('font-size') < 20) t.style.display = step === 7 ? 'none' : ''; });   // verkleind kader: te kleine labels weg
@@ -250,6 +262,7 @@ export default {
         let ex = '';
         const ek = step === 6 ? sub(p, .05, .95) : step === 7 ? 1 : 0;
         if (step >= 6) {
+          const crm = [];
           [[0, 'pre-40S', 22, C.rrna, 365], [.35, 'pre-60S', 30, '#1fa38a', 475]].forEach(([d, n, rr0, c, xe]) => {
             const k = clamp((ek - d) / .6);
             const pts = [[470, 640], [430, 730], [418, 803], [xe, 872]];   // na de porie uit elkaar
@@ -257,9 +270,14 @@ export default {
             const x = lerp(pts[i][0], pts[i + 1][0], f), y = lerp(pts[i][1], pts[i + 1][1], f);
             const lo = step === 7 ? 1 : clamp(1 - sub(k, .22, .3) + sub(k, .85, .95));   // naam niet tonen tijdens de doortocht door de porie (zou op het membraan staan)
             const kl = n === 'pre-40S', rx = kl ? 22 : 27;   // kleine en grote subeenheid apart, elk smal genoeg voor de porie
-            ex += `<g opacity="${f1(k > 0 && k < 1 ? 1 : step === 7 ? 1 : k >= 1 ? .8 : 0)}">${eiwit(x, y, rx, kl ? 13 : 19, c, { seed: kl ? 40 : 60, bumps: .08 })}<g opacity="${f1(lo)}">${kl ? txt(x - rx - 8, y + 5, n, '#fff', 15, 'end', 700) : txt(x + rx + 8, y + 5, n, '#fff', 15, 'start', 700)}</g></g>`;
+            /* exportine CRM1 houdt het deeltje vast tijdens de doortocht en laat in het cytoplasma los */
+            const cx = x + rx * .72, cy = y - (kl ? 13 : 19) * .8, co = step === 6 ? 1 - sub(k, .9, 1) : 0;
+            if (co > .01 && k > 0) crm.push([cx, cy, k]);
+            ex += `<g opacity="${f1(k > 0 && k < 1 ? 1 : step === 7 ? 1 : k >= 1 ? .8 : 0)}">${eiwit(x, y, rx, kl ? 13 : 19, c, { seed: kl ? 40 : 60, bumps: .08 })}${eiwit(cx, cy, 13, 10, C.prot2, { seed: kl ? 21 : 22, op: co, bumps: .1 })}<g opacity="${f1(lo)}">${kl ? txt(x - rx - 8, y + 5, n, '#fff', 15, 'end', 700) : txt(x + rx + 8, y + 5, n, '#fff', 15, 'start', 700)}</g></g>`;
           });
-          ex += `<g opacity="${f1(step === 6 ? sub(p, .1, .3) : 1 - ease(sub(p, 0, .3)))}">${pill(290, 760, 200, 32, T2('exporteiwit (CRM1)', 'export protein (CRM1)'), C.prot2, 1, 16)}</g>`;
+          /* label met een lijntje naar de CRM1 die nu een deeltje naar buiten brengt */
+          const tg = crm.find(c => c[2] < .9) || crm[crm.length - 1];
+          if (step === 6 && tg) ex += `<g opacity="${f1(sub(p, .1, .25))}"><line x1="262" y1="738" x2="${f1(tg[0] - 8)}" y2="${f1(tg[1])}" stroke="${C.prot2}" stroke-width="2"/>${txt(250, 745, T2('exporteiwit (CRM1)', 'export protein (CRM1)'), C.prot2, 18, 'end', 700)}</g>`;
         }
         $('nl-exp').innerHTML = ex;
         // overzicht (laatste stap): alleen de hoofdlabels blijven staan

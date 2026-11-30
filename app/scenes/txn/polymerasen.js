@@ -39,7 +39,7 @@ export default {
       p: { nl: 'Nucleoplasma: locatie van Pol II- en Pol III-transcriptie.', en: 'Nucleoplasm: location of Pol II and Pol III transcription.' } },
     { c: C.rna, t: { nl: '47S-voorloper (pre-rRNA)', en: '47S precursor (pre-rRNA)' }, m: ['18S', '5,8S', '5.8S', '28S'], d: { nl: 'Eén lange RNA-streng die in drie stukken geknipt wordt: de RNA’s 18S, 5,8S en 28S van het ribosoom.', en: 'One long RNA strand that is cut into three pieces: the ribosome RNAs 18S, 5.8S and 28S.' },
       p: { nl: '47S-pre-rRNA, verwerkt tot 18S, 5,8S en 28S rRNA (de tussenstukken ETS en ITS worden verwijderd).', en: '47S pre-rRNA, processed into 18S, 5.8S and 28S rRNA (the ETS and ITS spacers are removed).' } },
-    { c: C.muted, t: { nl: 'rDNA: honderden kopieën in tandem', en: 'rDNA: hundreds of tandem copies' }, m: ['(5S rRNA komt van Pol III)', '(5S rRNA comes from Pol III)'], d: { nl: 'Het gen voor deze RNA’s komt honderden keren achter elkaar voor. Het vierde ribosoom-RNA (5S) komt van het derde enzym.', en: 'The gene for these RNAs occurs hundreds of times in a row. The fourth ribosome RNA (5S) comes from the third enzyme.' },
+    { c: C.muted, t: { nl: 'rDNA: honderden kopieën in tandem', en: 'rDNA: hundreds of tandem copies' }, m: ['rDNA', '(5S rRNA komt van Pol III)', '(5S rRNA comes from Pol III)'], d: { nl: 'Het gen voor deze RNA’s komt honderden keren achter elkaar voor (blauwe lijn: het enzym ligt erop en het lange RNA komt eruit). Het vierde ribosoom-RNA (5S) komt van het derde enzym.', en: 'The gene for these RNAs occurs hundreds of times in a row. The fourth ribosome RNA (5S) comes from the third enzyme.' },
       p: { nl: 'rDNA-clusters met honderden tandemherhalingen; 5S rRNA wordt apart door Pol III gemaakt.', en: 'rDNA clusters with hundreds of tandem repeats; 5S rRNA is made separately by Pol III.' } },
     { c: C.rna, t: { nl: 'mRNA (eiwitgenen in de kern)', en: 'mRNA (nuclear protein genes)' }, m: ['snRNA\'s U1, U2, U4, U5', 'snRNAs U1, U2, U4, U5', 'pri-miRNA\'s', 'pri-miRNAs', 'lncRNA\'s', 'lncRNAs'], d: { nl: 'Wat het tweede enzym maakt: het mRNA van alle eiwitgenen, plus RNA’s die helpen knippen en plakken, voorlopers van kleine rem-RNA’s en lange RNA’s.', en: 'What the second enzyme makes: the mRNA of all protein genes, plus RNAs that help cut and paste, precursors of small brake RNAs and long RNAs.' },
       p: { nl: 'Pol II-transcripten: mRNA, spliceosomale snRNA’s (U1, U2, U4, U5), pri-miRNA’s en lncRNA’s.', en: 'Pol II transcripts: mRNA, spliceosomal snRNAs (U1, U2, U4, U5), pri-miRNAs and lncRNAs.' } },
@@ -125,7 +125,11 @@ export default {
         const showProd = step >= 1 && step <= 3 ? step - 1 : -1;
         if (showProd === 0) {
           const x = COLX[0], y = 470;
-          const cut = ease(sub(p, .35, .75));
+          const cut = ease(sub(p, .35, .75)), syn = ease(sub(p, .05, .3));
+          /* Pol I ligt op een stukje rDNA (door zijn geul); het 47S-RNA komt uit Pol I en hangt eraan tot het geknipt wordt */
+          pr0 += `<line x1="${x - 230}" y1="326" x2="${x + 230}" y2="326" stroke="${C.dna}" stroke-width="7" stroke-linecap="round"/>` + txt(x - 242, 332, 'rDNA', C.dna, 17, 'end', 700);
+          const lk = syn * (1 - ease(sub(p, .35, .55)));
+          if (lk > .01) pr0 += `<path d="M${x + 112},340 C${x + 190},352 ${x + 196},${y - 4} ${x + 152},${y + 6}" stroke="${C.rna}" stroke-width="5" fill="none" stroke-linecap="round" opacity="${f1(lk)}"/>`;
           pr0 += txt(x, y - 16, T2('47S-voorloper (pre-rRNA)', '47S precursor (pre-rRNA)'), C.rna, 17);
           // segmenten: 5'ETS · 18S · ITS1 · 5.8S · ITS2 · 28S · 3'ETS (schematisch)
           const seg = [[60, 0, ''], [50, 1, '18S'], [22, 0, ''], [12, 1, '5,8S'], [24, 0, ''], [120, 1, '28S'], [12, 0, '']];
@@ -133,7 +137,7 @@ export default {
           seg.forEach(([w, keep, lab], k) => {
             const gap = cut * 14 * k;
             const yy = y + (keep ? cut * 50 : cut * 20);
-            pr0 += `<rect x="${f1(cx + gap)}" y="${f1(yy)}" width="${w}" height="12" rx="5" fill="${C.rna}" opacity="${f1(keep ? 1 : 1 - cut * .8)}"/>`;
+            pr0 += `<rect x="${f1(cx + gap)}" y="${f1(yy)}" width="${w}" height="12" rx="5" fill="${C.rna}" opacity="${f1((keep ? 1 : 1 - cut * .8) * syn)}"/>`;
             if (keep && cut > .5) pr0 += txt(cx + gap + w / 2, yy + 38, L({ nl: lab, en: lab.replace(',', '.') }), C.rna, 16);
             cx += w;
           });
@@ -156,9 +160,11 @@ export default {
         if (step === 4) {
           p3 += `<g>` + panel(40, 400, 1520, 430);
           const rows = [
-            { y: 520, lab: T2('type 1 · 5S rRNA', 'type 1 · 5S rRNA'), el: [['A', 760, 800], ['IE', 830, 856], ['C', 890, 930]], f: [['TFIIIA', 868, 0], ['TFIIIC', 868, 1], ['TFIIIB', 606, 2]] },
-            { y: 640, lab: T2('type 2 · tRNA', 'type 2 · tRNA'), el: [['A', 760, 800], ['B', 1000, 1040]], f: [['TFIIIC', 900, 0], ['TFIIIB', 606, 1]] },
-            { y: 760, lab: T2('type 3 · U6 snRNA', 'type 3 · U6 snRNA'), el: [['DSE', 330, 400], ['PSE', 470, 530], ['TATA', 590, 640]], f: [['Oct-1', 365, 0], ['SNAPc', 490, 0], ['TFIIIB', 618, 1]], up: true },
+            /* factoren [naam, x, volgorde, breedte, dy]: met de onderkant op hun box (dy -28) of op het DNA (TFIIIB, dy -20), TFIIIB tegen Pol III;
+               type 1: TFIIIA ligt over A–IE–C en TFIIIC bovenop TFIIIA; type 2: TFIIIC overspant A én B */
+            { y: 520, lab: T2('type 1 · 5S rRNA', 'type 1 · 5S rRNA'), el: [['A', 760, 800], ['IE', 830, 856], ['C', 890, 930]], f: [['TFIIIA', 846, 0, 176, -28], ['TFIIIC', 856, 1, 116, -60], ['TFIIIB', 596, 2, 104, -20]] },
+            { y: 640, lab: T2('type 2 · tRNA', 'type 2 · tRNA'), el: [['A', 760, 800], ['B', 1000, 1040]], f: [['TFIIIC', 900, 0, 286, -28], ['TFIIIB', 596, 1, 104, -20]] },
+            { y: 760, lab: T2('type 3 · U6 snRNA', 'type 3 · U6 snRNA'), el: [['DSE', 330, 400], ['PSE', 470, 530], ['TATA', 590, 640]], f: [['Oct-1', 365, 0, 84, -28], ['SNAPc', 500, 0, 96, -28], ['TFIIIB', 596, 1, 104, -20]], up: true },
           ];
           rows.forEach((r, ri) => {
             const y = r.y;
@@ -171,8 +177,8 @@ export default {
             r.el.forEach(([n, a, b]) => { p3 += `<rect x="${a}" y="${y - 12}" width="${b - a}" height="24" rx="4" fill="#ffc247" fill-opacity=".35" stroke="#ffc247"/>` + txt((a + b) / 2, y + 42, n, '#ffc247', n.length > 3 ? 20 : 18, 'middle', 700); });
             // factoren verschijnen na elkaar, dan Pol III
             const t0 = .15 + ri * .22;
-            r.f.forEach(([n, x, k]) => { p3 += pill(x, y - 36 - (n === 'TFIIIC' && ri === 0 ? 36 : 0), n.length * 13 + 26, 32, n, n === 'TFIIIB' ? '#b066c8' : '#6f5bd6', sub(p, t0 + k * .05, t0 + k * .05 + .05), 20); });
-            p3 += `<g opacity="${f1(sub(p, t0 + .15, t0 + .2))}">` + polymerase(740, y, 52, 22, { col: PC[2], gul: 13, hoog: 3.3, vul: .3, seed: 120 + ri, label: ri === 0 ? 'Pol III' : '', fs: 20, labelY: -38 }) + '</g>';
+            r.f.forEach(([n, x, k, w, dy]) => { p3 += pill(x, y + dy, w, 32, n, n === 'TFIIIB' ? '#b066c8' : '#6f5bd6', sub(p, t0 + k * .05, t0 + k * .05 + .05), 20); });
+            p3 += `<g opacity="${f1(sub(p, t0 + .15, t0 + .2))}">` + polymerase(700, y, 52, 22, { col: PC[2], gul: 13, hoog: 3.3, vul: .3, seed: 120 + ri, label: ri === 0 ? 'Pol III' : '', fs: 20, labelY: -38 }) + '</g>';
           });
           p3 += txt(1250, 446, T2('type 1–2: promoter in het gen', 'types 1–2: promoter inside the gene'), C.muted, 20) + txt(1250, 806, T2('rood = TTTT-terminator', 'red = TTTT terminator'), C.danger, 20);
           p3 += '</g>';

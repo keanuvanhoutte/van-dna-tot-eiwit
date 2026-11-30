@@ -152,6 +152,8 @@ const SCENE = {
         tf += `<path d="${smooth(TAD)}" stroke="${ELK}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
         tf += blobP(SRF1[0], SRF1[1], 34, 44, SRF, .35) + blobP(SRF2[0], SRF2[1], 34, 44, SRF, .35);
         tf += blobP(ETSC[0], ETSC[1], 32, 40, ELK, .35);
+        /* stap 9: een fosfatase zit op de staart van Elk-1, precies waar de P's verdwijnen */
+        if (step === 8) { const fk = ease(sub(p, .08, .25)); if (fk > .01) tf += `<g opacity="${f1(fk)}">` + eiwit(lerp(150, 246, fk), lerp(480, 410, fk), 36, 26, '#ffb3c7', { seed: 31 }) + `<line x1="212" y1="352" x2="226" y2="388" stroke="#ffb3c7" stroke-width="2" opacity="${f1(sub(p, .5, .7))}"/></g>`; }
         SER.forEach((i, j) => {
           const [x, y] = TAD[i], k = clamp(phK - j);
           tf += k >= .5 ? pdot(x, y, 15, cw) : chip(x, y, 13, 'S', K.tyr, cw);
@@ -164,7 +166,7 @@ const SCENE = {
         let er = '';
         const ein = [lerp(ERK_IN[0], 300, erkK), lerp(ERK_IN[1], 140, erkK)];
         let ep = [lerp(ein[0], ERK_D[0], dockK), lerp(ein[1], ERK_D[1], dockK)];
-        if (erkLeave > 0) ep = [lerp(ERK_D[0], 60, erkLeave), lerp(ERK_D[1], 120, erkLeave)];
+        if (erkLeave > 0) ep = [lerp(ERK_D[0], -160, erkLeave), lerp(ERK_D[1], 60, erkLeave)];   // ERK laat los en verdwijnt uit beeld (wordt elders ook gedefosforyleerd)
         const erkP = 1 - (step === 8 ? sub(p, .3, .7) : 0);
         er += kinase(ep[0], ep[1], K.erk, { sc: .75, on: erkP });
         er += T(ep[0], ep[1] + 54, 'ERK', { size: 20, col: '#fff', w: 800 });
@@ -221,10 +223,10 @@ const SCENE = {
           o += `<path d="M930,${y} L1530,${y}" stroke="${C.dna}" stroke-width="7"/><path d="M930,${y + 12} L1530,${y + 12}" stroke="${C.dna2}" stroke-width="7"/>` +
             `<rect x="1140" y="${y - 10}" width="170" height="32" rx="6" fill="#ffc247" fill-opacity=".25" stroke="#ffc247" stroke-width="2"/>`;
           const d = ease(sub(p, .2, .6));
-          const fx = lerp(1030, 1170, d), jx = lerp(1430, 1282, d), by = lerp(690, 718, d);
+          const fx = lerp(1030, 1170, d), jx = lerp(1430, 1282, d), by = lerp(690, 730, d);   // eindigt mét de onderkant op de TGA(C/G)TCA-plek
           o += blobP(fx, by, 56, 32, FOS, .4) + blobP(jx, by, 56, 32, JUN, .4);
           o += T(fx, by + 8, 'c-Fos', { size: 20, col: '#fff', w: 800 }) + T(jx, by + 8, 'c-Jun', { size: 20, col: '#fff', w: 800 });
-          if (d > .9) o += `<path d="M1212,690 Q1226,672 1240,690" stroke="#fff" stroke-width="3" fill="none"/>`;
+          if (d > .9) o += `<path d="M1212,${f1(by - 28)} Q1226,${f1(by - 46)} 1240,${f1(by - 28)}" stroke="#fff" stroke-width="3" fill="none"/>`;
           o += T(1226, 662, 'AP-1', { size: 28, col: '#fff', w: 800, op: sub(p, .55, .7) });
           o += T(1225, y + 48, 'TGA(C/G)TCA', { size: 20, col: '#ffc247', w: 700, font: 'JetBrains Mono', op: sub(p, .6, .75) });
           o += T(1360, 662, T2('→ latere genen', '→ later genes'), { size: 22, col: C.ok, anchor: 'start', op: sub(p, .7, .85) });

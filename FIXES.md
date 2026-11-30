@@ -469,45 +469,45 @@ Bevindingen per animatie (hoog = enzym raakt zijn doelwit niet / tekst noemt iet
 - [x] [middel] stap 9 — PDE zweeft alleen in het cytosol zonder cAMP of AMP; er wordt niets afgebroken; het losse mRNA-krulletje rechtsonder hangt nergens aan → PDE met een cAMP in zijn opening en een AMP dat eruit komt; het mRNA weglaten of laten vervagen bij het gen
 
 ### nucleolus
-- [ ] [middel] stap 5 — de twee snoRNP's (box C/D en H/ACA) zweven onder het 47S pre-rRNA en raken de gemarkeerde modificatieplekken niet → elk snoRNP met zijn gids-RNA tegen het pre-rRNA leggen, precies onder één van de gele/rode spelden
-- [ ] [middel] stap 6 — de geknipte 18S/5.8S/28S/5S-stukken zweven als losse balkjes boven pre-40S/pre-60S, zonder verband met die deeltjes → de rRNA-stukken in of tegen de juiste deeltjes laten zakken (18S in pre-40S, 5.8S+28S+5S in pre-60S), met de eiwitten eromheen
-- [ ] [middel] stap 7 — "exportine CRM1" is een groot label/pil op het membraan en houdt geen enkel ribosoomdeel vast; pre-40S en pre-60S hangen los onder de porie → CRM1 als eiwit tekenen dat aan pre-60S (en pre-40S) vasthangt terwijl het deeltje door de kernporie gaat
+- [x] [middel] stap 5 — de twee snoRNP's (box C/D en H/ACA) zweven onder het 47S pre-rRNA en raken de gemarkeerde modificatieplekken niet → elk snoRNP met zijn gids-RNA tegen het pre-rRNA leggen, precies onder één van de gele/rode spelden
+- [x] [middel] stap 6 — de geknipte 18S/5.8S/28S/5S-stukken zweven als losse balkjes boven pre-40S/pre-60S, zonder verband met die deeltjes → de rRNA-stukken in of tegen de juiste deeltjes laten zakken (18S in pre-40S, 5.8S+28S+5S in pre-60S), met de eiwitten eromheen
+- [x] [middel] stap 7 — "exportine CRM1" is een groot label/pil op het membraan en houdt geen enkel ribosoomdeel vast; pre-40S en pre-60S hangen los onder de porie → CRM1 als eiwit tekenen dat aan pre-60S (en pre-40S) vasthangt terwijl het deeltje door de kernporie gaat
 
 ### ubiquitine
-- [ ] [middel] stap 3 — "E1 geeft het label door aan E2" maar E1 hangt ver van E2; label "E2~Ub" afgesneden aan de onderrand → E1 tegen E2 met Ub op de overgang; label hoger
-- [ ] [laag] stap 2 — "met energie uit ATP" maar geen ATP in beeld → ATP/AMP bij E1
+- [x] [middel] stap 3 — "E1 geeft het label door aan E2" maar E1 hangt ver van E2; label "E2~Ub" afgesneden aan de onderrand → E1 tegen E2 met Ub op de overgang; label hoger
+- [x] [laag] stap 2 — "met energie uit ATP" maar geen ATP in beeld → ATP/AMP bij E1
 
 ### chaperones
-- [ ] [middel] stap 4 — "een ander eiwit (NEF) ruilt ADP voor ATP": NEF is een vage vlek in de hoek, ver van het NBD → NEF tegen het NBD van Hsp70 leggen
+- [x] [middel] stap 4 — "een ander eiwit (NEF) ruilt ADP voor ATP": NEF is een vage vlek in de hoek, ver van het NBD → NEF tegen het NBD van Hsp70 leggen
 - [ ] [laag] stap 6/7/8 — label "GroEL: 2 ringen × 7 subeenheden" door de onderrand afgesneden → hoger plaatsen
 
 ### vouwing
-- [ ] [middel] stap 1 — Hsp70 zweeft onder de nieuwe keten zonder contact → Hsp70 op een waterschuw stuk van de keten laten zitten
-- [ ] [laag] stap 8 — de chaperonine (TRiC) is leeg; aggregaat los ernaast → keten in de kooi tekenen
+- [x] [middel] stap 1 — Hsp70 zweeft onder de nieuwe keten zonder contact → Hsp70 op een waterschuw stuk van de keten laten zitten
+- [x] [laag] stap 8 — de chaperonine (TRiC) is leeg; aggregaat los ernaast → keten in de kooi tekenen
 
 ### bsecretie
-- [ ] [middel] stap 5 — signaalpeptidase zweeft naast SecYEG en raakt de keten niet; het afgeknipte label is nergens te zien → peptidase op de knipplek aan de periplasmakant, en het losse signaalpeptide in het membraan laten achterblijven
-- [ ] [laag] stap 7 — het type I-product (groene keten) hangt los boven TolC → keten laten uitkomen uit de top van TolC
+- [x] [middel] stap 5 — signaalpeptidase zweeft naast SecYEG en raakt de keten niet; het afgeknipte label is nergens te zien → peptidase op de knipplek aan de periplasmakant, en het losse signaalpeptide in het membraan laten achterblijven
+- [x] [laag] stap 7 — het type I-product (groene keten) hangt los boven TolC → keten laten uitkomen uit de top van TolC
 
 ### mutaties
-- [ ] [middel] stap 4 — "hemoglobines klitten aaneen tot vezels": er zijn enkel een tekstkader en een chip, geen vezel → een kleine rij aaneengeklitte hemoglobinebolletjes (HbS-vezel) of een sikkelvormige rode bloedcel tonen
-- [ ] [laag] stap 6 — het mRNA valt in stukjes uiteen zonder dat iets het afbreekt; de EJC's zweven boven de stukjes → EJC's op het mRNA laten zitten en een afbrekend enzym (bv. aan een uiteinde) tonen
+- [x] [middel] stap 4 — "hemoglobines klitten aaneen tot vezels": er zijn enkel een tekstkader en een chip, geen vezel → een kleine rij aaneengeklitte hemoglobinebolletjes (HbS-vezel) of een sikkelvormige rode bloedcel tonen
+- [x] [laag] stap 6 — het mRNA valt in stukjes uiteen zonder dat iets het afbreekt; de EJC's zweven boven de stukjes → EJC's op het mRNA laten zitten en een afbrekend enzym (bv. aan een uiteinde) tonen
 
 ### breplicatie
-- [ ] [middel] stap 3 — de ondertitel noemt DNA-polymerase III, maar in de close-up van de vork staat enkel de helicase → Pol III op elk van de twee nieuwe strengen achter de helicase tonen
-- [ ] [laag] stap 5 — "elke dochtercel krijgt er één", maar beide ringen zitten in één onverdeelde cel → een insnoering tussen de twee ringen tonen
+- [x] [middel] stap 3 — de ondertitel noemt DNA-polymerase III, maar in de close-up van de vork staat enkel de helicase → Pol III op elk van de twee nieuwe strengen achter de helicase tonen
+- [x] [laag] stap 5 — "elke dochtercel krijgt er één", maar beide ringen zitten in één onverdeelde cel → een insnoering tussen de twee ringen tonen
 
 ### gyraseremmers
-- [ ] [middel] stap 1 — "haalt een ander stuk DNA door de opening": er is maar één DNA-lijn, er wordt niets doorgehaald en de knip is niet zichtbaar → een tweede DNA-segment dat door de open gyrasepoort steekt
-- [ ] [middel] stap 4 — "het chromosoom valt in stukken", maar de ring is nog heel → de ring onderbroken tonen bij elk vastgezet gyrase (losse stukken)
+- [x] [middel] stap 1 — "haalt een ander stuk DNA door de opening": er is maar één DNA-lijn, er wordt niets doorgehaald en de knip is niet zichtbaar → een tweede DNA-segment dat door de open gyrasepoort steekt
+- [x] [middel] stap 4 — "het chromosoom valt in stukken", maar de ring is nog heel → de ring onderbroken tonen bij elk vastgezet gyrase (losse stukken)
 
 ### srf
-- [ ] [middel] stap 8 — c-Fos/c-Jun (AP-1) zweven net boven de TGA(C/G)TCA-plek in het kader; gat met het DNA → het dimeer met beide eiwitten op de geel omkaderde DNA-plek zetten
-- [ ] [middel] stap 9 — de tekst noemt een fosfatase (label "defosforylering (fosfatase)"), maar er is geen fosfatase; ERK zweeft los linksboven → een fosfatase tekenen dat op de Elk-1-staart zit waar de P's verdwijnen
+- [x] [middel] stap 8 — c-Fos/c-Jun (AP-1) zweven net boven de TGA(C/G)TCA-plek in het kader; gat met het DNA → het dimeer met beide eiwitten op de geel omkaderde DNA-plek zetten
+- [x] [middel] stap 9 — de tekst noemt een fosfatase (label "defosforylering (fosfatase)"), maar er is geen fosfatase; ERK zweeft los linksboven → een fosfatase tekenen dat op de Elk-1-staart zit waar de P's verdwijnen
 
 ### polymerasen
-- [ ] [middel] stap 2 — de 47S-voorloper en de geknipte 18S/5,8S/28S zweven als losse streepjes onder Pol I, zonder verbinding met het enzym of met rDNA → het 47S-RNA uit de uitgang van Pol I laten komen (Pol I op een stukje rDNA) en daaronder het knippen in drie stukken tonen
-- [ ] [middel] stap 5 — de transcriptiefactoren (TFIIIA, TFIIIB, TFIIIC; bij type 3 Oct-1, SNAPc, TFIIIB) hangen als pilletjes boven het DNA en raken hun box (A, IE, C, B, DSE, PSE, TATA) niet → elke factor met de onderkant op zijn eigen box laten zitten, TFIIIB tegen Pol III
+- [x] [middel] stap 2 — de 47S-voorloper en de geknipte 18S/5,8S/28S zweven als losse streepjes onder Pol I, zonder verbinding met het enzym of met rDNA → het 47S-RNA uit de uitgang van Pol I laten komen (Pol I op een stukje rDNA) en daaronder het knippen in drie stukken tonen
+- [x] [middel] stap 5 — de transcriptiefactoren (TFIIIA, TFIIIB, TFIIIC; bij type 3 Oct-1, SNAPc, TFIIIB) hangen als pilletjes boven het DNA en raken hun box (A, IE, C, B, DSE, PSE, TATA) niet → elke factor met de onderkant op zijn eigen box laten zitten, TFIIIB tegen Pol III
 
 ### telomeren
 - [ ] [middel] stap 11 — TRF2 hangt onder de T-lus/D-lus en raakt het DNA niet; de G-quadruplex zweeft los rechts zonder verbinding met de staart → TRF2 op het dubbelstrengige DNA aan de voet van de lus zetten; de G-quadruplex als vouwvorm aan het 3'-uiteinde tekenen of weglaten

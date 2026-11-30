@@ -58,7 +58,7 @@ export default {
   svg() {
     return svgOpen() + `
     <g id="gy-main"></g>
-    <g id="gy-h1" data-node="bnucleoid" data-color="${GY}" data-label="${T2('Wat gyrase normaal doet', 'What gyrase normally does')}"><circle cx="${GX}" cy="${Y}" r="80" fill="transparent"/><circle data-anchor="bnucleoid" cx="${GX}" cy="${Y - 175}" r="1" fill="none"/></g>
+    <g id="gy-h1" data-node="bnucleoid" data-color="${GY}" data-label="${T2('Wat gyrase normaal doet', 'What gyrase normally does')}"><circle cx="${GX}" cy="${Y}" r="80" fill="transparent"/><circle data-anchor="bnucleoid" cx="${GX + 230}" cy="${Y - 120}" r="1" fill="none"/></g>
     <g id="gy-h2" data-node="breplicatie" data-color="${K.ori}" data-label="${T2('DNA kopiëren in de bacterie', 'Copying DNA in the bacterium')}"><rect x="140" y="${Y - 60}" width="200" height="120" fill="transparent"/><circle data-anchor="breplicatie" cx="240" cy="${Y + 110}" r="1" fill="none"/></g>
     <g id="gy-h3" data-node="resistentie" data-color="${C.ok}" data-label="${T2('Hoe bacteriën resistent worden', 'How bacteria become resistant')}"><rect x="1100" y="640" width="420" height="60" fill="transparent"/><circle data-anchor="resistentie" cx="1310" cy="700" r="1" fill="none"/></g>
     </svg>`;
@@ -78,7 +78,8 @@ export default {
           const w = 6 + 30 * open;
           g += open > .02 ? gap(w) : ds(120, 1480, Y);
           // tweede DNA-stuk dat door de opening gaat (stap 0)
-          if (step === 0) { const yy = lerp(Y - 210, Y + 210, pass); g += `<g opacity="${f1(sub(p, .2, .3) * (1 - sub(p, .75, .9)))}"><line x1="${GX}" y1="${f1(yy - 140)}" x2="${GX}" y2="${f1(yy + 140)}" stroke="${C.dna}" stroke-width="9" stroke-linecap="round"/><line x1="${GX + 18}" y1="${f1(yy - 140)}" x2="${GX + 18}" y2="${f1(yy + 140)}" stroke="${C.dna2}" stroke-width="7" stroke-linecap="round"/></g>`; }
+          /* T-segment: gaat door de opening en blijft daarna onder gyrase zichtbaar (zo zie je dat het erdoor ging) */
+          if (step === 0) { const yy = lerp(Y - 230, Y + 232, pass); g += `<g opacity="${f1(sub(p, .2, .3))}"><line x1="${GX}" y1="${f1(yy - 110)}" x2="${GX}" y2="${f1(yy + 110)}" stroke="${C.dna}" stroke-width="9" stroke-linecap="round"/><line x1="${GX + 18}" y1="${f1(yy - 110)}" x2="${GX + 18}" y2="${f1(yy + 110)}" stroke="${C.dna2}" stroke-width="7" stroke-linecap="round"/></g>`; }
           // gyrase (achter en voor het DNA)
           g += `<g opacity="${f1(1 - perm * .6)}">` + prot(GX, Y - 70, 95, 55, GY, 1, 5, 'gyrase', 24) + prot(GX, Y + 72, 95, 50, GY, 1, 8, '', 18) + '</g>';
           g += pill(GX - 26, Y, drug) + pill(GX + 26, Y, drug);
@@ -94,14 +95,19 @@ export default {
         if (step === 3) {
           const k = ease(sub(p, .15, .7));
           g += rodCell(240, 165, 1120, 570);
-          const cuts = [20, 75, 140, 205, 260, 320];
-          let a0 = cuts[cuts.length - 1] - 360;
-          for (const c of cuts) {
-            const mid = (a0 + c) / 2 * Math.PI / 180, d = 12 * k;   // stukken schuiven een beetje uit elkaar, binnen het binnenmembraan
-            g += `<g transform="translate(${f1(Math.sin(mid) * d)} ${f1(-Math.cos(mid) * d)})"><path d="${arcPath(GX, Y - 20, RC, a0 + 4, c - 4)}" stroke="${C.dna}" stroke-width="10" fill="none" stroke-linecap="round"/></g>`;
-            a0 = c;
-          }
-          for (const c of cuts) { const x = GX + RC * Math.sin(c * Math.PI / 180), y = Y - 20 - RC * Math.cos(c * Math.PI / 180); g += prot(x, y, 26, 20, GY, 1, 3, '', 12) + pill(x, y, 1, 10); }
+          /* bij elk vastgezet gyrase is de ring echt onderbroken: de stukken schuiven uit elkaar en aan elk losse uiteinde
+             blijft een helft van gyrase vastzitten, met zijn medicijnmolecule (twee per knip) */
+          const cuts = [20, 75, 140, 205, 260, 320], gp = lerp(4, 11, k), d = 26 * k, rad = a => a * Math.PI / 180;
+          const at = (a, mid) => [GX + RC * Math.sin(rad(a)) + Math.sin(rad(mid)) * d, Y - 20 - RC * Math.cos(rad(a)) - Math.cos(rad(mid)) * d];
+          const mids = cuts.map((c, i) => { const a0 = i ? cuts[i - 1] : cuts[cuts.length - 1] - 360; return (a0 + c) / 2; });   // midden van het stuk dat bij knip i eindigt
+          cuts.forEach((c, i) => {
+            const a0 = i ? cuts[i - 1] : cuts[cuts.length - 1] - 360, mid = mids[i];
+            g += `<g transform="translate(${f1(Math.sin(rad(mid)) * d)} ${f1(-Math.cos(rad(mid)) * d)})"><path d="${arcPath(GX, Y - 20, RC, a0 + gp, c - gp)}" stroke="${C.dna}" stroke-width="10" fill="none" stroke-linecap="round"/></g>`;
+          });
+          cuts.forEach((c, i) => {
+            const midL = mids[i], midR = mids[(i + 1) % cuts.length] + (i === cuts.length - 1 ? 360 : 0);
+            for (const [x, y] of [at(c - gp, midL), at(c + gp, midR)]) g += prot(x, y, 19, 17, GY, 1, 3 + i, '', 12) + pill(x, y, 1, 8);
+          });
           g += txt(GX, Y - 10, T2('chromosoom', 'chromosome'), C.muted, 26) + `<g opacity="${f1(sub(p, .55, .8))}">` + txt(GX, Y + 32, T2('in stukken', 'in pieces'), DRUG, 26, 'middle', 800) + '</g>';
         }
         if (step >= 4) {

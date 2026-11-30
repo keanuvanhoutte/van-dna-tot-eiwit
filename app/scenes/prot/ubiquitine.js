@@ -219,18 +219,20 @@ export default {
 
         /* E1 */
         let e1 = enz(E1[0], E1[1], 120, 66, 'E1', { fs: 30, dy: -18 });
-        e1 += `<circle cx="${E1[0] + 70}" cy="${E1[1] + 40}" r="8" fill="#ffc247"/>` + T(E1[0] + 70, E1[1] + 74, 'Cys', { size: 18, col: '#ffc247' });
+        e1 += `<circle cx="${E1[0] + 70}" cy="${E1[1] + 40}" r="8" fill="#ffc247"/>` + T(E1[0] + 56, E1[1] + 66, 'Cys', { size: 18, col: '#ffc247', anchor: 'end' });
         if (step === 1) {
           const a = ease(sub(p, 0, .25)), ad = sub(p, .3, .5), th = ease(sub(p, .55, .85));
           const ux = lerp(40, E1[0] - 50, a), uy = lerp(80, E1[1] + 2, a);
           const fx = lerp(ux, E1[0] + 70, th), fy = lerp(uy, E1[1] + 40 - 30, th);
           e1 += ub(fx, fy, 26);
-          e1 += tag(E1[0] - 50, E1[1] + 32, ad < 1 ? 'ATP' : 'AMP', ATPC, { fs: 17, op: 1 - sub(p, .7, .9) });
-          if (ad > .5) e1 += T(E1[0] - 110, E1[1] - 90, 'PPᵢ', { size: 20, col: ATPC, op: 1 - sub(p, .6, .8) });
+          /* ATP → AMP + PPᵢ: beide blijven zichtbaar naast E1 (de energie kwam uit ATP) */
+          const rel = ease(sub(p, .55, .85));
+          e1 += tag(lerp(E1[0] - 50, E1[0] - 120, rel), lerp(E1[1] + 32, E1[1] + 160, rel), ad < 1 ? 'ATP' : 'AMP', ATPC, { fs: 17 });
+          if (ad > .5) e1 += T(lerp(E1[0] - 80, E1[0] - 120, rel), lerp(E1[1] - 20, E1[1] + 115, rel), 'PPᵢ', { size: 20, col: ATPC, op: sub(p, .5, .6) });
           e1 += spark(E1[0] - 50, E1[1] + 32, ad);
           e1 += T(E1[0] + 20, E1[1] + 140, th < .5 ? (ad > .5 ? 'Ub–AMP' : '') : T2('E1~Ub (thio-ester)', 'E1~Ub (thioester)'), { size: 22, col: UB });
         }
-        if (step === 2 && p < .35) e1 += ub(E1[0] + 70, E1[1] + 10, 26);
+        if (step === 2 && p <= .32) e1 += ub(E1[0] + 70, E1[1] + 10, 26);
         $('ub-e1').innerHTML = step <= 2 ? e1 : '';
         // stap 2–3 (E1 → E2): het proteasoom zou rechts half in beeld hangen → even weg, keert terug bij E3
         $('ub-prot').setAttribute('opacity', f1(step === 1 ? 1 - sub(p, 0, .06) : step === 2 ? 0 : step === 3 ? sub(p, 0, .25) : 1));
@@ -238,12 +240,12 @@ export default {
         /* E2 */
         let e2 = '', e2x = E2DOCK[0], e2y = E2DOCK[1], e2ub = false;
         if (step === 2) {
-          const a = ease(sub(p, 0, .3)), m = ease(sub(p, .6, 1));
-          const near = [E1[0] + 90, E1[1] + 150];
+          const a = ease(sub(p, 0, .3)), m = ease(sub(p, .72, 1));
+          const near = [E1[0] + 80, E1[1] + 122];   // E2 tegen de onderkant van E1, Cys tegenover Cys
           e2x = m > 0 ? lerp(near[0], E2DOCK[0], m) : lerp(120, near[0], a); e2y = m > 0 ? lerp(near[1], E2DOCK[1], m) : lerp(520, near[1], a);
-          e2ub = p > .35;
-          if (p > .3 && p < .45) e2 += ub(lerp(E1[0] + 70, e2x + 30, sub(p, .3, .45)), lerp(E1[1] + 10, e2y - 62, sub(p, .3, .45)), 26);
-          e2 += T(e2x, e2y + 88, p > .45 ? 'E2~Ub' : '', { size: 22, col: UB });
+          e2ub = p >= .5;
+          if (p > .32 && p < .5) e2 += ub(lerp(E1[0] + 70, e2x + 30, ease(sub(p, .32, .5))), lerp(E1[1] + 10, e2y - 62, ease(sub(p, .32, .5))), 26);
+          e2 += T(e2x - 92, e2y + 12, p >= .5 ? 'E2~Ub' : '', { size: 22, col: UB, anchor: 'end', op: 1 - m });
         } else if (step >= 3 && step <= 4) e2ub = step === 3 ? p < .2 : (flyK < 0 ? false : flyU < .02);
         if (step === 0) e2ub = false;
         e2 += enz(e2x, e2y, 82, 48, 'E2', { fs: 26, dy: 8, op: step >= 5 ? .6 : 1 });

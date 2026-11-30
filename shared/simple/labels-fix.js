@@ -774,6 +774,8 @@ export default {
     "ssdna|Structuur 1JMC laden uit de Protein Data Bank…": "3D-figuur laden…",
     "telomeren|Structuur 7QXA laden uit de Protein Data Bank…": "3D-figuur laden…",
     "tertiair|Structuur 1BBB laden uit de Protein Data Bank…": "3D-figuur laden…",
+    "mutaties|HbS-vezel": "vezel van hemoglobine",
+    "polymerasen|rDNA": "DNA",
   },
   en: {
     "crispr|Cas1–Cas2": "cutting proteins",
@@ -1562,5 +1564,7 @@ export default {
     "ssdna|Loading structure 1JMC from the Protein Data Bank…": "Loading 3D figure…",
     "telomeren|Loading structure 7QXA from the Protein Data Bank…": "Loading 3D figure…",
     "tertiair|Loading structure 1BBB from the Protein Data Bank…": "Loading 3D figure…",
+    "mutaties|HbS fibre": "haemoglobin fibre",
+    "polymerasen|rDNA": "DNA",
   },
 };

@@ -1116,6 +1116,8 @@ export const SEC_LABELS = {
     "vouwing|ribosoom (80S)": "ribosoom",
     "vouwing|zelfde 4 S–S-bruggen": "zelfde 4 zwavelbruggen",
     "xinact|RNA dat het stille X bedekt": "XIST-RNA bedekt het stille X",
+    "mutaties|HbS-vezel": "vezel van sikkelhemoglobine",
+    "polymerasen|rDNA": "DNA voor rRNA",
   },
   en: {
     "crispr|Cas1–Cas2": "cutting and insertion proteins",
@@ -2221,5 +2223,7 @@ export const SEC_LABELS = {
     "vouwing|ribosome (80S)": "ribosome",
     "vouwing|same 4 S–S bridges": "same 4 sulphur bridges",
     "xinact|RNA that coats the silent X": "XIST RNA coats the silent X",
+    "mutaties|HbS fibre": "sickle haemoglobin fibre",
+    "polymerasen|rDNA": "DNA for rRNA",
   },
 };

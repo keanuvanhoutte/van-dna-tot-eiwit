@@ -62,7 +62,7 @@ export default {
       p: { nl: 'Purine↔pyrimidinesubstitutie; er zijn 8 mogelijke transversies tegenover 4 transities.', en: 'Purine↔pyrimidine substitution; there are 8 possible transversions versus 4 transitions.' } },
     { c: C.ok, t: { nl: 'stille mutatie', en: 'silent mutation' }, m: ['CAT → CAC (T→C, transitie)', 'CAT → CAC (T→C, transition)', 'His → His: eiwit onveranderd', 'His → His: protein unchanged'], d: { nl: 'Een letter verandert, maar het nieuwe codon geeft hetzelfde aminozuur. Het eiwit blijft dus gelijk.', en: 'A letter changes, but the new codon gives the same amino acid. So the protein stays the same.' },
       p: { nl: 'Synonieme substitutie in codon 2 (CAT→CAC, His); een echte benigne variant (rs713040).', en: 'Synonymous substitution in codon 2 (CAT→CAC, His); a real benign variant (rs713040).' } },
-    { c: C.danger, t: { nl: 'sikkelcelmutatie', en: 'sickle-cell mutation' }, m: ['GAG → GTG (A→T, transversie)', 'GAG → GTG (A→T, transversion)', 'Glu (−) → Val (hydrofoob)', 'Glu (−) → Val (hydrophobic)', 'HbS polymeriseert → sikkelcellen', 'HbS polymerises → sickle cells'], d: { nl: 'Eén letter geeft een ander aminozuur: een geladen glutamaat wordt een waterschuw valine. Bij weinig zuurstof klitten de hemoglobines dan aaneen en worden rode bloedcellen sikkelvormig.', en: 'One letter gives a different amino acid: a charged glutamate becomes a water-repelling valine. At low oxygen the haemoglobins then clump together and red blood cells become sickle-shaped.' },
+    { c: C.danger, t: { nl: 'sikkelcelmutatie', en: 'sickle-cell mutation' }, m: ['GAG → GTG (A→T, transversie)', 'GAG → GTG (A→T, transversion)', 'Glu (−) → Val (hydrofoob)', 'Glu (−) → Val (hydrophobic)', 'HbS polymeriseert → sikkelcellen', 'HbS polymerises → sickle cells', 'HbS-vezel', 'HbS fibre'], d: { nl: 'Eén letter geeft een ander aminozuur: een geladen glutamaat wordt een waterschuw valine. Bij weinig zuurstof klitten de hemoglobines dan aaneen en worden rode bloedcellen sikkelvormig.', en: 'One letter gives a different amino acid: a charged glutamate becomes a water-repelling valine. At low oxygen the haemoglobins then clump together and red blood cells become sickle-shaped.' },
       p: { nl: 'Missensemutatie in codon 6 (GAG→GTG, Glu6Val; HGVS p.Glu7Val): HbS polymeriseert in gedeoxygeneerde toestand.', en: 'Missense mutation in codon 6 (GAG→GTG, Glu6Val; HGVS p.Glu7Val): HbS polymerises when deoxygenated.' } },
     { c: C.danger, t: { nl: 'te vroeg stopteken', en: 'stop signal too early' }, m: ['Stop', 'AAG → TAG (A→T, transversie)', 'AAG → TAG (A→T, transversion)', 'Lys → STOP (UAG)', 'rest van de keten (tot codon 146) wordt niet gemaakt', 'rest of the chain (up to codon 146) is not made'], d: { nl: 'Eén letter maakt van een codon een stopteken (rode achthoek). Het eiwit zou veel te kort worden.', en: 'One letter turns a codon into a stop signal (red octagon). The protein would be far too short.' },
       p: { nl: 'Nonsensemutatie in codon 17 (AAG→TAG, Lys→stop), een oorzaak van β⁰-thalassemie.', en: 'Nonsense mutation in codon 17 (AAG→TAG, Lys→stop), a cause of β⁰ thalassaemia.' } },
@@ -74,6 +74,8 @@ export default {
       p: { nl: 'Exon-junctiecomplex, ≈ 20–24 nt stroomopwaarts van elke exon-exonovergang afgezet tijdens splicing.', en: 'Exon junction complex, deposited ≈ 20–24 nt upstream of each exon–exon junction during splicing.' } },
     { c: C.danger, t: 'UAG', m: ['stop in exon 1: ver vóór de laatste exon-exonovergang', 'stop in exon 1: far upstream of the last exon–exon junction'], d: { nl: 'Het te vroege stopteken op het mRNA. Het ligt in het eerste exon, ver vóór de laatste naad.', en: 'The premature stop signal on the mRNA. It lies in the first exon, far before the last seam.' },
       p: { nl: 'Premature terminatiecodon (PTC) ruim stroomopwaarts van de laatste exon-exonovergang: substraat voor NMD.', en: 'Premature termination codon (PTC) well upstream of the last exon–exon junction: substrate for NMD.' } },
+    { c: C.prot, t: 'XRN1', d: { nl: 'Een afbraak-enzym dat het mRNA vanaf het begin (5′-kant) opeet, stukje voor stukje.', en: 'A degrading enzyme that eats the mRNA from its start (5′ end), piece by piece.' },
+      p: { nl: 'XRN1, 5′→3′-exoribonuclease die na decapping (en SMG6-klieving) het NMD-substraat afbreekt.', en: 'XRN1, 5′→3′ exoribonuclease that degrades the NMD substrate after decapping (and SMG6 cleavage).' } },
     { c: C.prot2, t: 'UPF1', m: ['✂ in stukjes geknipt', '✂ cut into pieces', '→ mRNA wordt afgebroken: weinig of geen afgeknot eiwit', '→ mRNA is degraded: little or no truncated protein'], d: { nl: 'Het ribosoom stopt te vroeg terwijl er nog merktekens achter liggen. Een alarm-eiwit (UPF1) laat het mRNA dan in stukjes knippen.', en: 'The ribosome stops too early while markers still lie behind it. An alarm protein (UPF1) then has the mRNA cut into pieces.' },
       p: { nl: 'Kernfactor van nonsense-gemedieerd verval (NMD); bij een PTC vóór een EJC wordt het mRNA afgebroken en ontstaat weinig afgeknot eiwit.', en: 'Core factor of nonsense-mediated decay (NMD); with a PTC upstream of an EJC the mRNA is degraded and little truncated protein is made.' } },
     { c: C.rna, t: 'AAAA…', d: { nl: 'De staart van A’s aan het einde van het mRNA.', en: 'The tail of A’s at the end of the mRNA.' },
@@ -206,7 +208,14 @@ export default {
             const k = ease(sub(p, .6, .8));
             hb = `<g opacity="${f1(k)}"><rect x="${cx(ci) - 260}" y="${YA + 96}" width="520" height="60" rx="16" fill="rgba(155,123,255,.10)" stroke="${C.prot}" stroke-width="2"/>` +
               txt(cx(ci), YA + 133, T2('HbS polymeriseert → sikkelcellen', 'HbS polymerises → sickle cells'), C.text, 20) + '</g>';
-            place('mu-hba', cx(ci), YA + 160);
+            /* HbS-vezel: hemoglobines (bolletjes) klitten één voor één aaneen tot een dubbele streng */
+            const kf = sub(p, .7, .95), nF = 10, fx0 = cx(ci) - 120, fy = YA + 196;
+            for (let j = 0; j < nF; j++) {
+              const kj = clamp(kf * nF - j), off = (1 - ease(kj)) * 30;
+              if (kj > .01) hb += eiwit(fx0 + j * 26, fy + (j % 2 ? 11 : -11) - off, 16, 13, C.danger, { seed: 5 + j, op: kj, bumps: .08 });
+            }
+            hb += `<g opacity="${f1(sub(p, .75, .9))}">` + txt(fx0 - 26, fy + 7, T2('HbS-vezel', 'HbS fibre'), C.danger, 18, 'end', 700) + '</g>';
+            place('mu-hba', cx(ci), YA + 232);
           }
           if (step === 4) {
             ex += effect(ci, `${oa} → STOP (UAG)`, `${oa} → STOP (UAG)`, C.danger, sub(p, .55, .7));
@@ -224,7 +233,11 @@ export default {
           nm += txt(x1 + 10, Y + 5, 'AAAA…', C.rna, 15, 'start', 700, 'JetBrains Mono');
           nm += txt(e1 - 38, Y + 48, 'exon 1', C.muted, 17) + txt((e1 + e2) / 2, Y + 48, 'exon 2', C.muted, 17) + txt((e2 + x1) / 2, Y + 48, 'exon 3', C.muted, 17);
           // EJC's (~20–24 nt stroomopwaarts van elke junctie)
-          for (const j of [e1, e2]) nm += eiwit(j - 28, Y - 30, 30, 18, '#e0708f', { seed: j % 7 + 2, label: 'EJC', fs: 15 });
+          /* EJC's zitten óp het mRNA en zakken mee met hun stukje als het uiteenvalt */
+          const n10 = 10, L10 = (x1 - x0) / n10, dyAt = x => { const q = Math.min(n10 - 1, Math.floor((x - x0) / L10)); return ((q * 37) % 5 - 2) * 9 * kD; };
+          const xrn = lerp(x0 - 30, x0 + .62 * (x1 - x0), kD);   // XRN1 eet het mRNA op vanaf het 5′-uiteinde
+          let ejc = '';
+          for (const j of [e1, e2]) if (j - 28 > xrn + 44 || kD < .01) ejc += eiwit(j - 28, Y - 20 + dyAt(j - 28), 30, 18, '#e0708f', { seed: j % 7 + 2, label: 'EJC', fs: 15 });
           // stopcodon (PTC) in exon 1
           const ptc = x0 + 150;
           nm += `<g transform="translate(${ptc} ${Y})"><path d="M-10,-24 L10,-24 L24,-10 L24,10 L10,24 L-10,24 L-24,10 L-24,-10Z" fill="${C.danger}"/>${txt(0, 5, 'UAG', '#fff', 13, 'middle', 700)}</g>`;
@@ -235,15 +248,21 @@ export default {
           nm += eiwit(ptc, Y - 97, 44, 20, C.prot2, { seed: 11, label: 'UPF1', fs: 17, op: kU * (1 - kD) });
           nm += `<g opacity="${f1(kU * (1 - kD))}">${seg(ptc + 34, Y - 94, e2 - 60, Y - 50, C.prot2, 3, 1, 'stroke-dasharray="6 5"')}</g>`;
           nm += '</g>';
+          const ejcLater = ejc;
           // afbraak: het mRNA valt zichtbaar in stukjes uiteen (blijft goed te zien)
           if (kD >= .01) {
             const n = 10, L0 = (x1 - x0) / n;
+            const xr = lerp(x0 - 30, x0 + .62 * (x1 - x0), kD);
             for (let q = 0; q < n; q++) {
               const a0 = x0 + q * L0, mid = a0 + L0 / 2, half = L0 / 2 * (1 - .55 * kD), dy = ((q * 37) % 5 - 2) * 9 * kD, col = mid > e1 && mid < e2 ? '#ffb27a' : C.rna;
-              nm += seg(mid - half, Y + dy, mid + half, Y + dy, col, 12, 1 - .35 * kD);
+              if (mid + half < xr - 10) continue;   // al opgegeten
+              nm += seg(Math.max(mid - half, xr + 14), Y + dy, mid + half, Y + dy, col, 12, 1 - .35 * kD);
             }
+            nm += ejcLater;
+            nm += eiwit(xr, Y + ((Math.max(0, Math.floor((xr + 14 - x0) / L0)) * 37) % 5 - 2) * 9 * kD, 32, 22, C.prot, { seed: 13, label: 'XRN1', fs: 15, op: sub(p, .72, .8) });
             nm += `<g opacity="${f1(sub(p, .72, .8))}">` + txt(1160, Y - 60, T2('✂ in stukjes geknipt', '✂ cut into pieces'), C.danger, 24, 'middle', 800) + '</g>';
           }
+          if (kD < .01) nm += ejcLater;
           nm += tag(1160, Y - 140, T2('stop in exon 1: ver vóór de laatste exon-exonovergang', 'stop in exon 1: far upstream of the last exon–exon junction'), C.text, 18, 'middle', sub(p, .3, .45));
           nm += tag(1160, Y + 100, T2('→ mRNA wordt afgebroken: weinig of geen afgeknot eiwit', '→ mRNA is degraded: little or no truncated protein'), C.danger, 18, 'middle', kD);
           nm += '</g>';
