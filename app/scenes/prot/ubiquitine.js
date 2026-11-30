@@ -181,7 +181,9 @@ export default {
           const start = detach > 0 ? null : (recK > 0 ? [lys[0], lys[1]] : lys);
           for (let i = 0; i < nUb; i++) {
             const prev = i ? ubPos[i - 1] : start;
-            if (prev) cs += `<line x1="${f1(prev[0])}" y1="${f1(prev[1])}" x2="${f1(ubPos[i][0])}" y2="${f1(ubPos[i][1])}" stroke="#fff" stroke-width="3"/>`;
+            let a0 = prev;   // eerste schakel: vanaf de rand van het K-bolletje (r 17), niet erover
+            if (prev && !i) { const dx = ubPos[0][0] - prev[0], dy = ubPos[0][1] - prev[1], d = Math.hypot(dx, dy) || 1; a0 = [prev[0] + dx / d * 17, prev[1] + dy / d * 17]; }
+            if (prev) cs += `<line x1="${f1(a0[0])}" y1="${f1(a0[1])}" x2="${f1(ubPos[i][0])}" y2="${f1(ubPos[i][1])}" stroke="#fff" stroke-width="3"/>`;
             if (i && step === 4 && recK === 0) cs += T((prev[0] + ubPos[i][0]) / 2 + 26, (prev[1] + ubPos[i][1]) / 2 + 18, 'K48', { size: 15, col: UB });
           }
           for (let i = 0; i < nUb; i++) cs += ub(ubPos[i][0], ubPos[i][1], 24, step >= 8 ? 1 - sub(p, .6, 1) * (step === 8 ? 0 : 1) : 1);
