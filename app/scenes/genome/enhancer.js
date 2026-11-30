@@ -120,8 +120,8 @@ export default {
         if (kR > .01) {
           // het RNA komt bovenaan uit Pol II (RNA-uitgang) en groeit omhoog aan de genkant, weg van Mediator;
           // "veel RNA" = eerdere kopieën die al los zijn en wegdrijven (schematisch)
-          const x0 = P[0] + 22, y0 = Y - 92;   // naar rechts uit Pol II, weg van Mediator (audit 28-11)
-          fx += `<path d="M${f1(x0)},${y0} C${f1(x0 + 20)},${Y - 150} ${f1(x0 + 60)},${Y - 160} ${f1(x0 + 70)},${Y - 200} S${f1(x0 + 60)},${Y - 250} ${f1(x0 + 30)},${Y - 270}" pathLength="1" stroke-dasharray="${f1(kR)} 1" stroke="${C.rna}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+          const x0 = P[0] + 66, y0 = Y - 46;   // rechts uit Pol II, buiten de DNA-lus en weg van Mediator (audit 28-11)
+          fx += `<path d="M${f1(x0)},${y0} C${f1(x0 + 26)},${Y - 80} ${f1(x0 + 40)},${Y - 115} ${f1(x0 + 38)},${Y - 150} S${f1(x0 + 22)},${Y - 205} ${f1(x0 + 14)},${Y - 228}" pathLength="1" stroke-dasharray="${f1(kR)} 1" stroke="${C.rna}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
           const los = (x, y, o) => o <= .01 ? '' : `<path d="M${x},${y} q20,-16 40,0 t40,0 t40,0 t40,0" stroke="${C.rna}" stroke-width="7" fill="none" stroke-linecap="round" opacity="${f1(o)}"/>`;
           fx += los(P[0] + 90, Y - 250, sub(kR, .5, .8)) + los(P[0] + 150, Y - 320, sub(kR, .7, 1));
           fx += T(P[0] + 250, Y - 190, T2('✓ veel RNA', '✓ lots of RNA'), { size: 26, col: C.rna, w: 700, op: sub(kR, .6, 1) });

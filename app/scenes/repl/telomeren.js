@@ -179,12 +179,12 @@ const scene = {
             // TERT-domeinen als ring rond matrijs en DNA: TEN (bij het DNA), TRBD (bindt hTR), RT-'hand' (vingers–palm, actieve plaats
             // onder de matrijs), CTE ('duim'); Nguyen et al. 2018 (cryo-EM menselijk telomerase)
             const dom = (x, y, rx, ry, sd, lab, lx, ly) => `<path d="${eiwitPad(x, y, rx, ry, sd, .08)}" fill="${C.prot}" fill-opacity=".2" stroke="#b39dff" stroke-width="2.5"/>` + txt(lx ?? x, ly ?? y + 6, lab, '#d6ccff', 17, 'middle', 700);
-            const tert = `<g opacity="${f1(kIn)}"><path d="${eiwitPad(cx, cy, 250, 140, 33, .06)}" fill="${C.prot}" fill-opacity=".08" stroke="${C.prot}" stroke-width="3"/>` +
+            const tert = `<g opacity="${f1(kIn)}"><path d="${eiwitPad(cx, cy + 20, 250, 160, 33, .06)}" fill="${C.prot}" fill-opacity=".08" stroke="${C.prot}" stroke-width="3"/>` +
               // ring TRBD–RT–CTE rond het DNA:RNA-hybride; RT (actieve plaats) recht onder het 3′-uiteinde van het DNA; TEN bij het DNA stroomopwaarts
               dom(xOf(jStart) - 88, YB + 16, 30, 32, 34, 'TEN') + dom(cx - 165, YB + BH + 46, 52, 26, 35, 'TRBD', cx - 165, YB + BH + 92) +
               dom(xOf(jStart + 7), YB + BH + 44, 78, 22, 36, T2('RT (hand)', 'RT (hand)'), xOf(jStart + 7), YB + BH + 86) + dom(cx + 172, YB + BH + 40, 40, 30, 37, 'CTE') +
               `<circle cx="${f1(clamp(xOf(nT), xOf(jStart + 2), xOf(jStart + 10)))}" cy="${f1(YB + BH + 14)}" r="5" fill="#ffd36b"/>`   /* actieve plaats: waar de volgende letter bijkomt */ +
-              txt(cx + 150, cy + 128, 'TERT', '#fff', 22, 'middle', 700) + '</g>';   // binnen de rand, rechts naast de RNA-lus
+              txt(cx + 120, cy + 136, 'TERT', '#fff', 22, 'middle', 700) + '</g>';   // binnen de rand, rechts naast de RNA-lus
             tertS = tert;
             // hTR: matrijs + (gestippeld) de rest van het 451-nt RNA
             let r = '';
