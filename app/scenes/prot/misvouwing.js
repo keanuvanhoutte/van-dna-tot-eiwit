@@ -150,7 +150,15 @@ export default {
             a += arr(620, 460, 720, 460, C.muted, 'mf-m', { w: 4 });
             const k = sub(p, .3, .5), k2 = sub(p, .55, .75);
             ch += arr(misX, 390, misX, 270, C.ok, 'mf-g', { w: 5, op: k }) + enz(misX, 220, 110, 44, 'Hsp70 / TRiC', { fs: 20, op: k }) + T(misX + 24, 336, T2('opnieuw vouwen', 'refold'), { size: 23, col: C.ok, anchor: 'start', op: k });
-            dg += arr(misX + 90, 470, 1120, 470, '#ffd166', 'mf-m', { w: 5, op: k2 }) + [0, 1, 2, 3].map(i => ub(1170 + i * 38, 440 - i * 10, 19, k2)).join('') + T(1230, 525, T2('ubiquitine → proteasoom', 'ubiquitin → proteasome'), { size: 23, col: '#ffd166', op: k2 });
+            /* afbraak: een kopie van het misgevouwen eiwit krijgt een ubiquitineketen en schuift het proteasoom in (19S-kap teal, 20S-buis grijs, zoals in 'ubiquitine') */
+            const kIn = ease(sub(p, .75, .95)), px = lerp(1160, 1236, kIn), py = 470;
+            dg += arr(misX + 90, 470, 1080, 470, '#ffd166', 'mf-m', { w: 5, op: k2 });
+            dg += `<g opacity="${f1(k2)}"><rect x="1300" y="436" width="150" height="68" rx="14" fill="#8a93a8" fill-opacity=".55" stroke="#8a93a8" stroke-width="3"/>` +
+              [1338, 1375, 1412].map(x => `<line x1="${x}" y1="440" x2="${x}" y2="500" stroke="#5d6578" stroke-width="2"/>`).join('') +
+              `<path d="M1300,430 C1262,430 1262,510 1300,510 Z" fill="#2cc6a8" fill-opacity=".5" stroke="#2cc6a8" stroke-width="3"/><path d="M1450,430 C1488,430 1488,510 1450,510 Z" fill="#2cc6a8" fill-opacity=".5" stroke="#2cc6a8" stroke-width="3"/></g>`;
+            dg += misf(px, py, .62, k2);
+            dg += `<path d="M${f1(px - 37)},${py + 12} L${f1(px - 44)},${py - 30}" stroke="#ffd166" stroke-width="3" opacity="${f1(k2)}"/>` + [0, 1, 2, 3].map(i => ub(px - 46 + (i % 2) * 14, py - 46 - i * 32, 17, k2)).join('');
+            dg += T(1300, 560, T2('ubiquitine → proteasoom', 'ubiquitin → proteasome'), { size: 23, col: '#ffd166', op: k2 });
           }
         }
         if (step === 1) {
@@ -163,7 +171,7 @@ export default {
         }
         $('mf-a').innerHTML = a; $('mf-chap').innerHTML = ch; $('mf-deg').innerHTML = dg; $('mf-nat').innerHTML = nt;
         $('mf-chapA').setAttribute('cx', misX); $('mf-chapA').setAttribute('cy', step === 0 && p > .5 ? 170 : -9999);
-        $('mf-degA').setAttribute('cx', 1220); $('mf-degA').setAttribute('cy', step === 0 && p > .75 ? 400 : -9999);
+        $('mf-degA').setAttribute('cx', 1375); $('mf-degA').setAttribute('cy', step === 0 && p > .75 ? 418 : -9999);
         $('mf-natA').setAttribute('cx', 420); $('mf-natA').setAttribute('cy', step <= 1 ? 380 : -9999);
 
         /* ---------- paneel B: kinetiek ---------- */
@@ -179,7 +187,7 @@ export default {
           kn += `<path d="${dg0}" stroke="${BAD}" stroke-width="6" fill="none" opacity=".3"/>`;
           kn += `<path d="${d}" stroke="${BAD}" stroke-width="6" fill="none"/>`;
           const sk = step === 2 ? sub(p, .72, .95) : step > 2 ? 1 : 0;
-          if (sk > 0) { let d2 = ''; for (let u = 0; u <= sk + 1e-6; u += .01) d2 += `${u ? 'L' : 'M'}${f1(OX + u * W)},${f1(OY - sig(u, .2, 13) * H * .95)}`; kn += `<path d="${d2}" stroke="#ffc247" stroke-width="5" fill="none" stroke-dasharray="12 8"/>` + T(OX + .3 * W, OY - H * .85, T2('met zaadkern (seed)', 'with seed'), { size: 20, col: '#ffc247', anchor: 'start', op: sk }); }
+          if (sk > 0) { let d2 = ''; for (let u = 0; u <= sk + 1e-6; u += .01) d2 += `${u ? 'L' : 'M'}${f1(OX + u * W)},${f1(OY - sig(u, .2, 13) * H * .95)}`; kn += `<path d="${d2}" stroke="#ffc247" stroke-width="5" fill="none" stroke-dasharray="12 8"/>` + T(OX + .2 * W, OY - H * .55, T2('met zaadkern (seed)', 'with seed'), { size: 20, col: '#ffc247', anchor: 'end', op: sk }); }   // links van de stippelcurve, weg van het label 'kern'
           // fasen
           const ph = [[.2, T2('lag-fase', 'lag phase'), .1], [.5, T2('groei', 'growth'), .35], [.85, T2('plateau', 'plateau'), .6]];
           // fasen en pictogrammen: van bij het begin flauw aanwezig, ze lichten op wanneer de curve hen bereikt
@@ -228,9 +236,12 @@ export default {
             [-40, -13, 14, 41].map(dx => `<path d="M${x + dx},${y + 40} v-62" stroke="${BAD}" stroke-width="12"/><path d="M${x + dx - 11},${y - 20} L${x + dx},${y - 40} L${x + dx + 11},${y - 20}Z" fill="${BAD}"/>`).join('') + '</g>';
           const k = step === 5 ? ease(sub(p, .1, .4)) : 0, conv = step === 5 ? ease(sub(p, .4, .7)) : 0, rep2 = step === 5 ? sub(p, .75, .95) : 0;
           const cx = 7600;
-          pr += betaProt(cx - 260 + 60 * k, 430);
-          pr += helixProt(cx + 200 - 120 * k, 430, 1 - conv) + betaProt(cx + 200 - 120 * k, 430, conv);
-          pr += T(cx - 260, 560, 'PrPSc', { size: 26, col: BAD, w: 800 }) + T(cx + 200 - 120 * k, 560, conv > .5 ? 'PrPSc' : 'PrPC', { size: 26, col: conv > .5 ? BAD : C.chain, w: 800 });
+          /* PrPC schuift tegen PrPSc en klapt om vanaf de kant waar ze elkaar raken (de grens schuift van links naar rechts) */
+          const sx = cx - 260 + 60 * k, hx = lerp(cx + 200, sx + 186, k), edge = hx - 100 + 200 * conv;
+          pr += `<clipPath id="mf-clipB"><rect x="${f1(hx - 120)}" y="320" width="${f1(edge - hx + 120)}" height="220"/></clipPath><clipPath id="mf-clipH"><rect x="${f1(edge)}" y="320" width="${f1(hx + 120 - edge)}" height="220"/></clipPath>`;
+          pr += betaProt(sx, 430);
+          pr += (conv < .99 ? `<g clip-path="url(#mf-clipH)">${helixProt(hx, 430)}</g>` : '') + (conv > .01 ? `<g clip-path="url(#mf-clipB)">${betaProt(hx, 430)}</g>` : '');
+          pr += T(cx - 260, 560, 'PrPSc', { size: 26, col: BAD, w: 800 }) + T(hx, 560, conv > .5 ? 'PrPSc' : 'PrPC', { size: 26, col: conv > .5 ? BAD : C.chain, w: 800 });
           pr += T(cx + 200, 300, T2('normaal: veel α-helix', 'normal: mostly α-helix'), { size: 20, col: C.chain, op: 1 - k });
           pr += T(cx - 260, 300, T2('β-rijk, stabiel, aggregeert', 'β-rich, stable, aggregates'), { size: 20, col: BAD });
           pr += `<g opacity="${f1(rep2)}">` + arr(cx - 40, 650, cx + 280, 650, BAD, 'mf-r', { w: 5 }) + T(cx + 120, 700, T2('2 → 4 → 8 … (kettingreactie)', '2 → 4 → 8 … (chain reaction)'), { size: 22, col: BAD }) + '</g>';
@@ -273,7 +284,8 @@ export default {
                 const rho = bud.c[1] - bud.top[1], a = (-90 + 65 * kBud) * Math.PI / 180, Q = [bud.c[0] + rho * Math.cos(a), bud.c[1] + rho * Math.sin(a)], w = Math.min(1, kBud / .1);
                 P = [lerp(x, Q[0], w) + V[0], lerp(ERY, Q[1], w) + V[1]]; ang = 65 * kBud;
               }
-              up += `<g transform="translate(${f1(P[0])} ${f1(P[1])}) rotate(${f1(ang)}) translate(${-x} ${-ERY})">` + tm(x) + enz(x, 500, 46, 34, '', { col: C.prot }) + enz(x, 330, 60, 44, '', { col: C.prot, fillOp: a2 > .5 ? .55 : .25 }) + '</g>' +
+              up += `<g transform="translate(${f1(P[0])} ${f1(P[1])}) rotate(${f1(ang)}) translate(${-x} ${-ERY})">` + `<path d="M${x},${ERY - 30} L${x},366 M${x},${ERY + 30} L${x},470" stroke="${C.prot}" stroke-width="6" stroke-linecap="round"/>` +   // één keten: cytosolisch deel – helix in het membraan – luminaal deel
+                tm(x) + enz(x, 500, 46, 34, '', { col: C.prot }) + enz(x, 330, 60, 44, '', { col: C.prot, fillOp: a2 > .5 ? .55 : .25 }) + '</g>' +
                 name(x, lab, al, 1 - ease(sub(q, .6, .67)));   // weg vóór de knop het domein optilt
               if (bud) up += T(bud.c[0] + V[0] - AVR - 40, bud.c[1] + V[1] - 30, T2('alarm 3 in een blaasje', 'alarm 3 in a vesicle'), { size: 23, col: C.mem, anchor: 'end', op: kGo });
             }

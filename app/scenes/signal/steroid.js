@@ -1,4 +1,4 @@
-import { C, T2, svgOpen, cam, FULL, f1 } from '../../kit.js';
+import { C, T2, svgOpen, cam, FULL, f1, lerp } from '../../kit.js';
 import { T, K, track, hot, bilayer, nucEnv, dna, mrna, cort, gr, grBound as grB, hsp90, anchor, CORTC, HSPC, NLSC } from './_sig1.js';
 import { eiwit, polII } from '../../bio.js';
 const grBound = (x, side, op) => grB(x, side, DY, op);
@@ -57,7 +57,7 @@ export default {
       p: { nl: 'GR-homodimeer; elk DNA-bindend domein bindt één halve plaats van het GRE.', en: 'GR homodimer; each DNA-binding domain binds one half-site of the GRE.' } },
     { c: '#cfe0ff', t: { nl: 'vaste plek in het DNA', en: 'specific spot in the DNA' }, m: ['(GRE)', 'AGAACA', 'nnn', 'TGTTCT'], d: { nl: 'Het stukje DNA waar de ontvangers binden: twee spiegelende helften met drie willekeurige letters ertussen.', en: 'The piece of DNA where the receptors bind: two mirror-image halves with three arbitrary letters between them.' },
       p: { nl: 'Glucocorticoïd-responselement, consensus AGAACAnnnTGTTCT (palindroom met 3 nt spacer).', en: 'Glucocorticoid response element, consensus AGAACAnnnTGTTCT (palindrome with a 3 nt spacer).' } },
-    { c: COAC, t: { nl: '(co-activatoren)', en: '(co-activators)' }, d: { nl: 'Helpers in de kern (lichtpaars) die de ontvanger erbij haalt, zodat het gen afgelezen kan worden.', en: 'Helpers in the nucleus (light purple) that the receptor recruits, so the gene can be read.' },
+    { c: COAC, t: { nl: 'co-activatoren', en: 'co-activators' }, m: ['helpers'], d: { nl: 'Helpers in de kern (lichtpaars) die de ontvanger erbij haalt, zodat het gen afgelezen kan worden.', en: 'Helpers in the nucleus (light purple) that the receptor recruits, so the gene can be read.' },
       p: { nl: 'Co-activatoren (o.a. SRC/p160, CBP/p300) gebonden aan het actieve GR-dimeer.', en: 'Co-activators (e.g. SRC/p160, CBP/p300) bound to the active GR dimer.' } },
     { c: C.prot, t: 'Pol II', d: { nl: 'Het kopieerenzym dat het gen afleest en er een RNA-kopie van maakt.', en: 'The copying enzyme that reads the gene and makes an RNA copy of it.' },
       p: { nl: 'RNA-polymerase II, transcribeert het doelgen.', en: 'RNA polymerase II, transcribing the target gene.' } },
@@ -81,7 +81,7 @@ export default {
     ST(8000, cam(760, 410, 950), 'Cortisol bindt de receptor', 'Cortisol binds the receptor',
       'De receptor verandert van vorm en laat de helpers los. Nu toont hij een ‘adreslabel’ voor de kern.',
       'The receptor changes shape and lets go of the helpers. Now it shows an ‘address label’ for the nucleus.'),
-    ST(8000, cam(820, 500, 950), 'Naar de kern', 'Into the nucleus',
+    ST(8000, cam(820, 560, 950), 'Naar de kern', 'Into the nucleus',
       'Transporteiwitten herkennen het label en brengen de receptor door een kernporie, een opening in de kernwand.',
       'Transport proteins recognise the label and carry the receptor through a nuclear pore, an opening in the nuclear envelope.'),
     ST(8500, cam(1000, 720, 950), 'Twee receptoren binden het DNA', 'Two receptors bind the DNA',
@@ -122,8 +122,14 @@ export default {
     </svg>`;
   },
 
-  init(svg) {
+  init(svg, api) {
     const $ = id => svg.getElementById(id);
+    const easy = v => api?.easy?.(v) ?? v;
+    /* kleine naam onder een label enkel als het niveau dat label niet al zelf vervangt door de vakterm (anders staat het er dubbel) */
+    const sub2 = (main, small, x, y, o) => easy(main) !== main ? '' : T(x, y, small, o);
+    /* NLS: een lusje in het scharnier tussen DNA-bindend en ligandbindend domein (zelfde transform als gr()), zodat het blokje aan de receptor vastzit */
+    const nlsStalk = (x, y, { sc = 1, rot = 0, op = 1 } = {}) => op <= .01 ? '' :
+      `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(sc)} ${f1(sc)}) rotate(${f1(rot)})" opacity="${f1(op)}"><path d="M-3,-2 L-3,-18" stroke="${NLSC}" stroke-width="5" stroke-linecap="round"/></g>`;
     return {
       update(t, s) {
         const g = s.step + s.p, tt = t / 1000;
@@ -154,13 +160,13 @@ export default {
         const bind = K(g, 5.3, 5.5);
         /* tijdens de porie-passage compacter getekend, zodat GR door de opening past en niet over de membranen steekt */
         const sq = 1 - .45 * K(g, 4.4, 4.55) * (1 - K(g, 4.85, 5.05));
-        let R = gr(pos[0], pos[1], { lig, nls: nls * (1 - bind), sc: SC * sq, op: 1 - bind, rot });
+        let R = nlsStalk(pos[0], pos[1], { sc: SC * sq, rot, op: nls * (1 - bind) * (1 - bind) }) + gr(pos[0], pos[1], { lig, nls: nls * (1 - bind), sc: SC * sq, op: 1 - bind, rot });
         /* tweede GR (uit een ander complex) komt ook met importine door een kernporie (x 1420) binnen */
         const p2 = track(g, [[4.5, 1420, 450], [4.65, 1420, 470], [5.05, 1420, 690], [5.4, H2 + 40, 700]]);
         const sq2 = 1 - .45 * (1 - K(g, 5.05, 5.25));
         const rot2 = track(g, [[4.5, -90], [5.05, -90], [5.3, 0]])[0], th2 = rot2 * Math.PI / 180;
         const in2 = K(g, 4.45, 4.6);
-        R += gr(p2[0], p2[1], { lig: 1, nls: 1 - K(g, 5.3, 5.45), sc: SC * sq2, op: in2 * (1 - K(g, 5.35, 5.55)), rot: rot2 });
+        R += nlsStalk(p2[0], p2[1], { sc: SC * sq2, rot: rot2, op: in2 * (1 - K(g, 5.3, 5.45)) * (1 - K(g, 5.35, 5.55)) }) + gr(p2[0], p2[1], { lig: 1, nls: 1 - K(g, 5.3, 5.45), sc: SC * sq2, op: in2 * (1 - K(g, 5.35, 5.55)), rot: rot2 });
         R += grBound(H1, -1, bind) + grBound(H2, 1, K(g, 5.4, 5.6));
         $('st-gr').innerHTML = R;
 
@@ -181,8 +187,10 @@ export default {
           `<text x="1000" y="${DY + 50}" font-size="17" text-anchor="middle" fill="${C.muted}" font-family="JetBrains Mono" font-weight="700">nnn</text>` +
           `<text x="${H2}" y="${DY + 50}" font-size="18" text-anchor="middle" fill="#9fb4d8" font-family="JetBrains Mono" font-weight="700">TGTTCT</text></g>`;
         const co = track(g, [[6.05, 1150, 660, 0], [6.4, 1000, 612, 1]]);   // kerneiwitten: verschijnen in de kern
+        /* co-activatoren: één complex op de twee ligandbindende domeinen, met een tweede eiwit dat van de rechter receptor tot tegen Pol II reikt */
         if (co[2] > .01) N += `<g opacity="${f1(co[2])}">${eiwit(co[0], co[1], 108, 32, COAC, { seed: 63, bumps: .08 })}` +
-          `<text x="${f1(co[0])}" y="${f1(co[1] + 8)}" font-size="24" text-anchor="middle" fill="#fff" font-family="Inter" font-weight="700">${T2('helpers', 'helpers')}</text></g>`;
+          eiwit(lerp(1150, 1140, co[2]), lerp(660, 738, co[2]), 36, 27, COAC, { seed: 64, bumps: .08 }) +
+          `<text x="${f1(co[0])}" y="${f1(co[1] + 8)}" font-size="22" text-anchor="middle" fill="#fff" font-family="Inter" font-weight="700">${T2('co-activatoren', 'co-activators')}</text></g>`;
         const pol = K(g, 6.3, 6.5);
         $('st-nuc').innerHTML = N;
         N = '';                                                 // Pol II apart (klikbaar naar RNA-polymerase II), mRNA erna
@@ -222,12 +230,11 @@ export default {
           T(PORE + 90, NY + 55, T2('kernporie', 'nuclear pore'), { size: 22, col: C.prot, op: k, anchor: 'start' });
         k = on(5.6, 5.75, 6.02, 6.2);   // pas tonen als beide receptoren op het DNA zitten (niet over een bewegende receptor)
         if (k > .01) L += T(1165, 680, T2('twee receptoren samen', 'two receptors together'), { size: 24, col: C.prot, op: k, anchor: 'start' }) +
-          T(1165, 704, T2('(GR-dimeer)', '(GR dimer)'), { size: 17, col: C.muted, op: k, anchor: 'start' }) +
+          sub2(T2('twee receptoren samen', 'two receptors together'), T2('(GR-dimeer)', '(GR dimer)'), 1165, 704, { size: 17, col: C.muted, op: k, anchor: 'start' }) +
           T(1000, DY + 92, T2('vaste plek in het DNA', 'specific spot in the DNA'), { size: 24, col: '#cfe0ff', op: k }) +
-          T(1000, DY + 116, '(GRE)', { size: 17, col: C.muted, op: k });
+          sub2(T2('vaste plek in het DNA', 'specific spot in the DNA'), '(GRE)', 1000, DY + 116, { size: 17, col: C.muted, op: k });
         k = on(6.2, 6.5, 7.02, 7.2);
-        if (k > .01) L += T(1122, 618, T2('(co-activatoren)', '(co-activators)'), { size: 18, col: C.muted, op: k, anchor: 'start' }) +
-          T(1330, DY + 58, T2('doelgen', 'target gene'), { size: 22, col: C.text, op: k * K(g, 6.4, 6.6) }) +
+        if (k > .01) L += T(1330, DY + 58, T2('doelgen', 'target gene'), { size: 22, col: C.text, op: k * K(g, 6.4, 6.6) }) +
           T(1420, 690, 'mRNA', { size: 22, col: C.rna, op: k * K(g, 6.7, 6.95) });
         k = K(g, 7.1, 7.4);
         if (k > .01) {

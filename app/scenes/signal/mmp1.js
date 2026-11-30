@@ -1,6 +1,6 @@
 import { C, T2, svgOpen, cam, FULL, sub, ease, lerp, clamp, f1 } from '../../kit.js';
 import { T, smooth, arrowDefs, arr, panel, spark, tag } from '../prot/_b_kit.js';
-import { eiwit, membraanPts, ptsLijn, blaasje, cisterne, ribosoomKlein, kernEnvelop } from '../../bio.js';
+import { eiwit, membraanPts, ptsLijn, blaasje, cisterne, ribosoomKlein, kernEnvelop, polII } from '../../bio.js';
 
 /*
  * Verhaallijn 2, slothoofdstuk "mmp1" (28-11-2026): MMP-1, een doelgen van AP-1 (c-Fos/c-Jun), verlaat de cel en knipt collageen.
@@ -16,7 +16,7 @@ const FOS = '#ff7eb6', JUN = '#4fd1c5', SIG = '#5fd3e6', PRO = '#e7c06a', CAT = 
 const COL1 = '#f2dca8', COL2 = '#d9a86c';
 const HY = 728, H0 = 800, H1 = 1560, CUT = H0 + .75 * (H1 - H0);   // collageen: N-uiteinde links, knip op ¾
 const ST = (dur, camv, nl, en, tnl, ten) => ({ dur, cam: camv, title: { nl, en }, text: { nl: tnl, en: ten } });
-const POS4 = [1000, 470], POS6 = [CUT + 62, 664];  // plaats van MMP-1 (midden) in stap 4–5 en bij het collageen
+const POS4 = [1000, 470], POS6 = [CUT + 4, HY - 76];  // plaats van MMP-1 (midden) in stap 4–5 en bij het collageen (daar 90° gedraaid: zink op de knipplek)
 
 /* DNA in de kern: twee strengen */
 const dna = (x0, x1, y) => `<path d="M${x0},${y - 7} L${x1},${y - 7}" stroke="${C.dna}" stroke-width="6"/><path d="M${x0},${y + 7} L${x1},${y + 7}" stroke="${C.dna2}" stroke-width="6"/>` +
@@ -45,7 +45,7 @@ function mmp(cx, cy, sc = 1, { pro = 1, off = [0, 0, 1], act = 0, op = 1, sig = 
   let o = `<g opacity="${f1(op)}">`;
   /* hemopexinedomein: vier bladen rond een as */
   const hx = X(78), hy = Y(26), hr = 40 * sc;
-  o += `<path d="M${f1(X(10))},${f1(Y(16))} Q${f1(X(28))},${f1(Y(40))} ${f1(X(44))},${f1(Y(30))}" stroke="${C.muted}" stroke-width="${f1(5 * sc)}" fill="none"/>`;
+  o += `<path d="M${f1(X(10))},${f1(Y(16))} Q${f1(X(30))},${f1(Y(38))} ${f1(X(52))},${f1(Y(22))}" stroke="${C.muted}" stroke-width="${f1(5 * sc)}" fill="none"/>`;
   o += `<circle cx="${f1(hx)}" cy="${f1(hy)}" r="${f1(hr)}" fill="#0b1224"/>`;
   for (let i = 0; i < 4; i++) {
     const a = i * Math.PI / 2 + .4, bx = hx + Math.cos(a) * hr * .5, by = hy + Math.sin(a) * hr * .5;
@@ -60,9 +60,9 @@ function mmp(cx, cy, sc = 1, { pro = 1, off = [0, 0, 1], act = 0, op = 1, sig = 
   if (pro > .01) {
     const [dx, dy, pop] = off, px = X(-104) + dx, py = Y(-46) + dy;
     o += `<g opacity="${f1(pro * pop)}">`;
-    o += `<path d="M${f1(px + 14 * sc)},${f1(py + 16 * sc)} L${f1(X(-66) + dx * .2)},${f1(Y(-8) + dy * .2)}" stroke="${PRO}" stroke-width="${f1(5 * sc)}" stroke-linecap="round"/>`;
+    o += `<path d="M${f1(px + 14 * sc)},${f1(py + 16 * sc)} L${f1(X(-66) + dx)},${f1(Y(-8) + dy)}" stroke="${PRO}" stroke-width="${f1(5 * sc)}" stroke-linecap="round"/>`;
     o += eiwit(px, py, 28 * sc, 21 * sc, PRO, { seed: 4 });
-    o += `<circle cx="${f1(X(-68) + dx * .2)}" cy="${f1(Y(-10) + dy * .2)}" r="${f1(5 * sc)}" fill="#ffe08a" stroke="#7a5a00" stroke-width="${f1(1.2 * sc)}"/>`;
+    o += `<circle cx="${f1(X(-68) + dx)}" cy="${f1(Y(-10) + dy)}" r="${f1(5 * sc)}" fill="#ffe08a" stroke="#7a5a00" stroke-width="${f1(1.2 * sc)}"/>`;
     o += '</g>';
   }
   if (sig > .01) o += `<path d="M${f1(X(-130))},${f1(Y(-50))} l${f1(-26 * sc)},${f1(-8 * sc)}" stroke="${SIG}" stroke-width="${f1(6 * sc)}" stroke-linecap="round" opacity="${f1(sig)}"/>`;
@@ -89,7 +89,7 @@ const SCENE = {
     nl: 'Schematisch en niet op schaal: een collageenmolecule is ongeveer 60 keer langer dan MMP-1, en in weefsel liggen de moleculen gebundeld in vezels. De MMP1-promoter heeft meer dan één AP-1-plaats en ook Ets-plaatsen; we tonen enkel de plaats op ≈ −70. Transcriptie, processing, export en translatie zijn samengevat (zie de vorige hoofdstukken). Activatie wordt getoond met MMP-3; ook andere proteasen kunnen het propeptide verwijderen, en MMP-1 kan ook zonder verwijdering actief worden. Calciumionen en de suikerketen zijn weggelaten.',
     en: 'Schematic and not to scale: a collagen molecule is about 60 times longer than MMP-1, and in tissue the molecules are bundled into fibres. The MMP1 promoter has more than one AP-1 site as well as Ets sites; we only show the site at ≈ −70. Transcription, processing, export and translation are summarised (see the previous chapters). Activation is shown with MMP-3; other proteases can also remove the propeptide, and MMP-1 can also become active without removal. Calcium ions and the sugar chain are omitted.' },
   parts: [
-    { c: C.dna, t: { nl: 'MMP1-gen', en: 'MMP1 gene' }, m: ['MMP1'], d: { nl: 'Het gen in de kern met het bouwplan voor MMP-1.', en: 'The gene in the nucleus holding the building plan for MMP-1.' },
+    { c: C.dna, t: { nl: 'MMP1-gen', en: 'MMP1 gene' }, m: ['MMP1', 'mRNA', 'Pol II'], d: { nl: 'Het gen in de kern met het bouwplan voor MMP-1.', en: 'The gene in the nucleus holding the building plan for MMP-1.' },
       p: { nl: 'MMP1 (interstitieel collagenase); TATA-box ≈ −30, AP-1-plaats ≈ −70.', en: 'MMP1 (interstitial collagenase); TATA box ≈ −30, AP-1 site ≈ −70.' } },
     { c: FOS, t: 'AP-1', m: ['c-Fos', 'c-Jun', 'c-Fos + c-Jun', 'TGAG/CTCA', '≈ −70'], d: { nl: 'Het paar c-Fos (roze) en c-Jun (blauwgroen). Het gaat op een plekje vlak vóór het gen zitten en zet het aan.', en: 'The pair c-Fos (pink) and c-Jun (blue-green). It sits on a spot just in front of the gene and switches it on.' },
       p: { nl: 'AP-1-dimeer (Fos/Jun) op de AP-1-plaats (TGAG/CTCA) ≈ 70 bp stroomopwaarts.', en: 'AP-1 dimer (Fos/Jun) on the AP-1 site (TGAG/CTCA) ≈ 70 bp upstream.' } },
@@ -111,7 +111,7 @@ const SCENE = {
       p: { nl: 'Collageen type I: triplehelix van twee α1(I)- en één α2(I)-keten; MMP-1 knipt op ≈ ¾ vanaf het N-uiteinde (Gly775–Ile776 in α1(I)).', en: 'Type I collagen: triple helix of two α1(I) chains and one α2(I) chain; MMP-1 cuts at ≈ ¾ from the N-terminus (Gly775–Ile776 in α1(I)).' } },
     { c: TIMP, t: 'TIMP', m: [{ nl: 'rem', en: 'brake' }], d: { nl: 'Een rem-eiwit dat zich op MMP-1 zet, zodat het niet blijft knippen.', en: 'A brake protein that settles onto MMP-1 so it does not keep cutting.' },
       p: { nl: 'Tissue inhibitor of metalloproteinases: bindt MMP-1 en remt het.', en: 'Tissue inhibitor of metalloproteinases: binds MMP-1 and inhibits it.' } },
-    { c: C.mem, t: { nl: 'celmembraan', en: 'cell membrane' }, d: { nl: 'De rand van de cel. Rechts ervan is het buiten de cel.', en: 'The edge of the cell. To its right is the outside of the cell.' },
+    { c: C.mem, t: { nl: 'celmembraan', en: 'cell membrane' }, m: [{ nl: 'blaasje', en: 'vesicle' }], d: { nl: 'De rand van de cel. Rechts ervan is het buiten de cel.', en: 'The edge of the cell. To its right is the outside of the cell.' },
       p: { nl: 'Plasmamembraan; MMP-1 verlaat de cel via exocytose.', en: 'Plasma membrane; MMP-1 leaves the cell by exocytosis.' } },
   ],
   steps: [
@@ -205,8 +205,11 @@ const SCENE = {
         const ax = (TRE[0] + TRE[1]) / 2, ay = lerp(DY - 120, DY - 34, ap1), aop = step === 0 ? 0 : sub(ap1, 0, .3);
         dy += eiwit(ax - 17, ay, 22, 26, FOS, { seed: 21, op: aop }) + eiwit(ax + 17, ay, 22, 26, JUN, { seed: 22, op: aop });
         /* mRNA uit de kern */
+        /* Pol II op het gen net na de startvlag; het mRNA groeit eruit (achterkant boven) en blijft in de kern */
+        const polK = step < 1 ? 0 : step === 1 ? sub(p, .44, .5) : 1;
+        if (polK > .01) dy += polII(TSS + 46, DY, 32, 15, { col: C.prot, gul: 11, hoog: 3.2, vul: .35, achter: .6, uit: 1.2, seed: 33, op: polK });
         if (rnaK > .01) {
-          const pts = []; for (let i = 0; i <= 12; i++) { const u = i / 12 * rnaK; pts.push([TSS + 18 + u * 150, DY - 50 - u * 110 + Math.sin(u * 12) * 10]); }
+          const pts = []; for (let i = 0; i <= 12; i++) { const u = i / 12 * rnaK; pts.push([TSS + 40 + u * 40, DY - 44 - u * 92 + Math.sin(u * 12) * 8 * u]); }
           dy += `<path d="${smooth(pts)}" stroke="${C.rna}" stroke-width="6" fill="none" stroke-linecap="round" opacity="${f1(step >= 3 ? .5 : 1)}"/>`;
         }
         /* reis: nieuwe keten in het ER → blaasje → Golgi → blaasje → membraan */
@@ -220,14 +223,14 @@ const SCENE = {
             const e = pts[pts.length - 1];
             if (len > .3) dy += `<circle cx="${f1(e[0] + cut * 18)}" cy="${f1(e[1] + 4)}" r="6" fill="${SIG}" opacity="${f1(1 - cut)}"/>`;
           }
-          const ves = (x0, y0, x1, y1, k) => { const x = lerp(x0, x1, ease(k)), y = lerp(y0, y1, ease(k)) - Math.sin(k * Math.PI) * 24; return blaasje(x, y, 16, { w: 7 }) + mmp(x, y + 2, .1); };
-          if (exitK >= .28 && exitK < .54) dy += ves(330, 612, 440, 618, k2);
-          if (exitK >= .54 && exitK < .82) dy += ves(585, 630, MX - 22, 600, k3);
+          const ves = (x0, y0, x1, y1, k) => { const x = lerp(x0, x1, ease(k)), y = lerp(y0, y1, ease(k)) - Math.sin(k * Math.PI) * 24; return blaasje(x, y, 26, { w: 8 }) + mmp(x + 1, y + 3, .17); };
+          if (exitK >= .28 && exitK < .54) dy += ves(380, 604, 438, 620, k2);   // blaasje knopt af aan het ER en gaat naar het Golgi
+          if (exitK >= .54 && exitK < .82) dy += ves(585, 630, MX - 28, 600, k3);
           if (exitK >= .8) {
             /* fusie: blaasje gaat op in het membraan, het pro-enzym komt vrij */
-            const r = 16 * (1 - ease(k4));
-            if (r > 1) dy += blaasje(MX - 22 + 14 * ease(k4), 600, r, { w: 7 });
-            dy += mmp(lerp(MX - 22, MX + 60, ease(k4)), 600, lerp(.1, .3, k4));
+            const r = 26 * (1 - ease(k4));
+            if (r > 1) dy += blaasje(MX - 28 + 20 * ease(k4), 600, r, { w: 8 });
+            dy += mmp(lerp(MX - 27, MX + 60, ease(k4)), 603, lerp(.17, .3, k4));
           }
         }
         /* MMP-1 buiten */
@@ -235,18 +238,20 @@ const SCENE = {
           let cx, cy, sc;
           if (step === 4) { cx = lerp(MX + 60, POS4[0], growK); cy = lerp(600, POS4[1], growK); sc = lerp(.3, 1, growK); }
           else { cx = lerp(POS4[0], POS6[0], moveK); cy = lerp(POS4[1], POS6[1], moveK); sc = 1; }
-          dy += mmp(cx, cy, sc, { pro: proOn, off: [-80 * proOff, -70 * proOff, 1 - sub(proOff, .6, 1)], act });
+          const rot = step >= 6 ? -90 * moveK : 0;   // bij het collageen draait de spleet met het zink naar het touw
+          const one = mmp(cx, cy, sc, { pro: proOn, off: [-60 * proOff, -90 * proOff, 1 - .45 * proOff], act });
+          dy += rot ? `<g transform="rotate(${f1(rot)} ${f1(cx)} ${f1(cy)})">${one}</g>` : one;
           /* MMP-3 */
           if (step === 5) {
             const inK = ease(sub(m3, .05, .4)), outK = ease(sub(m3, .7, 1));
-            const mx = lerp(1260, POS4[0] - 40, inK) + outK * 260, my = lerp(300, POS4[1] - 112, inK) - outK * 60;
+            const mx = lerp(1260, POS4[0] - 50, inK) + outK * 260, my = lerp(300, POS4[1] - 82, inK) - outK * 60;   // MMP-3 ligt op de knipplek tussen propeptide en knipdeel
             dy += eiwit(mx, my, 44, 34, MMP3, { seed: 31, op: 1 - outK });
             dy += T(mx, my + 7, 'MMP-3', { size: 20, col: '#fff', w: 800, op: 1 - outK });
             dy += spark(POS4[0] - 82, POS4[1] - 30, sub(m3, .4, .55), MMP3);
           }
           /* TIMP-rem */
           if (timpK > .01) {
-            const tx = POS6[0] - 72, ty = lerp(POS6[1] - 190, POS6[1] - 26, timpK);
+            const tx = POS6[0] - 80, ty = lerp(POS6[1] - 150, POS6[1] + 24, timpK);   // TIMP zet zich tegen het knipdeel
             dy += eiwit(tx, ty, 34, 26, TIMP, { seed: 41, op: sub(timpK, 0, .3) });
           }
         }
@@ -269,8 +274,8 @@ const SCENE = {
           for (let i = 0; i < 4; i++) o += `<path d="M${f1(bx(285 + i * 47))},${BY - 14} q24,14 0,28" stroke="#fff" stroke-width="2.5" fill="none" opacity="${f1(.7 * sub(p, .55, .65))}"/>`;
           const lab = (x, s, n, c, kk, anchor = 'middle') => T(x, BY + 58, s, { size: 22, col: c, w: 800, op: kk, anchor }) + T(x, BY + 86, n, { size: 18, col: C.muted, op: kk, anchor });
           o += T(bx(1) - 4, BY - 36, T2('signaalpeptide', 'signal peptide'), { size: 22, col: SIG, w: 800, anchor: 'start', op: sub(p, .1, .25) }) + T(bx(1) + 178, BY - 36, '1–19', { size: 18, col: C.muted, anchor: 'start', op: sub(p, .1, .25) });
-          o += lab(bx(60) + 10, T2('propeptide', 'propeptide'), '20–99 · Cys92', PRO, sub(p, .2, .35));
-          o += lab(bx(185), T2('knipdeel (Zn²⁺)', 'cutting part (Zn²⁺)'), '100–269', '#c9b8ff', sub(p, .3, .45));
+          o += lab(bx(100) - 8, T2('propeptide', 'propeptide'), '20–99 · Cys92', PRO, sub(p, .2, .35), 'end');   // links en rechts van de grens 99|100: vallen niet over elkaar
+          o += lab(bx(100) + 8, T2('knipdeel (Zn²⁺)', 'cutting part (Zn²⁺)'), '100–269', '#c9b8ff', sub(p, .3, .45), 'start');
           o += lab(bx(372), T2('hemopexinedomein', 'hemopexin domain'), '275–466', '#b3a6f0', sub(p, .5, .65));
           o += T(1180, 334, T2('N → C', 'N → C'), { size: 18, col: C.muted, op: sub(p, .7, .85) });
           pn += `<g opacity="${f1(k)}">${o}</g>`;
@@ -321,13 +326,16 @@ const SCENE = {
           Lb((TATA[0] + TATA[1]) / 2, DY + 36, 'TATA', { col: '#ffc247', size: 12, w: 700 });
           Lb((TATA[0] + TATA[1]) / 2, DY + 52, '≈ −30', { col: C.muted, size: 11 });
           Lb(TSS + 60, DY + 36, T2('MMP1-gen', 'MMP1 gene'), { col: C.dna2, size: 14, w: 800 });
-          Lb(TSS + 150, DY - 150, 'mRNA', { col: C.rna, size: 14, w: 800, op: sub(p, .8, .95) });
+          Lb(TSS + 34, DY - 104, 'mRNA', { col: C.rna, size: 14, w: 800, anchor: 'end', op: sub(p, .8, .95) });
+          Lb(TSS + 46, DY + 64, 'Pol II', { col: C.prot, size: 12, w: 800, op: sub(p, .48, .56) });
         }
         if (step === 3) {
           Lb(215, 735, T2('ER', 'ER'), { col: C.mem, size: 20, w: 800 });
           Lb(505, 768, 'Golgi', { col: C.mem, size: 20, w: 800 });
           Lb(345, 560, T2('signaalpeptide eraf', 'signal peptide off'), { col: SIG, size: 16, op: sub(p, .15, .25) * (1 - sub(p, .3, .36)) });
           Lb(MX - 16, 420, T2('celmembraan', 'cell membrane'), { col: C.mem, size: 16, anchor: 'end' });
+          const k3v = sub(p, .56, .8);
+          Lb(lerp(585, MX - 28, ease(k3v)), 562 - Math.sin(k3v * Math.PI) * 24, T2('blaasje', 'vesicle'), { col: '#c9a574', size: 16, w: 700, op: sub(p, .56, .6) * (1 - sub(p, .8, .84)) });
           Lb(MX + 40, 560, 'pro-MMP-1', { col: PRO, size: 16, w: 800, anchor: 'start', op: sub(p, .9, 1) });
         }
         if (step === 4 || step === 5) {
@@ -353,7 +361,7 @@ const SCENE = {
           Lb(1000, HY - 86, T2('drie ketens', 'three chains'), { col: COL1, size: 18, op: sub(p, .05, .2) * (1 - sub(p, .7, .8)) });
         }
         if (step === 7) {
-          Lb(POS6[0] - 72, POS6[1] - 66, T2('TIMP (rem)', 'TIMP (brake)'), { col: TIMP, size: 22, w: 800, op: sub(p, .3, .45) });
+          Lb(POS6[0] - 96, POS6[1] - 22, T2('TIMP (rem)', 'TIMP (brake)'), { col: TIMP, size: 22, w: 800, op: sub(p, .3, .45) });
         }
         $('mm-lbl').innerHTML = lb;
       },

@@ -62,7 +62,7 @@ function ribbon(st) {
     items.push([(a[2] + b[2]) / 2 + .1, `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="#93a0bb" stroke-width="2.5" opacity=".45"/>`]);
   }
   items.sort((x, y) => y[0] - x[0]);
-  return { svg: items.map(x => x[1]).join(''), P };
+  return { svg: items.map(x => x[1]).join(''), P, s1, s2 };
 }
 
 const ST = (dur, camv, nl, en, tnl, ten) => ({ dur, cam: camv, title: { nl, en }, text: { nl: tnl, en: ten } });
@@ -81,7 +81,7 @@ const STEPS = [
 /* toestand per stap */
 function state(step, p) {
   const st = { tw: 12, w: 0, lk: 12, twin: 0, sp: .5, cut1: null, cut2: null, fade: 1 };
-  if (step === 2) { const k = ease(sub(p, .15, .6)); st.tw = 12 - 2 * k; st.lk = 12 - 2 * k; }
+  if (step === 2) { const k = ease(sub(p, .15, .6)); st.tw = 12 - 2 * k; st.lk = 12 - 2 * k; if (p > .08 && p < .7) st.cut1 = [.9, .92]; }   // terugdraaien kan pas na een knip in één streng
   if (step === 3) { const k = ease(sub(p, .1, .75)); st.tw = 10 + 2 * k; st.w = k; st.lk = 10; }
   if (step === 4) { st.tw = 12; st.w = 1; st.lk = 10; }
   if (step === 5) { st.fade = sub(p, 0, .12); st.sp = lerp(.4, .6, p); st.twin = 2.2 * ease(sub(p, .05, .5)); }
@@ -89,7 +89,7 @@ function state(step, p) {
     st.fade = sub(p, 0, .1);
     const r1 = ease(sub(p, .3, .5)), r2 = ease(sub(p, .6, .8));
     st.tw = 10 + r1 + r2; st.lk = st.tw;
-    if (p > .2 && p < .88) st.cut1 = [.335, .35];
+    if (p > .2 && p < .88) st.cut1 = [.33, .355];
   }
   if (step === 7) {
     st.fade = sub(p, 0, .1);
@@ -175,7 +175,16 @@ export default {
       update(t, s) {
         const { step, p } = s;
         const st = state(step, p);
-        const rb = ribbon(st);
+        let rb = ribbon(st);
+        /* stap 8: TOP2 knipt één arm van de kruising (beide strengen); de andere arm gaat door die opening */
+        const cyT = Y0 - PH * .25;
+        if (step === 7 && p > .2 && p < .5) {
+          let best = 1e9, sb = .4;
+          rb.P.forEach((q, i) => { const sv = i / (rb.P.length - 1); if (sv > .3 && sv < .5) { const d = Math.hypot(q[0] - XM, q[1] - cyT); if (d < best) { best = d; sb = sv; } } });
+          st.cut1 = st.cut2 = [sb - .02, sb + .02]; rb = ribbon(st);
+        }
+        /* uiteinden van een knip zichtbaar maken (bolletjes op de streng aan weerszijden van de opening) */
+        const cutEnds = (g, strands, col) => { if (!g) return ''; let o = ''; for (const S of strands) for (const sv of g) { const q = S[Math.round(sv * (S.length - 1))]; o += `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="6" fill="${col}" stroke="#0a1224" stroke-width="2"/>`; } return o; };
         $('sc-rib').innerHTML = `<g opacity="${f1(st.fade)}">${rb.svg}</g>`;
         let ann = '', enz = '', cnt = '', pol = '', nucpic = '', nucOp = 0;
         // eenvoudige meter: hoe strak is het DNA gedraaid? (te los ↔ normaal ↔ te strak; volgt het aantal slagen Lk)
@@ -220,6 +229,7 @@ export default {
           const k = ease(sub(p, .15, .6));
           ann += `<g opacity="${f1(sub(p, .05, .2))}"><ellipse cx="${X1 + 23}" cy="${Y0}" rx="42" ry="72" fill="none" stroke="#ffc247" stroke-width="4" stroke-dasharray="10 8" transform="rotate(${f1(-k * 720)} ${X1 + 23} ${Y0})"/>${txt(X1 + 23, Y0 - 140, T2('2 slagen terugdraaien', 'turn back 2 turns'), '#ffc247', 22, 'end')}</g>`;
           ann += turnNums(1);
+          if (st.cut1) ann += cutEnds(st.cut1, [rb.s1], '#ffc247') + txt(X0 + (X1 - X0) * .91, Y0 + 132, T2('knip in één streng', 'cut in one strand'), '#ffc247', 22);
           ann += `<g opacity="${f1(ease(sub(p, .65, .85)))}">${txt(640, 300, T2('2 slagen minder: nu 10 i.p.v. 12', '2 turns fewer: now 10 instead of 12'), '#fff', 30)}${txt(640, 342, T2('→ te los: de strengen gaan makkelijker open', '→ too loose: the strands open more easily'), '#7cb4ff', 24)}</g>`;
         }
         if (step === 3) {
@@ -229,6 +239,10 @@ export default {
           // nucleosoom als toroïdale (linkshandige) supercoil
           const k = ease(sub(p, .35, .6));
           nucOp = k;   // opacity op de hotspotgroep zelf, zodat de engine hem pas klikbaar maakt als hij zichtbaar is
+          /* ook op het DNA zelf: twee nucleosomen op de rechte stukken (het DNA loopt om een histonschijf) */
+          for (const sv of [.14, .86]) { const q = rb.P[Math.round(sv * (rb.P.length - 1))];
+            nucpic += `<ellipse cx="${f1(q[0])}" cy="${f1(q[1])}" rx="36" ry="32" fill="${C.histone}" fill-opacity=".9" stroke="#5d6578" stroke-width="2"/>` +
+              `<path d="M${f1(q[0] - 46)},${f1(q[1] + 4)} C${f1(q[0] - 46)},${f1(q[1] - 46)} ${f1(q[0] + 46)},${f1(q[1] - 46)} ${f1(q[0] + 44)},${f1(q[1] - 6)} C${f1(q[0] + 42)},${f1(q[1] + 40)} ${f1(q[0] - 40)},${f1(q[1] + 42)} ${f1(q[0] - 42)},${f1(q[1] + 2)}" stroke="${C.dna}" stroke-width="7" fill="none"/>`; }
           nucpic += `<g>${box(960, 580, 480, 130)}<path d="${eiwitPad(1060, 645, 55, 45, 1282, .07)}" fill="${C.histone}" opacity=".6"/>
             <path d="M985,630 C1000,580 1120,580 1125,630 C1130,680 1000,695 995,655 C990,615 1100,600 1135,615" stroke="${C.dna}" stroke-width="7" fill="none"/>
             ${txt(1150, 632, T2('nucleosoom', 'nucleosome'), '#fff', 26, 'start', 700)}${txt(1150, 672, T2('linkshandig gewonden', 'left-handed wrap'), C.muted, 24, 'start')}</g>`;
@@ -248,7 +262,7 @@ export default {
           const xs = X0 + (X1 - X0) * .3425;
           const on = ease(sub(p, .08, .2)) * (1 - ease(sub(p, .9, 1)));
           enz += `<g opacity="${f1(on)}"><path d="M${f1(xs - 80)},${Y0 - 20} C${f1(xs - 90)},${Y0 - 110} ${f1(xs + 90)},${Y0 - 110} ${f1(xs + 80)},${Y0 - 20} L${f1(xs + 70)},${Y0 + 60} C${f1(xs + 40)},${Y0 + 100} ${f1(xs - 40)},${Y0 + 100} ${f1(xs - 70)},${Y0 + 60} Z" fill="rgba(155,123,255,.28)" stroke="${C.prot}" stroke-width="3"/>${txt(xs, Y0 - 70, 'TOP1', '#fff', 22)}</g>`;
-          if (p > .2 && p < .88) ann += `<g>${txt(xs, Y0 + 140, T2('knip in één streng', 'cut in one strand'), '#ffc247', 24)}</g>`;
+          if (p > .2 && p < .88) ann += `<g>${txt(xs, Y0 + 140, T2('knip in één streng', 'cut in one strand'), '#ffc247', 24)}</g>` + cutEnds(st.cut1, [rb.s1], '#ffc247');
           const rot = (p > .3 && p < .5) || (p > .6 && p < .8);
           if (rot) ann += `<ellipse cx="${f1(xs + 150)}" cy="${Y0}" rx="26" ry="60" fill="none" stroke="#ffc247" stroke-width="4" stroke-dasharray="9 7" transform="rotate(${f1(p * 2000)} ${f1(xs + 150)} ${Y0})"/>`;
           ann += `<g opacity="${f1(ease(sub(p, .3, .45)))}">${box(200, 150, 640, 120)}${txt(520, 198, T2('geknipte streng draait: 1 slag erbij', 'cut strand turns: 1 turn added'), '#fff', 26)}${txt(520, 242, T2('geen ATP nodig', 'no ATP needed'), C.muted, 22)}</g>`;
@@ -259,8 +273,8 @@ export default {
           enz += `<g opacity="${f1(on)}"><path d="${eiwitPad(XM - 60, cy, 60, 80, 1473, .07)}" fill="rgba(111,91,214,.3)" stroke="${C.prot2}" stroke-width="3"/><path d="${eiwitPad(XM + 60, cy, 60, 80, 1474, .07)}" fill="rgba(111,91,214,.3)" stroke="${C.prot2}" stroke-width="3"/>
             ${txt(XM, f1(cy + 115), T2('TOP2', 'TOP2'), '#fff', 22)}${pill(XM - 110, cy - 95, 60, 26, 'ATP', '#5fd3e6', sub(p, .15, .25) * (1 - sub(p, .55, .65)), 14)}${pill(XM + 110, cy - 95, 60, 26, 'ATP', '#5fd3e6', sub(p, .15, .25) * (1 - sub(p, .55, .65)), 14)}</g>`;
           const k1 = ease(sub(p, .2, .35)), k2 = ease(sub(p, .35, .5));
-          if (p > .2 && p < .5) ann += `<g opacity="${f1(k1)}"><path d="M${XM - 30},${f1(cy - 20)} L${XM + 30},${f1(cy + 20)}" stroke="#ff6b6b" stroke-width="5"/><path d="M${XM - 30},${f1(cy + 20)} L${XM + 30},${f1(cy - 20)}" stroke="#ff6b6b" stroke-width="5"/>${txt(XM + 150, f1(cy - 130), T2('knip in beide strengen', 'cut in both strands'), '#ff6b6b', 22, 'start')}
-            <path d="M${XM},${f1(cy - 60)} V${f1(cy + 60 * k2)}" stroke="#ffc247" stroke-width="4" marker-end="url(#arrow)" opacity="${f1(k2)}"/>${txt(XM + 150, f1(cy - 100), T2('ander stuk DNA gaat erdoor', 'another piece of DNA passes through'), '#ffc247', 22, 'start')}</g>`;
+          if (p > .2 && p < .5) ann += `<g opacity="${f1(k1)}">${cutEnds(st.cut1, [rb.s1, rb.s2], '#ff6b6b')}${txt(XM + 150, f1(cy - 98), T2('knip in beide strengen', 'cut in both strands'), '#ff6b6b', 22, 'start')}
+            <path d="M${XM},${f1(cy - 60)} V${f1(cy + 60 * k2)}" stroke="#ffc247" stroke-width="4" marker-end="url(#arrow)" opacity="${f1(k2)}"/>${txt(XM + 150, f1(cy - 66), T2('ander stuk DNA gaat erdoor', 'another piece of DNA passes through'), '#ffc247', 22, 'start')}</g>`;
           ann += `<g opacity="${f1(ease(sub(p, .5, .65)))}">${box(170, 150, 600, 120)}${txt(470, 198, T2('2 slagen erbij per doorgang', '2 turns added per passage'), '#fff', 26)}${txt(470, 242, T2('kost ATP', 'uses ATP'), C.muted, 22)}</g>`;
         }
         if (step === 8) {

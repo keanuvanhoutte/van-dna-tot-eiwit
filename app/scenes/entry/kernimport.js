@@ -14,6 +14,8 @@ const OUT = 470, IN = 530, PX = 800, PY = 500, S = 1.6;
 const PORIEN = [PX - 760, PX, PX + 720];
 const ENV = kernEnvelopLijn(-400, 2000, PY, { poriën: PORIEN, w: 18, gap: 42, poreW: 2 * 92 * S, npc: false });
 const CR = 110;                        // straal capside (op schaal tegenover het NPC)
+const DYN = '#ffb86b';                 // dyneïne (sleept het capside over de microtubule naar de kern)
+const MT0 = [120, 120], MT1 = [PX - 60, 230], mtY = x => MT0[1] + (MT1[1] - MT0[1]) * (x - MT0[0]) / (MT1[0] - MT0[0]);
 const ST = (dur, camv, nl, en, tnl, ten) => ({ dur, cam: camv, title: { nl, en }, text: { nl: tnl, en: ten } });
 
 const r = rng(23);
@@ -57,6 +59,8 @@ export default {
       p: { nl: 'Adenoviruscapside (≈ 90 nm), groter dan het centrale kanaal; dokt via hexon aan Nup214 en wordt daar ontmanteld.', en: 'Adenovirus capsid (≈ 90 nm), larger than the central channel; docks via hexon to Nup214 and is disassembled there.' } },
     { c: C.prot, t: { nl: 'microtubule', en: 'microtubule' }, d: { nl: 'Een spoor in de cel waarover motoreiwitten vracht vervoeren.', en: 'A track in the cell along which motor proteins carry cargo.' },
       p: { nl: 'Microtubule, rail voor dyneïne- en kinesinetransport.', en: 'Microtubule, track for dynein and kinesin transport.' } },
+    { c: DYN, t: { nl: 'dyneïne', en: 'dynein' }, d: { nl: 'Een motoreiwit dat over het spoor naar de kern loopt en het virus meesleept.', en: 'A motor protein that walks along the track towards the nucleus, dragging the virus along.' },
+      p: { nl: 'Cytoplasmatisch dyneïne: motor naar het min-uiteinde van de microtubule (bij de kern); bindt het hexon van het capside.', en: 'Cytoplasmic dynein: motor towards the minus end of the microtubule (near the nucleus); binds the capsid hexon.' } },
     { c: '#b9a6ff', t: { nl: 'kinesine-1', en: 'kinesin-1' }, d: { nl: 'Een motoreiwit op een spoor. Het grijpt tegelijk de poort en de virusjas vast en trekt zo de jas uit elkaar.', en: 'A motor protein on a track. It grabs the gate and the virus coat at the same time and so pulls the coat apart.' },
       p: { nl: 'Kinesine-1: zware keten (Kif5C) via Nup358, lichte keten (Klc1/2) op het capside; ontmantelt het capside (Strunze et al. 2011).', en: 'Kinesin-1: heavy chain (Kif5C) via Nup358, light chain (Klc1/2) on the capsid; disassembles the capsid (Strunze et al. 2011).' } },
     { c: PINK, t: { nl: 'lineair viraal DNA (los van de chromosomen)', en: 'linear viral DNA (separate from the chromosomes)' }, d: { nl: 'Het DNA van het virus, nu in de kern. Het blijft een losse draad naast het DNA van de cel.', en: 'The virus DNA, now in the nucleus. It stays a separate thread next to the cell’s DNA.' },
@@ -120,7 +124,7 @@ export default {
       <g id="ki-virus" opacity="0"></g><circle id="ki-virus-a" data-anchor="adeno" cx="${PX}" cy="200" r="1" fill="none"/>
     </g>
     <g data-node="dnahelix" data-href="../atlas/index.html?id=bdna" data-color="${PINK}" data-label="${T2('Viraal dsDNA — in 3D', 'Viral dsDNA — in 3D')}" id="ki-epi" opacity="0">
-      <circle data-anchor="dnahelix" cx="760" cy="640" r="1" fill="none"/>
+      <circle data-anchor="dnahelix" cx="620" cy="714" r="1" fill="none"/>
       <g id="ki-epi-body"></g>
     </g>
     <g data-node="transcriptie" data-color="${C.rna}" data-label="${T2('Pol II leest de genen', 'Pol II reads the genes')}" id="ki-txn" opacity="0">
@@ -158,11 +162,11 @@ export default {
         /* microtubule + capside */
         const mtOn = step === 0 ? 1 : step < 6 ? .25 : 1;
         $('ki-mt').setAttribute('opacity', f1(mtOn));
-        $('ki-mt').innerHTML = microtubule(120, 120, PX - 60, 230, 16);
+        $('ki-mt').innerHTML = microtubule(MT0[0], MT0[1], MT1[0], MT1[1], 16);
 
         /* capside: dokt op de filamenten (Nup214), breekt in stap 7 open en de brokstukken vervagen in stap 8 */
         let vOp = 0, vx = PX + 10, vy = 250, vmiss = [1, 4], vfib = 22, brk = 0;
-        if (step === 0) { const u = ease(sub(p, .1, .85)); vOp = 1; vx = lerp(200, PX + 10, u); vy = lerp(150, 250, u); }
+        if (step === 0) { const u = ease(sub(p, .1, .85)); vOp = 1; vx = lerp(250, PX + 10, u); vy = lerp(mtY(250) + 8, 250, u); }
         else if (step < 6) { vOp = 0; }
         else if (step === 6) { vOp = 1; const u = ease(sub(p, .2, .8)); vy = lerp(250, 316, u); }
         else if (step === 7) { vOp = 1; vy = 316; vmiss = p > .3 ? [0, 1, 3, 4] : [1, 4]; brk = ease(sub(p, .35, .85)); }
@@ -171,6 +175,13 @@ export default {
         const gOp = step === 8 ? 1 - ease(sub(p, 0, .3)) : .95;   // het DNA verlaat het capside in stap 8
         $('ki-virus').innerHTML = vOp > .02
           ? `<g transform="translate(${f1(vx)} ${f1(vy)})">${capsidBreuk(CR, brk, 'ki-brk', { fibre: vfib, missing: vmiss })}${step >= 6 && gOp > .02 ? viralGenome(CR * .8, gOp) : ''}</g>` : '';
+        /* dyneïne: voetjes op de microtubule, arm vast aan het capside (stap 1; in stap 7 laat het los als het capside aan de porie dokt) */
+        const dynK = step === 0 ? 1 : step === 6 ? 1 - ease(sub(p, .2, .5)) : 0;
+        if (dynK > .01) {
+          const DS = 1.8, mx = vx - CR - 34, my = mtY(mx) - 8 - 23 * DS;
+          $('ki-virus').innerHTML += `<g opacity="${f1(dynK)}">${kinesineGreep(mx, my, Math.atan2(MT1[1] - MT0[1], MT1[0] - MT0[0]) * 57.3, DS, DYN, tt * (step === 0 ? 7 : 0), [[vx - CR * .82, vy - 24]])}</g>`;
+          if (step === 0) $('ki-virus').innerHTML += `<g opacity="${f1(ease(sub(p, .1, .3)))}">${txt(mx - 22, my - 50, T2('dyneïne', 'dynein'), DYN, 20, 'end')}</g>`;
+        }
         $('ki-virus-a').setAttribute('opacity', vOp > .1 ? '1' : '0'); $('ki-virus-a').setAttribute('cx', f1(vx)); $('ki-virus-a').setAttribute('cy', f1(vy - CR - 14));
 
         /* NPC met FG-slierten (dichtheid onveranderd, accent in stap 2) */
@@ -264,7 +275,8 @@ export default {
           const bob = Math.sin(tt * 3) * 6;   // groot molecuul botst boven op de zeef en raakt er niet door
           no += `<g opacity="${f1(k)}">${txt(PX - 205, PY - 150, T2('eiwitslierten = zeef', 'protein strands = sieve'), '#b9a6ff', 22)}
             ${txt(PX - 205, PY - 128, T2('(FG-herhalingen)', '(FG repeats)'), C.muted, 16)}
-            <circle cx="${PX + 230}" cy="${f1(PY - 140 + bob)}" r="30" fill="#ff9d5c" fill-opacity=".85" stroke="#ff9d5c" stroke-width="2"/>
+            <circle cx="${PX}" cy="${f1(PY - 88 + Math.abs(bob))}" r="30" fill="#ff9d5c" fill-opacity=".85" stroke="#ff9d5c" stroke-width="2"/>
+            <line x1="${PX + 200}" y1="${PY - 88}" x2="${PX + 36}" y2="${PY - 88}" stroke="#ff9d5c" stroke-width="2" opacity=".7"/>
             ${txt(PX + 252, PY - 82, T2('groot:', 'large:'), '#ff9d5c', 21)}${txt(PX + 252, PY - 58, T2('heeft hulp nodig', 'needs help'), '#ff9d5c', 21)}
             ${txt(PX + 245, PY + 90, T2('klein:', 'small:'), '#7fdc6a', 21)}${txt(PX + 245, PY + 114, T2('glipt erdoor', 'slips through'), '#7fdc6a', 21)}
             <circle cx="${f1(PX + Math.sin(tt * 2) * 34)}" cy="${f1(PY - 40 + ((tt * 90) % 160))}" r="9" fill="#7fdc6a"/></g>`;
@@ -278,7 +290,7 @@ export default {
           if (k > .01) {
             const bx = brk * CR * .5;
             no += `<g opacity="${f1(k)}">${microtubule(PX + 150, 150, PX + 560, 270, 16)}
-              ${kinesineGreep(PX + 300, 230, 196, 1.5, '#b9a6ff', tt * 7, [[PX + 10 + CR * .75 + bx, 316 - CR * .35 - bx * .6], [PX + 128, 370]])}
+              ${kinesineGreep(PX + 300, 230, 196, 1.5, '#b9a6ff', tt * 7, [[PX + 10 + CR * .75 + bx, 316 - CR * .35 - bx * .6], [PX + 116, 362]])}
               ${txt(PX + 330, 120, T2('kinesine-1', 'kinesin-1'), '#b9a6ff', 22, 'start')}
               ${txt(PX + 300, 330, T2('vast aan Nup358', 'bound to Nup358'), '#b9a6ff', 20, 'start')}
               ${txt(PX + 300, 356, T2('én aan het capside', 'and to the capsid'), '#b9a6ff', 20, 'start')}</g>`;

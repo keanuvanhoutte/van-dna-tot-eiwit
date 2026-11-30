@@ -366,62 +366,62 @@ Bevindingen per animatie (hoog = enzym raakt zijn doelwit niet / tekst noemt iet
 - [x] [laag] stap 2 — splicing is alleen een woord; geen intron dat eruit gaat → een kleine intronlus die van het mRNA loskomt
 
 ### ifnb
-- [ ] [middel] stap 2 — tekst noemt boodschapper (cGAMP) en STING die IRF3 activeren, maar cGAMP ontbreekt en IRF3-P zweeft bovenaan, ver van STING (dat half onder de rand valt) → cGAMP-bolletje van cGAS naar STING, IRF3 tegen STING (via TBK1) en daarna pijl naar de kern; STING volledig in beeld
-- [ ] [middel] stap 3 — het mRNA (oranje) hangt los in de kern en begint niet aan de polymerase op het IFNB1-gen; CBP is enkel een vage ellips achter de labels → mRNA laten vertrekken uit Pol II op het startpunt; CBP als eiwit tegen het enhanceosoom
-- [ ] [middel] stap 5 — "blaasjes brengen IFN-β naar buiten" maar er zijn geen blaasjes; IFN-β staat al buiten zonder weg vanaf het Golgi → één of twee blaasjes met IFN-β tussen Golgi en celmembraan, één dat met het membraan versmelt
-- [ ] [middel] stap 7 — de drie mRNA's van de afweergenen zweven los boven het DNA; geen polymerase → mRNA's laten vertrekken uit een Pol II net na de startpijl van het ISRE-gen
-- [ ] [laag] stap 3 — het adenovirus botst tegen de kernenvelop en de rechterrand → virus kleiner of weg uit dit zoombeeld
-- [ ] [laag] stap 5 — cGAS hangt nog half in beeld bovenaan zonder functie → weglaten in dit zoombeeld
+- [x] [middel] stap 2 — tekst noemt boodschapper (cGAMP) en STING die IRF3 activeren, maar cGAMP ontbreekt en IRF3-P zweeft bovenaan, ver van STING (dat half onder de rand valt) → cGAMP-bolletje van cGAS naar STING, IRF3 tegen STING (via TBK1) en daarna pijl naar de kern; STING volledig in beeld
+- [x] [middel] stap 3 — het mRNA (oranje) hangt los in de kern en begint niet aan de polymerase op het IFNB1-gen; CBP is enkel een vage ellips achter de labels → mRNA laten vertrekken uit Pol II op het startpunt; CBP als eiwit tegen het enhanceosoom
+- [x] [middel] stap 5 — "blaasjes brengen IFN-β naar buiten" maar er zijn geen blaasjes; IFN-β staat al buiten zonder weg vanaf het Golgi → één of twee blaasjes met IFN-β tussen Golgi en celmembraan, één dat met het membraan versmelt
+- [x] [middel] stap 7 — de drie mRNA's van de afweergenen zweven los boven het DNA; geen polymerase → mRNA's laten vertrekken uit een Pol II net na de startpijl van het ISRE-gen
+- [x] [laag] stap 3 — het adenovirus botst tegen de kernenvelop en de rechterrand → virus kleiner of weg uit dit zoombeeld
+- [x] [laag] stap 5 — cGAS hangt nog half in beeld bovenaan zonder functie → weglaten in dit zoombeeld
 
 ### mmp1
-- [ ] [middel] stap 2 — "daarna wordt het gen afgelezen": mRNA vertrekt vanuit de startvlag zonder RNA-polymerase → Pol II op het MMP1-gen na de vlag, mRNA uit Pol II
-- [ ] [middel] stap 3 — labels "propeptide" en "katalytisch domein (Zn²⁺)" overlappen ("propeptickatalytisch") → labels uit elkaar zetten
-- [ ] [middel] stap 4 — "blaasjes brengen MMP-1 via het Golgi naar buiten": geen blaasjes in beeld; pro-MMP-1 staat al klein buiten → blaasjes ER→Golgi→membraan met MMP-1 erin
-- [ ] [middel] stap 6 — "een ander knipenzym, zoals MMP-3, knipt het propeptide weg": MMP-3 ontbreekt en het propeptide verdwijnt gewoon → MMP-3 tegen het propeptide tekenen en het geknipte propeptide wegdrijven
-- [ ] [laag] stap 5 — het hemopexinedomein ligt los van het verbindingsstukje (klein gat) → linker tot aan het hemopexinedomein laten doorlopen
-- [ ] [laag] stap 7 — het katalytisch domein raakt het collageen net niet op de knipplek (Gly-Ile) → katalytisch domein met het zink op de knipplek leggen
+- [x] [middel] stap 2 — "daarna wordt het gen afgelezen": mRNA vertrekt vanuit de startvlag zonder RNA-polymerase → Pol II op het MMP1-gen na de vlag, mRNA uit Pol II
+- [x] [middel] stap 3 — labels "propeptide" en "katalytisch domein (Zn²⁺)" overlappen ("propeptickatalytisch") → labels uit elkaar zetten
+- [x] [middel] stap 4 — "blaasjes brengen MMP-1 via het Golgi naar buiten": geen blaasjes in beeld; pro-MMP-1 staat al klein buiten → blaasjes ER→Golgi→membraan met MMP-1 erin
+- [x] [middel] stap 6 — "een ander knipenzym, zoals MMP-3, knipt het propeptide weg": MMP-3 ontbreekt en het propeptide verdwijnt gewoon → MMP-3 tegen het propeptide tekenen en het geknipte propeptide wegdrijven
+- [x] [laag] stap 5 — het hemopexinedomein ligt los van het verbindingsstukje (klein gat) → linker tot aan het hemopexinedomein laten doorlopen
+- [x] [laag] stap 7 — het katalytisch domein raakt het collageen net niet op de knipplek (Gly-Ile) → katalytisch domein met het zink op de knipplek leggen
 
 ### kernimport
-- [ ] [middel] stap 1 — "motoreiwit heeft het virus gesleept" maar er is geen motoreiwit; microtubulus eindigt los naast de capside → dyneïne tussen microtubulus en capside tekenen
-- [ ] [middel] stap 8 — label "vast aan Nup358 én aan het capside" maar kinesine verbindt enkel microtubulus en capsidebrokken; Nup358 (porievezel) wordt niet geraakt → kinesine-arm laten vastzitten aan een cytoplasmatisch filament van de porie
-- [ ] [laag] stap 3 — grote oranje bol "groot" zweeft los boven de porie zonder receptor → laten botsen tegen de FG-laag of NLS-label tonen
-- [ ] [laag] stap 9 — label "Viraal dsDNA — in 3D" valt over de onderkant van het kernmandje → label naast het virale DNA zetten
+- [x] [middel] stap 1 — "motoreiwit heeft het virus gesleept" maar er is geen motoreiwit; microtubulus eindigt los naast de capside → dyneïne tussen microtubulus en capside tekenen
+- [x] [middel] stap 8 — label "vast aan Nup358 én aan het capside" maar kinesine verbindt enkel microtubulus en capsidebrokken; Nup358 (porievezel) wordt niet geraakt → kinesine-arm laten vastzitten aan een cytoplasmatisch filament van de porie
+- [x] [laag] stap 3 — grote oranje bol "groot" zweeft los boven de porie zonder receptor → laten botsen tegen de FG-laag of NLS-label tonen
+- [x] [laag] stap 9 — label "Viraal dsDNA — in 3D" valt over de onderkant van het kernmandje → label naast het virale DNA zetten
 
 ### genregulatie
-- [ ] [middel] stap 4 — p300/CBP zweeft boven het DNA en raakt geen nucleosoom of activator, terwijl hij acetylgroepen aanhangt → p300/CBP op de activator en tegen een nucleosoom
-- [ ] [middel] stap 5 — "seint door naar het enzym dat RNA maakt" maar Pol II ontbreekt aan de promoter → Pol II op TATA/+1 tekenen
-- [ ] [middel] stap 6 — Mediator overbrugt de lus maar raakt aan promoterzijde niets (geen Pol II/TFIID) → Mediator tegen Pol II op de promoter
-- [ ] [middel] stap 7 — in de silencer-inzet zweeft de repressor boven zijn bindplaats en zweeft HDAC los met een pijl → repressor op het gestippelde vak, HDAC tegen repressor en nucleosoom
+- [x] [middel] stap 4 — p300/CBP zweeft boven het DNA en raakt geen nucleosoom of activator, terwijl hij acetylgroepen aanhangt → p300/CBP op de activator en tegen een nucleosoom
+- [x] [middel] stap 5 — "seint door naar het enzym dat RNA maakt" maar Pol II ontbreekt aan de promoter → Pol II op TATA/+1 tekenen
+- [x] [middel] stap 6 — Mediator overbrugt de lus maar raakt aan promoterzijde niets (geen Pol II/TFIID) → Mediator tegen Pol II op de promoter
+- [x] [middel] stap 7 — in de silencer-inzet zweeft de repressor boven zijn bindplaats en zweeft HDAC los met een pijl → repressor op het gestippelde vak, HDAC tegen repressor en nucleosoom
 
 ### steroid
-- [ ] [middel] stap 5 — "transporteiwitten (importine) herkennen het label": importine is enkel een vaag label, geen eiwit; receptor zakt bovendien onder de onderrand → importine α/β als eiwit op het NLS-blokje tekenen, samen in de kernporie; figuur hoger
-- [ ] [middel] stap 7 — het helper-eiwit heet in beeld "chaperones (co-activatoren)", terwijl chaperones in stap 4 net loslieten; het raakt Pol II niet → label "co-activatoren" en de co-activator laten raken aan receptor én Pol II
-- [ ] [laag] stap 4 — NLS-blokje zweeft boven de receptor in plaats van eraan vast → NLS als deel van de receptor tekenen
-- [ ] [laag] stap 6 — label "responselement (GRE)" staat dubbel met "(GRE)" eronder → één label
+- [x] [middel] stap 5 — "transporteiwitten (importine) herkennen het label": importine is enkel een vaag label, geen eiwit; receptor zakt bovendien onder de onderrand → importine α/β als eiwit op het NLS-blokje tekenen, samen in de kernporie; figuur hoger
+- [x] [middel] stap 7 — het helper-eiwit heet in beeld "chaperones (co-activatoren)", terwijl chaperones in stap 4 net loslieten; het raakt Pol II niet → label "co-activatoren" en de co-activator laten raken aan receptor én Pol II
+- [x] [laag] stap 4 — NLS-blokje zweeft boven de receptor in plaats van eraan vast → NLS als deel van de receptor tekenen
+- [x] [laag] stap 6 — label "responselement (GRE)" staat dubbel met "(GRE)" eronder → één label
 
 ### virus
-- [ ] [middel] stap 6 — "DNA-virussen gaan naar de kern": er is geen kern in beeld, enkel een knop "kernporie" → stuk kernenvelop met porie tekenen en het virale DNA ernaartoe laten wijzen
-- [ ] [laag] stap 2 — de receptoren steken dwars door de adenovirus-capside en de HIV-envelop i.p.v. dat de vezeltop/spike erop landt → vezeltop van het adenovirus en een spike van HIV op de top van de receptor laten eindigen
-- [ ] [laag] stap 6 — losse receptorstaartjes hangen bovenaan in beeld zonder membraan → weglaten of membraan mee in beeld
-- [ ] [laag] stap 7 — "de cel bouwt nieuwe virussen" maar oud capside, viraal DNA en RNA hangen nog los in het cytosol zonder verband met de nieuwe deeltjes → nieuwe capsiden in de cel laten vullen met DNA/RNA vóór ze vrijkomen
+- [x] [middel] stap 6 — "DNA-virussen gaan naar de kern": er is geen kern in beeld, enkel een knop "kernporie" → stuk kernenvelop met porie tekenen en het virale DNA ernaartoe laten wijzen
+- [x] [laag] stap 2 — de receptoren steken dwars door de adenovirus-capside en de HIV-envelop i.p.v. dat de vezeltop/spike erop landt → vezeltop van het adenovirus en een spike van HIV op de top van de receptor laten eindigen
+- [x] [laag] stap 6 — losse receptorstaartjes hangen bovenaan in beeld zonder membraan → weglaten of membraan mee in beeld
+- [x] [laag] stap 7 — "de cel bouwt nieuwe virussen" maar oud capside, viraal DNA en RNA hangen nog los in het cytosol zonder verband met de nieuwe deeltjes → nieuwe capsiden in de cel laten vullen met DNA/RNA vóór ze vrijkomen
 
 ### misvouwing
-- [ ] [middel] stap 1 — de ubiquitineketen (Ub-Ub-Ub-Ub) zweeft los rechts; het misgevouwen eiwit krijgt ze niet; proteasoom ontbreekt → Ub-keten aan het misgevouwen eiwit hangen en het geheel tegen een proteasoom tekenen
-- [ ] [middel] stap 6 — "de foute vorm zet de normale vorm om": er zijn enkel twee PrPSc, geen normaal PrPC dat omgezet wordt → een PrPC (groen, andere vorm) tegen een PrPSc tekenen dat halverwege omklapt
-- [ ] [laag] stap 3 — labels "kern" en "met zaadkern (seed)" overlappen → uit elkaar
-- [ ] [laag] stap 7 — los paars eiwit rechts naast het ATF6-blaasje zonder label of verbinding → als vrijgekomen ATF6-stuk met pijl naar de kern labelen, of weglaten
+- [x] [middel] stap 1 — de ubiquitineketen (Ub-Ub-Ub-Ub) zweeft los rechts; het misgevouwen eiwit krijgt ze niet; proteasoom ontbreekt → Ub-keten aan het misgevouwen eiwit hangen en het geheel tegen een proteasoom tekenen
+- [x] [middel] stap 6 — "de foute vorm zet de normale vorm om": er zijn enkel twee PrPSc, geen normaal PrPC dat omgezet wordt → een PrPC (groen, andere vorm) tegen een PrPSc tekenen dat halverwege omklapt
+- [x] [laag] stap 3 — labels "kern" en "met zaadkern (seed)" overlappen → uit elkaar
+- [x] [laag] stap 7 — los paars eiwit rechts naast het ATF6-blaasje zonder label of verbinding → als vrijgekomen ATF6-stuk met pijl naar de kern labelen, of weglaten
 
 ### supercoiling
-- [ ] [middel] stap 5 — "vooral rond de nucleosomen" staat enkel in een legendekader; op het DNA zelf zit geen nucleosoom → één of twee nucleosomen op de DNA-lijn zelf (DNA om een histonschijf gewikkeld)
-- [ ] [middel] stap 8 — TOP2 zit op het DNA, maar het "andere DNA" dat er doorgehaald wordt en de dubbelstrengsknip zijn niet te zien; ATP ontbreekt → een tweede DNA-segment dat door de geopende TOP2-poort steekt, met een zichtbare knip in de eerste helix
-- [ ] [laag] stap 3 — "na een knip twee slagen terugdraaien": geen knip of enzym in beeld, enkel een stippelcirkel rond het anker → kleine onderbreking in één streng tonen
-- [ ] [laag] stap 7 — TOP1 zit op het DNA, maar de knip in één streng is niet zichtbaar → een korte onderbreking in één streng onder TOP1 tonen
+- [x] [middel] stap 5 — "vooral rond de nucleosomen" staat enkel in een legendekader; op het DNA zelf zit geen nucleosoom → één of twee nucleosomen op de DNA-lijn zelf (DNA om een histonschijf gewikkeld)
+- [x] [middel] stap 8 — TOP2 zit op het DNA, maar het "andere DNA" dat er doorgehaald wordt en de dubbelstrengsknip zijn niet te zien; ATP ontbreekt → een tweede DNA-segment dat door de geopende TOP2-poort steekt, met een zichtbare knip in de eerste helix
+- [x] [laag] stap 3 — "na een knip twee slagen terugdraaien": geen knip of enzym in beeld, enkel een stippelcirkel rond het anker → kleine onderbreking in één streng tonen
+- [x] [laag] stap 7 — TOP1 zit op het DNA, maar de knip in één streng is niet zichtbaar → een korte onderbreking in één streng onder TOP1 tonen
 
 ### ribogenese
-- [ ] [middel] stap 5 — "het RNA wordt geknipt, opvulstukken worden afgebroken": geen knip of spacerstukjes; het label "SSU-processoom (90S) + U3" hangt boven niets → het 47S-RNA met knippen en losse spacerstukjes tonen; het SSU-processoom als complex om het pre-18S-deel
-- [ ] [middel] stap 6 — "≈80 eiwitten worden binnengebracht": enkel een label, er komen geen r-eiwitten door de kernporiën; het 5S-RNA heeft geen zichtbare weg van het 5S-gen naar de pre-60S → enkele r-eiwitbolletjes door een porie naar de pre-subeenheden; het 5S-RNA aan Pol III op het 5S-gen laten ontstaan
-- [ ] [middel] stap 7 — de pre-40S en pre-60S zweven al ver buiten de kern; ze gaan niet door een porie en de transporteiwitten ontbreken → een pre-subeenheid in een kernporie tonen met een exportine eraan vast
-- [ ] [laag] stap 4 — de chip "Nucleolus" valt over het label "C/D-box-snoRNA" → chip verplaatsen
+- [x] [middel] stap 5 — "het RNA wordt geknipt, opvulstukken worden afgebroken": geen knip of spacerstukjes; het label "SSU-processoom (90S) + U3" hangt boven niets → het 47S-RNA met knippen en losse spacerstukjes tonen; het SSU-processoom als complex om het pre-18S-deel
+- [x] [middel] stap 6 — "≈80 eiwitten worden binnengebracht": enkel een label, er komen geen r-eiwitten door de kernporiën; het 5S-RNA heeft geen zichtbare weg van het 5S-gen naar de pre-60S → enkele r-eiwitbolletjes door een porie naar de pre-subeenheden; het 5S-RNA aan Pol III op het 5S-gen laten ontstaan
+- [x] [middel] stap 7 — de pre-40S en pre-60S zweven al ver buiten de kern; ze gaan niet door een porie en de transporteiwitten ontbreken → een pre-subeenheid in een kernporie tonen met een exportine eraan vast
+- [x] [laag] stap 4 — de chip "Nucleolus" valt over het label "C/D-box-snoRNA" → chip verplaatsen
 
 ### cel
 - [ ] [middel] stap 4 — "virus reist langs sporen naar de kern" maar het virus ligt nog in het blaasje bij het centrosoom, niet op een microtubulus of aan de kern → virus op een microtubulus tot aan de kernporie

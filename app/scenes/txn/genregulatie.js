@@ -91,7 +91,7 @@ export default {
       text: { nl: 'Meestal past een spiraalvormig stukje van het eiwit (helix) in een groef van het DNA. Zo ‘leest’ het de basen.', en: 'Usually a spiral-shaped part of the protein (helix) fits into a groove of the DNA. That is how it ‘reads’ the bases.' } },
     { dur: 9000, cam: cam(700, 470, 1250), title: { nl: 'Het DNA wordt losser gemaakt', en: 'The DNA is loosened' },
       text: { nl: 'Helpers hangen geelgroene merkjes (acetylgroepen) aan de eiwitklosjes en schuiven het klosje van de startplek weg.', en: 'Helpers attach yellow-green tags (acetyl groups) to the protein spools and push the spool off the start site.' } },
-    { dur: 7000, cam: cam(575, 460, 1030), title: { nl: 'Mediator: de brug', en: 'Mediator: the bridge' },
+    { dur: 7000, cam: cam(680, 440, 1180), title: { nl: 'Mediator: de brug', en: 'Mediator: the bridge' },
       text: { nl: 'Het schakelaar-eiwit roept Mediator op, een groot eiwitcomplex. Dat seint door naar het enzym dat RNA maakt.', en: 'The switch protein calls in Mediator, a large protein complex. It relays the signal to the enzyme that makes RNA.' } },
     { dur: 9000, cam: cam(880, 540, 1100), title: { nl: 'Het DNA maakt een lus', en: 'The DNA forms a loop' },
       text: { nl: 'Het DNA ertussen vormt een lus. Zo komt de verre versterker toch vlak bij de startplek.', en: 'The DNA in between forms a loop. This brings the distant booster right next to the start site.' } },
@@ -181,11 +181,11 @@ export default {
       s += txt(x0 + W / 2, y0 + 38, T2('elders: een silencer', 'elsewhere: a silencer'), C.danger, 22);
       s += `<line x1="${x0 + 30}" y1="${y0 + 190}" x2="${x0 + W - 30}" y2="${y0 + 190}" stroke="${C.dna}" stroke-width="8"/>`;
       s += `<rect x="${x0 + 70}" y="${y0 + 180}" width="70" height="20" fill="none" stroke="${C.danger}" stroke-dasharray="4 3" stroke-width="2"/>`;
-      s += prot(x0 + 108, y0 + 146, 62, 24, M.rep, 1, 11, T2('repressor', 'repressor'), 18);
-      s += prot(x0 + 236, y0 + 100, 46, 22, '#b35a7a', 1, 12, 'HDAC', 18);
-      s += arrow(x0 + 284, y0 + 112, x0 + 338, y0 + 145, C.muted, 3);
-      s += nucleosome(x0 + 370, y0 + 170, 1, 0) + nucleosome(x0 + 440, y0 + 170, 1, 0);
-      s += txt(x0 + 405, y0 + 232, T2('Ac weg → compact', 'Ac removed → compact'), C.muted, 18);
+      /* repressor zit op zijn silencer (gestippeld vak); HDAC zit tegen de repressor én op het naburige nucleosoom */
+      s += nucleosome(x0 + 282, y0 + 170, 1, 0) + nucleosome(x0 + 350, y0 + 170, 1, 0);
+      s += prot(x0 + 108, y0 + 162, 62, 24, M.rep, 1, 11, T2('repressor', 'repressor'), 18);
+      s += prot(x0 + 212, y0 + 144, 46, 22, '#b35a7a', 1, 12, 'HDAC', 18);
+      s += txt(x0 + 316, y0 + 232, T2('Ac weg → compact', 'Ac removed → compact'), C.muted, 18);
       return s + '</g>';
     }
 
@@ -214,10 +214,10 @@ export default {
         $('gr-prom').innerHTML = `<rect x="${f1(pr[0] - 40)}" y="${f1(pr[1] - 22)}" width="72" height="44" rx="8" fill="rgba(155,123,255,.12)" stroke="${C.prot}" stroke-dasharray="5 4" stroke-width="2"/>` +
           (step === 7 && p > .12 ? '' : k > .5 ? txt(pr[0] - 66, pr[1] + 46, 'TATA', '#c9b8ff', 21, 'middle', 700, 'JetBrains Mono') : txt(pr[0] - 4, pr[1] + 64, 'TATA', '#c9b8ff', 21, 'middle', 700, 'JetBrains Mono'));
         setA('gr-promA', pr[0] - 4 + 60 * k, pr[1] + 68);
-        const gy = Y0 + 38;
-        $('gr-gene').innerHTML = (step === 7 && p > .35 ? '' : `<path d="M${TSS},${Y0 - 20} v-40 h26" stroke="${C.text}" stroke-width="3" fill="none" marker-end="url(#arrow)"/>`) +
+        const gy = Y0 + 38, polOn = step > 4 || (step === 4 && p > .6);   // Pol II ligt op de startplaats: dan geen losse +1-vlag eronder
+        $('gr-gene').innerHTML = (polOn ? '' : `<path d="M${TSS},${Y0 - 20} v-40 h26" stroke="${C.text}" stroke-width="3" fill="none" marker-end="url(#arrow)"/>`) +
           `<rect x="${TSS + 6}" y="${gy}" width="${GEND - TSS - 6}" height="16" rx="8" fill="${C.rna}" fill-opacity=".25" stroke="${C.rna}" stroke-width="1.5"/>` +
-          txt((TSS + GEND) / 2 + 20, gy + 44, T2('gen ↗', 'gene ↗'), C.rna, 21) + (step === 7 && p > .35 ? '' : txt(TSS + 6, Y0 - 70, '+1', C.text, 18, 'start'));
+          txt((TSS + GEND) / 2 + 20, gy + 44, T2('gen ↗', 'gene ↗'), C.rna, 21) + (polOn ? '' : txt(TSS + 6, Y0 - 70, '+1', C.text, 18, 'start'));
         setA('gr-geneA', (TSS + GEND) / 2 + 60, gy);
 
         // nucleosomen
@@ -248,8 +248,9 @@ export default {
         // HAT en remodeler (stap 3–4)
         const hatOp = step === 3 ? sub(p, 0, .15) : step === 4 ? 1 - sub(p, .5, 1) : 0;
         const remOp = step === 3 ? sub(p, .3, .45) * (1 - sub(p, .9, 1) * .0) : step === 4 ? 1 - sub(p, 0, .4) : 0;
-        let hat = prot(e[0] - 130, e[1] - 110, 56, 26, M.hat, hatOp, 21, 'p300/CBP', 18);
-        if (hatOp > .01 && step === 3) hat += txt(e[0] - 130, e[1] - 162, T2('HAT: acetyleert H3K27', 'HAT: acetylates H3K27'), C.text, 18);
+        // p300/CBP ligt tegen de activator én op het nucleosoom ernaast (waar hij de acetylgroepen aanhangt)
+        let hat = prot(e[0] - 102, e[1] - 54, 56, 26, M.hat, hatOp, 21, 'p300/CBP', 18);
+        if (hatOp > .01 && step === 3) hat += txt(e[0] - 102, e[1] - 100, T2('HAT: acetyleert H3K27', 'HAT: acetylates H3K27'), C.text, 18);
         $('gr-hat').innerHTML = hat;
         { const qa = pt(545); setA('gr-hatA', qa[0] + 4, qa[1] - 58, step >= 3 && step <= 5 && !(step === 3 && p < .3)); }
         const rq = pt(TATA);
@@ -285,16 +286,19 @@ export default {
         let pic = '', gtf = '';
         const P = pt(TATA);
         const f = (a, b) => step === 7 ? ease(sub(p, a, b)) : 0;
-        gtf += prot(P[0], P[1] - 34, 34, 20, '#8e6cf0', f(.05, .2), 51, 'TFIID', 15);
+        /* TFIID en Pol II staan al op de vrije promoter vanaf stap 5 (Mediator seint door naar Pol II; na de lus raakt hij het); in stap 8 komen de andere factoren erbij */
+        const coreK = step < 4 ? 0 : step === 4 ? ease(sub(p, .55, .85)) : 1;
+        gtf += prot(P[0], P[1] - 34, 34, 20, '#8e6cf0', coreK, 51, 'TFIID', 15);
         gtf += ePill(P[0] - 62, P[1] + 32, 70, 26, 'TFIIA', '#6f5bd6', f(.18, .3), 15);
         gtf += ePill(P[0] + 56, P[1] + 32, 70, 26, 'TFIIB', '#6f5bd6', f(.25, .38), 15);
-        const pOp = f(.4, .58);
+        const pOp = coreK;
         pic += polII(P[0] + 78, P[1], 64, 36, { col: M.pol, op: pOp, gul: 22, hoog: 3.1, seed: 52, label: 'Pol II', fs: 17, labelY: -54, ctd: 44 });   // app-vorm (bio.js): DNA door de geul, CTD onderaan achter (zoals in transcriptie en promoter; daar met label)
         // rechterkolom boven het +1-nucleosoom (niet erover): TFIIF, TFIIE, TFIIH (TFIIE haalt TFIIH binnen)
         // TFIIF en TFIIE tegen Pol II; TFIIH op het DNA vóór Pol II (XPB draait daar het DNA open; He et al. 2016)
         gtf += ePill(P[0] + 146, P[1] - 64, 70, 26, 'TFIIF', '#5a4bb8', f(.45, .6), 15);
         gtf += ePill(P[0] + 110, P[1] - 116, 70, 26, 'TFIIE', '#5a4bb8', f(.6, .72), 15);
         gtf += ePill(P[0] + 172, P[1], 62, 26, 'TFIIH', '#8e6cf0', f(.7, .85), 15);   // vóór de bek op het stroomafwaartse DNA, vóór het +1-nucleosoom
+        if (step === 4 && med > .5) gtf += `<path d="M${f1(mp[0] + mrx + 8)},${f1(mp[1])} C${f1(mp[0] + mrx + 220)},${f1(mp[1] - 60)} ${f1(P[0] - 40)},${f1(P[1] - 190)} ${f1(P[0] + 40)},${f1(P[1] - 120)}" stroke="${M.med}" stroke-width="3" fill="none" stroke-dasharray="8 7" opacity="${f1(.8 * sub(p, .7, .85))}" marker-end="url(#arrow)"/>`;   // Mediator seint door naar Pol II
         $('gr-pic').innerHTML = pic; $('gr-gtf').innerHTML = gtf;
         setA('gr-polA', P[0] + 300, P[1] - 110, step === 7 && p > .5);
 

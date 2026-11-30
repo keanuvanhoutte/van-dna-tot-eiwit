@@ -4,7 +4,7 @@
  */
 import { C, BASE, L, T2, svgOpen, pill, txt, cam, FULL, sub, ease, lerp, f1 } from '../../kit.js';
 import { hud, placeHud, textBox, factor } from './_tlkit.js';
-import { kernEnvelop, kernporie, ptsEllips, eiwit, ribosoom80S } from '../../bio.js';
+import { kernEnvelop, kernporie, ptsEllips, eiwit, ribosoom80S, polymerase } from '../../bio.js';
 
 const NUC = [560, 460, 470, 390], NO = [500, 430, 265, 215];      // kern en nucleolus (ellipsen)
 const PORE1 = [1020, 380], PORE2 = [1020, 540];
@@ -20,6 +20,9 @@ const SEGX = []; { let x = BX; for (const s of SEG) { const w = Math.max(16, s[1
 const COL = { sp: '#6b7894', r40: '#8df0dc', r60: C.rrna };
 const ST = (dur, camv, nl, en, tnl, ten) => ({ dur, cam: camv, title: { nl, en }, text: { nl: tnl, en: ten } });
 const E2 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+/* door een porie: aanloop, even in de porie (met exportine), dan erdoor */
+const VIA = (a, pore, b, k) => k < .4 ? E2(a, pore, k / .4) : k < .6 ? [pore[0], pore[1]] : E2(pore, b, (k - .6) / .4);
+const EXO = [SEGX[4][0] + 115, BY + 167];                         // exosoom (stap 5): hier verdwijnen de spacers
 const P40 = [400, 500], P60 = [640, 500];                        // plaats van pre-40S / pre-60S in de nucleolus
 const R80 = ribosoom80S(0, 0, { s: .5, tRNAs: 0, mrna: false });   // rijp 80S (bio.js), gespiegeld getekend: 60S boven, 40S onder
 
@@ -138,22 +141,29 @@ export default {
       (f > .01 ? `<g opacity="${f1(f)}">${eiwit(x - 33, y - 17, 9, 8, C.prot3, { seed: 5 })}${eiwit(x + 34, y - 12, 9, 7, C.prot3, { seed: 6 })}${eiwit(x + 4, y - 29, 9, 7, C.prot3, { seed: 7 })}</g>` : '') +
       (lab ? txt(x, onder ? y + 64 : y - 50, lab, C.rrna, 20, 'middle', 700) : '') + '</g>';
     /* de 47S-balk; cut = 0..1 (knippen en uit elkaar), marks = modificaties */
+    /* plaats van segment j bij knipstand cut: eerst gaan de knipplekken open (kleine spleten), dan vallen de spacers naar het exosoom
+       en worden ze kleiner, en gaan de rRNA's naar hun deeltje */
+    function segPos(j, cut) {
+      const [name, , kind] = SEG[j];
+      let [x, w] = SEGX[j], y = BY, o = 1;
+      if (cut > 0) {
+        x += (j - 3) * 10 * sub(cut, .02, .2);
+        if (kind === 'sp') { const d = sub(cut, .22, .48); x = lerp(x, EXO[0] - 10 + (j - 3) * 8, d); y = lerp(BY, EXO[1] - 20, d); w = lerp(w, 18, d); o = 1 - sub(cut, .44, .54); }
+        else if (kind === 'r40') { x += (P40[0] - 44 - x) * sub(cut, .55, 1); y += (P40[1] - 40 - BY) * sub(cut, .55, 1); }
+        else { const tx = name === '28S' ? P60[0] - 100 : P60[0] - 130; x += (tx - x) * sub(cut, .55, 1); y += (P60[1] - 44 - BY) * sub(cut, .55, 1); if (name === '28S') w = lerp(w, 200, sub(cut, .55, 1)); }
+        if (kind !== 'sp') o = 1 - sub(cut, .85, 1);
+      }
+      return [x, y, w, o];
+    }
     function bar(op, cut, marks) {
       if (op <= .01) return '';
       let s = `<g opacity="${f1(op)}">`;
       SEG.forEach(([name, kb, kind], j) => {
-        let [x, w] = SEGX[j], y = BY;
-        let o = 1;
-        if (cut > 0) {
-          if (kind === 'sp') { o = 1 - sub(cut, .35, .7); y += 40 * sub(cut, .35, .7); }
-          else if (kind === 'r40') { x += (P40[0] - 44 - x) * sub(cut, .5, 1); y += (P40[1] - 40 - BY) * sub(cut, .5, 1); }
-          else { const tx = name === '28S' ? P60[0] - 100 : P60[0] - 130; x += (tx - x) * sub(cut, .5, 1); y += (P60[1] - 44 - BY) * sub(cut, .5, 1); if (name === '28S') w = lerp(w, 200, sub(cut, .5, 1)); }
-        }
-        if (cut > 0 && kind !== 'sp') o = 1 - sub(cut, .85, 1);
+        let [x, y, w, o] = segPos(j, cut);
         if (o <= .01) return;
         s += `<g opacity="${f1(o)}"><rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="40" rx="6" fill="${COL[kind]}" fill-opacity="${kind === 'sp' ? .55 : .9}" stroke="#0a1224" stroke-width="2"/>`;
         const lab = name.replace('5.8S', L({ nl: '5,8S', en: '5.8S' }));
-        if (cut < .5) s += txt(x + w / 2, j % 2 ? y + 72 : y - 14, lab, kind === 'sp' ? C.muted : COL[kind], kind === 'sp' ? 18 : 22, 'middle', 800);
+        if (cut < .22) s += txt(x + w / 2, j % 2 ? y + 72 : y - 14, lab, kind === 'sp' ? C.muted : COL[kind], kind === 'sp' ? 18 : 22, 'middle', 800);
         s += '</g>';
       });
       if (cut < .3) s += txt(BX - 16, BY + 28, "5′", '#fff', 22, 'end', 700) + txt(SEGX[6][0] + SEGX[6][1] + 12, BY + 28, "3′", '#fff', 22, 'start', 700);
@@ -174,7 +184,7 @@ export default {
           lab += `<g opacity="${f1(sub(p, .4, .6))}">` + textBox(1110, 420, 440, [T2('FC: rDNA', 'FC: rDNA'), T2('FC/DFC-grens: transcriptie', 'FC/DFC border: transcription'), T2('DFC: processing', 'DFC: processing'), T2('GC: assemblage', 'GC: assembly')], { title: T2('Lagen van de nucleolus', 'Layers of the nucleolus'), col: C.rrna, fs: 23 }) + '</g>';
         }
         $('rg-lab').innerHTML = lab;
-        $('rg-nA').setAttribute('cx', i === 0 ? '-9999' : f1(NO[0] + NO[2] - 40));   // stap 1 heeft de titel 'nucleolus' al op die plek
+        $('rg-nA').setAttribute('cx', i === 0 || i === 3 ? '-9999' : f1(NO[0] + NO[2] - 40));   // stap 4: de knop viel over 'C/D-box-snoRNA'   // stap 1 heeft de titel 'nucleolus' al op die plek
         $('rg-nA').setAttribute('cy', f1(NO[1] + (i >= 4 ? -40 : 40)));   // vanaf de eiwitten: hoger, zodat het niet op het label pre-60S valt
         // rDNA-kerstboom (stap 1–2)
         if (i <= 2) {
@@ -194,7 +204,7 @@ export default {
           $('rg-pA').setAttribute('cx', '215'); $('rg-pA').setAttribute('cy', f1(y - 14));
         } else if (i === 5) {
           // 5S-gen (Pol III) in het nucleoplasma
-          rd += `<g opacity="${f1(sub(p, .3, .45))}"><line x1="430" y1="720" x2="650" y2="720" stroke="${C.dna}" stroke-width="7"/><circle cx="510" cy="720" r="9" fill="${C.prot2}" stroke="#0a1224" stroke-width="2"/>${txt(430, 758, T2('5S-gen (chr 1) · Pol III', '5S gene (chr 1) · Pol III'), C.dna2, 18, 'start', 700)}</g>`;
+          rd += `<g opacity="${f1(sub(p, .3, .45))}"><line x1="430" y1="720" x2="650" y2="720" stroke="${C.dna}" stroke-width="7"/>${polymerase(512, 720, 30, 14, { col: C.prot2, gul: 6, hoog: 2.2, vul: .4, achter: .6, uit: 1.1, seed: 55 })}${txt(430, 768, T2('5S-gen (chr 1) · Pol III', '5S gene (chr 1) · Pol III'), C.dna2, 18, 'start', 700)}</g>`;
           hide('rg-pA');                                  // de chip hoort bij Pol I op het rDNA; hier staat 'Pol III' al bij het 5S-gen
         } else hide('rg-pA');
         $('rg-rdna').innerHTML = rd;
@@ -221,8 +231,13 @@ export default {
         if (i === 4) {
           part += small(P40[0], P40[1], sub(p, .75, .95), 1, T2('pre-40S', 'pre-40S')) + large(P60[0] + 30, P60[1] + 30, sub(p, .75, .95), 1, T2('pre-60S', 'pre-60S'));
           ov += `<g opacity="${f1(sub(p, .1, .3) * (1 - sub(p, .6, .7)))}">` + txt(SEGX[2][0] + SEGX[2][1] / 2, BY - 30, '✂', '#fff', 40, 'middle', 800) + txt(SEGX[0][0] + SEGX[0][1], BY - 30, '✂', '#fff', 40, 'middle', 800) + txt(SEGX[4][0] + SEGX[4][1] / 2, BY - 30, '✂', '#fff', 40, 'middle', 800) + '</g>';
-          ov += `<g opacity="${f1(sub(p, .1, .3))}">` + txt(SEGX[0][0] + 60, BY + 120, T2('SSU-processoom (90S) + U3', 'SSU processome (90S) + U3'), C.prot, 20, 'start', 700) + '</g>';
-          ov += `<g opacity="${f1(sub(p, .4, .6) * (1 - sub(p, .8, .95)))}">` + pill(SEGX[4][0] + 20, BY + 150, 190, 34, T2('exosoom: spacers weg', 'exosome: spacers gone'), '#5b6478', 1, 17) + '</g>';
+          /* SSU-processoom: groot complex dat het 5′ETS en het 18S omvat (U3 paart met het 5′ETS); het gaat mee met het 18S en wordt pre-40S */
+          { const cut = sub(p, .1, .9), a = segPos(0, cut), b = segPos(1, cut), pk = sub(p, .05, .15) * (1 - sub(p, .8, .95));
+            const x0 = Math.min(a[0], b[0]) - 14, x1 = b[0] + b[2] + 14, cx = (x0 + x1) / 2, cy = b[1] + 20, rx = Math.max(60, (x1 - x0) / 2) * (1 - .5 * sub(cut, .5, 1));
+            ov += `<g opacity="${f1(pk)}">${eiwit(cx, cy, rx, 44, C.prot, { seed: 90, bumps: .05, op: .3 })}` +
+              `<path d="M${f1(a[0] + a[2] - 70)},${f1(a[1] + 41)} q30,10 60,0" stroke="#ffc247" stroke-width="5" fill="none" stroke-linecap="round" opacity="${f1(1 - sub(cut, .2, .3))}"/>` +
+              `<g opacity="${f1(1 - sub(cut, .18, .26))}">${txt(cx, cy + 100, T2('SSU-processoom (90S) + U3', 'SSU processome (90S) + U3'), C.prot, 20, 'middle', 700)}</g></g>`; }
+          ov += `<g opacity="${f1(sub(p, .26, .36) * (1 - sub(p, .5, .58)))}">` + pill(SEGX[4][0] + 20, BY + 150, 190, 34, T2('exosoom: spacers weg', 'exosome: spacers gone'), '#5b6478', 1, 17) + '</g>';
         }
         let p40 = P40, p60 = [P60[0] + 30, P60[1] + 30];
         if (i === 5) {
@@ -230,19 +245,21 @@ export default {
           // r-eiwitten importeren
           for (let k = 0; k < 10; k++) {
             const t0 = .05 + k * .05, kk = sub(p, t0, t0 + .35), path = kk < .5 ? E2([1400 - k * 20, 250 + k * 50], [PORE1[0] + (k % 2) * 0, (k % 2 ? PORE2 : PORE1)[1]], kk * 2) : E2((k % 2 ? PORE2 : PORE1), k % 2 ? p60 : p40, (kk - .5) * 2);
-            if (kk > 0 && kk < 1) part += eiwit(path[0], path[1], 9, 8, C.prot, { seed: 20 + k });
+            if (kk > 0 && kk < 1) part += eiwit(path[0], path[1], 12, 10, C.prot, { seed: 20 + k });
           }
-          const k5 = ease(sub(p, .5, .85)), f5 = E2([560, 710], [p60[0] + 10, p60[1] - 20], k5);
-          part += `<g opacity="${f1(sub(p, .45, .5))}"><path d="M${f1(f5[0] - 10)},${f1(f5[1] + 18)} v-26 a10,10 0 0 1 20,0 v26" stroke="#c3f06b" stroke-width="6" fill="none" stroke-linecap="round"/></g>`;
+          /* 5S rRNA groeit uit Pol III op het 5S-gen, krijgt uL5 en uL18 en gaat naar het pre-60S */
+          const g5 = sub(p, .38, .5), k5 = ease(sub(p, .55, .85)), f5 = E2([500, 690], [p60[0] + 10, p60[1] - 20], k5);
+          if (g5 > .01) part += `<g transform="translate(${f1(f5[0])} ${f1(f5[1])}) scale(${f1(.4 + .6 * g5)}) translate(${f1(-f5[0])} ${f1(-f5[1])})"><path d="M${f1(f5[0] - 10)},${f1(f5[1] + 18)} v-26 a10,10 0 0 1 20,0 v26" stroke="#c3f06b" stroke-width="6" fill="none" stroke-linecap="round"/>` +
+            `<g opacity="${f1(sub(p, .5, .56))}">${eiwit(f5[0] - 16, f5[1] + 6, 8, 7, C.prot, { seed: 71 })}${eiwit(f5[0] + 16, f5[1] + 8, 8, 7, C.prot, { seed: 72 })}</g></g>`;
           ov += `<g opacity="${f1(sub(p, .1, .25))}">` + txt(1170, 200, T2('r-eiwitten uit het cytoplasma', 'r-proteins from the cytoplasm'), C.prot, 22, 'middle', 700) + '</g>' +
             `<g opacity="${f1(sub(p, .6, .75))}">` + txt(p60[0], p60[1] + 66, T2('5S rRNA (+ uL5, uL18)', '5S rRNA (+ uL5, uL18)'), '#c3f06b', 20, 'middle', 700) + '</g>';
         }
         if (i === 6) {
           const k6 = ease(sub(p, .1, .55)), k4 = ease(sub(p, .4, .85));
-          const q60 = k6 < .5 ? E2(p60, PORE2, k6 * 2) : E2(PORE2, [1260, 590], (k6 - .5) * 2), q40 = k4 < .5 ? E2(p40, PORE1, k4 * 2) : E2(PORE1, [1250, 350], (k4 - .5) * 2);
+          const q60 = VIA(p60, PORE2, [1260, 590], k6), q40 = VIA(p40, PORE1, [1250, 350], k4);   // elk deeltje blijft even in de porie zitten
           part += large(q60[0], q60[1], 1, 1, T2('pre-60S', 'pre-60S')) + small(q40[0], q40[1], 1, 1, T2('pre-40S', 'pre-40S'));
-          part += `<g opacity="${f1(sub(p, .1, .2) * (1 - sub(p, .6, .7)))}">${factor(q60[0], q60[1] + 54, 128, 26, 'CRM1 · NMD3', C.prot2, 1, 15)}</g>`;
-          part += `<g opacity="${f1(sub(p, .4, .5) * (1 - sub(p, .88, .95)))}">${factor(q40[0], q40[1] - 80, 70, 26, 'CRM1', C.prot2, 1, 15)}</g>`;
+          part += `<g opacity="${f1(sub(p, .1, .2) * (1 - sub(p, .6, .7)))}">${factor(q60[0], q60[1] + 40, 128, 26, 'CRM1 · NMD3', C.prot2, 1, 15)}</g>`;   // exportine zit tegen het deeltje
+          part += `<g opacity="${f1(sub(p, .4, .5) * (1 - sub(p, .88, .95)))}">${factor(q40[0], q40[1] + 31, 70, 26, 'CRM1', C.prot2, 1, 15)}</g>`;
           ov += `<g opacity="${f1(sub(p, .85, 1))}">` + txt(1250, 780, T2('apart, niet als 80S!', 'separately, not as 80S!'), '#fff', 24, 'middle', 800) + '</g>';
         }
         if (i === 7) {

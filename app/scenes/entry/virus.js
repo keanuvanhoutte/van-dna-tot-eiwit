@@ -1,10 +1,12 @@
 import { C, L, T2, svgOpen, txt, cam, FULL, sub, ease, lerp, clamp, f1 } from '../../kit.js';
 import { capsid, car, knopPts, blaasjeOpen, PINK, FIBRE, LIP } from './_bits.js';
-import { membraanPts, ptsCirkel, ptsLijn, eiwit, eiwitPad, blaasje } from '../../bio.js';
+import { membraanPts, ptsCirkel, ptsLijn, eiwit, eiwitPad, blaasje, kernEnvelop } from '../../bio.js';
 import { btn } from '../prot/_fate.js';
 
 /* Zijpad: wat doet een virus eigenlijk bij een cel? Twee binnenkomstroutes, dan het genoomtype. */
 const MEM = 330, LX = 430, RX = 1160, BX = 1400;   // BX: plaats van de knopvorming (stap 6)
+const LROT = 30, LREC = 62, RROT = 27, RREC = 30;   // virussen zo gedraaid dat een vezeltop (adenovirus) / Env-kop (HIV) precies op de top van een receptor landt
+const NE = 780;                                     // stap 6: top van het stuk kernenvelop onder het virale DNA
 const ST = (dur, camv, nl, en, tnl, ten) => ({ dur, cam: camv, title: { nl, en }, text: { nl: tnl, en: ten } });
 
 /* kegelvormig capside van HIV-1 met twee RNA-kopieën (het genoom is diploïd) */
@@ -58,6 +60,8 @@ export default {
       p: { nl: 'Uncoating: (gedeeltelijke) ontmanteling van het capside en vrijgave van het genoom.', en: 'Uncoating: (partial) disassembly of the capsid and release of the genome.' } },
     { c: PINK, t: { nl: 'viraal DNA', en: 'viral DNA' }, d: { nl: 'Het erfelijk materiaal van een DNA-virus. Het gaat meestal naar de kern.', en: 'The genetic material of a DNA virus. It usually goes to the nucleus.' },
       p: { nl: 'DNA-genoom, doorgaans in de kern getranscribeerd.', en: 'DNA genome, usually transcribed in the nucleus.' } },
+    { c: '#9db4d8', t: { nl: 'kernporie', en: 'nuclear pore' }, m: ['kern', 'nucleus'], d: { nl: 'Een poortje in het dubbele vlies van de kern. Daardoor gaat het DNA van een DNA-virus naar binnen.', en: 'A gate in the double membrane of the nucleus. The DNA of a DNA virus goes in through it.' },
+      p: { nl: 'Kernporiecomplex in de kernenvelop; veel DNA-virussen leveren hun genoom via de kernporie af.', en: 'Nuclear pore complex in the nuclear envelope; many DNA viruses deliver their genome through the nuclear pore.' } },
     { c: C.rna, t: { nl: 'viraal RNA', en: 'viral RNA' }, m: ['vaak cytosol · retrovirus: eerst DNA', 'often cytosol · retrovirus: DNA first'], d: { nl: 'Het erfelijk materiaal van een RNA-virus. Het blijft vaak in het celvocht; een retrovirus maakt er eerst DNA van.', en: 'The genetic material of an RNA virus. It often stays in the cell fluid; a retrovirus first makes DNA from it.' },
       p: { nl: 'RNA-genoom; meestal cytoplasmatische replicatie, bij retrovirussen eerst reverse transcriptie.', en: 'RNA genome; mostly cytoplasmic replication, with reverse transcription first in retroviruses.' } },
     { c: C.text, t: { nl: 'nieuwe deeltjes: lysis of knopvorming', en: 'new particles: lysis or budding' }, d: { nl: 'Nieuwe virussen verlaten de cel op twee manieren: de cel barst open, of ze knoppen af met een stukje celrand.', en: 'New viruses leave the cell in two ways: the cell bursts open, or they bud off with a piece of cell edge.' },
@@ -111,7 +115,7 @@ export default {
       ${txt(800, 858, T2('genoomtype → hoe maak je mRNA?', 'genome type → how do you make mRNA?'), C.trna, 23)}
     </g>
     <g data-node="kernimport" data-color="${C.prot}" data-label="${T2('Naar de kern', 'To the nucleus')}" id="vi-nuc" opacity="0">
-      <circle data-anchor="kernimport" data-pos="below" cx="${LX}" cy="802" r="1" fill="none"/>   <!-- onder het kernporiekader, niet tegen "viraal DNA" -->
+      <circle data-anchor="kernimport" cx="${LX + 160}" cy="${NE - 6}" r="1" fill="none"/>   <!-- rechts boven het stuk kernenvelop, niet tegen "viraal DNA" -->
       <g id="vi-nuc-body"></g>
     </g>
     <g id="vi-notes"></g>
@@ -156,28 +160,29 @@ export default {
         let rec = '';
         const rOn = step >= 1 ? 1 : ease(sub(p, .5, .9));
         const lOn = step === 2 ? 1 - ease(sub(p, .1, .4)) : step >= 3 ? 0 : rOn;
-        for (const x of [LX - 40, LX + 40]) rec += `<g opacity="${f1(lOn)}">${car(x, MEM - 6, -1, 1.6, step === 1 ? 1 : 0)}</g>`;
+        for (const x of [LX - LREC, LX + LREC]) rec += `<g opacity="${f1(lOn)}">${car(x, MEM - 6, -1, 1.6, step === 1 ? 1 : 0)}</g>`;
         for (const k of [-1, 1]) {
           // rechts: receptoren blijven in het membraan, net naast de hals van de versmeltende envelop
           const th0 = fused ? Math.acos(Math.max(-1, Math.min(1, -72 * (2 * Math.min(.985, kF) - 1) / 72))) : 0;
-          const x = fused ? opUit(k * (72 * th0 + 26), kF, 72, RX)[0] : RX + k * 46;
+          const x = fused ? opUit(k * (72 * th0 + 26), kF, 72, RX)[0] : RX + k * RREC;
           rec += `<g opacity="${f1(rOn)}">${car(x, MEM - 6, -1, 1.6, step === 1 ? 1 : 0)}</g>`;
         }
         if (fused) for (const th of ENV_TH) { const [x, y, d] = opUit(72 * th, kF, 72, RX); rec += env(x, y, d); }
-        $('vi-rec').innerHTML = rec;
+        $('vi-rec').innerHTML = step === 5 ? '' : rec;   // stap 6 (ingezoomd onder het membraan): geen losse receptorstaartjes bovenaan
 
         /* links: niet-omhuld virus (eiwitjas, geen membraan) via endocytose */
         let ly = 150, lOp = 1, lmiss = [], lfib = 58, vesR = 0;
-        if (step === 0) ly = 150;
-        else if (step === 1) ly = lerp(150, MEM - 108, ease(sub(p, .2, .9)));
+        const LDOCK = MEM - 6 - 71 - 109;   // vezeltop (r 66 + vezel 58, onder 60°) rust op de kop van de receptor
+        if (step === 0) ly = 96;
+        else if (step === 1) ly = lerp(96, LDOCK, ease(sub(p, .2, .9)));
         else if (step === 2) {
           lfib = lerp(58, 30, ease(sub(p, 0, .3)));
-          if (p < .5) ly = MEM + BR * (2 * lk * .97 - 1);
+          if (p < .5) ly = lerp(LDOCK, MEM + BR * (2 * lk * .97 - 1), ease(sub(p, 0, .12)));
           else { const u = ease(sub(p, .5, .95)); ly = lerp(MEM + BR * .94, 520, u); vesR = lerp(BR, 118, u); }
         }
         else if (step >= 3) { ly = 520; lfib = 30; vesR = 118; lmiss = step >= 4 ? [0, 2, 4] : []; }
-        if (step >= 4) lOp = step === 4 ? 1 - ease(sub(p, .45, .9)) * .6 : .4;
-        $('vi-left').innerHTML = `<g transform="translate(${LX} ${f1(ly)})">${capsid(66, { fibre: lfib, op: lOp, missing: lmiss })}</g>`;
+        if (step >= 4) lOp = step === 4 ? 1 - ease(sub(p, .45, .9)) * .6 : step === 6 ? .4 * (1 - ease(sub(p, 0, .3))) : .4;   // stap 7: het oude capside verdwijnt
+        $('vi-left').innerHTML = `<g transform="translate(${LX} ${f1(ly)}) rotate(${LROT})">${capsid(66, { fibre: lfib, op: lOp, missing: lmiss })}</g>`;
         $('vi-left-a').setAttribute('cy', f1(ly - 128));
         $('vi-left-a').setAttribute('opacity', step === 6 ? '0' : '1');   // stap 7: geen label over het gat en de uittredende capsiden
 
@@ -196,11 +201,12 @@ export default {
 
         /* rechts: omhuld virus; zijn envelop versmelt met het celmembraan (stap 3) */
         let ry = 150, rOpv = 1, rR = 72;
-        if (step <= 1) ry = step === 1 ? lerp(150, MEM - 110, ease(sub(p, .2, .9))) : 150;
-        else if (step === 2) ry = MEM - 110;
-        else if (step === 3) { ry = lerp(MEM - 110, MEM - 70, ease(sub(p, .05, .3))); rOpv = p < .3 ? 1 : 0; }
+        const RDOCK = MEM - 6 - 71 - 105;   // Env-kop onder 72°/108° rust op de kop van de receptor
+        if (step <= 1) ry = step === 1 ? lerp(96, RDOCK, ease(sub(p, .2, .9))) : 96;
+        else if (step === 2) ry = RDOCK;
+        else if (step === 3) { ry = lerp(RDOCK, MEM - 70, ease(sub(p, .05, .3))); rOpv = p < .3 ? 1 : 0; }
         else rOpv = 0;
-        $('vi-right').innerHTML = rOpv > .01 ? `<g transform="translate(${RX} ${f1(ry)})">${enveloped(rR, rOpv)}</g>` : '';
+        $('vi-right').innerHTML = rOpv > .01 ? `<g transform="translate(${RX} ${f1(ry)}) rotate(${RROT})">${enveloped(rR, rOpv)}</g>` : '';
         $('vi-right-a').setAttribute('cy', f1(ry - 110)); $('vi-right-a').setAttribute('opacity', rOpv > .1 ? '1' : '0');
 
         /* het capside komt na de fusie vrij in het cytosol (de envelop is nu deel van het celmembraan) */
@@ -208,7 +214,7 @@ export default {
         if (step >= 3 && !(step === 3 && p < .3)) {
           const cy2 = step === 3 ? lerp(MEM - 70, 470, ease(sub(p, .35, 1))) : step === 4 ? lerp(470, 540, ease(sub(p, .1, .8))) : 540;
           const cR = step === 3 ? 65 : step === 4 ? lerp(65, 50, ease(sub(p, .1, .8))) : 50;
-          const cOp = step === 4 ? 1 - ease(sub(p, .45, .9)) * .5 : step > 4 ? .5 : 1;
+          const cOp = step === 4 ? 1 - ease(sub(p, .45, .9)) * .5 : step === 6 ? .5 * (1 - ease(sub(p, 0, .3))) : step > 4 ? .5 : 1;
           fus += `<g transform="translate(${RX} ${f1(cy2)})">${hivCapsid(cR, cOp)}</g>`;
         }
         if (step === 3) fus += `<g opacity="${f1(ease(sub(p, .3, .7)))}">${txt(RX, MEM + 230, T2('de envelop versmelt met het celmembraan', 'the envelope fuses with the cell membrane'), C.mem, 20)}</g>`;
@@ -236,7 +242,12 @@ export default {
             ${txt(LX + 110, MEM + 70, T2('lysis: de cel barst open', 'lysis: the cell bursts'), PINK, 21, 'start')}
             ${txt(BX, MEM + 80, T2('knopvorming', 'budding'), '#ff9d5c', 21)}</g>`;
           /* lysis: capsiden komen door het gat naar buiten; knopvorming: een capside in een uitstulping met Env */
-          no += [[-30, -40], [35, -10], [-5, 25]].map(([dx, dy], i) => `<g transform="translate(${f1(LX + dx * (.4 + lysK))} ${f1(MEM + dy - 60 * lysK * (i === 0 ? 1 : .3))})" opacity="${f1(lysK)}">${capsid(24, { fibre: 16, hexons: false })}</g>`).join('');
+          /* nieuwe capsiden worden in de cel bij het virale DNA gevuld (roze draadje erin) en gaan dan door het gat naar buiten */
+          const asK = ease(sub(p, 0, .12)), mvK = ease(sub(p, .1, .45));
+          no += [[-30, -40], [35, -10], [-5, 25]].map(([dx, dy], i) => { const x = LX + dx * (.4 + lysK), y = lerp(590 + dy * .6, MEM + dy - 60 * lysK * (i === 0 ? 1 : .3), mvK);
+            return `<g transform="translate(${f1(x)} ${f1(y)})" opacity="${f1(asK)}">${capsid(24, { fibre: 16, hexons: false })}<path d="M-11,2 q5,-7 11,0 t11,0" stroke="${PINK}" stroke-width="3" fill="none"/></g>`; }).join('');
+          /* rechts: een nieuw capside met RNA (twee kopieën) gaat van het virale RNA naar de plek van de knop */
+          if (budK <= .01) { const u = ease(sub(p, 0, .1)); no += `<g transform="translate(${f1(lerp(RX + 60, BX, u))} ${f1(lerp(590, MEM + 30, u))})">${hivCapsid(44 * .9)}</g>`; }
           if (budK > .01) {
             const c = 44 * (2 * budK - 1);
             no += `<g transform="translate(${BX} ${f1(MEM - c)})">${hivCapsid(44 * .9)}</g>`;
@@ -248,8 +259,12 @@ export default {
         $('vi-balt').setAttribute('opacity', f1(step === 5 ? ease(sub(p, .4, .8)) : step === 6 ? 1 : 0));
         const nOn = step >= 5 ? 1 : 0;
         $('vi-nuc').setAttribute('opacity', f1(nOn));
-        $('vi-nuc-body').innerHTML = nOn ? `<rect x="${LX - 150}" y="742" width="300" height="56" rx="16" fill="rgba(155,123,255,.10)" stroke="${C.prot}" stroke-dasharray="7 6"/>
-          ${txt(LX, 778, T2('kernporie →', 'nuclear pore →'), C.prot, 22)}` : '';
+        /* stuk kernenvelop (dubbel membraan, licht gebogen) met een kernporie recht onder het virale DNA; pijl van het DNA naar de porie */
+        const arc = Array.from({ length: 31 }, (_, i) => { const a = -Math.PI / 2 + (i / 30 - .5) * .5; return [LX + 600 * Math.cos(a), NE + 600 + 600 * Math.sin(a)]; });
+        const ak = step === 5 ? ease(sub(p, .2, .6)) : 1;
+        $('vi-nuc-body').innerHTML = nOn ? kernEnvelop(arc, { closed: false, poriën: [.5], w: 10, gap: 14 }) +
+          `<path d="M${LX},712 L${LX},${f1(712 + (NE - 30 - 712) * ak)}" stroke="${PINK}" stroke-width="4" stroke-dasharray="9 7" fill="none" marker-end="url(#arrow)" opacity="${f1(ak)}"/>` +
+          txt(LX - 105, NE + 56, T2('kern', 'nucleus'), '#9cc0ff', 22) : '';
       },
     };
   },
