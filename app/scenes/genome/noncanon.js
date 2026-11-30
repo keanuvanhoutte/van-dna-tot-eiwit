@@ -1,5 +1,6 @@
 import { C, BASE, L, T2, svgOpen, txt, cam, FULL, sub, ease, lerp, clamp, f1 } from '../../kit.js';
 import { BASEDEF, place, drawBase, hbond, hOf, dock, dist } from './_b_chem.js';
+import { eiwitPad } from '../../bio.js';
 
 /* ---------- G-kwartet: vier G's, elk met zijn Watson–Crick-rand (N1-H, N2-H) naar de Hoogsteen-rand (O6, N7) van de volgende ---------- */
 const R90 = (q, k) => { const a = k * Math.PI / 2, c = Math.cos(a), s = Math.sin(a); return [q[0] * c - q[1] * s, q[0] * s + q[1] * c]; };
@@ -206,6 +207,12 @@ export default {
           m += txt(170, 420, "5′", C.dna, 24, 'start', 700) + txt(170, 505, "3′", C.dna2, 24, 'start', 700) + txt(745, 505, "5′", C.dna2, 22, 'end', 700);
           m += `<g opacity="${f1(1 - k)}"><path d="M900,440 H1300" stroke="${C.dna}" stroke-width="8" stroke-dasharray="14 8"/>${txt(1100, 530, T2("3′-overhang (TTAGGG)n", "3′ overhang (TTAGGG)n"), C.dna, 22)}</g>`;
           m += `<g opacity="${f1(lerp(.3, 1, k))}">${g4schema(1080, 420, 190, 'par', lerp(.35, 1, k))}</g>`;   // doelstructuur al vaag zichtbaar
+          // de G4 is het opgevouwen uiteinde van de overhang zelf: de G-streng loopt van het einde van het dubbelstrengige deel
+          // in de eerste G-baan (hoek linksonder van de stapel, zie g4schema)
+          m += `<path d="M900,440 C940,440 960,477 ${f1(1080 - 95 + 190 * .06)},${f1(420 + 190 * .32 - 190 * .02)}" stroke="${C.dna}" stroke-width="5" fill="none" stroke-linecap="round" opacity="${f1(k)}"/>`;
+          // een helicase (bv. WRN/BLM) tegen de stapel: zo'n enzym vouwt de G4 weer open
+          const kh = ease(sub(p, .55, .75));
+          if (kh > .01) m += `<g opacity="${f1(kh)}"><path d="${eiwitPad(1292, 402, 62, 38, 41, .09)}" fill="#0b1224"/><path d="${eiwitPad(1292, 402, 62, 38, 41, .09)}" fill="${C.prot}" fill-opacity=".55" stroke="${C.prot}" stroke-width="2.5"/>${txt(1292, 409, T2('helicase', 'helicase'), '#fff', 20, 'middle', 700)}</g>`;
           // context vanaf p = 0: het chromosoom met zijn twee telomeren, en de sequentie van de overhang
           chr = `<g><rect x="190" y="232" width="200" height="36" rx="18" fill="${C.dna}" fill-opacity=".3" stroke="${C.dna}" stroke-width="2.5"/><rect x="410" y="232" width="330" height="36" rx="18" fill="${C.dna}" fill-opacity=".3" stroke="${C.dna}" stroke-width="2.5"/><circle cx="400" cy="250" r="9" fill="${C.histone}"/><path d="M190,250 a18,18 0 0 1 18,-18 h14 v36 h-14 a18,18 0 0 1 -18,-18 Z M740,250 a18,18 0 0 0 -18,-18 h-14 v36 h14 a18,18 0 0 0 18,-18 Z" fill="#ffc247"/><path d="M708,272 L150,405 M740,262 L900,405" stroke="#ffc247" stroke-width="1.5" stroke-dasharray="6 6" opacity=".55"/>${txt(465, 212, T2('chromosoom: telomeer aan elk uiteinde', 'chromosome: a telomere at each end'), '#ffc247', 22)}</g>`;
           m += txt(1080, 585, 'TTAGGG TTAGGG TTAGGG TTAGGG', C.dna, 22, 'middle', 700, 'JetBrains Mono');

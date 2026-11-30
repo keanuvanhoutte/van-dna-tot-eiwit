@@ -1,5 +1,6 @@
 import { C, BASE, COMP, L, T2, svgOpen, txt, pill, cam, FULL, sub, ease, lerp, clamp, f1 } from '../../kit.js';
 import { NEW, seg, tag, arrow } from './_draw.js';
+import { eiwitPad } from '../../bio.js';
 
 /*
  * DNA-herstel — OVERZICHT (05-11-2026): welke schade → welke herstelroute. De routes zelf staan in eigen scènes
@@ -43,7 +44,21 @@ function mini(kind, y) {
   if (kind === 'ber') fx += `<rect x="${xi(4) - 18}" y="${yt - 34}" width="36" height="${G / 2 + 36}" rx="10" fill="none" stroke="${C.danger}" stroke-width="3.5"/>`;
   if (kind === 'ner') fx += `<rect x="${xi(4) - 20}" y="${yt - 44}" width="${BP + 40}" height="${G / 2 + 44}" rx="12" fill="none" stroke="${C.danger}" stroke-width="3.5"/>` + seg(xi(4) + 5, yt - 6, xi(5) - 5, yt - 6, C.danger, 5);
   if (kind === 'dsb') fx += `<path d="M${xi(4) + BP / 2 - 8},${yt - 30}l8,14l-8,14l8,14l-8,14l8,14l-8,14" stroke="${C.danger}" stroke-width="3" fill="none"/>`;
-  return s + fx;
+  /* het herstel-eiwit dat de schade herkent, op de plek zelf (achter de ladder, doorschijnend zodat de letters leesbaar blijven):
+     MMR: MutSα klemt rond het mispaar · BER: een glycosylase op de U · NER: insnijding aan beide kanten van de bult (XPG, XPF–ERCC1)
+     · breuk: Ku70/80 als ring op elk breukuiteinde (NHEJ) */
+  const enz = (cx, cy, rx, ry, sd) => { const d = eiwitPad(cx, cy, rx, ry, sd, .1); return `<path d="${d}" fill="${C.prot}" fill-opacity=".28" stroke="${C.prot}" stroke-width="3"/>`; };
+  let e = '';
+  if (kind === 'mmr') e += enz(xi(5), y, 36, 46, 21);
+  if (kind === 'ber') e += enz(xi(4), yt + 2, 28, 26, 22);
+  if (kind === 'ner') {
+    for (const x of [xi(1) + BP / 2, xi(7) + BP / 2]) {
+      e += enz(x, yt + 2, 15, 19, 23 + x % 5);
+      fx += seg(x, yt - 9, x, yt + 9, C.danger, 4);                 // de knip in de beschadigde streng
+    }
+  }
+  if (kind === 'dsb') e += enz(xi(4) - 12, y, 23, 36, 24) + enz(xi(5) + 12, y, 23, 36, 25);
+  return e + s + fx;
 }
 
 const S = (dur, c, nl, en, tnl, ten) => ({ dur, cam: c, title: { nl, en }, text: { nl: tnl, en: ten } });
@@ -81,6 +96,8 @@ export default {
       p: { nl: 'Nucleotide-excisieherstel (NER) van helixvervormende letsels zoals pyrimidinedimeren; een oligonucleotide van ≈ 30 nt wordt uitgesneden en opnieuw gesynthetiseerd.', en: 'Nucleotide excision repair (NER) of helix-distorting lesions such as pyrimidine dimers; an oligonucleotide of ≈ 30 nt is excised and resynthesised.' } },
     { c: '#ff8a3d', t: { nl: 'breuk door beide strengen', en: 'break through both strands' }, m: ['NHEJ / HR', '· eindverbinding / recombinatie', '· end joining / recombination', 'lijmen, of de kopie gebruiken', 'glue, or use the copy'], d: { nl: 'Beide strengen zijn gebroken. De cel lijmt de uiteinden aan elkaar, of gebruikt na het kopiëren de identieke kopie als voorbeeld.', en: 'Both strands are broken. The cell glues the ends together, or after copying uses the identical copy as a guide.' },
       p: { nl: 'Dubbelstrengbreuk: niet-homologe eindverbinding (NHEJ, de hele celcyclus) of homologe recombinatie met de zusterchromatide (HR, S/G2).', en: 'Double-strand break: non-homologous end joining (NHEJ, throughout the cell cycle) or homologous recombination with the sister chromatid (HR, S/G2).' } },
+    { c: C.prot, t: { nl: 'herstel-eiwit', en: 'repair protein' }, d: { nl: 'De paarse vlekken op het DNA: de eiwitten die de schade vinden en vastgrijpen. Pas dan kan die plek hersteld worden.', en: 'The purple blobs on the DNA: the proteins that find and grab the damage. Only then can that spot be repaired.' },
+      p: { nl: 'Herkenning van het letsel: MutSα klemt het mispaar, een DNA-glycosylase bindt de U, in NER snijden XPG en XPF–ERCC1 aan weerszijden van de bult in, en Ku70/80 bindt de breukuiteinden (NHEJ).', en: 'Lesion recognition: MutSα clamps the mispair, a DNA glycosylase binds the U, in NER XPG and XPF–ERCC1 incise on either side of the bulge, and Ku70/80 binds the broken ends (NHEJ).' } },
     { c: C.danger, t: { nl: 'Als herstel faalt', en: 'When repair fails' }, d: { nl: 'Werkt een herstelroute niet, dan blijven fouten in het DNA en stijgt de kans op kanker. Rechts drie erfelijke voorbeelden.', en: 'If a repair route fails, errors stay in the DNA and the risk of cancer goes up. On the right, three inherited examples.' },
       p: { nl: 'Erfelijke defecten in herstelgenen verhogen de mutatielast en geven kankerpredispositiesyndromen.', en: 'Inherited defects in repair genes raise the mutation load and cause cancer predisposition syndromes.' } },
     { c: '#ffc247', t: 'xeroderma pigmentosum', m: ['→ huidkanker', '→ skin cancer'], d: { nl: 'Een erfelijke ziekte waarbij herstel van UV-schade niet werkt. De huid is daardoor heel gevoelig voor zonlicht en huidkanker.', en: 'An inherited disease in which UV-damage repair does not work. The skin is therefore very sensitive to sunlight and skin cancer.' },

@@ -26,7 +26,11 @@ const ROWS = [
   { k: 'lyso', node: 'lysosoom', d: T2('suikerlabel, via ER + Golgi', 'sugar tag, via ER + Golgi'), name: T2('lysosoom', 'lysosome') },
 ];
 const RY = i => 170 + i * 100, RX = 620;
-const BIG = { x0: 110, y: 470, sp: 38, r: 15 };
+/* het grote eiwit links: een rij bolletjes van N (begin, links) naar C (einde, rechts). Het C-uiteinde zit aan de uitgang van de
+   tunnel in de grote eenheid van het ribosoom (net eronder): de keten komt er met zijn einde als laatste uit. */
+const BIG = { x0: 92, y: 200, sp: 38, r: 15 };
+const RB = { x: BIG.x0 + 10 * BIG.sp, s: 1 };
+RB.y = BIG.y + BIG.r + 84 * RB.s + 12 * RB.s - 4;   // tunneluitgang (lokaal y 72 + verschuiving 12) net onder het C-bolletje
 
 /* suikerlabel met fosfaat (lysosoom) boven bolletje i van een keten: mannose-6-fosfaat, mannose als groene cirkel (SNFG, Varki et al. 2015) */
 const sugar = (x, y, s = 1, op = 1, letter = s > 1.2) => op <= .01 ? '' : `<g opacity="${f1(op)}" transform="translate(${f1(x)} ${f1(y)}) scale(${s})"><line x1="0" y1="0" x2="0" y2="-26" stroke="#c9d2e4" stroke-width="3"/>` +
@@ -108,7 +112,7 @@ export default {
     ${T(RX + 26, 100, T2('label', 'label'), { size: 24, anchor: 'start', col: C.muted, w: 600 })}${T(RX + 730, 100, T2('bestemming', 'destination'), { size: 24, anchor: 'start', col: C.muted, w: 600 })}
     <g id="so-head" opacity="0"></g>
     ${rows}
-    <g data-node="translatie" data-color="${C.rrna}" data-label="${T2('Ribosoom', 'Ribosome')}">${ribo(300, 250, 1.15)}<circle data-anchor="translatie" cx="300" cy="134" r="1" fill="none"/></g>
+    <g data-node="translatie" data-color="${C.rrna}" data-label="${T2('Ribosoom', 'Ribosome')}">${ribo(RB.x, RB.y, RB.s)}<circle data-anchor="translatie" cx="${RB.x}" cy="${f1(RB.y + 80)}" r="1" fill="none" data-pos="below"/></g>
     <g id="so-big"></g>
     </svg>`;
   },
@@ -132,9 +136,9 @@ export default {
         const drawK = (k, opC, opD) => {
           if (!k) return '';
           let o = '';
-          if (opC > .01) o += chainOf(k, BIG.x0, BIG.y, BIG.sp, BIG.r, opC) + T(BIG.x0, BIG.y + 52, T2('begin', 'start'), { size: 22, col: C.muted, op: opC }) +
-            T(BIG.x0 + (N - 1) * BIG.sp, BIG.y + 52, T2('einde', 'end'), { size: 22, col: C.muted, op: opC });
-          if (opD > .01) o += arrow(300, BIG.y + 78, 300, 598, C.muted, 4, opD) + icon(k, 300, 650, 44, opD) + T(300, 735, ROWS.find(r => r.k === k).name, { size: 32, col: DEST[k], w: 700, op: opD });
+          if (opC > .01) o += chainOf(k, BIG.x0, BIG.y, BIG.sp, BIG.r, opC) + T(BIG.x0, BIG.y - 34, T2('begin', 'start'), { size: 22, col: C.muted, op: opC }) +
+            T(BIG.x0 + (N - 1) * BIG.sp + 34, BIG.y - 34, T2('einde', 'end'), { size: 22, col: C.muted, op: opC });
+          if (opD > .01) o += arrow(250, BIG.y + 40, 285, 598, C.muted, 4, opD) + icon(k, 300, 650, 44, opD) + T(300, 735, ROWS.find(r => r.k === k).name, { size: 32, col: DEST[k], w: 700, op: opD });
           return o;
         };
         let g = '';

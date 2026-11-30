@@ -159,7 +159,7 @@ const scene = {
             }
           }
           m += endl(X0 - 44, YT + 17, "5′", C.dna) + endl(xOf(nT - 1) + 32, YT + 17, "3′", C.dna);
-          m += endl(X0 - 44, YB + 17, "3′", C.dna2) + endl(xOf(bEnd - 1) + 32, YB + 17, "5′", bEnd > ND ? PRIMER : C.dna2, 17);
+          m += endl(X0 - 44, YB + 17, "3′", C.dna2) + (step === 6 ? endl(xOf(bEnd - 1) + 4, YB + BH + 40, "5′", bEnd > ND ? PRIMER : C.dna2, 17) : endl(xOf(bEnd - 1) + 32, YB + 17, "5′", bEnd > ND ? PRIMER : C.dna2, 17));   /* stap 6: 5′ onder het uiteinde, want CST·Pol α-primase zit ernaast */
           // herhalingen onderstrepen in stap 0
           if (step === 0) {
             for (let r = 0; r < 6; r++) m += `<g opacity="${f1(ease(sub(p, .1 + r * .06, .2 + r * .06)))}">` + seg(xOf(r * 6) - 11, YT - 22, xOf(r * 6 + 5) + 11, YT - 22, '#ffc247', 3) + txt((xOf(r * 6) + xOf(r * 6 + 5)) / 2, YT - 30, 'TTAGGG', '#ffc247', 18, 'middle', 700, 'JetBrains Mono') + '</g>';
@@ -199,8 +199,10 @@ const scene = {
           // CST / Pol α-primase (stap 6)
           if (step === 6) {
             const k = ease(sub(p, 0, .2)) * (1 - sub(p, .85, 1));
-            const x = xOf(bEnd - 1) + 40;
-            m += prot(x + 40, YB + 100, 110, 38, C.prot3, 'CST · Pol α-primase', 16, k);
+            /* CST bindt de enkelstrengige G-overhang en brengt Pol α-primase naar het 5′-uiteinde van de C-streng (primer):
+               het complex raakt dus de overhang (boven) én het oranje startstukje (links) en schuift mee met de aanvulling */
+            const x = xOf(bEnd - 1) + 12;
+            m += prot(x + 98, YB + 18, 104, 32, C.prot3, 'CST · Pol α-primase', 16, k);
             m += tag(xOf(ND + 8), YT - 40, T2("3′-overhang blijft over", "3′ overhang remains"), C.dna, 17, 'middle', sub(p, .8, .95));
           }
           // shelterin (stap 7)
@@ -292,15 +294,24 @@ const scene = {
           tlp += endl(410, Y + 6, "3′", C.dna, 16);
           tlp += txt(490, Y - 56, T2('D-lus', 'D-loop'), C.text, 20);
           tlp += txt(CX, CYc + 10, T2('T-lus', 't-loop'), C.text, 28, 'middle', 700);
-          tlp += prot(640, Y + 66, 70, 30, C.prot2, 'TRF2', 20);
+          tlp += prot(640, Y + 30, 66, 28, C.prot2, 'TRF2', 20);   /* TRF2 zit op het dubbelstrengige DNA aan de voet van de lus */
           tlp += '</g>';
           tlp += tag(250, Y - 40, T2('dubbelstrengig telomeer', 'double-stranded telomere'), C.muted, 19, 'middle', k);
-          // G-quadruplex-icoon
+          // G-quadruplex: een ander mogelijk uiteinde. Kort stukje dubbelstrengig telomeer waarvan de G-rijke 3′-overhang
+          // zich opvouwt tot drie gestapelde G-kwartetten (de streng loopt vier keer door de stapel).
           const kg = ease(sub(p, .55, .75));
-          const gx = 1190, gy = 330;
-          for (let lvl = 0; lvl < 3; lvl++) g4 += `<rect x="${gx - 40 + lvl * 8}" y="${gy - 20 + lvl * 18}" width="64" height="30" rx="4" fill="${BASE.G}" fill-opacity=".25" stroke="${BASE.G}" stroke-width="2.5" transform="skewX(-20)"/>`;
-          g4 = `<g opacity="${f1(kg)}">${g4}${txt(gx - 10, gy + 92, T2('G-quadruplex (mogelijk)', 'G-quadruplex (possible)'), C.text, 20)}</g>`;
-          place('tl-g4a', gx, gy - 30);
+          const gx = 1190, gy = 320, sk = Math.tan(20 * Math.PI / 180), S = 1.5;   /* S: schaal van de stapel */
+          const x0 = gx - 270, x1 = gx - 120, yg = gy + 34 * S, yc = yg + 22;
+          for (let x = x0 + 10; x < x1; x += 16) g4 += seg(x, yg, x, yc, '#3b4c70', 3);
+          g4 += seg(x0, yc, x1, yc, C.dna2, 7) + seg(x0, yg, x1, yg, C.dna, 7);
+          g4 += `<path d="M${x1},${yg} C${x1 + 26},${yg} ${f1(gx - 28 * S - 34 * S * sk - 20)},${f1(yg)} ${f1(gx - 28 * S - 34 * S * sk)},${f1(yg)}" stroke="${C.dna}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+          let st = '';
+          for (let lvl = 0; lvl < 3; lvl++) st += `<rect x="-38" y="${-26 + lvl * 22}" width="76" height="14" rx="3" fill="${BASE.G}" fill-opacity=".3" stroke="${BASE.G}" stroke-width="1.8"/>`;
+          st += `<path d="M-28,34 L-28,-30 Q-19,-46 -10,-30 L-10,34 Q0,50 10,34 L10,-30 Q19,-46 28,-30 L28,34" stroke="${C.dna}" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+          g4 += `<g transform="translate(${gx} ${gy}) skewX(-20) scale(${S})">${st}</g>`;
+          g4 += endl(gx + 28 * S - 34 * S * sk + 6, yg + 24, "3′", C.dna, 16);
+          g4 = `<g opacity="${f1(kg)}">${g4}${txt(gx - 70, gy + 128, T2('G-quadruplex (mogelijk)', 'G-quadruplex (possible)'), C.text, 20)}</g>`;
+          place('tl-g4a', gx, gy - 74);
           hr = `<g opacity="${f1(sub(p, .7, .85))}"><rect x="1015" y="616" width="350" height="52" rx="26" fill="rgba(127,220,106,.12)" stroke="${C.ok}" stroke-width="2"/>${txt(1190, 649, T2('zonder bescherming: breuk?', 'without protection: a break?'), C.text, 20)}</g>`;
           place('tl-hra', 1190, 616);
         } else { place('tl-g4a', -99, -99); place('tl-hra', -99, -99); }

@@ -108,12 +108,19 @@ export default {
             txt(1255, 560, T2('ori + regeleiwitten of -RNA’s', 'ori + control proteins or RNAs'), C.muted, 22) + txt(1255, 594, T2('houden het aantal constant', 'keep the number constant'), C.muted, 22) + '</g>';
         }
         if (step === 2) {
-          const o = sub(p, .15, .35), cut = ease(sub(p, .5, .75));
-          sd += `<g opacity="${f1(o)}">` + arrow(PX + 300, PY - 60, 975, 340, K.res, 4) + prot(1060, 330, 80, 52, K.res, 1, 8, 'β-lactamase', 22) +
+          const o = sub(p, .15, .35), cut = ease(sub(p, .55, .7));
+          /* β-lactamase met zijn naam erboven (de rechterkant van het enzym is de actieve plaats). Een ampicilline schuift met zijn
+             β-lactamring (vierkantje) in de actieve plaats, wordt daar opengeknipt en het geopende product komt vrij (rechtsonder);
+             daarna schuift een volgende ampicilline in het enzym. */
+          sd += `<g opacity="${f1(o)}">` + arrow(PX + 300, PY - 60, 975, 340, K.res, 4) + prot(1060, 330, 80, 52, K.res, 1, 8) + txt(1060, 264, 'β-lactamase', K.res, 22, 'middle', 700) +
             txt(1060, 420, T2('enzym van het bla-gen', 'enzyme from the bla gene'), C.muted, 21) + '</g>';
-          sd += `<g opacity="${f1(sub(p, .3, .5))}">` + txt(1360, 230, T2('ampicilline', 'ampicillin'), K.amp, 26, 'middle', 700) +
-            [0, 1, 2].map(i => lactam(1330 + i * 70 - (i === 1 ? 0 : 0), 300 + i * 70, cut > (i + 1) / 4)).join('') +
-            `<g opacity="${f1(cut)}">` + txt(1300, 560, T2('ring open = werkt niet meer', 'ring open = no longer works'), C.ok, 24, 'middle', 700) + txt(1300, 596, T2('→ de bacterie overleeft', '→ the bacterium survives'), C.ok, 24, 'middle', 700) + '</g></g>';
+          const S0 = [1400, 250], DK = [1151, 330], PR0 = [1310, 440];
+          const at = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
+          const d1 = ease(sub(p, .3, .45)), r1 = ease(sub(p, .55, .7)), q1 = r1 > 0 ? at(DK, PR0, r1) : at(S0, DK, d1);
+          const d2 = ease(sub(p, .75, .9)), q2 = at(S0, DK, d2);
+          sd += lactam(q1[0], q1[1], p >= .5, sub(p, .2, .3)) + lactam(q2[0], q2[1], false, sub(p, .65, .75));
+          sd += `<g opacity="${f1(sub(p, .3, .45))}">` + txt(1178, 324, T2('ampicilline', 'ampicillin'), K.amp, 24, 'start', 700) + '</g>';
+          sd += `<g opacity="${f1(cut)}">` + txt(1300, 560, T2('ring open = werkt niet meer', 'ring open = no longer works'), C.ok, 24, 'middle', 700) + txt(1300, 596, T2('→ de bacterie overleeft', '→ the bacterium survives'), C.ok, 24, 'middle', 700) + '</g>';
         }
         if (step >= 3) {
           // donor (boven) en ontvanger (onder)

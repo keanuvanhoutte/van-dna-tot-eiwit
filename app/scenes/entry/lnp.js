@@ -1,6 +1,6 @@
 import { C, L, T2, svgOpen, txt, cam, sub, ease, lerp, clamp, f1 } from '../../kit.js';
 import { lnpParticle, knopPts, ptsPad, padPts, blaasjeOpen, PINK, LIP, PEG, CHOL } from './_bits.js';
-import { blaasje, membraanPts, ptsLijn, ribosoomKlein, eiwit, kernEnvelop, ptsCirkel, cisterne, sec61, tmHelix } from '../../bio.js';
+import { blaasje, membraanPts, ptsLijn, ribosoomKlein, eiwit, kernEnvelop, ptsCirkel, cisterne, sec61, tmHelix, vATPase, bioDefs } from '../../bio.js';
 
 /* Zijpad: hoe een mRNA-vaccin zijn boodschap in het cytosol krijgt. */
 const AX = 420, AY = 330, AR = 130;      // anatomie links
@@ -85,7 +85,7 @@ export default {
   ],
 
   svg() {
-    return svgOpen() + `
+    return svgOpen() + bioDefs + `
     <path id="ln-cyto" fill="url(#gCyto)"/>
     <g id="ln-mem"></g>
     <text x="1380" y="${MEM - 30}" font-size="22" fill="${C.muted}" font-family="Inter" opacity=".7">${T2('extracellulair', 'extracellular')}</text>
@@ -184,6 +184,16 @@ export default {
           const k = step === 4 ? ease(sub(escape, 0, .4)) : 1;
           endo = blaasjeOpen(px, py, 104, k > .02 ? [[124 - 22 * k, 124 + 22 * k], [40, 40 + 14 * k]] : [], { w: 20 });
         }
+        /* protonpompen (V-ATPase) in de wand van het endosoom: kop in het cytosol, H⁺ naar binnen → het blaasje wordt zuur */
+        if (step >= 3) {
+          const kp = step === 3 ? ease(sub(p, 0, .2)) : 1, kh = step === 3 ? ease(sub(p, .15, .4)) : 1;
+          endo += [-2.5, -.75].map((a, i) => vATPase(px + Math.cos(a) * 104, py + Math.sin(a) * 104, a, { s: .8, op: kp, k: kh, hTekst: i === 0 })).join('');
+        }
+        /* stap 4+: één mRNA glipt uit het deeltje door de opening in de wand en loopt door tot op de ribosomen van het ruwe ER */
+        if (step >= 4) {
+          const u = step === 4 ? ease(sub(p, .5, .85)) : 1;
+          if (u > .01) endo += `<path d="M${px - 12},${f1(py + 20)} C${px - 26},${f1(py + 44)} ${px - 52},${f1(py + 70)} ${px - 58},${f1(py + 92)} S${px - 48},${f1(py + 140)} 1082,722" pathLength="100" stroke="${C.rna}" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="${f1(u * 100)} 200"/>`;
+        }
         $('ln-endo').innerHTML = step >= 2 ? endo : '';
         // stap 4: onder het blaasje (boven staat het pH-kader); vanaf stap 5 links ernaast (onder staat de notitie over de ontsnapping)
         $('ln-endo-a').setAttribute('cx', f1(step >= 4 ? px - 230 : px)); $('ln-endo-a').setAttribute('cy', f1(step === 3 ? py + 116 : step >= 4 ? py + 10 : py - 110)); $('ln-endo-a').dataset.pos = step === 3 ? 'below' : '';
@@ -195,8 +205,7 @@ export default {
            en het eiwit blijft met zijn anker in het membraan; via het Golgi gaat het naar het celoppervlak (Pardi et al. 2018) */
         const ERY = 800, ERT = ERY - 35;                      // midden en bovenmembraan van het ER-stuk
         $('ln-ribo-body').innerHTML = rOn > .01
-          ? `<path d="M${px - 60},${f1(py + 90)} Q980,720 934,722" stroke="${C.rna}" stroke-width="4" fill="none" stroke-dasharray="10 8" opacity=".5"/>
-             ${cisterne(1075, ERY, { len: 380, dik: 70, buig: 0, vert: false, w: 10, lumen: 'rgba(143,179,232,.16)' })}
+          ? `${cisterne(1075, ERY, { len: 380, dik: 70, buig: 0, vert: false, w: 10, lumen: 'rgba(143,179,232,.16)' })}
              ${txt(1290, ERY + 7, T2('ruw ER', 'rough ER'), C.muted, 20, 'start')}
              <path d="M874,722 q26,-16 52,0 t52,0 t52,0 t52,0" stroke="${C.rna}" stroke-width="6" fill="none"/>
              ${[0, 1, 2, 3].map(i => { const x = 900 + i * 52, y = ERT - 32;   // ER-gebonden ribosoom: kleine eenheid boven het mRNA, grote eenheid op het Sec61-kanaal

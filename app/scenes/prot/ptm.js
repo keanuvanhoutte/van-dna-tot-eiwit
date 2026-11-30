@@ -294,9 +294,20 @@ export default {
           tr += `<circle cx="${x}" cy="${y}" r="30" fill="${tri[i] === 'Gly' ? '#ffe08a' : CLASSCOL.s}" stroke="#0a1224" stroke-width="2"/>` + T(x, y + 7, lab, { size: 19, col: '#0a1224', halo: false, w: 700 });
           if (done) tr += tag(x + 26, y - 38, 'OH', '#ff8a3d', { fs: 18, w: 46 });
           if (i < tri.length - 1) tr += `<line x1="${x + 30}" y1="${y}" x2="${x + 78}" y2="${y}" stroke="${C.chain}" stroke-width="5"/>`;
-          if (i === 0) tr += T(x + 108, y - 74, 'Gly – X – Y', { size: 22, col: C.muted, font: 'JetBrains Mono' });
+          if (i === 0) tr += T(x + 108, y + 64, 'Gly – X – Y', { size: 20, col: C.muted, font: 'JetBrains Mono' });
         }
-        if (step === 7) { const ex = lerp(5500, 6400, hk); tr += enz(ex, 380, 90, 34, 'P4H', { op: sub(p, .05, .15) * (1 - sub(p, .75, .85)), fs: 20 }); }
+        /* de getekende keten is één van de drie strengen, uitvergroot: ze sluit rechts aan op een streng van de triple helix
+           (daar waar die streng schuin naar beneden loopt, zodat de aansluiting vloeiend is) */
+        tr += `<path d="M${5470 + 8 * 108 + 30},440 C6395,440 6410,540 6430,560" stroke="${C.chain}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+        /* prolyl-4-hydroxylase ligt telkens op één Pro op de Y-plaats (met Fe²⁺ en vitamine C in de actieve plaats), maakt er Hyp van
+           en schuift dan naar de volgende Y-plaats; ze wordt Hyp op het moment dat het enzym erop ligt (drempels .3/.6/.9 hierboven) */
+        if (step === 7) {
+          const XS = [5686, 6010, 6334], seg3 = [[0, .22, 5480, XS[0]], [.22, .3, XS[0], XS[0]], [.3, .52, XS[0], XS[1]], [.52, .6, XS[1], XS[1]], [.6, .82, XS[1], XS[2]], [.82, 1.01, XS[2], XS[2]]];
+          const sg = seg3.find(([a, b]) => hk >= a && hk < b) || seg3[5], ex = lerp(sg[2], sg[3], ease(sub(hk, sg[0], sg[1])));
+          const eo = sub(p, .05, .15) * (1 - sub(p, .75, .85));
+          /* achter de keten (vooraan in tr), zodat de letters van de aminozuren leesbaar blijven */
+          tr = enz(ex, 378, 84, 46, '', { op: eo }) + tr + T(ex, 362, 'P4H', { size: 20, w: 700, op: eo }) + T(ex, 382, T2('Fe²⁺ · vit. C', 'Fe²⁺ · vit. C'), { size: 15, col: '#ffc247', w: 700, op: eo });
+        }
         tr += T(5900, 790, T2('3 ketens: collageen-triple helix', '3 chains: collagen triple helix'), { size: 25, col: C.chain });
         $('pt-trip').innerHTML = tr;
       },

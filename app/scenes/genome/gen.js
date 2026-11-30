@@ -187,6 +187,7 @@ export default {
         ${polII(446, Y, 46, 36, { gul: 24, hoog: 1.6, vul: .45, achter: .55, seed: 22, label: 'Pol II', fs: 16, labelY: -32 })}<!-- app-vorm (bio.js): DNA door de geul -->
       </g>
     </g>
+    <g id="gn-endrna"></g>
     <g data-node="transcriptie" data-color="${C.rna}" data-label="${T2('Transcriptie →', 'Transcription →')}" id="gn-pre">${pre}<circle data-anchor="transcriptie" cx="${CUT - 60}" cy="${YP + 30}" r="1" fill="none" data-pos="below"/></g>
     <g id="gn-arrow" data-node="rnaprocessing" data-color="${C.muted}" data-nolabel><path d="M800,${YP + 40} L800,${YM - 60}" stroke="${C.muted}" stroke-width="3" marker-end="url(#arrow)"/>${D(txt(815, (YP + YM) / 2 - 6, T2('splicing · polyadenylatie', 'splicing · polyadenylation'), C.muted, 18, 'start'))}</g>
     <g id="gn-mat" data-node="translatie" data-color="${C.rna}" data-nolabel>${mat}</g>
@@ -216,6 +217,23 @@ export default {
             `<path d="${eiwitPad(PROM[0] + 22, Y + 40, 56, 22, 1114, .07)}" fill="rgba(111,91,214,.85)" stroke="#6f5bd6" stroke-width="2"/>${txt(PROM[0] + 22, Y + 46, 'Mediator', '#fff', 17, 'middle', 700)}</g>`;
         }
         $('gn-loop').innerHTML = g;
+        /* stap 5 (einde van het gen): het RNA dat Pol II van dit stuk maakt, boven het DNA. Na AAUAAA wordt het geknipt
+           (rode streep, recht boven de knipplaats op het DNA); het stuk erna wordt afgebroken en aan het nieuwe 3′-uiteinde
+           komt de staart van A's (poly(A)-polymerase) */
+        let er = '';
+        if (step === 5) {
+          const YR = Y - 96, kR = ease(sub(p, .12, .35)), kc = ease(sub(p, .4, .55)), nA = Math.floor(sub(p, .55, .9) * 8.999);
+          er += `<g opacity="${f1(kR)}">` + `<line x1="980" y1="${YR}" x2="${EX[2][0]}" y2="${YR}" stroke="${col.intron}" stroke-width="7" stroke-linecap="round"/>` +
+            `<line x1="${EX[2][0]}" y1="${YR}" x2="${CUT}" y2="${YR}" stroke="${C.rna}" stroke-width="7"/>` + txt(1000, YR - 18, 'RNA', C.rna, 18, 'start', 700) +
+            mono(PAS - 16, YR + 30, 'AAUAAA', C.rna, 15);
+          const dx = 140 * kc, op = 1 - kc;                                  // stroomafwaarts stuk: schuift weg en verdwijnt (afgebroken)
+          if (op > .01) er += `<line x1="${f1(CUT + 4 + dx)}" y1="${YR}" x2="1600" y2="${YR}" stroke="${C.rna}" stroke-width="7" opacity="${f1(op)}"/>`;
+          if (kc > .01) er += `<path d="M${CUT + 8},${YR - 22} l0,44" stroke="${C.danger}" stroke-width="3" stroke-dasharray="5 4" opacity="${f1(kc * (1 - sub(p, .6, .75)))}"/>`;
+          for (let i = 0; i < nA; i++) er += mono(CUT + 14 + i * 16, YR + 7, 'A', C.rna, 18);
+          if (nA > 2) er += txt(CUT + 14 + 3.5 * 16, YR - 18, 'poly(A)', C.rna, 17, 'middle', 700);
+          er += '</g>';
+        }
+        $('gn-endrna').innerHTML = er;
         // markeringen per stap
         const hl = (id, on) => $(id)?.setAttribute('opacity', on ? 1 : .35);
         const ov = step === 0 || step === 7;                    // overzichtsbeelden: alleen hoofdlabels

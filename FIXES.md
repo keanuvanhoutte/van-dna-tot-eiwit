@@ -510,33 +510,33 @@ Bevindingen per animatie (hoog = enzym raakt zijn doelwit niet / tekst noemt iet
 - [x] [middel] stap 5 — de transcriptiefactoren (TFIIIA, TFIIIB, TFIIIC; bij type 3 Oct-1, SNAPc, TFIIIB) hangen als pilletjes boven het DNA en raken hun box (A, IE, C, B, DSE, PSE, TATA) niet → elke factor met de onderkant op zijn eigen box laten zitten, TFIIIB tegen Pol III
 
 ### telomeren
-- [ ] [middel] stap 11 — TRF2 hangt onder de T-lus/D-lus en raakt het DNA niet; de G-quadruplex zweeft los rechts zonder verbinding met de staart → TRF2 op het dubbelstrengige DNA aan de voet van de lus zetten; de G-quadruplex als vouwvorm aan het 3'-uiteinde tekenen of weglaten
-- [ ] [middel] stap 9 — "CST·Pol α-primase" zweeft vervaagd onder de strengen en raakt het DNA niet, terwijl de tekst zegt dat het de tweede streng aanvult met een startstukje → het complex op het 5'-einde van de C-streng zetten, bij het oranje startstukje
+- [x] [middel] stap 11 — TRF2 hangt onder de T-lus/D-lus en raakt het DNA niet; de G-quadruplex zweeft los rechts zonder verbinding met de staart → TRF2 op het dubbelstrengige DNA aan de voet van de lus zetten; de G-quadruplex als vouwvorm aan het 3'-uiteinde tekenen of weglaten
+- [x] [middel] stap 9 — "CST·Pol α-primase" zweeft vervaagd onder de strengen en raakt het DNA niet, terwijl de tekst zegt dat het de tweede streng aanvult met een startstukje → het complex op het 5'-einde van de C-streng zetten, bij het oranje startstukje
 
 ### lnp
-- [ ] [middel] stap 5 — "slechts een klein deel van het mRNA raakt eruit": er komt geen mRNA uit het blaasje; enkel een opening en een stippellijn naar de ribosomen → één mRNA-draadje door de opening laten komen dat doorloopt tot op de ribosomen op het ruwe ER
-- [ ] [laag] stap 4 — "de cel pompt zuur in het blaasje": geen pomp of H⁺ te zien → een protonpomp (V-ATPase) in de wand van het blaasje met H⁺ die naar binnen gaan
+- [x] [middel] stap 5 — "slechts een klein deel van het mRNA raakt eruit": er komt geen mRNA uit het blaasje; enkel een opening en een stippellijn naar de ribosomen → één mRNA-draadje door de opening laten komen dat doorloopt tot op de ribosomen op het ruwe ER
+- [x] [laag] stap 4 — "de cel pompt zuur in het blaasje": geen pomp of H⁺ te zien → een protonpomp (V-ATPase) in de wand van het blaasje met H⁺ die naar binnen gaan
 
 ### gen
-- [ ] [middel] stap 6 — "RNA wordt geknipt en krijgt een staart van A's" maar er is geen RNA en geen A-staart in beeld, enkel DNA → RNA-draad met knip en poly(A)-staart onder het DNA tekenen
+- [x] [middel] stap 6 — "RNA wordt geknipt en krijgt een staart van A's" maar er is geen RNA en geen A-staart in beeld, enkel DNA → RNA-draad met knip en poly(A)-staart onder het DNA tekenen
 
 ### noncanon
-- [ ] [middel] stap 5 — G-quadruplex zweeft los naast het telomeer, niet vast aan de 3'-overhang; "enzymen vouwen ze open" maar geen enzym → quadruplex als uiteinde van de enkelstrengige overhang + helicase ertegen
+- [x] [middel] stap 5 — G-quadruplex zweeft los naast het telomeer, niet vast aan de 3'-overhang; "enzymen vouwen ze open" maar geen enzym → quadruplex als uiteinde van de enkelstrengige overhang + helicase ertegen
 
 ### herstel
 - [ ] [middel] stap 2–5 — de tekst noemt eiwitten/enzymen die knippen en vervangen, maar het beeld toont enkel de tabel met DNA-ladders, geen enzym op de schade → per gemarkeerde rij een klein enzym op de beschadigde plek (MMR: MutS op de mismatch; BER: glycosylase op de U; NER: knip aan beide kanten van de bult; DSB: Ku op de uiteinden)
 
 ### rnastructuur
-- [ ] [middel] stap 4 — Tat hangt aan een stokje boven de bulge i.p.v. erop te binden → Tat op de bulge en de grote groef van de stam leggen
+- [x] [middel] stap 4 — Tat hangt aan een stokje boven de bulge i.p.v. erop te binden → Tat op de bulge en de grote groef van de stam leggen
 
 ### bplasmide
-- [ ] [middel] stap 3 — β-lactamase zweeft los en de ampicillinemoleculen zweven er los naast; het enzym raakt er geen; er is geen geopende ring te zien → één ampicilline in β-lactamase, met daarnaast een geopende (gebroken) ring als product
+- [x] [middel] stap 3 — β-lactamase zweeft los en de ampicillinemoleculen zweven er los naast; het enzym raakt er geen; er is geen geopende ring te zien → één ampicilline in β-lactamase, met daarnaast een geopende (gebroken) ring als product
 
 ### sortering
-- [ ] [middel] stap 1 — de eiwitketen ligt los onder het ribosoom, niet aan de uitgang (geldt voor stap 1–7) → de keten met zijn C-kant uit het ribosoom laten komen (groeiende keten), N-kant vooraan
+- [x] [middel] stap 1 — de eiwitketen ligt los onder het ribosoom, niet aan de uitgang (geldt voor stap 1–7) → de keten met zijn C-kant uit het ribosoom laten komen (groeiende keten), N-kant vooraan
 
 ### ptm
-- [ ] [middel] stap 8 — prolyl-4-hydroxylase is enkel een tekstkader en raakt geen proline; de Gly-Pro-Hyp-keten zweeft los boven de triple helix → het enzym als vorm op één Pro tekenen (met Fe²⁺ en vitamine C erin) dat er Hyp van maakt; de keten laten aansluiten op een streng van de triple helix
+- [x] [middel] stap 8 — prolyl-4-hydroxylase is enkel een tekstkader en raakt geen proline; de Gly-Pro-Hyp-keten zweeft los boven de triple helix → het enzym als vorm op één Pro tekenen (met Fe²⁺ en vitamine C erin) dat er Hyp van maakt; de keten laten aansluiten op een streng van de triple helix
 
 ### remodeler
 - [ ] [laag] stap 2 — ATP/ADP-stapels zweven boven de remodeler zonder contact → één ATP in de remodeler, ADP eruit
