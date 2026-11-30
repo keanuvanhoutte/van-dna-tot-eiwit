@@ -26,6 +26,7 @@ import { SEC_LABELS } from '../shared/simple/labels-sec.js';
 import { PRO_LABELS, PRO_STEPS, PRO_DETAILS, PRO_GLOSS, PRO_BRIDGE, PRO_META, PRO_PATTERNS } from '../shared/pro/index.js';   // hoger onderwijs: vaktaal-laag
 import { STEP_LEVEL } from '../shared/levels.js';
 import { LOOK } from './look3d.js';
+import { NAV } from './kit3d.js';
 import { keyBold, whyBold } from '../shared/howkeys.js';   // 'Zo werkt het' en 'Waarom belangrijk': kernwoorden in het vet
 
 /* ---------- verhaallijnen ---------- */
@@ -320,7 +321,8 @@ function build(id) {
   const root = is3d ? layer : svg;
   if (svg) svg.setAttribute('viewBox', FULL.join(' '));
   root.querySelectorAll('[data-node]').forEach(el => {
-    el.addEventListener('click', e => { e.stopPropagation(); activate(el); });
+    linkUp(el, id);
+    el.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); activate(el); });
     el.addEventListener('mouseenter', () => hoverNode(el.dataset.node, true));
     el.addEventListener('mouseleave', () => hoverNode(el.dataset.node, false));
   });
@@ -602,14 +604,16 @@ function placeLabels() {
     seen.add(node);
     if (level === 'hobby' && !hobbyLabel(node)) continue;   // hobbyist: minder labels (zie hobbyLabel); klikken blijft kunnen
     const anchor = current.root.querySelector(`[data-anchor="${node}"]`) ?? el;
-    const lb = document.createElement('div');
+    const href = el.closest('a[href]')?.getAttribute('href');   // doorklikbaar → echte link (rechtsklik → nieuw tabblad)
+    const lb = document.createElement(href ? 'a' : 'div');
+    if (href) lb.href = href;
     const kind = target(el);
     lb.className = 'lbl' + (kind.type === 'card' ? ' leaf' : '') + (kind.type === 'url' ? ' ext' : '');
     lb.style.setProperty('--dot', el.dataset.color ?? '#7cc4ff');
     lb.textContent = easyLabel(el.dataset.label ?? (NODES[node] ? title(NODES[node]) : node));
     if (!lb.textContent) continue;                          // hobbyist: verborgen label
     if (anchor.dataset.pos === 'below') lb.style.transform = 'translate(-50%, 0)';
-    lb.onclick = () => activate(el);
+    lb.onclick = e => { if (href && modClick(e)) return; e.preventDefault(); activate(el); };
     lb.onmouseenter = () => hoverNode(node, true);
     lb.onmouseleave = () => hoverNode(node, false);
     labelsEl.append(lb);
@@ -841,6 +845,31 @@ let warmH = 0;
 const scheduleWarm = () => { clearTimeout(warmH); warmH = setTimeout(() => (window.requestIdleCallback ?? (f => f()))(warmAround), 2000); };
 
 /* ---------- navigatie ---------- */
+/* Doorklikbare onderdelen zijn echte links (?scene=…): rechtsklik → "Openen in nieuw tabblad", Ctrl/middelklik werken ook.
+ * Een gewone klik blijft de zoomovergang in dit tabblad. */
+const sceneHref = id => { const u = new URL(location.pathname, location.href); u.searchParams.set('scene', id); u.searchParams.set('story', lineFor(id)); u.searchParams.set('lang', lang); return u.href; };
+function hrefFor(el, from) {
+  const tg = target(el);
+  if (tg.type === 'scene') return sceneHref(tg.id);
+  if (tg.type === 'url') { const u = new URL(tg.href, location.href); u.searchParams.set('lang', lang); u.searchParams.set('from', from); return u.href; }
+  return null;
+}
+NAV.href = id => (hasScene(id) ? sceneHref(id) : null);   // voor de klikbare 3D-naamkaartjes (kit3d.js)
+const SVGNS = 'http://www.w3.org/2000/svg';
+const modClick = e => e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey;
+function linkUp(el, from) {
+  if (el.hidden) return;
+  const href = hrefFor(el, from); if (!href) return;
+  let a = el;
+  if (el.localName !== 'a') {
+    if (!(el instanceof SVGElement) || el instanceof SVGSVGElement) return;   // HTML-knoppen: de scène maakt zelf een <a> (kit3d .h3)
+    a = document.createElementNS(SVGNS, 'a');
+    el.replaceWith(a); a.append(el);
+  }
+  a.setAttribute('href', href);
+  // Ctrl/Shift/middelklik: de browser opent de link zelf (nieuw tabblad/venster), de scène doet niets
+  a.addEventListener('click', e => { if (modClick(e)) e.stopImmediatePropagation(); else e.preventDefault(); }, true);
+}
 function target(el) {
   const node = el.dataset.node;
   if (el.dataset.href) return { type: 'url', href: el.dataset.href };

@@ -341,6 +341,10 @@ function makeStage(M, el, master, views, o) {
     setMode(m) { off = m === 'sphere' ? nV : 0; }, get moving() { return !!anim; }, get shown() { return shown; } };
 }
 
+/* link naar een andere scène (de engine vult href in): klikbare naamkaartjes zijn echte links, zodat rechtsklik →
+ * "Openen in nieuw tabblad" werkt */
+export const NAV = { href: null };
+
 /* HTML-naamkaartjes boven een 3D-beeld */
 export function makeLabels(host, viewer, onNode, fs) {
   const wrap = document.createElement('div');
@@ -354,15 +358,20 @@ export function makeLabels(host, viewer, onNode, fs) {
     for (const it of items) it.el.remove();
     svg.innerHTML = '';
     items = list.filter(l => l.pos).map(l => {
-      const el = document.createElement('div');
+      const href = l.node ? NAV.href?.(l.node) : null;
+      const el = document.createElement(href ? 'a' : 'div');
+      if (href) el.href = href;
       const col = l.color ?? '#7cc4ff';
       el.textContent = l.text;
-      el.style.cssText = `position:absolute;left:0;top:0;white-space:nowrap;font:600 ${fs}px/1.25 system-ui,sans-serif;color:#fff;background:rgba(11,18,36,.88);` +
+      el.style.cssText = `position:absolute;left:0;top:0;white-space:nowrap;font:600 ${fs}px/1.25 system-ui,sans-serif;color:#fff;text-decoration:none;background:rgba(11,18,36,.88);` +
         `border:${l.color ? 2 : 1}px solid ${col};border-radius:7px;padding:3px 9px;visibility:hidden;pointer-events:auto;` + (l.node ? 'cursor:pointer;' : '');   // ook zonder link aanklikbaar: engine toont dan de uitleg (Wat zie je?)
       if (l.node) {
         el.title = '→';
         el.insertAdjacentHTML('beforeend', ' <span style="opacity:.75;font-weight:500">›</span>');
-        el.addEventListener('click', e => { e.stopPropagation(); onNode(l.node); });
+        el.addEventListener('click', e => {
+          if (href && (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) return;   // nieuw tabblad: de browser doet het
+          e.preventDefault(); e.stopPropagation(); onNode(l.node);
+        });
         el.addEventListener('mouseenter', () => { el.style.background = 'rgba(30,44,80,.95)'; });
         el.addEventListener('mouseleave', () => { el.style.background = 'rgba(11,18,36,.88)'; });
       }
@@ -429,7 +438,24 @@ export function makeLabels(host, viewer, onNode, fs) {
       } else it.line.style.display = it.dot.style.display = 'none';
     }
   }
-  return { set, place, remove: () => wrap.remove() };
+  /* zelf draaien/zoomen met de muis (ook als de animatie gepauzeerd is en niemand anders place() aanroept):
+   * de kaartjes volgen het onderdeel, één keer per beeld */
+  let lastAvoid = [], raf = 0, drag = false;
+  const placeAt = avoid => { lastAvoid = avoid ?? []; place(lastAvoid); };
+  const soon = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; place(lastAvoid); }); };
+  const cv = viewer.getCanvas?.() ?? host.querySelector('canvas');
+  const evs = [['pointerdown', () => { drag = true; }], ['pointermove', () => { if (drag) soon(); }], ['wheel', soon], ['touchmove', soon]];
+  const up = () => { if (drag) { drag = false; soon(); } };
+  for (const [n, f] of evs) cv?.addEventListener(n, f, { passive: true });
+  window.addEventListener('pointerup', up);
+  return {
+    set, place: placeAt,
+    remove() {
+      wrap.remove(); cancelAnimationFrame(raf);
+      for (const [n, f] of evs) cv?.removeEventListener(n, f);
+      window.removeEventListener('pointerup', up);
+    },
+  };
 }
 
 /* de draaiing van een stap: rond draaien (spin) of heen en weer wiegen (rock, ± graden).
@@ -488,7 +514,7 @@ export function structure3d(o) {
     kind: '3d',
     warm() { warm3d(o.pdb, fmt); },
     html() {
-      const hs = (o.hotspots ?? []).map(h => `<button class="h3" data-node="${h.node}"${h.href ? ` data-href="${h.href}"` : ''} data-nolabel style="--c:${h.color ?? C.accent ?? '#7cc4ff'}">${L(h.label)}</button>`).join('');
+      const hs = (o.hotspots ?? []).map(h => `<a class="h3" data-node="${h.node}"${h.href ? ` data-href="${h.href}"` : ''} data-nolabel style="--c:${h.color ?? C.accent ?? '#7cc4ff'}">${L(h.label)}</a>`).join('');   // <a>: de engine zet er een href op (rechtsklik → nieuw tabblad)
       // verborgen knoppen voor de klikbare 3D-labels (de engine koppelt navigatie aan elk [data-node] in de laag)
       const hid = nodes.filter(n => !(o.hotspots ?? []).some(h => h.node === n)).map(n => `<button data-node="${n}" data-nolabel hidden tabindex="-1"></button>`).join('');
       return `<div class="v3d"></div>
