@@ -87,7 +87,8 @@ if a.basis:
 new.sort(key=lambda x: (x[1]['id'], x[1]['step'], x[1]['lvl'], x[0]))
 for lg, r in new:
     st = 'kort' if r['step'] < 0 else f"stap {r['step']}"
-    print(f"{r['id']} · {st} · {r['lvl']} · {lg} · {r['waar']} · {r['soort']} «{r['detail']}» · {r['tekst'][:110]}")
+    org = f"   [sleutel: {r['id']}|{r['orig']}]" if r.get('orig') else (f"   [sleutel: {r['id']}|{r['tekst']}]" if r['waar'] == 'figuur' else '')
+    print(f"{r['id']} · {st} · {r['lvl']} · {lg} · {r['waar']} · {r['soort']} «{r['detail']}» · {r['tekst'][:110]}{org}")
 tot = sum(r['scenes'] for r in results.values()); fe = sum(r['errors'] for r in results.values())
 print(f"\n{len(new)} nieuwe meldingen" + (f", {known} gekend (tools/niveau-check-ok.txt)" if known else '')
       + f" · {tot} animatie-talen nagekeken" + (f" · {fe} fouten bij het tekenen" if fe else ''))

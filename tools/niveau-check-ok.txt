@@ -2,7 +2,6 @@
 # Wat hier staat, meldt het script niet meer: zo vallen NIEUWE problemen op. Het is geen goedkeuring:
 # py -3.12 tools/niveau-check.py --alles toont ook deze lijst. Los je er een op, verwijder dan de regel.
 # Formaat: animatie|taal|niveau|plaats|soort|woord   # voorbeeldtekst
-aars|en|hobby|figuur|afkorting|CP1    # (editing site, CP1)
 aars|en|hobby|figuur|aminozuur|Ala    # Ala
 aars|en|hobby|figuur|aminozuur|Arg    # Arg
 aars|en|hobby|figuur|aminozuur|Asn    # Asn
@@ -24,9 +23,6 @@ aars|en|hobby|figuur|aminozuur|Thr    # Thr
 aars|en|hobby|figuur|aminozuur|Trp    # Trp
 aars|en|hobby|figuur|aminozuur|Tyr    # Tyr
 aars|en|hobby|figuur|aminozuur|Val    # Val
-aars|en|hobby|figuur|prime|3′    # 3′
-aars|en|hobby|figuur|prime|5′    # 5′
-aars|nl|hobby|figuur|afkorting|CP1    # (editeerplaats, CP1)
 aars|nl|hobby|figuur|aminozuur|Ala    # Ala
 aars|nl|hobby|figuur|aminozuur|Arg    # Arg
 aars|nl|hobby|figuur|aminozuur|Asn    # Asn
@@ -48,10 +44,6 @@ aars|nl|hobby|figuur|aminozuur|Thr    # Thr
 aars|nl|hobby|figuur|aminozuur|Trp    # Trp
 aars|nl|hobby|figuur|aminozuur|Tyr    # Tyr
 aars|nl|hobby|figuur|aminozuur|Val    # Val
-aars|nl|hobby|figuur|prime|3′    # 3′
-aars|nl|hobby|figuur|prime|5′    # 5′
-adeno|en|secundair|figuur|afkorting|CAR    # CAR
-adeno|nl|secundair|figuur|afkorting|CAR    # CAR
 aminozuren|en|hobby|figuur|aminozuur|Ala    # Ala
 aminozuren|en|hobby|figuur|aminozuur|Arg    # Arg
 aminozuren|en|hobby|figuur|aminozuur|Asn    # Asn
@@ -73,7 +65,6 @@ aminozuren|en|hobby|figuur|aminozuur|Trp    # Trp
 aminozuren|en|hobby|figuur|aminozuur|Tyr    # Tyr
 aminozuren|en|hobby|figuur|aminozuur|Val    # Val
 aminozuren|en|hobby|figuur|lading|⁻    # O⁻
-aminozuren|en|secundair|figuur|afkorting|H₃N⁺    # H₃N⁺
 aminozuren|nl|hobby|figuur|aminozuur|Ala    # Ala
 aminozuren|nl|hobby|figuur|aminozuur|Arg    # Arg
 aminozuren|nl|hobby|figuur|aminozuur|Asn    # Asn
@@ -95,12 +86,6 @@ aminozuren|nl|hobby|figuur|aminozuur|Trp    # Trp
 aminozuren|nl|hobby|figuur|aminozuur|Tyr    # Tyr
 aminozuren|nl|hobby|figuur|aminozuur|Val    # Val
 aminozuren|nl|hobby|figuur|lading|⁻    # O⁻
-aminozuren|nl|secundair|figuur|afkorting|H₃N⁺    # H₃N⁺
-bafbraak|en|secundair|figuur|afkorting|GroEL    # ← Chaperones (GroEL)
-bafbraak|en|secundair|figuur|pdb|PDB    # PDB 6WRF ↗
-bafbraak|nl|secundair|figuur|afkorting|GroEL    # ← Chaperonnes (GroEL)
-bafbraak|nl|secundair|figuur|pdb|6WRF    # Structuur 6WRF laden uit de Protein Data Bank…
-bafbraak|nl|secundair|figuur|pdb|PDB    # PDB 6WRF ↗
 baltimore|en|secundair|figuur|afkorting|RT    # ssRNA-RT
 baltimore|en|secundair|figuur|afkorting|RT    # RT
 baltimore|en|secundair|figuur|afkorting|RT    # dsDNA-RT
@@ -109,104 +94,22 @@ baltimore|nl|secundair|figuur|afkorting|RT    # ssRNA-RT
 baltimore|nl|secundair|figuur|afkorting|RT    # RT
 baltimore|nl|secundair|figuur|afkorting|RT    # dsDNA-RT
 baltimore|nl|secundair|figuur|afkorting|RdRp    # RdRp
-basenparing|en|secundair|figuur|afkorting|C1′    # C1′
-basenparing|nl|secundair|figuur|afkorting|C1′    # C1′
-beftu|en|secundair|figuur|pdb|PDB    # PDB 5AFI ↗
-beftu|nl|secundair|figuur|pdb|5AFI    # Structuur 5AFI laden uit de Protein Data Bank…
-beftu|nl|secundair|figuur|pdb|PDB    # PDB 5AFI ↗
-ber|en|secundair|figuur|pdb|PDB    # PDB 1EMH ↗
-ber|nl|secundair|figuur|pdb|1EMH    # Structuur 1EMH laden uit de Protein Data Bank…
-ber|nl|secundair|figuur|pdb|PDB    # PDB 1EMH ↗
-bgen|en|hobby|figuur|prime|3′    # 3′
-bgen|en|hobby|figuur|prime|5′    # 5′
-bgen|en|secundair|figuur|afkorting|SD    # SD
-bgen|nl|hobby|figuur|prime|3′    # 3′
-bgen|nl|hobby|figuur|prime|5′    # 5′
-bgen|nl|secundair|figuur|afkorting|SD    # SD
-bmrna|en|hobby|figuur|prime|3′    # 3′
-bmrna|en|hobby|figuur|prime|5′    # 5′
-bmrna|en|secundair|figuur|afkorting|SD    # start site (SD)
-bmrna|en|secundair|figuur|afkorting|SD    # SD
-bmrna|nl|hobby|figuur|prime|3′    # 3′
-bmrna|nl|hobby|figuur|prime|5′    # 5′
-bmrna|nl|secundair|figuur|afkorting|SD    # startplek (SD)
-bmrna|nl|secundair|figuur|afkorting|SD    # SD
-bnucleoid|en|secundair|figuur|pdb|PDB    # PDB 1IHF ↗
-bnucleoid|nl|secundair|figuur|pdb|1IHF    # Structuur 1IHF laden uit de Protein Data Bank…
-bnucleoid|nl|secundair|figuur|pdb|PDB    # PDB 1IHF ↗
-bpol|en|secundair|figuur|pdb|PDB    # PDB 6OUL ↗
-bpol|nl|secundair|figuur|pdb|6OUL    # Structuur 6OUL laden uit de Protein Data Bank…
-bpol|nl|secundair|figuur|pdb|PDB    # PDB 6OUL ↗
-bribosoom|en|secundair|figuur|afkorting|EF    # EF-Tu brings a tRNA →
-bribosoom|en|secundair|figuur|pdb|PDB    # PDB 6ZTJ ↗
-bribosoom|nl|secundair|figuur|afkorting|EF    # EF-Tu brengt een tRNA →
-bribosoom|nl|secundair|figuur|pdb|6ZTJ    # Structuur 6ZTJ laden uit de Protein Data Bank…
-bribosoom|nl|secundair|figuur|pdb|PDB    # PDB 6ZTJ ↗
-bsecretie|en|hobby|figuur|afkorting|Sec61    # Sec61 in the
-bsecretie|en|hobby|figuur|afkorting|Sec61    # Sec61 in the ER (human)
-bsecretie|en|hobby|figuur|afkorting|SecYEG    # SecYEG in the
-bsecretie|en|hobby|figuur|aminozuur|Sec    # Sec61 in the
-bsecretie|en|hobby|figuur|aminozuur|Sec    # Sec61 in the ER (human)
-bsecretie|en|hobby|figuur|lading|⁺    # H⁺
-bsecretie|en|hobby|figuur|residu|Sec61    # Sec61 in the
-bsecretie|en|hobby|figuur|residu|Sec61    # Sec61 in the ER (human)
-bsecretie|en|secundair|figuur|afkorting|TatA    # TatA · TatB · TatC
-bsecretie|en|secundair|figuur|afkorting|TatB    # TatA · TatB · TatC
-bsecretie|en|secundair|figuur|afkorting|TatC    # TatA · TatB · TatC
-bsecretie|en|secundair|figuur|residu|Sec61    # Sec61 in the
-bsecretie|en|secundair|figuur|residu|Sec61    # Sec61 in the ER (human)
-bsecretie|en|secundair|uitleg|residu|Sec61    # Our cells use a related channel, Sec61, in the ER membrane. Then proteins go via
-bsecretie|nl|hobby|figuur|afkorting|Sec61    # Sec61 in het
-bsecretie|nl|hobby|figuur|afkorting|Sec61    # Sec61 in het ER (mens)
-bsecretie|nl|hobby|figuur|afkorting|SecYEG    # SecYEG in het
-bsecretie|nl|hobby|figuur|aminozuur|Sec    # Sec61 in het
-bsecretie|nl|hobby|figuur|aminozuur|Sec    # Sec61 in het ER (mens)
-bsecretie|nl|hobby|figuur|lading|⁺    # H⁺
-bsecretie|nl|hobby|figuur|residu|Sec61    # Sec61 in het
-bsecretie|nl|hobby|figuur|residu|Sec61    # Sec61 in het ER (mens)
-bsecretie|nl|secundair|figuur|afkorting|TatA    # TatA · TatB · TatC
-bsecretie|nl|secundair|figuur|afkorting|TatB    # TatA · TatB · TatC
-bsecretie|nl|secundair|figuur|afkorting|TatC    # TatA · TatB · TatC
-bsecretie|nl|secundair|figuur|residu|Sec61    # Sec61 in het
-bsecretie|nl|secundair|figuur|residu|Sec61    # Sec61 in het ER (mens)
-bsecretie|nl|secundair|uitleg|residu|Sec61    # Onze cellen gebruiken een verwant kanaal, Sec61, in het ER-membraan. Daarna gaan
-bsplicing|en|secundair|figuur|pdb|PDB    # PDB 1U6B ↗
-bsplicing|nl|secundair|figuur|pdb|1U6B    # Structuur 1U6B laden uit de Protein Data Bank…
-bsplicing|nl|secundair|figuur|pdb|PDB    # PDB 1U6B ↗
 cel|en|hobby|titel|afkorting|mRNA    # Route 2: mRNA straight to the ribosomes
 cel|en|hobby|uitleg|afkorting|mRNA    # A virus brings in DNA, an mRNA vaccine brings in mRNA.
 cel|en|hobby|uitleg|afkorting|mRNA    # The vaccine mRNA does not need the nucleus: ribosomes read it straight away and 
 cel|en|hobby|uitleg|afkorting|mRNA    # The mRNA leaves the nucleus.
-cel|en|secundair|figuur|afkorting|EGF    # Signal molecule (EGF)
-cel|en|secundair|figuur|afkorting|LNP    # mRNA vaccine (LNP)
 cel|nl|hobby|titel|afkorting|mRNA    # Route 2: mRNA meteen naar de ribosomen
 cel|nl|hobby|uitleg|afkorting|mRNA    # Een virus brengt DNA binnen, een mRNA-vaccin brengt mRNA.
 cel|nl|hobby|uitleg|afkorting|mRNA    # Het mRNA van het vaccin hoeft niet naar de kern: ribosomen lezen het meteen en m
 cel|nl|hobby|uitleg|afkorting|mRNA    # Het mRNA verlaat de kern.
-cel|nl|secundair|figuur|afkorting|EGF    # Signaalmolecule (EGF)
-cel|nl|secundair|figuur|afkorting|LNP    # mRNA-vaccin (LNP)
-chromatine|en|hobby|figuur|afkorting|TAD    # (TAD)
-chromatine|en|hobby|figuur|afkorting|TADs    # ② Loops & neighbourhoods (TADs)
-chromatine|en|secundair|figuur|afkorting|H1    # clamp protein (H1)
 chromatine|en|secundair|figuur|afkorting|H2A    # H2A
 chromatine|en|secundair|figuur|afkorting|H2B    # H2B
 chromatine|en|secundair|figuur|afkorting|H3    # H3
 chromatine|en|secundair|figuur|afkorting|H4    # H4
-chromatine|en|secundair|figuur|afkorting|TAD    # (TAD)
-chromatine|en|secundair|figuur|afkorting|TADs    # ② Loops & neighbourhoods (TADs)
-chromatine|nl|hobby|figuur|afkorting|TAD    # (TAD)
-chromatine|nl|hobby|figuur|afkorting|TADs    # ② Lussen & buurten (TADs)
-chromatine|nl|secundair|figuur|afkorting|H1    # klemeiwit (H1)
 chromatine|nl|secundair|figuur|afkorting|H2A    # H2A
 chromatine|nl|secundair|figuur|afkorting|H2B    # H2B
 chromatine|nl|secundair|figuur|afkorting|H3    # H3
 chromatine|nl|secundair|figuur|afkorting|H4    # H4
-chromatine|nl|secundair|figuur|afkorting|TAD    # (TAD)
-chromatine|nl|secundair|figuur|afkorting|TADs    # ② Lussen & buurten (TADs)
-chromosoom|en|hobby|figuur|prime|3′    # 3′
-chromosoom|en|hobby|figuur|prime|5′    # 5′
-chromosoom|nl|hobby|figuur|prime|3′    # 3′
-chromosoom|nl|hobby|figuur|prime|5′    # 5′
 codon|en|hobby|figuur|aminozuur|Ala    # Ala
 codon|en|hobby|figuur|aminozuur|Arg    # Arg
 codon|en|hobby|figuur|aminozuur|Arg    # AGA, AGG → not Arg
@@ -230,8 +133,6 @@ codon|en|hobby|figuur|aminozuur|Trp    # Trp
 codon|en|hobby|figuur|aminozuur|Trp    # UGA → Trp
 codon|en|hobby|figuur|aminozuur|Tyr    # Tyr
 codon|en|hobby|figuur|aminozuur|Val    # Val
-codon|en|hobby|figuur|prime|3′    # 3′
-codon|en|hobby|figuur|prime|5′    # 5′
 codon|nl|hobby|figuur|aminozuur|Ala    # Ala
 codon|nl|hobby|figuur|aminozuur|Arg    # Arg
 codon|nl|hobby|figuur|aminozuur|Arg    # AGA, AGG → geen Arg
@@ -255,566 +156,105 @@ codon|nl|hobby|figuur|aminozuur|Trp    # Trp
 codon|nl|hobby|figuur|aminozuur|Trp    # UGA → Trp
 codon|nl|hobby|figuur|aminozuur|Tyr    # Tyr
 codon|nl|hobby|figuur|aminozuur|Val    # Val
-codon|nl|hobby|figuur|prime|3′    # 3′
-codon|nl|hobby|figuur|prime|5′    # 5′
 disulfide|en|hobby|figuur|afkorting|SH    # SH
-disulfide|en|hobby|figuur|aminozuur|Cys    # Cys
-disulfide|en|secundair|figuur|afkorting|A11    # A6–A11
-disulfide|en|secundair|figuur|afkorting|A20    # A20–B19
-disulfide|en|secundair|figuur|afkorting|A6    # A6–A11
-disulfide|en|secundair|figuur|afkorting|A7    # A7–B7
-disulfide|en|secundair|figuur|afkorting|B19    # A20–B19
-disulfide|en|secundair|figuur|afkorting|B7    # A7–B7
-disulfide|en|secundair|figuur|afkorting|HS    # Cys–SH + HS–Cys
-disulfide|en|secundair|figuur|afkorting|PDI    # PDI + helper enzyme present
 disulfide|nl|hobby|figuur|afkorting|SH    # SH
-disulfide|nl|hobby|figuur|aminozuur|Cys    # Cys
-disulfide|nl|secundair|figuur|afkorting|A11    # A6–A11
-disulfide|nl|secundair|figuur|afkorting|A20    # A20–B19
-disulfide|nl|secundair|figuur|afkorting|A6    # A6–A11
-disulfide|nl|secundair|figuur|afkorting|A7    # A7–B7
-disulfide|nl|secundair|figuur|afkorting|B19    # A20–B19
-disulfide|nl|secundair|figuur|afkorting|B7    # A7–B7
-disulfide|nl|secundair|figuur|afkorting|HS    # Cys–SH + HS–Cys
-disulfide|nl|secundair|figuur|afkorting|PDI    # PDI + hulpenzym aanwezig
-dnahelix|en|hobby|figuur|prime|3′    # 3′
-dnahelix|en|hobby|figuur|prime|5′    # 5′
-dnahelix|en|secundair|figuur|afkorting|PO₄⁻    # phosphate (PO₄⁻, negative)
-dnahelix|nl|hobby|figuur|prime|3′    # 3′
-dnahelix|nl|hobby|figuur|prime|5′    # 5′
-dnahelix|nl|secundair|figuur|afkorting|PO₄⁻    # fosfaat (PO₄⁻, negatief)
-dnamethyl|en|hobby|figuur|afkorting|CGs    # many CGs (start site)
-dnamethyl|en|hobby|figuur|afkorting|OFF    # OFF
-dnamethyl|en|hobby|figuur|afkorting|ON    # ON
-dnamethyl|en|hobby|figuur|prime|3′    # 3′
-dnamethyl|en|hobby|figuur|prime|5′    # 5′
-dnamethyl|en|secundair|figuur|afkorting|C5    # methyl on C5 → in the major groove
-dnamethyl|en|secundair|figuur|afkorting|OFF    # OFF
-dnamethyl|en|secundair|figuur|afkorting|ON    # ON
-dnamethyl|nl|hobby|figuur|afkorting|UIT    # UIT
-dnamethyl|nl|hobby|figuur|prime|3′    # 3′
-dnamethyl|nl|hobby|figuur|prime|5′    # 5′
-dnamethyl|nl|secundair|figuur|afkorting|C5    # methyl op C5 → in de grote groef
-dnamethyl|nl|secundair|figuur|afkorting|UIT    # UIT
-dsb|en|hobby|figuur|prime|3′    # 3′
-dsb|en|hobby|figuur|prime|5′    # 5′
-dsb|nl|hobby|figuur|prime|3′    # 3′
-dsb|nl|hobby|figuur|prime|5′    # 5′
-editing|en|hobby|figuur|prime|3′    # 3′
-editing|en|hobby|figuur|prime|5′    # 5′
-editing|en|hobby|figuur|prime|5′    # 5′ …
-editing|en|secundair|figuur|afkorting|ADAR    # A → I (ADAR)
-editing|en|secundair|figuur|afkorting|ADAR    # enzyme (ADAR)
-editing|nl|hobby|figuur|prime|3′    # 3′
-editing|nl|hobby|figuur|prime|5′    # 5′
-editing|nl|hobby|figuur|prime|5′    # 5′ …
-editing|nl|secundair|figuur|afkorting|ADAR    # A → I (ADAR)
-editing|nl|secundair|figuur|afkorting|ADAR    # enzym (ADAR)
-er|en|hobby|figuur|aminozuur|Ala    # Ala
-er|en|hobby|figuur|aminozuur|Arg    # Arg
-er|en|hobby|figuur|aminozuur|Gly    # Gly
-er|en|hobby|figuur|aminozuur|Ile    # Ile
-er|en|hobby|figuur|aminozuur|Leu    # Leu
-er|en|hobby|figuur|aminozuur|Lys    # Lys
-er|en|hobby|figuur|aminozuur|Met    # Met
-er|en|hobby|figuur|aminozuur|Phe    # Phe
-er|en|hobby|figuur|aminozuur|Ser    # Ser
-er|en|hobby|figuur|aminozuur|Thr    # Thr
-er|en|hobby|figuur|aminozuur|Trp    # Trp
-er|en|hobby|figuur|aminozuur|Tyr    # Tyr
-er|en|hobby|figuur|aminozuur|Val    # Val
-er|en|hobby|figuur|prime|3′    # 3′
-er|en|hobby|figuur|prime|5′    # 5′
-er|nl|hobby|figuur|aminozuur|Ala    # Ala
-er|nl|hobby|figuur|aminozuur|Arg    # Arg
-er|nl|hobby|figuur|aminozuur|Gly    # Gly
-er|nl|hobby|figuur|aminozuur|Ile    # Ile
-er|nl|hobby|figuur|aminozuur|Leu    # Leu
-er|nl|hobby|figuur|aminozuur|Lys    # Lys
-er|nl|hobby|figuur|aminozuur|Met    # Met
-er|nl|hobby|figuur|aminozuur|Phe    # Phe
-er|nl|hobby|figuur|aminozuur|Ser    # Ser
-er|nl|hobby|figuur|aminozuur|Thr    # Thr
-er|nl|hobby|figuur|aminozuur|Trp    # Trp
-er|nl|hobby|figuur|aminozuur|Tyr    # Tyr
-er|nl|hobby|figuur|aminozuur|Val    # Val
-er|nl|hobby|figuur|prime|3′    # 3′
-er|nl|hobby|figuur|prime|5′    # 5′
-export|en|hobby|figuur|afkorting|RNAs    # mini-RNAs slow messages
-export|en|hobby|figuur|prime|3′    # 3′
-export|en|hobby|figuur|prime|5′    # 5′
-export|en|secundair|figuur|afkorting|mRNAs    # miRNAs repress mRNAs
-export|en|secundair|figuur|afkorting|miRNA    # miRNA + protein
-export|en|secundair|figuur|afkorting|miRNAs    # miRNAs repress mRNAs
-export|nl|hobby|figuur|prime|3′    # 3′
-export|nl|hobby|figuur|prime|5′    # 5′
-export|nl|secundair|figuur|afkorting|NPC    # Kernporie (NPC)
-export|nl|secundair|figuur|afkorting|miRNA    # miRNA’s remmen mRNA’s
-export|nl|secundair|figuur|afkorting|miRNA    # miRNA + eiwit
-gen|en|hobby|figuur|prime|3′    # 3′
-gen|en|hobby|figuur|prime|5′    # 5′
-gen|en|secundair|figuur|afkorting|CDS    # coding sequence (CDS)
-gen|en|secundair|figuur|afkorting|UTR    # 5′-UTR
-gen|en|secundair|figuur|afkorting|UTR    # 3′-UTR
-gen|nl|hobby|figuur|prime|3′    # 3′
-gen|nl|hobby|figuur|prime|5′    # 5′
-gen|nl|secundair|figuur|afkorting|CDS    # coderende sequentie (CDS)
-gen|nl|secundair|figuur|afkorting|UTR    # 5′-UTR
-gen|nl|secundair|figuur|afkorting|UTR    # 3′-UTR
-glyco|en|hobby|figuur|aminozuur|Ala    # Ala
-glyco|en|hobby|figuur|aminozuur|Asn    # Asn
-glyco|en|hobby|figuur|aminozuur|Glu    # Glu
-glyco|en|hobby|figuur|aminozuur|Gly    # Gly
-glyco|en|hobby|figuur|aminozuur|Leu    # Leu
-glyco|en|hobby|figuur|aminozuur|Lys    # Lys
-glyco|en|hobby|figuur|aminozuur|Ser    # Ser
-glyco|en|hobby|figuur|aminozuur|Thr    # Thr
-glyco|en|hobby|figuur|aminozuur|Val    # Val
-glyco|en|secundair|figuur|afkorting|OST    # enzyme (OST)
-glyco|en|secundair|figuur|afkorting|SRP    # Ribosome on the ER (SRP route)
-glyco|nl|hobby|figuur|aminozuur|Ala    # Ala
-glyco|nl|hobby|figuur|aminozuur|Asn    # Asn
-glyco|nl|hobby|figuur|aminozuur|Glu    # Glu
-glyco|nl|hobby|figuur|aminozuur|Gly    # Gly
-glyco|nl|hobby|figuur|aminozuur|Leu    # Leu
-glyco|nl|hobby|figuur|aminozuur|Lys    # Lys
-glyco|nl|hobby|figuur|aminozuur|Ser    # Ser
-glyco|nl|hobby|figuur|aminozuur|Thr    # Thr
-glyco|nl|hobby|figuur|aminozuur|Val    # Val
-glyco|nl|secundair|figuur|afkorting|OST    # enzym (OST)
-glyco|nl|secundair|figuur|afkorting|SRP    # Ribosoom op het ER (SRP-route)
-gpcr|en|hobby|figuur|afkorting|CRE    # binding site (CRE)
-gpcr|en|hobby|figuur|afkorting|CREB    # gene switch (CREB)
-gpcr|en|secundair|figuur|afkorting|CBP    # helper (CBP)
-gpcr|en|secundair|figuur|afkorting|CRE    # binding site (CRE)
-gpcr|en|secundair|figuur|afkorting|EGF    # Compare: EGF route (SRE)
-gpcr|en|secundair|figuur|afkorting|SRE    # Compare: EGF route (SRE)
-gpcr|nl|hobby|figuur|afkorting|CRE    # bindplaats (CRE)
-gpcr|nl|hobby|figuur|afkorting|CREB    # gen-schakelaar (CREB)
-gpcr|nl|secundair|figuur|afkorting|CBP    # helper (CBP)
-gpcr|nl|secundair|figuur|afkorting|CRE    # bindplaats (CRE)
-gpcr|nl|secundair|figuur|afkorting|EGF    # Vergelijk: EGF-route (SRE)
-gpcr|nl|secundair|figuur|afkorting|SRE    # Vergelijk: EGF-route (SRE)
+export|en|secundair|figuur|afkorting|microRNA    # microRNAs repress mRNAs
+export|en|secundair|figuur|afkorting|microRNA    # microRNA
+export|nl|secundair|figuur|afkorting|microRNA    # microRNA’s remmen mRNA’s
+export|nl|secundair|figuur|afkorting|microRNA    # microRNA
 herstel|en|hobby|figuur|eiwitnaam|p53    # guardian p53 →
-herstel|en|secundair|figuur|afkorting|BER    # BER
-herstel|en|secundair|figuur|afkorting|BRCA1    # BRCA1 / BRCA2
-herstel|en|secundair|figuur|afkorting|BRCA2    # BRCA1 / BRCA2
-herstel|en|secundair|figuur|afkorting|HR    # NHEJ / HR
-herstel|en|secundair|figuur|afkorting|HR    # HR
-herstel|en|secundair|figuur|afkorting|MMR    # MMR
-herstel|en|secundair|figuur|afkorting|NER    # NER
-herstel|en|secundair|figuur|afkorting|NHEJ    # NHEJ / HR
 herstel|nl|hobby|figuur|eiwitnaam|p53    # bewaker p53 →
-herstel|nl|secundair|figuur|afkorting|BER    # BER
-herstel|nl|secundair|figuur|afkorting|BRCA1    # BRCA1 / BRCA2
-herstel|nl|secundair|figuur|afkorting|BRCA2    # BRCA1 / BRCA2
-herstel|nl|secundair|figuur|afkorting|HR    # NHEJ / HR
-herstel|nl|secundair|figuur|afkorting|HR    # HR
-herstel|nl|secundair|figuur|afkorting|MMR    # MMR
-herstel|nl|secundair|figuur|afkorting|NER    # NER
-herstel|nl|secundair|figuur|afkorting|NHEJ    # NHEJ / HR
-histonmod|en|hobby|figuur|afkorting|K27    # me3 on K9 / K27
-histonmod|en|hobby|figuur|afkorting|K4    # me3 on K4
-histonmod|en|hobby|figuur|afkorting|K9    # me3 on K9 / K27
 histonmod|en|secundair|figuur|afkorting|H2A    # H2A
 histonmod|en|secundair|figuur|afkorting|H2B    # H2B
 histonmod|en|secundair|figuur|afkorting|H3    # H3
 histonmod|en|secundair|figuur|afkorting|H4    # H4
-histonmod|en|secundair|figuur|afkorting|K27    # me3 on K9 / K27
-histonmod|en|secundair|figuur|afkorting|K4    # me3 on K4
-histonmod|en|secundair|figuur|afkorting|K9    # me3 on K9 / K27
-histonmod|nl|hobby|figuur|afkorting|K27    # me3 op K9 / K27
-histonmod|nl|hobby|figuur|afkorting|K4    # me3 op K4
-histonmod|nl|hobby|figuur|afkorting|K9    # me3 op K9 / K27
 histonmod|nl|secundair|figuur|afkorting|H2A    # H2A
 histonmod|nl|secundair|figuur|afkorting|H2B    # H2B
 histonmod|nl|secundair|figuur|afkorting|H3    # H3
 histonmod|nl|secundair|figuur|afkorting|H4    # H4
-histonmod|nl|secundair|figuur|afkorting|K27    # me3 op K9 / K27
-histonmod|nl|secundair|figuur|afkorting|K4    # me3 op K4
-histonmod|nl|secundair|figuur|afkorting|K9    # me3 op K9 / K27
-idp|en|hobby|figuur|grieks|α    # prothymosin α
-idp|en|secundair|figuur|afkorting|IDR    # disordered region (IDR)
-idp|en|secundair|figuur|afkorting|MDM2    # p53 TAD: MDM2 and others
-idp|en|secundair|figuur|afkorting|PTMs    # Accessible to PTMs
-idp|en|secundair|figuur|afkorting|TAD    # p53 TAD: MDM2 and others
-idp|nl|hobby|figuur|grieks|α    # prothymosine α
-idp|nl|secundair|figuur|afkorting|IDR    # ongeordende regio (IDR)
-idp|nl|secundair|figuur|afkorting|MDM2    # p53-TAD: MDM2 en andere
-idp|nl|secundair|figuur|afkorting|PTM    # Bereikbaar voor PTM's
-idp|nl|secundair|figuur|afkorting|TAD    # p53-TAD: MDM2 en andere
-integratie|en|secundair|figuur|afkorting|LTRs    # linear dsDNA with two LTRs (from reverse transcription)
-kernimport|en|hobby|figuur|afkorting|GDP    # Ran·GDP
-kernimport|nl|hobby|figuur|afkorting|GDP    # Ran·GDP
 kern|en|hobby|titel|afkorting|mRNA    # The mRNA goes out
 kern|en|hobby|uitleg|afkorting|mRNA    # The finished mRNA leaves the nucleus through a nuclear pore, on its way to the r
 kern|nl|hobby|titel|afkorting|mRNA    # Het mRNA gaat naar buiten
 kern|nl|hobby|uitleg|afkorting|mRNA    # Het afgewerkte mRNA verlaat de kern via een kernporie, op weg naar de ribosomen.
-lncrna|en|secundair|figuur|afkorting|GENCODE    # human · GENCODE count, release 50
-lncrna|nl|secundair|figuur|afkorting|GENCODE    # mens · telling GENCODE, versie 50
-lnp|en|secundair|figuur|afkorting|PEG    # PEG-lipid (outer layer)
-lnp|nl|secundair|figuur|afkorting|PEG    # PEG-lipide (buitenlaag)
 mapk|en|secundair|figuur|afkorting|EGF    # ← EGF receptor
 mapk|en|secundair|figuur|afkorting|Grb2    # Grb2
 mapk|en|secundair|figuur|afkorting|MEK    # MEK
 mapk|nl|secundair|figuur|afkorting|EGF    # ← EGF-receptor
 mapk|nl|secundair|figuur|afkorting|Grb2    # Grb2
 mapk|nl|secundair|figuur|afkorting|MEK    # MEK
-misvouwing|en|secundair|figuur|afkorting|Hsp70    # Hsp70 / TRiC
 misvouwing|en|secundair|figuur|afkorting|PrP    # PrP
 misvouwing|en|secundair|figuur|afkorting|PrPC    # PrPC
 misvouwing|en|secundair|figuur|afkorting|PrPSc    # PrPSc
-misvouwing|en|secundair|figuur|afkorting|TRiC    # Hsp70 / TRiC
-misvouwing|nl|secundair|figuur|afkorting|Hsp70    # Hsp70 / TRiC
 misvouwing|nl|secundair|figuur|afkorting|PrP    # PrP
 misvouwing|nl|secundair|figuur|afkorting|PrPC    # PrPC
 misvouwing|nl|secundair|figuur|afkorting|PrPSc    # PrPSc
-misvouwing|nl|secundair|figuur|afkorting|TRiC    # Hsp70 / TRiC
-mmp1|en|hobby|figuur|afkorting|SRE    # ← SRE and c-Fos
-mmp1|en|hobby|figuur|eiwitnaam|c-Fos    # ← SRE and c-Fos
 mmp1|en|secundair|figuur|afkorting|EGF    # EGF
 mmp1|en|secundair|figuur|afkorting|ERK    # ERK
-mmp1|en|secundair|figuur|afkorting|SRE    # ← SRE and c-Fos
-mmp1|nl|hobby|figuur|afkorting|SRE    # ← SRE en c-Fos
-mmp1|nl|hobby|figuur|eiwitnaam|c-Fos    # ← SRE en c-Fos
 mmp1|nl|secundair|figuur|afkorting|EGF    # EGF
 mmp1|nl|secundair|figuur|afkorting|ERK    # ERK
-mmp1|nl|secundair|figuur|afkorting|SRE    # ← SRE en c-Fos
-mmr|en|secundair|figuur|pdb|PDB    # PDB 2O8B ↗
-mmr|nl|secundair|figuur|pdb|2O8B    # Structuur 2O8B laden uit de Protein Data Bank…
-mmr|nl|secundair|figuur|pdb|PDB    # PDB 2O8B ↗
-mrnaafbraak|en|hobby|figuur|prime|5′    # 5′
-mrnaafbraak|en|secundair|figuur|afkorting|AGO2    # miRNA·AGO2
-mrnaafbraak|en|secundair|figuur|afkorting|CCR4    # miRNA → CCR4–NOT
-mrnaafbraak|en|secundair|figuur|afkorting|NOT    # miRNA → CCR4–NOT
-mrnaafbraak|en|secundair|figuur|afkorting|ORF    # coding region (ORF)
-mrnaafbraak|en|secundair|figuur|afkorting|UTR    # 3′-UTR
-mrnaafbraak|en|secundair|figuur|afkorting|miRNA    # miRNA → CCR4–NOT
-mrnaafbraak|en|secundair|figuur|afkorting|miRNA    # miRNA·AGO2
-mrnaafbraak|nl|hobby|figuur|prime|5′    # 5′
-mrnaafbraak|nl|secundair|figuur|afkorting|AGO2    # miRNA·AGO2
-mrnaafbraak|nl|secundair|figuur|afkorting|CCR4    # miRNA → CCR4–NOT
-mrnaafbraak|nl|secundair|figuur|afkorting|NOT    # miRNA → CCR4–NOT
-mrnaafbraak|nl|secundair|figuur|afkorting|ORF    # coderend deel (ORF)
-mrnaafbraak|nl|secundair|figuur|afkorting|UTR    # 3′-UTR
-mrnaafbraak|nl|secundair|figuur|afkorting|miRNA    # miRNA → CCR4–NOT
-mrnaafbraak|nl|secundair|figuur|afkorting|miRNA    # miRNA·AGO2
-mutaties|en|secundair|figuur|afkorting|HBB    # start of the HBB gene · 3 bases = 1 codon = 1 amino acid
-mutaties|nl|secundair|figuur|afkorting|HBB    # begin van het HBB-gen · 3 basen = 1 codon = 1 aminozuur
-ner|en|hobby|figuur|prime|3′    # 3′
-ner|en|hobby|figuur|prime|5′    # 5′
-ner|en|secundair|figuur|afkorting|BER    # ← one letter (BER)
-ner|nl|hobby|figuur|prime|3′    # 3′
-ner|nl|hobby|figuur|prime|5′    # 5′
-ner|nl|secundair|figuur|afkorting|BER    # ← één letter (BER)
-nmd|en|secundair|figuur|afkorting|EJC    # ✓ no EJC after the stop codon → stable
-nmd|nl|secundair|figuur|afkorting|EJC    # ✓ geen EJC na het stopcodon → stabiel
-noncanon|en|hobby|figuur|prime|3′    # 3′
-noncanon|en|hobby|figuur|prime|5′    # 5′
-noncanon|nl|hobby|figuur|prime|3′    # 3′
-noncanon|nl|hobby|figuur|prime|5′    # 5′
-nucleolus|en|hobby|figuur|afkorting|CRM1    # export protein (CRM1)
-nucleolus|en|hobby|figuur|grieks|Ψ    # turns a U into Ψ (box H/ACA)
-nucleolus|en|hobby|figuur|prime|3′    # 3′
-nucleolus|en|hobby|figuur|prime|5′    # 5′
-nucleolus|nl|hobby|figuur|afkorting|CRM1    # exporteiwit (CRM1)
-nucleolus|nl|hobby|figuur|grieks|Ψ    # verbouwt een U tot Ψ (box H/ACA)
-nucleolus|nl|hobby|figuur|prime|3′    # 3′
-nucleolus|nl|hobby|figuur|prime|5′    # 5′
-nucleosoom|en|secundair|figuur|pdb|PDB    # PDB 1KX5 ↗
-nucleosoom|nl|secundair|figuur|pdb|1KX5    # Structuur 1KX5 laden uit de Protein Data Bank…
-nucleosoom|nl|secundair|figuur|pdb|PDB    # PDB 1KX5 ↗
-operon|en|hobby|figuur|afkorting|HIGH    # HIGH
-operon|en|secundair|figuur|afkorting|HIGH    # HIGH
+mrnaafbraak|en|secundair|figuur|afkorting|microRNA    # microRNA → breakdown enzyme
+mrnaafbraak|en|secundair|figuur|afkorting|microRNA    # microRNA
+mrnaafbraak|nl|secundair|figuur|afkorting|microRNA    # microRNA → afbraakenzym
+mrnaafbraak|nl|secundair|figuur|afkorting|microRNA    # microRNA
 operon|en|secundair|figuur|afkorting|cAMP    # cAMP: low
-operon|nl|hobby|figuur|afkorting|HOOG    # HOOG
-operon|nl|secundair|figuur|afkorting|HOOG    # HOOG
 operon|nl|secundair|figuur|afkorting|cAMP    # cAMP: laag
-origins|en|secundair|figuur|pdb|PDB    # PDB 7W1Y ↗
-origins|nl|secundair|figuur|pdb|7W1Y    # Structuur 7W1Y laden uit de Protein Data Bank…
-origins|nl|secundair|figuur|pdb|PDB    # PDB 7W1Y ↗
 p53|en|hobby|figuur|eiwitnaam|p53    # View p53 in 3D ↗
 p53|en|hobby|kort|eiwitnaam|p53    # Our cells have a guard for their DNA: the protein p53. When there is damage, it 
 p53|en|hobby|uitleg|eiwitnaam|p53    # p53 is a protein that raises the alarm when DNA is damaged. Here it is stuck to 
 p53|en|hobby|uitleg|eiwitnaam|p53    # At a break, p53 gets a mark. Because of this it is no longer broken down and bui
 p53|en|hobby|uitleg|eiwitnaam|p53    # p53 switches on a gene that makes a brake on cell division. This gives the cell 
 p53|en|hobby|uitleg|eiwitnaam|p53    # If the damage is too great, p53 switches on genes that make the cell die. That w
-p53|en|secundair|figuur|pdb|PDB    # PDB 1TUP ↗
 p53|nl|hobby|figuur|eiwitnaam|p53    # Bekijk p53 in 3D ↗
 p53|nl|hobby|kort|eiwitnaam|p53    # In onze cellen zit een bewaker voor het DNA: het eiwit p53. Bij schade laat het 
 p53|nl|hobby|uitleg|eiwitnaam|p53    # p53 is een eiwit dat alarm slaat als het DNA beschadigd is. Hier zit het vast op
 p53|nl|hobby|uitleg|eiwitnaam|p53    # Bij een breuk krijgt p53 een merkteken. Daardoor wordt het niet meer afgebroken 
 p53|nl|hobby|uitleg|eiwitnaam|p53    # p53 zet een gen aan dat een rem maakt op de celdeling. Zo krijgt de cel tijd om 
 p53|nl|hobby|uitleg|eiwitnaam|p53    # Is de schade te groot, dan zet p53 genen aan waardoor de cel sterft. Zo geeft ze
-p53|nl|secundair|figuur|pdb|1TUP    # Structuur 1TUP laden uit de Protein Data Bank…
-p53|nl|secundair|figuur|pdb|PDB    # PDB 1TUP ↗
 peptide|en|hobby|figuur|afkorting|CH    # CH
 peptide|en|hobby|figuur|afkorting|OH    # OH
 peptide|en|hobby|figuur|lading|⁻    # O⁻
-peptide|en|secundair|figuur|afkorting|CH    # CH
-peptide|en|secundair|figuur|afkorting|H₂N    # H₂N
 peptide|nl|hobby|figuur|afkorting|CH    # CH
 peptide|nl|hobby|figuur|afkorting|OH    # OH
 peptide|nl|hobby|figuur|lading|⁻    # O⁻
-peptide|nl|secundair|figuur|afkorting|CH    # CH
-peptide|nl|secundair|figuur|afkorting|H₂N    # H₂N
-polymerasen|en|secundair|figuur|afkorting|VA    # Adenovirus: VA RNAs
-polymerasen|en|secundair|figuur|afkorting|snRNAs    # snRNAs (for splicing)
-polymerasen|nl|secundair|figuur|afkorting|VA    # Adenovirus: VA-RNA's
-polymerasen|nl|secundair|figuur|afkorting|snRNA    # snRNA's (voor splicing)
-primair|en|hobby|figuur|aminozuur|Glu    # Glu
-primair|en|hobby|figuur|aminozuur|His    # His
-primair|en|hobby|figuur|aminozuur|Leu    # Leu
-primair|en|hobby|figuur|aminozuur|Lys    # Lys
-primair|en|hobby|figuur|aminozuur|Met    # Met
-primair|en|hobby|figuur|aminozuur|Pro    # Pro
-primair|en|hobby|figuur|aminozuur|Ser    # Ser
-primair|en|hobby|figuur|aminozuur|Thr    # Thr
-primair|en|hobby|figuur|aminozuur|Val    # Val
-primair|en|hobby|figuur|prime|3′    # 3′
-primair|en|hobby|figuur|prime|5′    # 5′
-primair|nl|hobby|figuur|aminozuur|Glu    # Glu
-primair|nl|hobby|figuur|aminozuur|His    # His
-primair|nl|hobby|figuur|aminozuur|Leu    # Leu
-primair|nl|hobby|figuur|aminozuur|Lys    # Lys
-primair|nl|hobby|figuur|aminozuur|Met    # Met
-primair|nl|hobby|figuur|aminozuur|Pro    # Pro
-primair|nl|hobby|figuur|aminozuur|Ser    # Ser
-primair|nl|hobby|figuur|aminozuur|Thr    # Thr
-primair|nl|hobby|figuur|aminozuur|Val    # Val
-primair|nl|hobby|figuur|prime|3′    # 3′
-primair|nl|hobby|figuur|prime|5′    # 5′
-proteasoom|en|secundair|figuur|pdb|PDB    # PDB 6MSB ↗
-proteasoom|nl|secundair|figuur|pdb|6MSB    # Structuur 6MSB laden uit de Protein Data Bank…
-proteasoom|nl|secundair|figuur|pdb|PDB    # PDB 6MSB ↗
-ptm|en|hobby|figuur|afkorting|ERK    # ERK
-ptm|en|hobby|figuur|afkorting|MEK    # MEK
-ptm|en|hobby|figuur|afkorting|OFF    # OFF
 ptm|en|hobby|figuur|afkorting|OH    # OH
-ptm|en|hobby|figuur|aminozuur|Asn    # Asn
-ptm|en|hobby|figuur|aminozuur|Cys    # Cys
-ptm|en|hobby|figuur|aminozuur|Gly    # Gly
-ptm|en|hobby|figuur|aminozuur|Pro    # Pro
-ptm|en|hobby|figuur|grieks|α    # αC
 ptm|en|secundair|figuur|afkorting|E3    # E3 ligase
 ptm|en|secundair|figuur|afkorting|ERK    # ERK
 ptm|en|secundair|figuur|afkorting|MEK    # MEK
-ptm|en|secundair|figuur|afkorting|OFF    # OFF
-ptm|en|secundair|figuur|afkorting|ON    # ON
-ptm|en|secundair|figuur|afkorting|PO₃²⁻    # Ser–CH₂–O–PO₃²⁻
-ptm|nl|hobby|figuur|afkorting|ERK    # ERK
-ptm|nl|hobby|figuur|afkorting|MEK    # MEK
 ptm|nl|hobby|figuur|afkorting|OH    # OH
-ptm|nl|hobby|figuur|afkorting|UIT    # UIT
-ptm|nl|hobby|figuur|aminozuur|Asn    # Asn
-ptm|nl|hobby|figuur|aminozuur|Cys    # Cys
-ptm|nl|hobby|figuur|aminozuur|Gly    # Gly
-ptm|nl|hobby|figuur|aminozuur|Pro    # Pro
-ptm|nl|hobby|figuur|grieks|α    # αC
 ptm|nl|secundair|figuur|afkorting|E3    # E3-ligase
 ptm|nl|secundair|figuur|afkorting|ERK    # ERK
 ptm|nl|secundair|figuur|afkorting|MEK    # MEK
-ptm|nl|secundair|figuur|afkorting|PO₃²⁻    # Ser–CH₂–O–PO₃²⁻
-ptm|nl|secundair|figuur|afkorting|UIT    # UIT
-quaternair|en|secundair|figuur|afkorting|HbA    # Haemoglobin A (HbA)
-quaternair|en|secundair|figuur|pdb|PDB    # PDB 1BBB ↗
-quaternair|nl|secundair|figuur|afkorting|HbA    # Hemoglobine A (HbA)
-quaternair|nl|secundair|figuur|pdb|1BBB    # Structuur 1BBB laden uit de Protein Data Bank…
-quaternair|nl|secundair|figuur|pdb|PDB    # PDB 1BBB ↗
-ramachandran|en|hobby|figuur|grieks|φ    # φ −180°
-ramachandran|en|hobby|figuur|grieks|φ    # φ −60°
-ramachandran|en|hobby|figuur|grieks|ψ    # ψ ?
-ramachandran|en|hobby|figuur|grieks|ψ    # ψ −45°
-ramachandran|nl|hobby|figuur|grieks|φ    # φ −180°
-ramachandran|nl|hobby|figuur|grieks|φ    # φ −60°
-ramachandran|nl|hobby|figuur|grieks|ψ    # ψ ?
-ramachandran|nl|hobby|figuur|grieks|ψ    # ψ −45°
-ramachandran|nl|secundair|figuur|pdb|1BBB    # 1BBB laden uit de PDB…
-replicatie|en|hobby|figuur|afkorting|CsCl    # (tube with CsCl solution)
-replicatie|nl|hobby|figuur|afkorting|CsCl    # (buisje met CsCl-oplossing)
-replisoom|en|secundair|figuur|afkorting|MMR    # Repairing copying errors (MMR)
-replisoom|en|secundair|figuur|afkorting|RPA    # Single-stranded DNA + RPA
-replisoom|nl|secundair|figuur|afkorting|MMR    # Kopieerfouten herstellen (MMR)
-ribosoom|en|hobby|figuur|afkorting|RNAs    # 4 RNAs + ≈ 80 proteins
-rifampicine|en|secundair|figuur|pdb|PDB    # PDB 5UAC ↗
-rifampicine|nl|secundair|figuur|pdb|5UAC    # Structuur 5UAC laden uit de Protein Data Bank…
-rifampicine|nl|secundair|figuur|pdb|PDB    # PDB 5UAC ↗
-rnai|en|secundair|figuur|afkorting|MIR    # MIR gene
-rnai|en|secundair|figuur|afkorting|UTR    # target mRNA (end piece, 3′ UTR)
-rnai|nl|secundair|figuur|afkorting|MIR    # MIR-gen
-rnai|nl|secundair|figuur|afkorting|UTR    # doel-mRNA (eindstuk, 3′-UTR)
-rnapol|en|secundair|figuur|pdb|PDB    # PDB 5FLM ↗
-rnapol|nl|secundair|figuur|pdb|5FLM    # Structuur 5FLM laden uit de Protein Data Bank…
-rnapol|nl|secundair|figuur|pdb|PDB    # PDB 5FLM ↗
-rnaprocessing|en|secundair|figuur|afkorting|U1    # U1
-rnaprocessing|en|secundair|figuur|afkorting|U2    # U2
-rnaprocessing|en|secundair|figuur|afkorting|U5    # U6·U5
-rnaprocessing|en|secundair|figuur|afkorting|U6    # U6·U5
-rnaprocessing|nl|secundair|figuur|afkorting|U5    # U6·U5
-rnaprocessing|nl|secundair|figuur|afkorting|U6    # U6·U5
-rnastructuur|en|hobby|figuur|prime|3′    # 3′
-rnastructuur|en|hobby|figuur|prime|5′    # 5′
-rnastructuur|en|hobby|figuur|prime|5′    # 5′ → 3′
-rnastructuur|nl|hobby|figuur|prime|3′    # 3′
-rnastructuur|nl|hobby|figuur|prime|5′    # 5′
-rnastructuur|nl|hobby|figuur|prime|5′    # 5′ → 3′
 rtk|en|secundair|figuur|afkorting|MAPK    # Ras–MAPK cascade →
 rtk|nl|secundair|figuur|afkorting|MAPK    # Ras–MAPK-cascade →
-rt|en|hobby|figuur|afkorting|PBS    # the ends fit onto each other (PBS)
-rt|en|hobby|figuur|afkorting|PPT    # tRNA and PPT cut away
-rt|en|hobby|figuur|afkorting|U3    # U3
-rt|en|hobby|figuur|afkorting|tRNA    # tRNA and PPT cut away
-rt|en|secundair|figuur|afkorting|PBS    # the ends fit onto each other (PBS)
-rt|en|secundair|figuur|afkorting|PPT    # tRNA and PPT cut away
-rt|en|secundair|figuur|afkorting|RT    # RT
-rt|nl|hobby|figuur|afkorting|PBS    # de uiteinden passen op elkaar (PBS)
-rt|nl|secundair|figuur|afkorting|PBS    # de uiteinden passen op elkaar (PBS)
-rt|nl|secundair|figuur|afkorting|PPT    # tRNA en PPT weggeknipt
-rt|nl|secundair|figuur|afkorting|RT    # RT
-schaar|en|secundair|figuur|pdb|PDB    # PDB 7RFW ↗
-schaar|nl|secundair|figuur|pdb|7RFW    # Structuur 7RFW laden uit de Protein Data Bank…
-schaar|nl|secundair|figuur|pdb|PDB    # PDB 7RFW ↗
-secundair|nl|secundair|figuur|pdb|1UBQ    # 1UBQ laden uit de PDB…
-seleno|en|hobby|figuur|aminozuur|Sec    # Sec helper
-seleno|en|secundair|figuur|afkorting|SH    # Cys: –CH₂–SH
-seleno|en|secundair|figuur|afkorting|SeH    # Sec: –CH₂–SeH
-seleno|nl|hobby|figuur|aminozuur|Sec    # helper Sec
-seleno|nl|secundair|figuur|afkorting|SH    # Cys: –CH₂–SH
-seleno|nl|secundair|figuur|afkorting|SeH    # Sec: –CH₂–SeH
-signaal|en|hobby|figuur|afkorting|ERK    # ERK
-signaal|en|hobby|figuur|afkorting|MEK    # MEK
 signaal|en|hobby|titel|afkorting|EGF    # We follow EGF
 signaal|en|hobby|uitleg|afkorting|EGF    # EGF and adrenaline can hardly cross the membrane.
 signaal|en|hobby|uitleg|afkorting|EGF    # This story follows EGF: through a chain reaction of proteins, the gene FOS switc
 signaal|en|hobby|uitleg|afkorting|FOS    # This story follows EGF: through a chain reaction of proteins, the gene FOS switc
-signaal|en|secundair|figuur|afkorting|EGFR    # EGF → EGFR
-signaal|en|secundair|figuur|afkorting|EGFR    # EGF → EGFR → Ras–MAPK
 signaal|en|secundair|figuur|afkorting|ERK    # ERK
 signaal|en|secundair|figuur|afkorting|FOS    # → gene FOS → protein c-Fos
-signaal|en|secundair|figuur|afkorting|GR    # glucocorticoid receptor (GR)
-signaal|en|secundair|figuur|afkorting|MAPK    # EGF → EGFR → Ras–MAPK
+signaal|en|secundair|figuur|afkorting|MAPK    # EGF → receptor → Ras–MAPK
 signaal|en|secundair|figuur|afkorting|MEK    # MEK
 signaal|en|secundair|uitleg|afkorting|FOS    # This story follows EGF: through a chain reaction of proteins, the gene FOS switc
-signaal|nl|hobby|figuur|afkorting|ERK    # ERK
-signaal|nl|hobby|figuur|afkorting|MEK    # MEK
 signaal|nl|hobby|titel|afkorting|EGF    # We volgen EGF
 signaal|nl|hobby|uitleg|afkorting|EGF    # EGF en adrenaline kunnen nauwelijks door het membraan.
 signaal|nl|hobby|uitleg|afkorting|EGF    # Dit verhaal volgt EGF: via een kettingreactie van eiwitten gaat het gen FOS aan.
 signaal|nl|hobby|uitleg|afkorting|FOS    # Dit verhaal volgt EGF: via een kettingreactie van eiwitten gaat het gen FOS aan.
-signaal|nl|secundair|figuur|afkorting|EGFR    # EGF → EGFR
-signaal|nl|secundair|figuur|afkorting|EGFR    # EGF → EGFR → Ras–MAPK
 signaal|nl|secundair|figuur|afkorting|ERK    # ERK
 signaal|nl|secundair|figuur|afkorting|FOS    # → gen FOS → eiwit c-Fos
-signaal|nl|secundair|figuur|afkorting|GR    # glucocorticoïdreceptor (GR)
-signaal|nl|secundair|figuur|afkorting|MAPK    # EGF → EGFR → Ras–MAPK
+signaal|nl|secundair|figuur|afkorting|MAPK    # EGF → receptor → Ras–MAPK
 signaal|nl|secundair|figuur|afkorting|MEK    # MEK
 signaal|nl|secundair|uitleg|afkorting|FOS    # Dit verhaal volgt EGF: via een kettingreactie van eiwitten gaat het gen FOS aan.
-sleutel|en|secundair|figuur|pdb|PDB    # PDB 6M0J ↗
-sleutel|nl|secundair|figuur|pdb|6M0J    # Structuur 6M0J laden uit de Protein Data Bank…
-sleutel|nl|secundair|figuur|pdb|PDB    # PDB 6M0J ↗
-srf|en|hobby|figuur|afkorting|ERK    # ERK
 srf|en|secundair|figuur|afkorting|JUN    # JUN
 srf|en|secundair|figuur|afkorting|JUN    # pair (FOS + JUN)
 srf|en|secundair|figuur|afkorting|MAPK    # ← Ras–MAPK cascade
-srf|en|secundair|figuur|afkorting|PIC    # Promoter & PIC →
-srf|nl|hobby|figuur|afkorting|ERK    # ERK
 srf|nl|secundair|figuur|afkorting|JUN    # JUN
 srf|nl|secundair|figuur|afkorting|JUN    # koppel (FOS + JUN)
 srf|nl|secundair|figuur|afkorting|MAPK    # ← Ras–MAPK-cascade
-srf|nl|secundair|figuur|afkorting|PIC    # Promoter & PIC →
-ssdna|en|secundair|figuur|pdb|PDB    # PDB 1JMC ↗
-ssdna|nl|secundair|figuur|pdb|1JMC    # Structuur 1JMC laden uit de Protein Data Bank…
-ssdna|nl|secundair|figuur|pdb|PDB    # PDB 1JMC ↗
-steroid|en|hobby|figuur|afkorting|FKBP51    # (Hsp90 · p23 · FKBP51)
-steroid|en|hobby|figuur|afkorting|GR    # (GR)
-steroid|en|hobby|figuur|afkorting|GR    # (GR dimer)
-steroid|en|hobby|figuur|afkorting|GRE    # (GRE)
-steroid|en|hobby|figuur|afkorting|Hsp90    # (Hsp90 · p23 · FKBP51)
-steroid|en|hobby|figuur|eiwitnaam|p23    # (Hsp90 · p23 · FKBP51)
-steroid|en|secundair|figuur|afkorting|FKBP51    # (Hsp90 · p23 · FKBP51)
-steroid|en|secundair|figuur|afkorting|GR    # (GR)
-steroid|en|secundair|figuur|afkorting|GR    # (GR dimer)
-steroid|en|secundair|figuur|afkorting|GRE    # (GRE)
-steroid|en|secundair|figuur|afkorting|Hsp90    # (Hsp90 · p23 · FKBP51)
-steroid|nl|hobby|figuur|afkorting|FKBP51    # (Hsp90 · p23 · FKBP51)
-steroid|nl|hobby|figuur|afkorting|GR    # (GR)
-steroid|nl|hobby|figuur|afkorting|GR    # (GR-dimeer)
-steroid|nl|hobby|figuur|afkorting|GRE    # (GRE)
-steroid|nl|hobby|figuur|afkorting|Hsp90    # (Hsp90 · p23 · FKBP51)
-steroid|nl|hobby|figuur|eiwitnaam|p23    # (Hsp90 · p23 · FKBP51)
-steroid|nl|secundair|figuur|afkorting|FKBP51    # (Hsp90 · p23 · FKBP51)
-steroid|nl|secundair|figuur|afkorting|GR    # (GR)
-steroid|nl|secundair|figuur|afkorting|GR    # (GR-dimeer)
-steroid|nl|secundair|figuur|afkorting|GRE    # (GRE)
-steroid|nl|secundair|figuur|afkorting|Hsp90    # (Hsp90 · p23 · FKBP51)
-telomeren|en|hobby|figuur|afkorting|CTE    # CTE
-telomeren|en|hobby|figuur|afkorting|RT    # RT (hand)
-telomeren|en|hobby|figuur|afkorting|TEN    # TEN
-telomeren|en|hobby|figuur|afkorting|TRBD    # TRBD
-telomeren|en|secundair|figuur|afkorting|CTE    # CTE
-telomeren|en|secundair|figuur|afkorting|RT    # RT (hand)
-telomeren|en|secundair|figuur|afkorting|TEN    # TEN
-telomeren|en|secundair|figuur|afkorting|TRBD    # TRBD
-telomeren|nl|hobby|figuur|afkorting|CTE    # CTE
-telomeren|nl|hobby|figuur|afkorting|RT    # RT (hand)
-telomeren|nl|hobby|figuur|afkorting|TEN    # TEN
-telomeren|nl|hobby|figuur|afkorting|TRBD    # TRBD
-telomeren|nl|secundair|figuur|afkorting|CTE    # CTE
-telomeren|nl|secundair|figuur|afkorting|RT    # RT (hand)
-telomeren|nl|secundair|figuur|afkorting|TEN    # TEN
-telomeren|nl|secundair|figuur|afkorting|TRBD    # TRBD
-tertiair|en|secundair|figuur|pdb|PDB    # PDB 1BBB ↗
-tertiair|nl|secundair|figuur|pdb|1BBB    # Structuur 1BBB laden uit de Protein Data Bank…
-tertiair|nl|secundair|figuur|pdb|PDB    # PDB 1BBB ↗
-transcriptie|en|hobby|figuur|prime|3′    # 3′
-transcriptie|en|hobby|figuur|prime|5′    # 5′
-transcriptie|nl|hobby|figuur|prime|3′    # 3′
-transcriptie|nl|hobby|figuur|prime|5′    # 5′
-translatie|en|hobby|figuur|prime|3′    # 3′
-translatie|en|hobby|figuur|prime|5′    # 5′
-translatie|en|secundair|figuur|afkorting|UTR    # 5′-UTR
-translatie|en|secundair|figuur|afkorting|eIF    # helper proteins (eIF)
-translatie|nl|hobby|figuur|prime|3′    # 3′
-translatie|nl|hobby|figuur|prime|5′    # 5′
-translatie|nl|secundair|figuur|afkorting|UTR    # 5′-UTR
-translatie|nl|secundair|figuur|afkorting|eIF    # hulpeiwitten (eIF)
-trna|en|hobby|figuur|aminozuur|Phe    # Phe
-trna|en|hobby|figuur|grieks|Ψ    # Ψ
-trna|en|hobby|figuur|prime|3′    # 3′
-trna|en|hobby|figuur|prime|5′    # 5′
-trna|en|secundair|figuur|afkorting|TΨC    # TΨC arm
-trna|nl|hobby|figuur|aminozuur|Phe    # Phe
-trna|nl|hobby|figuur|grieks|Ψ    # Ψ
-trna|nl|hobby|figuur|prime|3′    # 3′
-trna|nl|hobby|figuur|prime|5′    # 5′
-trna|nl|secundair|figuur|afkorting|TΨC    # TΨC-arm
-ubiquitine|en|hobby|figuur|afkorting|E3    # human: > 600 kinds of E3
-ubiquitine|en|hobby|figuur|afkorting|UFD    # UFD
 ubiquitine|en|secundair|figuur|afkorting|E1    # E1
 ubiquitine|en|secundair|figuur|afkorting|E2    # E2
 ubiquitine|en|secundair|figuur|afkorting|E3    # E3
 ubiquitine|en|secundair|figuur|afkorting|E3    # human: hundreds of kinds of E3
-ubiquitine|en|secundair|figuur|afkorting|K48    # K48 chain
-ubiquitine|en|secundair|figuur|afkorting|K48    # K48
-ubiquitine|en|secundair|figuur|afkorting|K63    # K63 chain
-ubiquitine|en|secundair|figuur|afkorting|K63    # K63
-ubiquitine|nl|hobby|figuur|afkorting|E3    # mens: > 600 soorten E3
-ubiquitine|nl|hobby|figuur|afkorting|UFD    # UFD
 ubiquitine|nl|secundair|figuur|afkorting|E1    # E1
 ubiquitine|nl|secundair|figuur|afkorting|E2    # E2
 ubiquitine|nl|secundair|figuur|afkorting|E3    # E3
 ubiquitine|nl|secundair|figuur|afkorting|E3    # mens: honderden soorten E3
-ubiquitine|nl|secundair|figuur|afkorting|K48    # K48-keten
-ubiquitine|nl|secundair|figuur|afkorting|K48    # K48
-ubiquitine|nl|secundair|figuur|afkorting|K63    # K63-keten
-ubiquitine|nl|secundair|figuur|afkorting|K63    # K63
-vergelijk|en|hobby|figuur|afkorting|BACTERIUM    # BACTERIUM
-vergelijk|en|hobby|figuur|afkorting|HUMAN    # HUMAN · human cell
-vergelijk|en|secundair|figuur|afkorting|BACTERIUM    # BACTERIUM · E. coli
-vergelijk|en|secundair|figuur|afkorting|HUMAN    # HUMAN · human cell
-vergelijk|nl|hobby|figuur|afkorting|BACTERIE    # BACTERIE
-vergelijk|nl|hobby|figuur|afkorting|MENS    # MENS · menselijke cel
-vergelijk|nl|secundair|figuur|afkorting|BACTERIE    # BACTERIE · E. coli
-vergelijk|nl|secundair|figuur|afkorting|MENS    # MENS · menselijke cel
-vouwing|en|secundair|figuur|afkorting|Hsp70    # Hsp70
-vouwing|nl|secundair|figuur|afkorting|Hsp70    # Hsp70

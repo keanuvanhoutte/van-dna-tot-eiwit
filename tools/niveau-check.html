@@ -48,11 +48,13 @@ const KINDER = {
     'little sugar', 'little cap', 'little tail', 'gripper', 'cutting part'],
 };
 /* afkortingen: twee of meer hoofdletters, of hoofdletter + cijfer (IRF3, Pol II, NF-κB → NF, TFIID, IFNAR1) */
-const isAbbr = t => !/^[IVX]+$/.test(t) && t !== 'PDB' && !RX.pdb.test(t) && (/\p{Lu}.*\p{Lu}/u.test(t) || /\p{Lu}.*\d|\d.*\p{Lu}/u.test(t));
+const CAPSWORD = new Set(['ON', 'OFF', 'AAN', 'UIT', 'HOOG', 'LAAG', 'HIGH', 'LOW', 'MENS', 'HUMAN', 'BACTERIE', 'BACTERIUM', 'START', 'STOP', 'JA', 'NEE', 'YES', 'NO']);
+const isAbbr = t => !CAPSWORD.has(t) && !/^[IVX]+$/.test(t) && t !== 'PDB' && !RX.pdb.test(t) && (/\p{Lu}.*\p{Lu}/u.test(t) || /\p{Lu}.*\d|\d.*\p{Lu}/u.test(t));
 /* secundair kent ook: sedimentatiewaarden van ribosomen (70S, 80S, 30S …) en chemische groepen */
-const secKnown = t => SEC_OK.has(t) || /^\d{1,2}S$/.test(t);
+const CHEM = /^(?:[A-Z][a-z]?[₀-₉]*)+[⁰-⁹¹²³⁺⁻]*$/;              // formules en groepen: CH₃, PO₄⁻, H₃N⁺, SH, SeH
+const secKnown = t => SEC_OK.has(t) || /^\d{1,2}S$/.test(t) || /^C\d′?$/.test(t) || (CHEM.test(t) && /[₀-₉¹²³⁺⁻]|^(?:SH|HS|SeH|OH|CH|NH)$/.test(t));
 /* woorden; samengestelde woorden (helper-RNA, NF-κB, pro-MMP-1) worden in hun delen bekeken. Codons en sequenties (AUG, TATA) tellen niet. */
-const tokens = s => s.split(/[\s,.;:!?()[\]{}«»"“”‘’'…→←↑↓·+=×/|]+/).flatMap(w => w.split(/[-–]/)).map(w => w.replace(/^[′']+/, '')).filter(w => w && !/^[ACGTUN]+$/.test(w));
+const tokens = s => s.split(/[\s,.;:!?()[\]{}«»"“”‘’'…→←↑↓·+=×/|]+/).flatMap(w => w.split(/[-–]/)).map(w => w.replace(/^[′']+/, '')).filter(w => w && !/^[ACGTUN]+s?$/.test(w)).map(w => (/^[\p{L}\d]*\p{Lu}[\p{L}\d]*s$/u.test(w) && w.length > 3 ? w.replace(/[’']?s$/, '') : w));   // meervoud: RNAs → RNA
 
 /* ---------- hulpjes ---------- */
 const tx = v => (v == null ? '' : typeof v === 'string' ? v : L(v) ?? '');
@@ -76,7 +78,7 @@ function hobbyFallback(x) {                        // zelfde logica als stepText
 function figureTexts(id, def) {
   const per = new Map();                            // tekst → Set(stap)
   const layer = document.createElement('div'); stage.append(layer);
-  const add = (s, k) => { s = norm(s); if (!s || /laden…|Loading|loading…/.test(s)) return;   // laadtekst van 3D: verdwijnt meteen
+  const add = (s, k) => { s = norm(s); if (!s || /laden( uit de|…)|Loading|loading…/.test(s)) return;   // laadtekst van 3D: verdwijnt meteen
     if (!per.has(s)) per.set(s, new Set()); per.get(s).add(k); };
   /* enkel wat echt in beeld staat: geen tekst in een verborgen laag (opacity < 0,15, display none) */
   const vis = el => {
@@ -118,7 +120,8 @@ function figureTexts(id, def) {
 
 /* ---------- controle ---------- */
 const found = [];
-const flag = (id, step, lvl, waar, soort, tekst, detail) => found.push({ id, step, lvl, waar, soort, tekst, detail });
+let ORIG = '';                                     // originele figuurtekst (de sleutel voor labels-fix.js / labels-sec.js / PRO_LABELS)
+const flag = (id, step, lvl, waar, soort, tekst, detail) => found.push({ id, step, lvl, waar, soort, tekst, detail, ...(waar === 'figuur' && ORIG !== tekst ? { orig: ORIG } : {}) });
 function check(id, step, lvl, waar, s, explained) {
   if (!s) return;
   if (lvl === 'hoger') {
@@ -129,7 +132,9 @@ function check(id, step, lvl, waar, s, explained) {
   for (const [soort, re] of Object.entries(RX)) {
     if (lvl === 'secundair' && !['residu', 'pdb', 'angstrom'].includes(soort)) continue;
     if (soort === 'aminozuur' && waar !== 'figuur') continue;      // in zinnen: 'Met behulp…' is geen methionine
-    const m = s.match(re); if (m) flag(id, step, lvl, waar, soort, s, m[0]);
+    const m = s.match(re); if (!m) continue;
+    if (soort === 'residu' && explained.has(m[0])) continue;      // bv. Sec61, door de tekst van dit niveau uitgelegd
+    flag(id, step, lvl, waar, soort, s, m[0]);
   }
   const known = lvl === 'hobby' ? t => HOBBY_OK.has(t) : secKnown;
   for (const t of new Set(tokens(s))) if (isAbbr(t) && !known(t) && !explained.has(t)) flag(id, step, lvl, waar, 'afkorting', s, t);
@@ -161,7 +166,7 @@ for (const [id, def] of Object.entries(SCENES)) {
       const st = [...steps].filter(i => lvl === 'hoger' || core(i));
       if (!st.length) continue;
       const v = shown(t, lvl, id); if (!v) continue;
-      check(id, st[0], lvl, 'figuur', norm(String(v)), explained);
+      ORIG = t; check(id, st[0], lvl, 'figuur', norm(String(v)), explained);
     }
   }
 }
