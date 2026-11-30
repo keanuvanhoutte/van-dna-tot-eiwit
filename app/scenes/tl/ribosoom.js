@@ -239,8 +239,8 @@ function glRenderer(svg, hitBox, cats = CATS, { radA = 9 } = {}) {
 }
 
 /*
- * Cartoonvorm (schakelaar naast ⚙, look3d.js): een echte 3Dmol-cartoon van 6Y0G — eiwitten met spiralen (α-helix) en pijlen
- * (β-streng), rRNA als band langs de fosfaten. Bron: de ruggengraatkopie data/pdb/6Y0G.cif (eiwit N/CA/C/O, nucleotiden P + OP2;
+ * Cartoonvorm (schakelaar naast ⚙, look3d.js): een echte 3Dmol-cartoon van 6Y0G — eiwitten met spiralen (α-helix)
+ * en brede banden, rRNA als band langs de fosfaten. Bron: de ruggengraatkopie data/pdb/6Y0G.cif (eiwit N/CA/C/O, nucleotiden P + OP2;
  * tools/pdb-ruggengraat.py --licht). FRAME zet die coördinaten in het assenstelsel van RIBO (draaiing + verschuiving, gepast op
  * de P-atomen van het 18S rRNA; afwijking 0,5 Å = de afronding van RIBO), zodat de cartoon precies ligt waar de bollen lagen.
  * - Elke soort (r18, p40, r28, ...) is een eigen 3Dmol-model: een nieuwe kleur = de kleurbuffer overschrijven (geen nieuwe
@@ -248,6 +248,10 @@ function glRenderer(svg, hitBox, cats = CATS, { radA = 9 } = {}) {
  * - Twee lagen onder de SVG: het ribosoom en, erboven, de tRNA's (eigen dekking), met dezelfde camera als proj():
  *   orthografisch, draaiing th rond y en ph rond x, S px per Å, oorsprong op (cx, cy) in SVG-eenheden.
  */
+/* banddikte (3Dmol: width = breedte van de band, thickness = dikte). Iets dikker dan de standaard, zodat de banden ook in het
+ * overzicht leesbaar zijn (vergeleken met standaard en veel dikker op 30-11-2026). Eiwit: bredere band; de pijlen van de β-strengen
+ * vallen dan weg (3Dmol tekent ze enkel zonder width), maar zijn op deze schaal toch niet te zien. */
+const BAND = { r: { width: 1.7, thickness: .9 }, p: { width: .9, thickness: .7 }, t: { width: 2.6, thickness: 1.1 } };
 const FRAME = { R: [[0.707941, 0.678678, 0.195491], [0.074259, -0.346784, 0.935001], [0.702357, -0.647408, -0.2959]], t: [-377.5831, -143.2166, 50.9426] };
 const CAT_OF = c => c === 'S2' ? 'r18' : c === 'L5' ? 'r28' : c === 'L8' ? 'r58' : c === 'L7' ? 'r5' : c === 'D4' ? 'tA' : c === 'B4' ? 'tP' : c === 'A4' ? null : c[0] === 'S' ? 'p40' : 'p60';
 /* quaternion van de draaiing in proj(): eerst rond y over th, dan kantelen rond x over ph (rijen van de matrix) */
@@ -289,7 +293,7 @@ function cartoonLayer(svg, onReady) {
         const v = vs[k[0] === 't' ? 1 : 0];
         const m = v.addModel(undefined, '', { cartoonQuality: 6 });
         m.addAtoms(by[k]);
-        const st = { cartoon: k[0] === 't' ? { color: '#ffffff', width: 2.2, thickness: .8 } : { color: '#ffffff' } };   // tRNA's (waar de stappen 6–8 over gaan): bredere band
+        const st = { cartoon: { color: '#ffffff', ...BAND[k[0] === 't' ? 't' : k[0] === 'r' ? 'r' : 'p'] } };
         for (const at of m.atoms) { const { x, y, z } = at; at.x = a * x + b * y + c * z + tx; at.y = d * x + e * y + f * z + ty; at.z = g * x + h * y + i * z + tz; at.style = st; }
         v.render();                                 // geometrie maken (één keer)
         ms[k] = m;
@@ -340,7 +344,9 @@ function cartoonLayer(svg, onReady) {
         const center = (W / 2) / ppa / Math.tan(Math.PI / 180 * v.camera.fov);
         v.setView([0, 0, 0, v.camera.position.z - center, q[0], q[1], q[2], q[3], (ox + cx * k - W / 2) / ppa, -(oy + cy * k - H / 2) / ppa]);
       });
-      boxes[0].style.opacity = f1(op); boxes[1].style.opacity = f1(trOp);
+      /* gedimd ribosoom (stappen over tRNA's, koppelplaats en tunnel): als cartoon nog lichter dan als bollen — honderden
+         doorschijnende linten werden anders een troebele kluwen achter de tRNA's */
+      boxes[0].style.opacity = f1(op < 1 ? op * .55 : op); boxes[1].style.opacity = f1(trOp);
       return true;
     },
     hide() { last = null; for (const b of boxes) b.style.opacity = '0'; },
@@ -357,8 +363,8 @@ export default {
   org: { nl: 'mens (vergelijking met bacterie)', en: 'human (compared with bacteria)' },
   legend: [[C.rrna, 'rRNA'], [C.prot, { nl: 'ribosomale eiwitten', en: 'ribosomal proteins' }], ['#8df0dc', '40S'], ['#23a88f', '60S'], [TRNA_SITE.P, { nl: 'tRNA (P-plaats)', en: 'tRNA (P site)' }], [TRNA_SITE.A, { nl: 'tRNA (A-plaats)', en: 'tRNA (A site)' }], [C.rna, 'mRNA']],
   extra: {
-    nl: '<p style="font-size:13px;color:#93a0bb">De vorm is getekend uit echte atoomposities in PDB 6Y0G (humaan 80S-ribosoom met tRNA in A- en P-plaats, cryo-EM 3,2 Å): één P-atoom per 2–3 nucleotiden en één Cα per 4 aminozuren, elk als dikke bol, zodat ze samen de buitenvorm van elke helft geven. Flexibele rRNA-uitsteeksels die niet gemodelleerd zijn, ontbreken. Met de knop Cartoon zie je dezelfde structuur als ketens: eiwitten met spiralen en pijlen, rRNA en tRNA als band.</p>',
-    en: '<p style="font-size:13px;color:#93a0bb">The shape is drawn from real atom positions in PDB 6Y0G (human 80S ribosome with tRNA in the A and P sites, cryo-EM 3.2 Å): one P atom per 2–3 nucleotides and one Cα per 4 amino acids, each drawn as a thick ball so that together they give the outer shape of each half. Flexible rRNA expansion segments that were not modelled are missing. With the Cartoon button you see the same structure as chains: proteins with spirals and arrows, rRNA and tRNA as a band.</p>' },
+    nl: '<p style="font-size:13px;color:#93a0bb">De vorm is getekend uit echte atoomposities in PDB 6Y0G (humaan 80S-ribosoom met tRNA in A- en P-plaats, cryo-EM 3,2 Å): één P-atoom per 2–3 nucleotiden en één Cα per 4 aminozuren, elk als dikke bol, zodat ze samen de buitenvorm van elke helft geven. Flexibele rRNA-uitsteeksels die niet gemodelleerd zijn, ontbreken. Met de knop Cartoon zie je dezelfde structuur als ketens: eiwitten met spiralen (helices), rRNA en tRNA als band.</p>',
+    en: '<p style="font-size:13px;color:#93a0bb">The shape is drawn from real atom positions in PDB 6Y0G (human 80S ribosome with tRNA in the A and P sites, cryo-EM 3.2 Å): one P atom per 2–3 nucleotides and one Cα per 4 amino acids, each drawn as a thick ball so that together they give the outer shape of each half. Flexible rRNA expansion segments that were not modelled are missing. With the Cartoon button you see the same structure as chains: proteins with spirals (helices), rRNA and tRNA as a band.</p>' },
   simplified: {
     nl: 'Grofkorrelig model (steekproef van de atomen, als gesloten vorm getekend; geen echt berekend oppervlak). De E-plaats is in deze structuur leeg en wordt aangeduid met een label. De afstand tot de tunneluitgang is gemeten in dit model (≈ 90 Å; literatuur: ≈ 80–100 Å). Massa\'s en S-waarden zijn afgerond.',
     en: 'Coarse-grained model (a sample of the atoms, drawn as a closed shape; not a true computed surface). The E site is empty in this structure and is marked with a label. The distance to the tunnel exit was measured in this model (≈ 90 Å; literature: ≈ 80–100 Å). Masses and S values are rounded.' },
@@ -486,7 +492,7 @@ export default {
         if (!wantToon) toon?.hide();
         if (trace) body.off(P, proj, sep, S * 9); else body.draw(P, proj, sep, col, alpha, S * 9, op);
         // tRNA's en mRNA (bovenop)
-        const line = pts => pts.map((p, i) => { const [X, Y] = proj(p); return `${i ? 'L' : 'M'}${X.toFixed(1)},${Y.toFixed(1)}`; }).join('');
+        const line = (pts, dy = 0) => pts.map((p, i) => { const [X, Y] = proj(p, dy); return `${i ? 'L' : 'M'}${X.toFixed(1)},${Y.toFixed(1)}`; }).join('');
         const avg = (arr, ix) => ix.reduce((a, j) => a.map((v, q) => v + arr[j][q] / ix.length), [0, 0, 0]);
         /* tRNA's: belichte bollen (één per nucleotide uit 6Y0G) in dezelfde stijl als het ribosoom, geel per plaats (TRNA_SITE:
            P geel, A lichtgeel; zoals in de 3D-scènes van de bacterie). Live in een eigen WebGL-laag boven het ribosoom; zonder
@@ -507,20 +513,20 @@ export default {
         }
         $('rb-tg').setAttribute('opacity', f1(trOp));
         { // mRNA met donkere rand en codons in twee tinten, zodat je de leesrichting en de drietallen ziet
-          const m = $('rb-mrna'); m.setAttribute('d', line(P.mrna)); m.setAttribute('stroke', '#04070f'); m.setAttribute('stroke-width', f1(S * 6 + 5));
+          const m = $('rb-mrna'); m.setAttribute('d', line(P.mrna, -sep)); m.setAttribute('stroke', '#04070f'); m.setAttribute('stroke-width', f1(S * 6 + 5));
           let cod = '';
           for (let j = frame - 3; j < P.mrna.length; j += 3) {
             const a = Math.max(0, j), b = Math.min(P.mrna.length - 1, j + 3);
             if (b <= a) continue;
-            cod += `<path d="${line(P.mrna.slice(a, b + 1))}" stroke="${((j - frame) / 3) % 2 ? '#ffc08a' : C.rna}" stroke-width="${f1(S * 6)}" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>`;
+            cod += `<path d="${line(P.mrna.slice(a, b + 1), -sep)}" stroke="${((j - frame) / 3) % 2 ? '#ffc08a' : C.rna}" stroke-width="${f1(S * 6)}" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>`;
           }
           $('rb-mcod').innerHTML = cod;
           $('rb-mg').setAttribute('opacity', f1(stepVal(K.mrna, s)));
         }
         const L2 = k => proj(LM[k]);
         const [tx, ty] = L2('elA'); $('rb-tAnc').setAttribute('cx', f1(tx + 110)); $('rb-tAnc').setAttribute('cy', f1(ty + 40));   // rechts naast het tRNA, niet onder de PTC-tekst
-        const mEnd = proj(P.mrna[P.mrna.length - 1]); $('rb-mA').setAttribute('cx', f1(mEnd[0] + 30)); $('rb-mA').setAttribute('cy', f1(mEnd[1] + 16));
-        $('rb-bgA').setAttribute('cx', f1(cx + 60)); $('rb-bgA').setAttribute('cy', f1(cy + 360 * sc));
+        const mEnd = proj(P.mrna[P.mrna.length - 1], -sep);   // het mRNA hoort bij de 40S: schuift mee als de helften uit elkaar gaan $('rb-mA').setAttribute('cx', f1(mEnd[0] + 30)); $('rb-mA').setAttribute('cy', f1(mEnd[1] + 16));
+        { const k = Math.min(1, sep / 55); $('rb-bgA').setAttribute('cx', f1(cx + 60 + 260 * k)); $('rb-bgA').setAttribute('cy', f1(cy + 360 * sc - 40 * k)); }   // onder het ribosoom; helften uit elkaar: rechts naast de 40S (anders onder de staptekst)
 
         // overlays per stap
         let o = '', dcS = '', ptcS = '', tunS = '';
