@@ -579,7 +579,7 @@ Bevindingen per animatie (hoog = enzym raakt zijn doelwit niet / tekst noemt iet
 - [x] [laag] stap 5 — EF-Tu (met kirromycine) raakt het tRNA in de A-plaats niet duidelijk; label "geen dissociatie" valt over het tRNA → EF-Tu om het tRNA-uiteinde leggen, label verplaatsen
 
 ### adeno
-- [!] [laag] stap 3 — het virus hangt klein boven de CAR-receptoren; enkel het puntje van één vezel komt tot bij CAR → de knop van de onderste vezel duidelijk op de kop van CAR laten rusten
+- [ ] [laag] stap 3 — (overgedragen 30-11 aan sessie "Procesvoorstelling beoordeling", die adeno.js bewerkt en dit meeneemt) het virus hangt klein boven de CAR-receptoren; enkel het puntje van één vezel komt tot bij CAR → de knop van de onderste vezel duidelijk op de kop van CAR laten rusten
 
 ### lokalisatie
 - [x] [laag] stap 5 — "het eiwit laat het label los": ZBP1 is gewoon verdwenen → ZBP1 los naast het mRNA tonen, weg van de zipcode
@@ -601,4 +601,4 @@ Bevindingen per animatie (hoog = enzym raakt zijn doelwit niet / tekst noemt iet
 
 ### basenparing
 - [x] [laag] stap 6 — onderaan de stapel overlappen de basenparen (A–T over G–C), wat rommelig oogt → gelijke tussenafstand en draaiing aanhouden tot onderaan
-- [x] Eindcontrole ronde "niets mag zweven" (30-11): alle 828 stappen van de 2D-animaties opnieuw geladen, 0 consolefouten; 57 animaties zichtbaar aangepast. Open: adeno stap 3 (bestand bezet door een andere sessie); signaal/cel/kern zijn overzichtsscènes met één eindbeeld — beslist 30-11: zo laten.
+- [x] Eindcontrole ronde "niets mag zweven" (30-11): alle 828 stappen van de 2D-animaties opnieuw geladen, 0 consolefouten; 57 animaties zichtbaar aangepast. Open: adeno stap 3 (overgedragen aan de sessie die adeno.js bewerkt); signaal/cel/kern zijn overzichtsscènes met één eindbeeld — beslist 30-11: zo laten.
