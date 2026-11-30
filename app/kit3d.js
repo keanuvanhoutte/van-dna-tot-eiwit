@@ -60,13 +60,17 @@ export const ghost = (r = 4.2, op = .1, color = RIBO3D.ghost, thin = 3) => ({ sp
  * automatisch een cartoon in dezelfde kleur (helices als spiralen, β-strengen als pijlen, RNA/DNA als band) — overzichtelijker
  * dan duizenden bollen. Gedimde (doorschijnende) bollen blijven een zacht bolletjesomhulsel, maar alleen op de Cα/P-atomen
  * (bb: true; een doorschijnende cartoon is in 3Dmol bijna onzichtbaar). Een bol met `keep: true` blijft een bol (merkteken,
- * bv. een actieve plaats); stokjes blijven stokjes. Ribosomen (handboekstijl, gesloten vorm) staan hier bewust niet in. */
-export const CARTOON = new Set(['7QXA', '6RO4', '7W1Y', '7PFO', '8BQ2', '7W1M', '6MSB', '6M0J', '7RFW']);
+ * bv. een actieve plaats); stokjes blijven stokjes. Ribosomen (6ZTJ, 5AFI; --licht: RNA als band zonder sporten): het
+ * lichaam blijft een gesloten vorm uit grote bollen, tRNA/mRNA/EF-Tu worden cartoon. */
+export const CARTOON = new Set(['7QXA', '6RO4', '7W1Y', '7PFO', '8BQ2', '7W1M', '6MSB', '6M0J', '7RFW', '6ZTJ', '5AFI']);
 export const BB = ['CA', 'P'];
 export function toCartoon(st) {
   const s = st?.sphere;
   if (!s || s.keep || st.stick) return st;
   if ((s.opacity ?? 1) < 1) return { ...st, sphere: { ...s, bb: true } };
+  // grote vulbollen (straal ≥ 7, ribosoomstijl): het ribosoomlichaam blijft een gesloten vorm (als cartoon een warboel
+  // van draadjes); alleen de kleine onderdelen (tRNA, mRNA …) worden cartoon
+  if ((s.radius ?? 0) >= 7) return { ...st, sphere: { ...s, bb: true } };
   const c = { color: s.color ?? RIBO3D.ghost };
   if (s.colorfunc) { delete c.color; c.colorfunc = s.colorfunc; }
   // bewust dikke bollen (straal ≥ 3: het onderdeel waar de stap over gaat): RNA/DNA wordt een dikke buis (fat), zodat een

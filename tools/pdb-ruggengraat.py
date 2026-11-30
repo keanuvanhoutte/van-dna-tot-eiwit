@@ -2,6 +2,7 @@
 echte cartoon kan tekenen (helices als spiralen, beta-strengen als pijlen, RNA/DNA als band).
 
     py -3.12 tools/pdb-ruggengraat.py 7QXA 6RO4 ...
+    py -3.12 tools/pdb-ruggengraat.py --licht 6ZTJ 5AFI   # RNA/DNA enkel P + OP2: band zonder sporten (grote ribosomen)
 
 - Haalt het volledige mmCIF van RCSB (files.rcsb.org) en houdt per eiwit N, CA, C, O en per nucleotide de
   suiker-fosfaatketen + N1/N3 (voor de sporten) over (alternatieve conformatie A, model 1, geen waterstof).
@@ -17,6 +18,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 PROT = {'N', 'CA', 'C', 'O'}
 NUC = {'P', 'OP1', 'OP2', "O5'", "C5'", "C4'", "O4'", "C3'", "O3'", "C2'", "O2'", "C1'", 'N1', 'N3'}
+NUC_LICHT = {'P', 'OP2'}
 NUCRES = {'A', 'C', 'G', 'U', 'DA', 'DC', 'DG', 'DT', 'DU', 'I', 'DI'}
 COLS = ['group_PDB', 'id', 'type_symbol', 'label_atom_id', 'label_alt_id', 'label_comp_id', 'label_asym_id', 'label_entity_id',
         'label_seq_id', 'pdbx_PDB_ins_code', 'Cartn_x', 'Cartn_y', 'Cartn_z', 'occupancy', 'B_iso_or_equiv', 'pdbx_formal_charge',
@@ -72,7 +74,8 @@ def key(r):
     return (r['auth_seq_id'], r.get('pdbx_PDB_ins_code', '?'), r['label_atom_id'])
 
 
-def main(code):
+def main(code, licht=False):
+    nuc = NUC_LICHT if licht else NUC
     dst = ROOT / 'data' / 'pdb' / f'{code}.cif'
     old_text = dst.read_text(encoding='utf-8')
     header = [l for l in old_text.splitlines()[:4] if l.startswith('#') and len(l) > 2]
@@ -89,7 +92,7 @@ def main(code):
 
     def keep(r):
         if r['group_PDB'] != 'ATOM': return False
-        return r['label_atom_id'] in (NUC if r['label_comp_id'] in NUCRES else PROT)
+        return r['label_atom_id'] in (nuc if r['label_comp_id'] in NUCRES else PROT)
 
     oldchains = {}
     for r in old: oldchains.setdefault(r['auth_asym_id'], []).append(r)
@@ -126,7 +129,8 @@ def main(code):
         for r in rows:                                   # rest van de bestaande kopie (ligand, volledige zijketens)
             if key(r) in bb: continue
             out.append(dict(r, id=str(nid))); nid += 1
-    note = (f'# Ruggengraatkopie (30-11-2026, tools/pdb-ruggengraat.py): eiwit N/CA/C/O, nucleotiden suiker-fosfaat + N1/N3, '
+    note = (f'# Ruggengraatkopie (30-11-2026, tools/pdb-ruggengraat.py): eiwit N/CA/C/O, nucleotiden '
+            + ('P + OP2, ' if licht else 'suiker-fosfaat + N1/N3, ') +
             f'zelfde ligging en ketennamen als de vorige CA/P-kopie ({len(old)} -> {len(out)} atomen)')
     text = '\n'.join([f'data_{code}', note] + ['# Vorige kopie: ' + h[2:] for h in header if 'Ruggengraatkopie' not in h] + ['#', 'loop_'] + [f'_atom_site.{c}' for c in COLS]
                      + [fmt(r) for r in out] + ['#', ''])
@@ -135,4 +139,6 @@ def main(code):
 
 
 if __name__ == '__main__':
-    for c in sys.argv[1:]: main(c.upper())
+    licht = '--licht' in sys.argv
+    for c in sys.argv[1:]:
+        if not c.startswith('--'): main(c.upper(), licht)

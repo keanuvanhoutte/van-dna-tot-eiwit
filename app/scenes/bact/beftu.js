@@ -2,7 +2,7 @@ import { structure3d, RIBO3D, blob, ghost } from '../../kit3d.js';
 import { C } from '../../kit.js';
 
 /* PDB 5AFI: E. coli 70S-ribosoom met EF-Tu, aminoacyl-tRNA en het antibioticum kirromycine, cryo-EM 2,9 Å (Fischer et al., Nature 2015).
- * Lokale kopie data/pdb/5AFI.cif: ribosoom (rRNA + r-eiwitten) ingekort tot CA/P-atomen (bolletjesmodel); tRNA's, mRNA, EF-Tu en de
+ * Lokale kopie data/pdb/5AFI.cif: ribosoom (rRNA + r-eiwitten) ingekort tot de ruggengraat (tools/pdb-ruggengraat.py --licht); tRNA's, mRNA, EF-Tu en de
  * liganden kirromycine (KIR), GDP en fMet (FME) volledig. Ketens (auth, nagekeken via de RCSB-API 14-11-2026):
  *   a 16S-rRNA · b–u eiwitten S2–S21 · A 23S-rRNA · B 5S-rRNA · C–Z en 0–6 eiwitten van de 50S
  *   v fMet-tRNA-fMet in de P-plaats (FME aan A77) · w tweede kopie tRNA-fMet (verder van de A-plaats: v–y 52 Å, w–y 90 Å)
@@ -14,7 +14,7 @@ const S30P = 'bcdefghijklmnopqrstu'.split('');
 const S50P = 'CDEFGHIJKLMNOPQRSTUVWXYZ0123456'.split('');
 const R = RIBO3D;
 const COL = { r16: R.r30, p30: R.p30, r23: R.r50, p50: R.p50, mrna: R.mrna, tP: R.tP, tW: R.tE, tA: R.tA, eftu: '#9b7bff', gdp: '#5fd3e6', kir: '#ff6b6b' };
-/* ribosoom in de gedeelde handboekstijl (grote bollen op CA/P), tRNA's/mRNA/EF-Tu in het overzicht ook als bollen (alleen P/CA) */
+/* ribosoom in de gedeelde handboekstijl (grote bollen op CA/P, kit3d: straal ≥ 7 blijft bol); tRNA's en mRNA worden cartoon (dikke buis) */
 const RNA = c => blob(c, 9), PROT = c => blob(c, 8), TR = c => blob(c, 5.5);
 /* gedimd ribosoom: één rustige, doorschijnende vorm */
 const RIBO = [{ sel: { chain: ['a', ...S30P] }, style: ghost(7, .16, undefined, 8) }, { sel: { chain: ['A', 'B', ...S50P] }, style: ghost(7, .1, undefined, 8) },   // close-ups: maar 1 op 8 bollen (anders te veel grafisch werk vlak voor de camera)
@@ -22,17 +22,18 @@ const RIBO = [{ sel: { chain: ['a', ...S30P] }, style: ghost(7, .16, undefined, 
   { sel: { chain: ['v', 'w', 'x', 'y'] }, style: { cartoon: { color: R.ghost, opacity: .22 } } }, { sel: { chain: 'z', hetflag: false }, style: { cartoon: { color: R.ghost, opacity: .22 } } }];
 const TRNA = (ch, col, label) => ({ sel: { chain: ch }, style: { cartoon: { color: col, thickness: .6 }, stick: { color: col, radius: .16 } }, label });
 const EFTU = (label) => ({ sel: { chain: 'z', hetflag: false }, style: { cartoon: { color: COL.eftu } }, label });
-const TOTAL = [{ sel: { chain: 'z', atom: 'CA' }, style: blob(COL.eftu, 5), label: L3('EF-Tu + tRNA', 'EF-Tu + tRNA'), labelColor: COL.eftu, labelOff: [0, 80] }];
+const TOTAL = [{ sel: { chain: 'z', atom: 'CA' }, style: { cartoon: { color: COL.eftu }, sphere: { color: COL.eftu, radius: 5, keep: true } },   // overzicht: EF-Tu als vorm (cartoon is op deze schaal te klein)
+  label: L3('EF-Tu + tRNA', 'EF-Tu + tRNA'), labelColor: COL.eftu, labelOff: [0, 80] }];
 // de andere tRNA's op de achtergrond houden in de stappen over EF-Tu zelf
 const OTHER_T = { sel: { chain: ['v', 'w'] }, style: { cartoon: { color: '#4d4633', thickness: .4 } } };
 const LIG = (resn, col, label) => ({ sel: { resn }, style: { stick: { color: col, radius: .3 }, sphere: { color: col, radius: .55 } }, label });
 const base = [
   { sel: { chain: 'a' }, style: RNA(COL.r16) }, { sel: { chain: S30P }, style: PROT(COL.p30) },
   { sel: { chain: ['A', 'B'] }, style: RNA(COL.r23) }, { sel: { chain: S50P }, style: PROT(COL.p50) },
-  { sel: { chain: 'x', atom: 'P' }, style: blob(COL.mrna, 3.6) },
-  { sel: { chain: 'v', atom: 'P' }, style: TR(COL.tP) }, { sel: { chain: 'w', atom: 'P' }, style: TR(COL.tW) },
-  { sel: { chain: 'y', atom: 'P' }, style: TR(COL.tA) },
-  { sel: { chain: 'z', atom: 'CA' }, style: blob(COL.eftu, 4.5) },
+  { sel: { chain: 'x' }, style: blob(COL.mrna, 3.6) },
+  { sel: { chain: 'v' }, style: TR(COL.tP) }, { sel: { chain: 'w' }, style: TR(COL.tW) },
+  { sel: { chain: 'y' }, style: TR(COL.tA) },
+  { sel: { chain: 'z', hetflag: false }, style: blob(COL.eftu, 4.5) },
   // GDP en kirromycine (KIR) pas tonen in de stappen die erover gaan
 ];
 
@@ -44,11 +45,11 @@ export default structure3d({
   legend: [[COL.r16, '16S-rRNA (30S)'], [COL.r23, '23S/5S-rRNA (50S)'], [COL.mrna, 'mRNA'], [COL.tP, L3('start-tRNA (P-plaats)', 'start tRNA (P site)')], [COL.tA, L3('nieuw tRNA (Phe)', 'new tRNA (Phe)')],
     [COL.tW, L3('tweede start-tRNA (E-plaats)', 'second start tRNA (E site)')], [COL.eftu, 'EF-Tu'], [COL.gdp, 'GDP'], [COL.kir, L3('kirromycine (antibioticum)', 'kirromycin (antibiotic)')]],
   extra: {
-    nl: '<p style="font-size:13px;color:#93a0bb">Echte cryo-EM-structuur van het E. coli-ribosoom met EF-Tu en een tRNA, vastgezet met het antibioticum kirromycine (Fischer et al., <i>Nature</i> 2015). Het ribosoom: één grote bol per bouwsteen (samen de buitenvorm); tRNA’s, mRNA en EF-Tu volledig in de detailstappen. Sleep om te draaien, scroll om te zoomen.</p>',
-    en: '<p style="font-size:13px;color:#93a0bb">Real cryo-EM structure of the E. coli ribosome with EF-Tu and a tRNA, locked in place with the antibiotic kirromycin (Fischer et al., <i>Nature</i> 2015). The ribosome: one large ball per building block (together the outer shape); tRNAs, mRNA and EF-Tu in full in the close-up steps. Drag to rotate, scroll to zoom.</p>' },
+    nl: '<p style="font-size:13px;color:#93a0bb">Echte cryo-EM-structuur van het E. coli-ribosoom met EF-Tu en een tRNA, vastgezet met het antibioticum kirromycine (Fischer et al., <i>Nature</i> 2015). Het ribosoom: één grote bol per bouwsteen (samen de buitenvorm); tRNA’s en mRNA als buis, en in de detailstappen volledig. Sleep om te draaien, scroll om te zoomen.</p>',
+    en: '<p style="font-size:13px;color:#93a0bb">Real cryo-EM structure of the E. coli ribosome with EF-Tu and a tRNA, locked in place with the antibiotic kirromycin (Fischer et al., <i>Nature</i> 2015). The ribosome: one large ball per building block (together the outer shape); tRNAs and mRNA as a tube, and in full in the close-up steps. Drag to rotate, scroll to zoom.</p>' },
   simplified: {
-    nl: 'Dit is één momentopname: EF-Tu heeft zijn GTP al tot GDP omgezet, maar kirromycine houdt het nog op het ribosoom vast. Zonder antibioticum zou EF-Tu op dat moment loslaten. In het bestand zit nog een tweede kopie van het start-tRNA (keten w); die ligt op de E-plaats, tegen het mRNA vóór het startcodon, en is okerbruin getekend. Het ribosoom is als grote bollen getekend (één per aminozuur of nucleotide) om snel te laden en vlot te draaien.',
-    en: 'This is one snapshot: EF-Tu has already turned its GTP into GDP, but kirromycin still holds it on the ribosome. Without the antibiotic EF-Tu would let go at that moment. The file also contains a second copy of the start tRNA (chain w); it lies in the E site, against the mRNA before the start codon, and is drawn ochre brown. The ribosome is drawn as large balls (one per amino acid or nucleotide) so it loads quickly and turns smoothly.' },
+    nl: 'Dit is één momentopname: EF-Tu heeft zijn GTP al tot GDP omgezet, maar kirromycine houdt het nog op het ribosoom vast. Zonder antibioticum zou EF-Tu op dat moment loslaten. In het bestand zit nog een tweede kopie van het start-tRNA (keten w); die ligt op de E-plaats, tegen het mRNA vóór het startcodon, en is okerbruin getekend. Het ribosoom is als grote bollen getekend (één per aminozuur of nucleotide), zodat de buitenvorm duidelijk is; tRNA’s en mRNA zijn buizen.',
+    en: 'This is one snapshot: EF-Tu has already turned its GTP into GDP, but kirromycin still holds it on the ribosome. Without the antibiotic EF-Tu would let go at that moment. The file also contains a second copy of the start tRNA (chain w); it lies in the E site, against the mRNA before the start codon, and is drawn ochre brown. The ribosome is drawn as large balls (one per amino acid or nucleotide) so the outer shape is clear; tRNAs and mRNA are tubes.' },
   base,
   dimOpacity: false,
   outline: { width: .3 },

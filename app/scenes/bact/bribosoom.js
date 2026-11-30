@@ -2,7 +2,7 @@ import { structure3d, RIBO3D, blob, ghost } from '../../kit3d.js';
 import { C } from '../../kit.js';
 
 /* PDB 6ZTJ: E. coli 70S-ribosoom gekoppeld aan RNA-polymerase via NusG ("expressoom"), cryo-EM 3,4 Å (Webster et al., Science 2020).
- * Lokale kopie data/pdb/6ZTJ.cif is ingekort tot de ruggengraat (CA- en P-atomen: 176 970 → 14 200 atomen), daarom een bolletjesmodel.
+ * Lokale kopie data/pdb/6ZTJ.cif is ingekort tot de ruggengraat (tools/pdb-ruggengraat.py --licht); grote bollen alleen op CA/P (kit3d.CARTOON).
  * Ketens (auth, nagekeken via de RCSB-API 04-11-2026):
  *   30S: AA 16S-rRNA · AB–AU en AY eiwitten S2–S21 en S1 (AJ = S10, de plek waar NusG bindt)
  *   AV mRNA · AW tRNA-fMet (P-plaats, zonder aminozuur in deze structuur) · AX Phe-tRNA (A-plaats)
@@ -16,7 +16,7 @@ const B50 = 'CDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c => 'B' + c).concat(['B1',
 const POL = ['CA', 'CB', 'CC', 'CD', 'CE'];
 const R = RIBO3D;
 const COL = { r16: R.r30, p30: R.p30, r23: R.r50, p50: R.p50, mrna: R.mrna, tP: R.tP, tA: R.tA, pol: '#9b7bff', nusg: '#7fdc6a', dna: C.dna, us10: '#ff8f8f' };
-/* gesloten vorm uit grote bollen op de CA/P-atomen (de lokale kopie bevat alleen die atomen); tRNA's en DNA kleiner, zodat hun vorm leesbaar blijft */
+/* gesloten vorm uit grote bollen op de CA/P-atomen; tRNA's, mRNA en DNA kleiner → kit3d tekent ze als dikke buis */
 const RNA = c => blob(c, 9), PROT = c => blob(c, 8), THIN = c => blob(c, 3.2), TR = c => blob(c, 5.5);
 const S30 = ['AA', ...A], S50 = ['BA', 'BB', ...B50], OTHER = ['AV', 'AW', 'AX', 'CF', 'CN', 'CT'];
 /* gedimd: één rustige, doorschijnende vorm */
@@ -36,11 +36,11 @@ export default structure3d({
   legend: [[COL.r16, '16S-rRNA (30S)'], [COL.r23, '23S/5S-rRNA (50S)'], [COL.p30, L3('ribosoomeiwitten', 'ribosomal proteins')], [COL.mrna, 'mRNA'], [COL.tP, L3('tRNA (P-plaats)', 'tRNA (P site)')], [COL.tA, L3('tRNA (A-plaats)', 'tRNA (A site)')],
     [COL.pol, L3('RNA-polymerase', 'RNA polymerase')], [COL.nusg, 'NusG'], [COL.dna, 'DNA']],
   extra: {
-    nl: '<p style="font-size:13px;color:#93a0bb">Echte cryo-EM-structuur van het "expressoom" (Webster et al., <i>Science</i> 2020): het E. coli-ribosoom en het RNA-polymerase op hetzelfde mRNA, verbonden door NusG. Om snel te laden en vlot te draaien staat er één grote bol per bouwsteen; samen geven ze de buitenvorm.</p>',
-    en: '<p style="font-size:13px;color:#93a0bb">Real cryo-EM structure of the "expressome" (Webster et al., <i>Science</i> 2020): the E. coli ribosome and RNA polymerase on the same mRNA, linked by NusG. To load quickly and turn smoothly, there is one large ball per building block; together they give the outer shape.</p>' },
+    nl: '<p style="font-size:13px;color:#93a0bb">Echte cryo-EM-structuur van het "expressoom" (Webster et al., <i>Science</i> 2020): het E. coli-ribosoom en het RNA-polymerase op hetzelfde mRNA, verbonden door NusG. Het ribosoom en de polymerase zijn grote bollen (één per bouwsteen, samen de buitenvorm); tRNA’s, mRNA en DNA zijn buizen.</p>',
+    en: '<p style="font-size:13px;color:#93a0bb">Real cryo-EM structure of the "expressome" (Webster et al., <i>Science</i> 2020): the E. coli ribosome and RNA polymerase on the same mRNA, linked by NusG. The ribosome and the polymerase are large balls (one per building block, together the outer shape); tRNAs, mRNA and DNA are tubes.</p>' },
   simplified: {
-    nl: 'Alleen de ruggengraat (één bol per aminozuur of nucleotide) is getekend; de bollen samen benaderen de buitenvorm. Het stuk mRNA tussen polymerase en ribosoom is hier 38 nt; in de cel varieert die afstand, en niet elk ribosoom is via NusG aan het polymerase gekoppeld. Het A-plaats-tRNA draagt in deze structuur een niet-reactief analoog in plaats van een gewoon aminozuur. Enkele flexibele eiwitten (zoals L7/L12) ontbreken.',
-    en: 'Only the backbone (one ball per amino acid or nucleotide) is drawn; together the balls approximate the outer shape. The stretch of mRNA between polymerase and ribosome is 38 nt here; in the cell this distance varies, and not every ribosome is coupled to the polymerase via NusG. The A-site tRNA carries a non-reactive analogue instead of a normal amino acid in this structure. Some flexible proteins (such as L7/L12) are missing.' },
+    nl: 'Alleen de ruggengraat is getekend: ribosoom en polymerase als grote bollen (één per aminozuur of nucleotide, samen de buitenvorm), tRNA’s, mRNA en DNA als buis. Het stuk mRNA tussen polymerase en ribosoom is hier 38 nt; in de cel varieert die afstand, en niet elk ribosoom is via NusG aan het polymerase gekoppeld. Het A-plaats-tRNA draagt in deze structuur een niet-reactief analoog in plaats van een gewoon aminozuur. Enkele flexibele eiwitten (zoals L7/L12) ontbreken.',
+    en: 'Only the backbone is drawn: ribosome and polymerase as large balls (one per amino acid or nucleotide, together the outer shape), tRNAs, mRNA and DNA as a tube. The stretch of mRNA between polymerase and ribosome is 38 nt here; in the cell this distance varies, and not every ribosome is coupled to the polymerase via NusG. The A-site tRNA carries a non-reactive analogue instead of a normal amino acid in this structure. Some flexible proteins (such as L7/L12) are missing.' },
   base,
   dimOpacity: false,
   outline: { width: .3 },
