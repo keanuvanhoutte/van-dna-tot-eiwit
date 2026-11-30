@@ -150,8 +150,8 @@ export default {
       ${T(1230, 190, T2('↑ cytosol', '↑ cytosol'), { size: 26, anchor: 'start', col: C.muted })}
       ${T(1230, 710, T2('↓ tussen de', '↓ between the'), { size: 26, anchor: 'start', col: MITO })}${T(1258, 742, T2('membranen', 'membranes'), { size: 26, anchor: 'start', col: MITO })}
     </g>
-    ${btn('sortering', 40, 330, T2('↑ overzicht adreslabels', '↑ address labels overview'), C.ok)}
-    ${btn('perox', 1190, 370, T2('volgende: peroxisoom →', 'next: peroxisome →'), DEST.perox)}
+    <g id="mi-nav">${btn('sortering', 40, 330, T2('↑ overzicht adreslabels', '↑ address labels overview'), C.ok)}
+    ${btn('perox', 1190, 370, T2('volgende: peroxisoom →', 'next: peroxisome →'), DEST.perox)}</g>
     </svg>`;
   },
   init(svg, api) {
@@ -163,7 +163,8 @@ export default {
         const op3 = v3.update(s);
         $('mi-3d').setAttribute('opacity', f1(op3));
         $('mi-2d').setAttribute('opacity', f1(1 - op3));
-        $('mi-ov').setAttribute('opacity', [1, 5, 6].includes(step) ? 0 : 1);   // overzicht en plooi-label alleen in het volle beeld
+        $('mi-ov').setAttribute('opacity', [1, 5, 6].includes(step) ? 0 : 1);
+        $('mi-nav').setAttribute('display', [1, 5, 6].includes(step) ? 'none' : 'inline');   // knoppen zoomen anders mee (te groot, uit beeld)   // overzicht en plooi-label alleen in het volle beeld
         const ph = (i, a, b) => step > i ? 1 : step < i ? 0 : ease(sub(p, a, b));
         const kHel = ph(1, .1, .45), kUnf = ph(4, .05, .9), kPull = ph(5, .15, .8), kCut = ph(6, .1, .45), kAway = ph(6, .5, .95), kIn = ph(7, .05, .55), kFold = ph(7, .6, .95);
         // poorten (2D)

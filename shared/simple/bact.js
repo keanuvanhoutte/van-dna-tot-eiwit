@@ -375,11 +375,11 @@ export default {
 
   'beftu': {
     hobby: {
-      kort: { nl: 'Het eiwitfabriekje bouwt een eiwit uit bouwstenen. Elke bouwsteen komt aan op een kleine drager, en een hulpeiwit brengt die drager naar het fabriekje. Past de drager, dan laat de helper los.', en: 'The protein factory builds a protein from building blocks. Each block arrives on a small carrier, and a helper protein brings that carrier to the factory. If the carrier fits, the helper lets go.' },
+      kort: { nl: 'Het eiwitfabriekje bouwt een eiwit uit bouwstenen. Elke bouwsteen komt aan op een helper-RNA, en een bezorger brengt dat helper-RNA naar het fabriekje. Past het, dan laat de bezorger los.', en: 'The protein factory builds a protein from building blocks. Each block arrives on a helper RNA, and a courier brings that helper RNA to the factory. If it fits, the courier lets go.' },
       steps: {
-        0: { tag: ['aanvoer', 'delivery'], title: { nl: 'Een nieuwe bouwsteen komt aan', en: 'A new building block arrives' }, text: { nl: 'Een hulpeiwit brengt een kleine drager met een bouwsteen naar het eiwitfabriekje.', en: 'A helper protein brings a small carrier with a building block to the protein factory.' } },
-        2: { tag: ['past het?', 'does it fit?'], title: { nl: 'Past het?', en: 'Does it fit?' }, text: { nl: 'Het fabriekje controleert of drie letters van de drager passen op drie letters van de RNA-kopie.', en: 'The factory checks whether three letters on the carrier match three letters on the RNA copy.' } },
-        5: { tag: ['koppelen', 'linking'], title: { nl: 'Drie dragers in het fabriekje', en: 'Three carriers in the factory' }, text: { nl: 'De eerste drager brengt de eerste bouwsteen. Laat de helper los, dan schuift de nieuwe drager op zijn plek en volgt de koppeling.', en: 'The first carrier brings the first block. Once the helper lets go, the new carrier slides into place and the blocks get linked.' } },
+        0: { tag: ['aanvoer', 'delivery'], title: { nl: 'Een nieuwe bouwsteen komt aan', en: 'A new building block arrives' }, text: { nl: 'Een bezorger brengt een helper-RNA met een bouwsteen naar het eiwitfabriekje.', en: 'A courier brings a helper RNA with a building block to the protein factory.' } },
+        2: { tag: ['past het?', 'does it fit?'], title: { nl: 'Past het?', en: 'Does it fit?' }, text: { nl: 'Het fabriekje controleert of drie letters van het helper-RNA passen op drie letters van de RNA-kopie.', en: 'The factory checks whether three letters on the helper RNA match three letters on the RNA copy.' } },
+        5: { tag: ['koppelen', 'linking'], title: { nl: 'Drie helper-RNA’s in het fabriekje', en: 'Three helper RNAs in the factory' }, text: { nl: 'Het eerste helper-RNA brengt de eerste bouwsteen. Laat de bezorger los, dan schuift het nieuwe helper-RNA op zijn plek en volgt de koppeling.', en: 'The first helper RNA brings the first block. Once the courier lets go, the new helper RNA slides into place and the blocks get linked.' } },
       },
     },
     secundair: {
