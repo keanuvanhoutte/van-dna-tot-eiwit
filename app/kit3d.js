@@ -55,6 +55,34 @@ export const blob = (color, r = 4.2) => ({ sphere: { color, radius: r } });
  * met iets grotere bollen — de omtrek blijft, de grafische kaart doet ≈ 3× minder (thin: zie prepare in makeStage) */
 export const ghost = (r = 4.2, op = .1, color = RIBO3D.ghost, thin = 3) => ({ sphere: { color, radius: r * (thin > 1 ? 1.25 : 1), opacity: op, thin } });
 
+/* ---------- cartoon i.p.v. bolletjes ----------
+ * Deze lokale kopieën bevatten de ruggengraat (tools/pdb-ruggengraat.py): de bolletjesstijlen van hun scènes worden
+ * automatisch een cartoon in dezelfde kleur (helices als spiralen, β-strengen als pijlen, RNA/DNA als band) — overzichtelijker
+ * dan duizenden bollen. Gedimde (doorschijnende) bollen blijven een zacht bolletjesomhulsel, maar alleen op de Cα/P-atomen
+ * (bb: true; een doorschijnende cartoon is in 3Dmol bijna onzichtbaar). Een bol met `keep: true` blijft een bol (merkteken,
+ * bv. een actieve plaats); stokjes blijven stokjes. Ribosomen (handboekstijl, gesloten vorm) staan hier bewust niet in. */
+export const CARTOON = new Set(['7QXA', '6RO4', '7W1Y', '7PFO', '8BQ2', '7W1M', '6MSB', '6M0J', '7RFW']);
+export const BB = ['CA', 'P'];
+export function toCartoon(st) {
+  const s = st?.sphere;
+  if (!s || s.keep || st.stick) return st;
+  if ((s.opacity ?? 1) < 1) return { ...st, sphere: { ...s, bb: true } };
+  const c = { color: s.color ?? RIBO3D.ghost };
+  if (s.colorfunc) { delete c.color; c.colorfunc = s.colorfunc; }
+  // bewust dikke bollen (straal ≥ 3: het onderdeel waar de stap over gaat): RNA/DNA wordt een dikke buis (fat), zodat een
+  // kort stuk tussen de eiwitlinten opvalt; eiwit blijft een gewone cartoon
+  if ((s.radius ?? 0) >= 3) c.fat = true;
+  // bewust dunne bollen (straal < 1: achtergrond waar je doorheen moet kijken) → half doorschijnende cartoon
+  else if (s.radius != null && s.radius < 1) c.opacity = .6;
+  const { sphere, ...rest } = st;
+  return { ...rest, cartoon: c };
+}
+export const NUCRES = ['A', 'C', 'G', 'U', 'DA', 'DC', 'DG', 'DT', 'DU'];
+/* de vorm voor RNA/DNA bij fat: dikke buis langs de fosfaten */
+const FAT = new WeakMap();
+export const fatOf = st => { let f = FAT.get(st); if (!f) { const { fat, ...c } = st.cartoon; FAT.set(st, f = { cartoon: { ...c, style: 'trace', thickness: 1.5 } }); } return f; };
+export const look = (pdb, st) => CARTOON.has(String(pdb).toUpperCase()) ? toCartoon(st) : st;
+
 /* ---------- cache op moduleniveau: bestand + geparst model (nooit zelf getekend) ---------- */
 const TXT = new Map(), MOD = new Map(), MAXMOD = 4;
 const idle = () => new Promise(r => { window.requestIdleCallback?.(() => r(), { timeout: 1200 }); setTimeout(r, 1300); });   // vangnet: sommige omgevingen (headless) roepen idle-callbacks nooit aan
@@ -111,6 +139,7 @@ function viewOps(base, focus, dimOpacity, hide) {
  *   views: [{ ops, labels: [{ text, color, node, sel, off }], zoom, spin, rock }]
  */
 function makeStage(M, el, master, views, o) {
+  if (o.pdb && CARTOON.has(o.pdb)) for (const v of views) for (const op of v.ops) op.style = toCartoon(op.style);
   const viewer = M.createViewer(el, { backgroundColor: '#0b1224', antialias: true });
   /* omlijning (handboekstijl) alleen in weergaven zonder doorschijnende delen: 3Dmol omlijnt anders elke doorschijnende bol zwart */
   const OUTLINE = o.outline ? { style: 'outline', color: '#04070f', width: o.outline.width ?? .3 } : null;
@@ -142,9 +171,10 @@ function makeStage(M, el, master, views, o) {
       let sel = selCache.get(sk); if (!sel) selCache.set(sk, sel = master.selectedAtoms(op.sel));   // dezelfde selecties keren in elke weergave terug
       const id = sid(op.style), per = new Map();
       const st = Object.keys(op.style).length ? op.style : EMPTY;
-      const thin = st.sphere?.thin > 1 ? st.sphere.thin : 0;
+      const thin = st.sphere?.thin > 1 ? st.sphere.thin : 0, bb = !!st.sphere?.bb;
+      let nb = 0;
       for (const a of sel) {
-        a.style = thin && a.index % thin ? EMPTY : st;   // gedeeld stijlobject (3Dmol muteert het niet); 'thin': de rest leeg
+        a.style = bb && !BB.includes(a.atom) ? EMPTY : thin && (bb ? nb++ : a.index) % thin ? EMPTY : st.cartoon?.fat && NUCRES.includes(a.resn) ? fatOf(st) : st;   // gedeeld stijlobject (3Dmol muteert het niet); 'thin': de rest leeg
         const c = a.chain ?? '';
         let e = per.get(c); if (!e) per.set(c, e = [0, 0]);
         e[0]++; e[1] += a.index;

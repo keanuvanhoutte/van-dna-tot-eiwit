@@ -17,7 +17,7 @@ const ATP = ['A', 'B', 'C', 'D', 'E', 'F'], BASEX = ['U', 'f', 'b'], LID = ['V',
 const CAP = [...ATP, ...BASEX, ...LID, ...UBQ];
 const COL = { a: '#8fa3c8', b: '#d6dcea', atp: '#2cc6a8', basex: '#5fa89a', lid: '#9b7bff', ub: '#ffd166', site: '#ff6b6b', rpn11: '#f06bc0' };
 const SIX = ['#2cc6a8', '#5fd3e6', '#7fdc6a', '#ffc247', '#ff8a3d', '#e0708f'];
-/* één bol per CA, groot genoeg om samen een gesloten vorm te geven (zelfde handboekstijl als de ribosomen) */
+/* bolstijl per keten; kit3d tekent 6MSB als cartoon (CARTOON), gedimde delen blijven een doorschijnend omhulsel */
 const S = (color, r = 2.4) => ({ sphere: { color, radius: r * 1.5 } });
 /* gedimd: één rustige, doorschijnende vorm i.p.v. een wolk grijze stipjes */
 const DIM = (chains) => ({ sel: { chain: chains }, style: ghost(4, .1) });
@@ -35,11 +35,11 @@ export default structure3d({
   legend: [[COL.a, L3('buitenringen (α)', 'outer rings (α)')], [COL.b, L3('binnenringen (β)', 'inner rings (β)')], [COL.site, L3('knipplekken (Thr1)', 'cutting sites (Thr1)')], [COL.atp, L3('motorring (6 ATPasen)', 'motor ring (6 ATPases)')],
     [COL.basex, L3('basis: o.a. ontvangers', 'base: incl. receivers')], [COL.lid, L3('deksel', 'lid')], [COL.rpn11, L3('label-knipper (Rpn11)', 'tag cutter (Rpn11)')], [COL.ub, L3('ubiquitine (label)', 'ubiquitin (tag)')]],
   extra: {
-    nl: '<p style="font-size:13px;color:#93a0bb">Echte cryo-EM-structuur van het menselijke 26S-proteasoom (Dong et al., <i>Nature</i> 2019). Om snel te laden staat er één bol per aminozuur; samen geven ze de buitenvorm. Sleep om te draaien, scroll om te zoomen.</p>',
-    en: '<p style="font-size:13px;color:#93a0bb">Real cryo-EM structure of the human 26S proteasome (Dong et al., <i>Nature</i> 2019). To load quickly, there is one ball per amino acid; together they give the outer shape. Drag to rotate, scroll to zoom.</p>' },
+    nl: '<p style="font-size:13px;color:#93a0bb">Echte cryo-EM-structuur van het menselijke 26S-proteasoom (Dong et al., <i>Nature</i> 2019). De eiwitten zijn getekend als linten en spiralen. Sleep om te draaien, scroll om te zoomen.</p>',
+    en: '<p style="font-size:13px;color:#93a0bb">Real cryo-EM structure of the human 26S proteasome (Dong et al., <i>Nature</i> 2019). The proteins are drawn as ribbons and spirals. Drag to rotate, scroll to zoom.</p>' },
   simplified: {
-    nl: 'Alleen de ruggengraat is getekend (één bol per aminozuur). Deze structuur heeft één kap; in de cel kan een kap aan één of aan beide uiteinden zitten. Het uitrollen en knippen van een eiwit gebeurt niet in deze momentopname en wordt alleen verteld. In deze structuur zitten 32 verschillende proteasoomeiwitten; sommige losser gebonden onderdelen ontbreken.',
-    en: 'Only the backbone is drawn (one ball per amino acid). This structure has one cap; in the cell a cap can sit at one or at both ends. Unrolling and cutting a protein does not happen in this snapshot and is only told. This structure contains 32 different proteasome proteins; some more loosely bound parts are missing.' },
+    nl: 'Alleen de ruggengraat is getekend (als lint met spiralen en pijlen). Deze structuur heeft één kap; in de cel kan een kap aan één of aan beide uiteinden zitten. Het uitrollen en knippen van een eiwit gebeurt niet in deze momentopname en wordt alleen verteld. In deze structuur zitten 32 verschillende proteasoomeiwitten; sommige losser gebonden onderdelen ontbreken.',
+    en: 'Only the backbone is drawn (as a ribbon with spirals and arrows). This structure has one cap; in the cell a cap can sit at one or at both ends. Unrolling and cutting a protein does not happen in this snapshot and is only told. This structure contains 32 different proteasome proteins; some more loosely bound parts are missing.' },
   base,
   dimOpacity: false,
   outline: { width: .3 },
@@ -78,7 +78,7 @@ export default structure3d({
       // de ketens met een knipplek (β1, β2, β5) alleen als felle bol op Thr1: één keten = één 3D-stuk met één doorzichtigheid,
       // een doorschijnende keten zou ook haar knipplek doorschijnend maken; de andere ringdelen blijven als doorschijnende buis
       focus: [DIM(CAP), { sel: { chain: CORE.filter(c => !SITES.some(([ch]) => ch === c)) }, style: ghost(4, .2, COL.b) }, ...SITES.map(([ch]) => ({ sel: { chain: ch }, style: {} })),
-        ...SITES.map(([ch, r], i) => ({ sel: { chain: ch, resi: r }, style: { sphere: { color: COL.site, radius: 4.5 } }, label: i === 0 ? L3('6 knipplekken (binnenin)', '6 cutting sites (inside)') : undefined, labelColor: COL.site, labelOff: [-170, 60] }))],
+        ...SITES.map(([ch, r], i) => ({ sel: { chain: ch, resi: r }, style: { sphere: { color: COL.site, radius: 4.5, keep: true } }, label: i === 0 ? L3('6 knipplekken (binnenin)', '6 cutting sites (inside)') : undefined, labelColor: COL.site, labelOff: [-170, 60] }))],
       text: L3('Zes knipplekken liggen verborgen in de holte van de buis. Zo kunnen ze gewone eiwitten in de cel niet raken.', 'Six cutting sites are hidden in the hollow of the tube. That way they cannot touch ordinary proteins in the cell.') },
     { dur: 8500, title: L3('Een smalle deur aan het uiteinde', 'A narrow gate at the end'), zoom: { chain: [...A1, ...ATP] }, spin: .008,
       focus: [DIM([...B1, ...B2, ...A2, ...LID, ...BASEX, ...UBQ], 1.4), { sel: { chain: ATP }, style: S('#3d6f6a', 1.8) }, { sel: { chain: A1 }, style: S(COL.a, 2.8), label: L3('deur', 'gate') }],

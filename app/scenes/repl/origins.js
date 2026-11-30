@@ -2,7 +2,7 @@ import { structure3d, ghost } from '../../kit3d.js';
 import { C } from '../../kit.js';
 
 /* PDB 7W1Y: menselijke MCM2-7-dubbelhexameer op DNA (cryo-EM 2,59 Å; Li et al., Cell 2023).
- * Lokale kopie data/pdb/7W1Y.cif is ingekort tot CA- en P-atomen (68 655 → 8 232 atomen, alternatieve conformatie A), daarom een bolletjesmodel.
+ * Lokale kopie data/pdb/7W1Y.cif is ingekort tot de ruggengraat (tools/pdb-ruggengraat.py), getekend als cartoon (kit3d.CARTOON).
  * Ketens (auth, nagekeken in het mmCIF 05-11-2026; entiteit = subeenheid):
  *   ring 1: 2 = MCM2 · 3 = MCM3 · 4 = MCM4 · 5 = MCM5 · 6 = MCM6 · 7 = MCM7   (zwaartepunten z ≈ 166–177 Å)
  *   ring 2: A = MCM2 · B = MCM3 · C = MCM4 · D = MCM5 · E = MCM6 · F = MCM7   (z ≈ 267–278 Å)
@@ -26,11 +26,11 @@ export default structure3d({
   org: L3('mens · PDB 7W1Y', 'human · PDB 7W1Y'),
   legend: [[SUB[0], 'MCM2'], [SUB[1], 'MCM3'], [SUB[2], 'MCM4'], [SUB[3], 'MCM5'], [SUB[4], 'MCM6'], [SUB[5], 'MCM7'], [C.dna, L3('DNA-streng 1', 'DNA strand 1')], [C.dna2, L3('DNA-streng 2', 'DNA strand 2')]],
   extra: {
-    nl: '<p style="font-size:13px;color:#93a0bb">Echte cryo-EM-structuur (Li et al., <i>Cell</i> 2023): twee menselijke MCM2-7-ringen kop aan kop rond een kort stuk DNA, het "pre-replicatiecomplex". Om snel te laden toont de figuur één bolletje per bouwsteen. Sleep om te draaien, scroll om te zoomen.</p>',
-    en: '<p style="font-size:13px;color:#93a0bb">Real cryo-EM structure (Li et al., <i>Cell</i> 2023): two human MCM2-7 rings head to head around a short piece of DNA, the "pre-replication complex". To load quickly, the figure shows one bead per building block. Drag to rotate, scroll to zoom.</p>' },
+    nl: '<p style="font-size:13px;color:#93a0bb">Echte cryo-EM-structuur (Li et al., <i>Cell</i> 2023): twee menselijke MCM2-7-ringen kop aan kop rond een kort stuk DNA, het "pre-replicatiecomplex". De eiwitten zijn getekend als linten en spiralen, het DNA als gedraaide band. Sleep om te draaien, scroll om te zoomen.</p>',
+    en: '<p style="font-size:13px;color:#93a0bb">Real cryo-EM structure (Li et al., <i>Cell</i> 2023): two human MCM2-7 rings head to head around a short piece of DNA, the "pre-replication complex". The proteins are drawn as ribbons and spirals, the DNA as a twisted band. Drag to rotate, scroll to zoom.</p>' },
   simplified: {
-    nl: 'Alleen de ruggengraat is getekend (één bolletje per aminozuur of nucleotide). De structuur toont de geladen, nog inactieve dubbelhexameer; het activeren tot twee CMG-helicasen (met Cdc45 en GINS) en het uit elkaar lopen zijn niet in deze structuur te zien en worden alleen verteld. Het DNA is een kort proefstuk (49 bp); in de cel ligt de ring op chromatine.',
-    en: 'Only the backbone is drawn (one bead per amino acid or nucleotide). The structure shows the loaded, still inactive double hexamer; activation into two CMG helicases (with Cdc45 and GINS) and their moving apart are not visible in this structure and are only told. The DNA is a short test piece (49 bp); in the cell the ring sits on chromatin.' },
+    nl: 'Alleen de ruggengraat is getekend (als cartoon: linten, spiralen en pijlen). De structuur toont de geladen, nog inactieve dubbelhexameer; het activeren tot twee CMG-helicasen (met Cdc45 en GINS) en het uit elkaar lopen zijn niet in deze structuur te zien en worden alleen verteld. Het DNA is een kort proefstuk (49 bp); in de cel ligt de ring op chromatine.',
+    en: 'Only the backbone is drawn (as a cartoon: ribbons, spirals and arrows). The structure shows the loaded, still inactive double hexamer; activation into two CMG helicases (with Cdc45 and GINS) and their moving apart are not visible in this structure and are only told. The DNA is a short test piece (49 bp); in the cell the ring sits on chromatin.' },
   base,
   dimOpacity: false,
   zoomPad: .85,

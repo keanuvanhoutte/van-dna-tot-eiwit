@@ -1022,8 +1022,8 @@ export default {
     proteasoom: {
       title: { nl: 'Het 26S-proteasoom', en: 'The 26S proteasome' },
       simplified: {
-        nl: 'Alleen de hoofdketen is getekend (één bol per residu). Deze structuur heeft één 19S-deeltje; in de cel kan aan één of aan beide uiteinden een 19S-deeltje zitten. Ontvouwing en proteolyse van een substraat zijn niet in deze momentopname te zien en worden alleen verteld. De structuur bevat 32 verschillende proteasoomsubeenheden; enkele losser gebonden onderdelen ontbreken.',
-        en: 'Only the backbone is drawn (one bead per residue). This structure has one 19S particle; in the cell a 19S particle can sit at one or both ends. Unfolding and proteolysis of a substrate are not visible in this snapshot and are only described. The structure contains 32 different proteasome subunits; some more loosely bound components are missing.',
+        nl: 'Alleen de hoofdketen is getekend (cartoon van de hoofdketen). Deze structuur heeft één 19S-deeltje; in de cel kan aan één of aan beide uiteinden een 19S-deeltje zitten. Ontvouwing en proteolyse van een substraat zijn niet in deze momentopname te zien en worden alleen verteld. De structuur bevat 32 verschillende proteasoomsubeenheden; enkele losser gebonden onderdelen ontbreken.',
+        en: 'Only the backbone is drawn (backbone cartoon). This structure has one 19S particle; in the cell a 19S particle can sit at one or both ends. Unfolding and proteolysis of a substrate are not visible in this snapshot and are only described. The structure contains 32 different proteasome subunits; some more loosely bound components are missing.',
       },
     },
     autofagie: {

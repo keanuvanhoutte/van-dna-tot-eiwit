@@ -725,8 +725,8 @@ export default {
     sleutel: {
       title: { nl: 'Receptorbinding: spike-RBD en ACE2', en: 'Receptor binding: spike RBD and ACE2' },
       simplified: {
-        nl: 'Alleen het receptorbindend domein (RBD) van één spike-eiwit en het extracellulaire deel van ACE2 zijn getekend (één bol per residu). Een volledige spike is een homotrimeer dat met een stengel uit de virale envelop steekt; ACE2 is zelf in het plasmamembraan verankerd. Voor binding moet het RBD eerst in de "up"-conformatie staan. Na binding moet een gastheerprotease de spike nog klieven (aan het celoppervlak TMPRSS2, in een endosoom cathepsine L) voordat de membranen fuseren.',
-        en: 'Only the receptor-binding domain (RBD) of one spike protein and the extracellular part of ACE2 are drawn (one bead per residue). A complete spike is a homotrimer that protrudes from the viral envelope on a stalk; ACE2 itself is anchored in the plasma membrane. To bind, the RBD must first adopt the "up" conformation. After binding, a host protease still has to cleave the spike (TMPRSS2 at the cell surface, cathepsin L in an endosome) before the membranes fuse.',
+        nl: 'Alleen het receptorbindend domein (RBD) van één spike-eiwit en het extracellulaire deel van ACE2 zijn getekend (cartoon van de hoofdketen). Een volledige spike is een homotrimeer dat met een stengel uit de virale envelop steekt; ACE2 is zelf in het plasmamembraan verankerd. Voor binding moet het RBD eerst in de "up"-conformatie staan. Na binding moet een gastheerprotease de spike nog klieven (aan het celoppervlak TMPRSS2, in een endosoom cathepsine L) voordat de membranen fuseren.',
+        en: 'Only the receptor-binding domain (RBD) of one spike protein and the extracellular part of ACE2 are drawn (backbone cartoon). A complete spike is a homotrimer that protrudes from the viral envelope on a stalk; ACE2 itself is anchored in the plasma membrane. To bind, the RBD must first adopt the "up" conformation. After binding, a host protease still has to cleave the spike (TMPRSS2 at the cell surface, cathepsin L in an endosome) before the membranes fuse.',
       },
     },
     viruskopie: {
@@ -739,8 +739,8 @@ export default {
     schaar: {
       title: { nl: 'Mpro: de hoofdprotease en nirmatrelvir', en: 'Mpro: the main protease and nirmatrelvir' },
       simplified: {
-        nl: 'Van het eiwit is alleen de hoofdketen getekend (één bol per residu); de actieve plaats toont de twee katalytische residuen. Het virus heeft nog een tweede, kleinere protease (PLpro), die de eerste nsp’s van het polyproteïne vrijmaakt. De klieving zelf gebeurt niet in deze momentopname en wordt alleen beschreven. Nirmatrelvir wordt samen met ritonavir toegediend, dat de afbraak ervan in het lichaam vertraagt.',
-        en: 'Only the backbone of the protein is drawn (one bead per residue); the active site shows the two catalytic residues. The virus also has a second, smaller protease (PLpro) that releases the first nsps from the polyprotein. Cleavage itself does not occur in this snapshot and is only described. Nirmatrelvir is given together with ritonavir, which slows its breakdown in the body.',
+        nl: 'Van het eiwit is alleen de hoofdketen getekend (cartoon van de hoofdketen); de actieve plaats toont de twee katalytische residuen. Het virus heeft nog een tweede, kleinere protease (PLpro), die de eerste nsp’s van het polyproteïne vrijmaakt. De klieving zelf gebeurt niet in deze momentopname en wordt alleen beschreven. Nirmatrelvir wordt samen met ritonavir toegediend, dat de afbraak ervan in het lichaam vertraagt.',
+        en: 'Only the backbone of the protein is drawn (backbone cartoon); the active site shows the two catalytic residues. The virus also has a second, smaller protease (PLpro) that releases the first nsps from the polyprotein. Cleavage itself does not occur in this snapshot and is only described. Nirmatrelvir is given together with ritonavir, which slows its breakdown in the body.',
       },
     },
     assemblage: {

@@ -16,7 +16,7 @@
  * - In de testhulpmiddelen (tools/*.html, zonder api.node) wordt er geen 3D geladen: daar telt alleen de SVG.
  */
 import { L, SPIN } from '../../kit.js';
-import { load3Dmol } from '../../kit3d.js';
+import { load3Dmol, look, BB, NUCRES, fatOf } from '../../kit3d.js';
 import { pdbUrl } from '../../../shared/pdb.js';
 
 const FADE = 700;                                  // ms in- of uitvloeien van de 3D-laag
@@ -99,7 +99,10 @@ export function with3d(scene, { models, after }) {
         P.labels.forEach(l => V.removeLabel(l)); P.labels = [];
         V.setStyle({}, {});
         for (const f of st.show) {
-          V.setStyle(f.sel, f.style);
+          const st3 = look(P.m.pdb, f.style);
+          if (st3.sphere?.bb && !f.sel.atom) { V.setStyle(f.sel, {}); V.setStyle({ ...f.sel, atom: BB }, st3); }   // gedimd omhulsel: enkel Cα/P
+          else if (st3.cartoon?.fat) { V.setStyle(f.sel, st3); V.setStyle({ ...f.sel, resn: NUCRES }, fatOf(st3)); }   // RNA/DNA: dikke buis
+          else V.setStyle(f.sel, st3);
           if (f.label) P.labels.push(V.addLabel(L(f.label), { fontSize: 17, fontColor: 'white', backgroundColor: '#0b1224', backgroundOpacity: .85, borderThickness: 1, borderColor: '#7cc4ff', inFront: true }, f.sel));
         }
         V.setStyle({ resn: ['HOH', 'WAT', 'DOD'] }, {});

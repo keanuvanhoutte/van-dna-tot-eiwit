@@ -9,9 +9,9 @@ const L3 = (nl, en) => ({ nl, en });
 const TAG = (sel, nl, en, labelColor, labelOff) => ({ sel, label: { nl, en }, labelColor, labelOff });   // naamkaartje in een overzichtsstap (niets gedimd)
 const PA = '#b39ddb', PB = '#7e6bd6', SITE = '#ff6b6b', DRUG = '#5fd3e6';
 const S = (color, r = 2.4) => ({ sphere: { color, radius: r } });
-const PROT = { atom: 'CA', hetflag: false };
+const PROT = { hetflag: false };   // hele keten (ruggengraat + His41/Cys145): cartoon via kit3d.look
 const base = [{ sel: { chain: 'A', ...PROT }, style: S(PA) }, { sel: { chain: 'B', ...PROT }, style: S(PB) }, { sel: { resn: '4WI' }, style: {} }];
-const DYAD = (ch, r = 4.2, label) => [{ sel: { chain: ch, resi: [41, 145], atom: 'CA' }, style: S(SITE, r), label }];
+const DYAD = (ch, r = 4.2, label) => [{ sel: { chain: ch, resi: [41, 145], atom: 'CA' }, style: { sphere: { color: SITE, radius: r, keep: true } }, label }];
 const DRUGS = (ch, label, r = 1.1, labelOff) => ({ sel: { chain: ch, resn: '4WI' }, style: { stick: { color: DRUG, radius: .45 }, sphere: { color: DRUG, radius: r } }, label, labelColor: DRUG, labelOff });
 
 export default structure3d({
@@ -22,15 +22,15 @@ export default structure3d({
   legend: [[PA, L3('schaar, helft 1', 'scissors, half 1')], [PB, L3('schaar, helft 2', 'scissors, half 2')], [SITE, L3('knipplek (His41 + Cys145)', 'cutting site (His41 + Cys145)')],
     [DRUG, L3('medicijn (nirmatrelvir)', 'medicine (nirmatrelvir)')]],
   extra: {
-    nl: '<p style="font-size:13px;color:#93a0bb">Echte röntgenstructuur van de hoofdprotease van SARS-CoV-2 met het geneesmiddel nirmatrelvir (Owen et al., <i>Science</i> 2021). Eiwit: één bolletje per aminozuur; het medicijn met al zijn atomen. Sleep om te draaien, scroll om te zoomen.</p>',
-    en: '<p style="font-size:13px;color:#93a0bb">Real X-ray structure of the SARS-CoV-2 main protease with the drug nirmatrelvir (Owen et al., <i>Science</i> 2021). Protein: one bead per amino acid; the drug with all its atoms. Drag to rotate, scroll to zoom.</p>' },
+    nl: '<p style="font-size:13px;color:#93a0bb">Echte röntgenstructuur van de hoofdprotease van SARS-CoV-2 met het geneesmiddel nirmatrelvir (Owen et al., <i>Science</i> 2021). Eiwit als lint met spiralen en pijlen; het medicijn met al zijn atomen. Sleep om te draaien, scroll om te zoomen.</p>',
+    en: '<p style="font-size:13px;color:#93a0bb">Real X-ray structure of the SARS-CoV-2 main protease with the drug nirmatrelvir (Owen et al., <i>Science</i> 2021). Protein as a ribbon with spirals and arrows; the drug with all its atoms. Drag to rotate, scroll to zoom.</p>' },
   simplified: {
-    nl: 'Van het eiwit is alleen de ruggengraat getekend (één bolletje per aminozuur); de knipplek toont de twee belangrijkste bouwstenen. Het virus heeft nog een tweede, kleinere schaar (PLpro) die de eerste stukken van de keten losknipt. Het knippen zelf gebeurt niet in deze momentopname en wordt alleen verteld. Het medicijn wordt samen met ritonavir gegeven, dat de afbraak ervan in het lichaam vertraagt.',
-    en: 'Only the backbone of the protein is drawn (one bead per amino acid); the cutting site shows the two most important building blocks. The virus also has a second, smaller scissors (PLpro) that cuts the first pieces off the chain. The cutting itself does not happen in this snapshot and is only told. The medicine is given together with ritonavir, which slows down its breakdown in the body.' },
+    nl: 'Van het eiwit is alleen de ruggengraat getekend (als lint met spiralen en pijlen); de knipplek toont de twee belangrijkste bouwstenen. Het virus heeft nog een tweede, kleinere schaar (PLpro) die de eerste stukken van de keten losknipt. Het knippen zelf gebeurt niet in deze momentopname en wordt alleen verteld. Het medicijn wordt samen met ritonavir gegeven, dat de afbraak ervan in het lichaam vertraagt.',
+    en: 'Only the backbone of the protein is drawn (as a ribbon with spirals and arrows); the cutting site shows the two most important building blocks. The virus also has a second, smaller scissors (PLpro) that cuts the first pieces off the chain. The cutting itself does not happen in this snapshot and is only told. The medicine is given together with ritonavir, which slows down its breakdown in the body.' },
   base,
   dimOpacity: false,
   parts: [
-    { c: PA, t: L3('helft 1', 'half 1'), d: L3('De lichtpaarse helft van de virusschaar. Elk bolletje is één bouwsteen (aminozuur) van het eiwit.', 'The light-purple half of the virus scissors. Each bead is one building block (amino acid) of the protein.'),
+    { c: PA, t: L3('helft 1', 'half 1'), d: L3('De lichtpaarse helft van de virusschaar. Het lint is de keten van bouwstenen (aminozuren) van het eiwit.', 'The light-purple half of the virus scissors. The ribbon is the chain of building blocks (amino acids) of the protein.'),
       p: L3('Protomeer A van de hoofdprotease (Mpro, nsp5), weergegeven als Cα-atomen.', 'Protomer A of the main protease (Mpro, nsp5), shown as Cα atoms.') },
     { c: PB, t: L3('helft 2', 'half 2'), d: L3('De tweede, gelijke helft (donkerder paars). De schaar knipt alleen als de twee helften samen zitten.', 'The second, identical half (darker purple). The scissors only cut when the two halves are together.'),
       p: L3('Protomeer B; Mpro is enkel als homodimeer katalytisch actief.', 'Protomer B; Mpro is catalytically active only as a homodimer.') },
