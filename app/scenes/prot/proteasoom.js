@@ -38,8 +38,8 @@ export default structure3d({
     nl: '<p style="font-size:13px;color:#93a0bb">Echte cryo-EM-structuur van het menselijke 26S-proteasoom (Dong et al., <i>Nature</i> 2019). De eiwitten zijn getekend als linten en spiralen. Sleep om te draaien, scroll om te zoomen.</p>',
     en: '<p style="font-size:13px;color:#93a0bb">Real cryo-EM structure of the human 26S proteasome (Dong et al., <i>Nature</i> 2019). The proteins are drawn as ribbons and spirals. Drag to rotate, scroll to zoom.</p>' },
   simplified: {
-    nl: 'Alleen de ruggengraat is getekend (als lint met spiralen en pijlen). Deze structuur heeft één kap; in de cel kan een kap aan één of aan beide uiteinden zitten. Het uitrollen en knippen van een eiwit gebeurt niet in deze momentopname en wordt alleen verteld. In deze structuur zitten 32 verschillende proteasoomeiwitten; sommige losser gebonden onderdelen ontbreken.',
-    en: 'Only the backbone is drawn (as a ribbon with spirals and arrows). This structure has one cap; in the cell a cap can sit at one or at both ends. Unrolling and cutting a protein does not happen in this snapshot and is only told. This structure contains 32 different proteasome proteins; some more loosely bound parts are missing.' },
+    nl: 'Alleen de ruggengraat is getekend (als lint met spiralen en brede, platte stukken). Deze structuur heeft één kap; in de cel kan een kap aan één of aan beide uiteinden zitten. Het uitrollen en knippen van een eiwit gebeurt niet in deze momentopname en wordt alleen verteld. In deze structuur zitten 32 verschillende proteasoomeiwitten; sommige losser gebonden onderdelen ontbreken.',
+    en: 'Only the backbone is drawn (as a ribbon with spirals and broad, flat pieces). This structure has one cap; in the cell a cap can sit at one or at both ends. Unrolling and cutting a protein does not happen in this snapshot and is only told. This structure contains 32 different proteasome proteins; some more loosely bound parts are missing.' },
   base,
   dimOpacity: false,
   outline: { width: .3 },

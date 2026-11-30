@@ -920,9 +920,9 @@ function render(s) {
       viewer.setStyle({ predicate: a => a.kind === 'na' && !BB.test(a.atom) }, { stick: { ...ring, radius: .2 } });
       viewer.addStyle({ predicate: a => a.kind === 'na' && SUGAR.has(a.atom) }, { stick: { ...ring, radius: .2 } });
     }
-    viewer.setStyle(PR, { cartoon: { ...col, arrows: true, opacity: e.heavyish ? .9 : 1 } });   // β-strengen als pijl (N → C)
+    viewer.setStyle(PR, { cartoon: { ...col, opacity: e.heavyish ? .9 : 1 } });
   } else if (rungs) {
-    viewer.setStyle(PR, { cartoon: { ...col, arrows: true, opacity: e.heavyish ? .9 : 1 } });   // β-strengen als pijl (N → C)
+    viewer.setStyle(PR, { cartoon: { ...col, opacity: e.heavyish ? .9 : 1 } });
     drawRungs(s, cf, heavy);
   } else if (state.style === 'stick') {
     viewer.setStyle({ predicate: a => a.kind === 'na' || a.kind === 'prot' }, { stick: { ...col, radius: heavy ? .3 : .2 } });
@@ -1263,7 +1263,7 @@ function legendItems(shown) {
 const G = {
   head: { nl: 'In deze weergave', en: 'In this view' },
   cartoonNa: { nl: 'Het lint is de ruggengraat (suiker en fosfaat) van elke streng; de ringetjes eraan zijn de basen, de letters.', en: 'The ribbon is the backbone (sugar and phosphate) of each strand; the small rings on it are the bases, the letters.' },
-  cartoonProt: { nl: 'Eiwit is een lint met spiralen (helix) en pijlen (gestrekt stuk).', en: 'Protein is a ribbon with spirals (helix) and arrows (stretched piece).' },
+  cartoonProt: { nl: 'Eiwit is een lint met spiralen (helix) en brede, platte stukken (gestrekt stuk).', en: 'Protein is a ribbon with spirals (helix) and broad, flat pieces (stretched piece).' },
   stick: { nl: 'Elke binding tussen twee atomen is een staafje: je ziet elk ringetje en elk atoom.', en: 'Every bond between two atoms is a stick: you see every ring and every atom.' },
   sphere: { nl: 'Elk atoom is een bol op ware grootte: zo zie je hoe dicht alles op elkaar zit en hoe diep de groeven zijn.', en: 'Every atom is a ball at true size: shows how tightly everything is packed and how deep the grooves are.' },
   traceNa: { nl: 'Elke streng is een buis door de fosfaten; elke sport is één letter. Twee sporten die elkaar raken, vormen een basenpaar.', en: 'Each strand is a tube through the phosphates; each rung is one letter. Two rungs that meet form a base pair.' },
@@ -1279,8 +1279,8 @@ const G = {
 const G_HI = {
   cartoonNa: { nl: 'Cartoon: het lint volgt de suiker-fosfaatruggengraat (door de fosforatomen); elke nucleobase is getekend als haar ringsysteem: een dubbele ring voor de purines (A, G), een enkele ring voor de pyrimidines (C, T/U).',
     en: 'Cartoon: the ribbon follows the sugar–phosphate backbone (through the phosphorus atoms); each nucleobase is drawn as its ring system: a double ring for the purines (A, G), a single ring for the pyrimidines (C, T/U).' },
-  cartoonProt: { nl: 'Eiwit: het lint volgt de hoofdketen (Cα-atomen); α-helices als spiralen, β-strengen als pijlen in de richting N → C, lussen als dunne buis.',
-    en: 'Protein: the ribbon follows the main chain (Cα atoms); α-helices as spirals, β-strands as arrows pointing N → C, loops as a thin tube.' },
+  cartoonProt: { nl: 'Eiwit: het lint volgt de hoofdketen (Cα-atomen); α-helices als spiralen, β-strengen als brede, platte stukken lint, lussen als dunne buis.',
+    en: 'Protein: the ribbon follows the main chain (Cα atoms); α-helices as spirals, β-strands as broad, flat pieces of ribbon, loops as a thin tube.' },
   stick: { nl: 'Stokjesmodel: elke covalente binding als staafje, met alle zijketens en basen. Waterstofatomen worden niet getoond (röntgenstructuren lossen ze zelden op).',
     en: 'Stick model: every covalent bond as a stick, with all side chains and bases. Hydrogen atoms are not shown (X-ray structures rarely resolve them).' },
   sphere: { nl: 'Ruimtevullend (CPK-model): elk atoom als bol met zijn vanderwaalsstraal. Zo zie je de pakking, het moleculaire oppervlak en hoe breed en diep de grote en kleine groef zijn.',

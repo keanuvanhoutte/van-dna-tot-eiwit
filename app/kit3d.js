@@ -58,7 +58,7 @@ export const ghost = (r = 4.2, op = .1, color = RIBO3D.ghost, thin = 3) => ({ sp
 
 /* ---------- twee vormen: cartoon of bollen (schakelaar naast ⚙, zie look3d.js) ----------
  * Scènes schrijven hun stijlen in één vorm ("authored"); de andere vorm wordt hier afgeleid:
- * - cartoon: bollen → cartoon in dezelfde kleur (helices als spiralen, β-strengen als pijlen, RNA/DNA als band). Dikke bollen
+ * - cartoon: bollen → cartoon in dezelfde kleur (helices als spiralen, β-strengen als brede platte band zonder pijlpunt, RNA/DNA als band). Dikke bollen
  *   (straal 3–7: het onderdeel waar de stap over gaat) op RNA/DNA → dikke buis (fat), dunne bollen (< 1: achtergrond) → half
  *   doorschijnend. Doorschijnende (gedimde) bollen blijven een zacht omhulsel op Cα/P (bb: een doorschijnende cartoon is in
  *   3Dmol bijna onzichtbaar). Een bol met `keep: true` (merkteken, bv. een actieve plaats) en stokjes blijven.
@@ -127,10 +127,10 @@ export const nucBall = (st, atom) => {
   return m[k] ??= { ...st, sphere: { ...st.sphere, radius: st.sphere.radius * f } };
 };
 /* banddikte van elke cartoon (30-11-2026, zoals de ribosoomfiguur): RNA/DNA een bredere en dikkere band (standaard 0,8 breed,
- * 0,4 dik: te dun in een overzicht); eiwitten dikkere linten en β-strengen als pijl
- * (3Dmol tekent pijlen alleen met arrows: true). Geen width bij eiwitten: dan verdwijnen de pijlen en het verschil helix/lus.
- * Wat een scène zelf zet, wint. */
-export const BAND = { nuc: { width: 1.7, thickness: .9 }, prot: { arrows: true, thickness: .7 } };
+ * 0,4 dik: te dun in een overzicht); eiwitten dikkere linten. Geen width bij eiwitten (dan verdwijnt het verschil helix/lus) en
+ * geen arrows: true (β-pijlen getest op 30-11-2026 in schaar en proteasoom: werken, maar te weinig meerwaarde; op vraag van de
+ * gebruiker weer uit). Wat een scène zelf zet, wint. */
+export const BAND = { nuc: { width: 1.7, thickness: .9 }, prot: { thickness: .7 } };
 const BANDC = new WeakMap();
 export const bandOf = (st, nuc) => {
   if (!st?.cartoon || st.cartoon.style) return st;
