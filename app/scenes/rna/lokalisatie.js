@@ -25,7 +25,7 @@ const LAB = '#ffd166', HOLD = '#b48cff', MOT = '#ff7ab6', TRACK = '#7c8aa8', ACT
 
 /* cel met voorste rand rechts; e = 0..1 hoe ver de rand al vooruit kroop */
 const cellPath = e => `M210,450 C210,230 520,150 860,165 C1130,178 ${f1(1330 + e * 40)},230 ${f1(1440 + e * 60)},450 C${f1(1330 + e * 40)},670 1130,722 860,735 C520,750 210,670 210,450Z`;
-const TR = [[[650, 390], [1290, 310]], [[650, 450], [1350, 450]], [[650, 510], [1290, 590]]];   // sporen eindigen binnen de cel, onder het membraan
+const TR = [[[628, 390], [1290, 310]], [[628, 450], [1350, 450]], [[628, 510], [1290, 590]]];   // sporen vertrekken tegen de kern (MTOC) en eindigen binnen de cel, onder het membraan
 /* x van de rechterrand van de cel (binnenkant membraan niet meegerekend) op hoogte y, voor rand e */
 const edgeX = (y, e) => {
   const P = cellPts(e).slice(22, 67);
@@ -188,7 +188,7 @@ export default {
               const u = max * Math.max(0, Math.min(1, (k - off) / (1 - off)));
               const [x, y, a] = along(tr, lerp(.07, .92, u));
               if (i === 0 && step >= 4) return;            // ons pakketje wordt in stap 4 een open mRNA
-              o += `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})">` + motor(0, -30, 0, 1.1, MOT, u * 40) + packet(0, -78, i ? .9 : 1.2, 1, i ? .75 : 1) + '</g>';
+              o += `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})">` + motor(0, -34, 0, 1.1, MOT, u * 40) + packet(0, -76, i ? .9 : 1.2, 1, i ? .75 : 1) + '</g>';
             });
             o += T(900, 640, T2('motoreiwit op een spoor', 'motor protein on a track'), { size: 24, col: MOT, op: step === 3 ? sub(p, .3, .5) : 0 });
           }

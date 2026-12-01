@@ -210,11 +210,21 @@ export default {
           // de G4 is het opgevouwen uiteinde van de overhang zelf: de G-streng loopt van het einde van het dubbelstrengige deel
           // in de eerste G-baan (hoek linksonder van de stapel, zie g4schema)
           m += `<path d="M900,440 C940,440 960,477 ${f1(1080 - 95 + 190 * .06)},${f1(420 + 190 * .32 - 190 * .02)}" stroke="${C.dna}" stroke-width="5" fill="none" stroke-linecap="round" opacity="${f1(k)}"/>`;
-          // een helicase (bv. WRN/BLM) tegen de stapel: zo'n enzym vouwt de G4 weer open
+          /* Een helicase (bv. WRN/BLM) vouwt de G4 weer open. Hij stond los in het niets: nu pakt hij het 3′-uiteinde
+             van de stapel zelf vast — dat punt is de laatste hoek van de bovenste laag (zie corners() in g4schema) —
+             met een stukje enkelstrengig DNA ertussen, zodat enzym en structuur elkaar écht raken. */
           const kh = ease(sub(p, .55, .75));
-          if (kh > .01) m += `<g opacity="${f1(kh)}"><path d="${eiwitPad(1292, 402, 62, 38, 41, .09)}" fill="#0b1224"/><path d="${eiwitPad(1292, 402, 62, 38, 41, .09)}" fill="${C.prot}" fill-opacity=".55" stroke="${C.prot}" stroke-width="2.5"/>${txt(1292, 409, T2('helicase', 'helicase'), '#fff', 20, 'middle', 700)}</g>`;
+          if (kh > .01) {
+            const ge = [1080 + 190 / 2 - 190 * .22, 420 - 190 * .32 - 190 * .02];   // 3′-uiteinde van de G4
+            const hx = 1258, hy = 292, hpad = eiwitPad(hx, hy, 54, 33, 41, .09);
+            /* de staart loopt dóór het enzym (eerst getekend, dan het enzym erover): zo zit het helicase er echt op
+               geregen in plaats van ernaast te zweven, en blijft de stapel zelf onbedekt. */
+            m += `<g opacity="${f1(kh)}"><path d="M${f1(ge[0])},${f1(ge[1])} Q1230,318 1380,268" stroke="${C.dna}" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="${hpad}" fill="#0b1224"/><path d="${hpad}" fill="${C.prot}" fill-opacity=".55" stroke="${C.prot}" stroke-width="2.5"/>${txt(hx, hy + 7, T2('helicase', 'helicase'), '#fff', 20, 'middle', 700)}
+              ${txt(1394, 262, "3′", C.dna, 20, 'start', 700)}</g>`;
+          }
           // context vanaf p = 0: het chromosoom met zijn twee telomeren, en de sequentie van de overhang
-          chr = `<g><rect x="190" y="232" width="200" height="36" rx="18" fill="${C.dna}" fill-opacity=".3" stroke="${C.dna}" stroke-width="2.5"/><rect x="410" y="232" width="330" height="36" rx="18" fill="${C.dna}" fill-opacity=".3" stroke="${C.dna}" stroke-width="2.5"/><circle cx="400" cy="250" r="9" fill="${C.histone}"/><path d="M190,250 a18,18 0 0 1 18,-18 h14 v36 h-14 a18,18 0 0 1 -18,-18 Z M740,250 a18,18 0 0 0 -18,-18 h-14 v36 h14 a18,18 0 0 0 18,-18 Z" fill="#ffc247"/><path d="M708,272 L150,405 M740,262 L900,405" stroke="#ffc247" stroke-width="1.5" stroke-dasharray="6 6" opacity=".55"/>${txt(465, 212, T2('chromosoom: telomeer aan elk uiteinde', 'chromosome: a telomere at each end'), '#ffc247', 22)}</g>`;
+          chr = `<g><rect x="190" y="232" width="200" height="36" rx="18" fill="${C.dna}" fill-opacity=".3" stroke="${C.dna}" stroke-width="2.5"/><rect x="410" y="232" width="330" height="36" rx="18" fill="${C.dna}" fill-opacity=".3" stroke="${C.dna}" stroke-width="2.5"/><circle cx="400" cy="250" r="9" fill="${C.histone}"/><path d="M190,250 a18,18 0 0 1 18,-18 h14 v36 h-14 a18,18 0 0 1 -18,-18 Z M740,250 a18,18 0 0 0 -18,-18 h-14 v36 h14 a18,18 0 0 0 18,-18 Z" fill="#ffc247"/><path d="M708,272 L150,440 M740,262 L900,440" stroke="#ffc247" stroke-width="1.5" stroke-dasharray="6 6" opacity=".55"/><!-- tot op de streng (y=440), niet 35 px ervoor -->${txt(465, 212, T2('chromosoom: telomeer aan elk uiteinde', 'chromosome: a telomere at each end'), '#ffc247', 22)}</g>`;
           m += txt(1080, 585, 'TTAGGG TTAGGG TTAGGG TTAGGG', C.dna, 22, 'middle', 700, 'JetBrains Mono');
           ann += `<rect x="150" y="530" width="610" height="16" rx="8" fill="${C.histone}" opacity=".3"/>` + txt(455, 580, T2('dubbelstrengig telomeer-DNA: ≈ 10–15 kb TTAGGG', 'double-stranded telomeric DNA: ≈ 10–15 kb TTAGGG'), C.muted, 22);
           ann += `<g opacity="${f1(k2)}">${txt(1080, 640, T2('overhang ≈ 50–300 nt', 'overhang ≈ 50–300 nt'), '#fff', 22)}</g>`;

@@ -1,5 +1,5 @@
 import { C, L, T2, svgOpen, pill, txt, cam, sub, ease, lerp, clamp, f1, rng, squiggle } from '../../kit.js';
-import { capsid, capsidBreuk, viralGenome, microtubule, motor, kinesineGreep, linDNA, npc, PINK, FIBRE } from './_bits.js';
+import { capsid, capsidBreuk, viralGenome, microtubule, motor, kinesineGreep, opRail, loopPijl, capsidHoek, npcFilament, linDNA, npc, PINK, FIBRE } from './_bits.js';
 import { kernEnvelopLijn, polII } from '../../bio.js';
 
 /* Hoofdstuk 4: door de kernporie. Cytoplasma boven, kern onder; één groot NPC in doorsnede.
@@ -16,6 +16,10 @@ const ENV = kernEnvelopLijn(-400, 2000, PY, { poriën: PORIEN, w: 18, gap: 42, p
 const CR = 110;                        // straal capside (op schaal tegenover het NPC)
 const DYN = '#ffb86b';                 // dyneïne (sleept het capside over de microtubule naar de kern)
 const MT0 = [120, 120], MT1 = [PX - 60, 230], mtY = x => MT0[1] + (MT1[1] - MT0[1]) * (x - MT0[0]) / (MT1[0] - MT0[0]);
+const RAIL = { x0: MT0[0], y0: MT0[1], x1: MT1[0], y1: MT1[1], w: 16 };   // de rail waarover dyneïne het capside sleept
+/* tweede microtubule rechtsboven de porie, met het plus-eind van de kern wég (rechtsboven): kinesine-1 loopt daarheen
+   en trekt zo het capside van de porie los (Strunze et al. 2011). */
+const KRAIL = { x0: PX + 150, y0: 270, x1: PX + 560, y1: 150, w: 16 };
 const ST = (dur, camv, nl, en, tnl, ten) => ({ dur, cam: camv, title: { nl, en }, text: { nl: tnl, en: ten } });
 
 const r = rng(23);
@@ -175,12 +179,14 @@ export default {
         const gOp = step === 8 ? 1 - ease(sub(p, 0, .3)) : .95;   // het DNA verlaat het capside in stap 8
         $('ki-virus').innerHTML = vOp > .02
           ? `<g transform="translate(${f1(vx)} ${f1(vy)})">${capsidBreuk(CR, brk, 'ki-brk', { fibre: vfib, missing: vmiss })}${step >= 6 && gOp > .02 ? viralGenome(CR * .8, gOp) : ''}</g>` : '';
-        /* dyneïne: voetjes op de microtubule, arm vast aan het capside (stap 1; in stap 7 laat het los als het capside aan de porie dokt) */
+        /* dyneïne: koppen écht op de wand van de microtubule (opRail), staart vast aan de pentonbasis linksboven van het
+           capside. Het loopt naar het min-eind, dus naar de kern toe (stap 1); in stap 7 laat het los als het capside dokt. */
         const dynK = step === 0 ? 1 : step === 6 ? 1 - ease(sub(p, .2, .5)) : 0;
         if (dynK > .01) {
-          const DS = 1.8, mx = vx - CR - 34, my = mtY(mx) - 8 - 23 * DS;
-          $('ki-virus').innerHTML += `<g opacity="${f1(dynK)}">${kinesineGreep(mx, my, Math.atan2(MT1[1] - MT0[1], MT1[0] - MT0[0]) * 57.3, DS, DYN, tt * (step === 0 ? 7 : 0), [[vx - CR * .82, vy - 24]])}</g>`;
-          if (step === 0) $('ki-virus').innerHTML += `<g opacity="${f1(ease(sub(p, .1, .3)))}">${txt(mx - 22, my - 50, T2('dyneïne', 'dynein'), DYN, 20, 'end')}</g>`;
+          const DS = 1.8, du = (vx - CR - 40 - RAIL.x0) / (RAIL.x1 - RAIL.x0), dp = opRail(RAIL, du, -1, DS);
+          $('ki-virus').innerHTML += `<g opacity="${f1(dynK)}">${kinesineGreep(dp.x, dp.y, dp.ang, DS, DYN, tt * (step === 0 ? 7 : 0), [capsidHoek(vx, vy, CR, 3)])}
+            ${step === 0 ? loopPijl(RAIL, du - .3, du - .1, -1, DYN, 20, .8) : ''}</g>`;
+          if (step === 0) $('ki-virus').innerHTML += `<g opacity="${f1(ease(sub(p, .1, .3)))}">${txt(dp.x - 26, dp.y - 76, T2('dyneïne', 'dynein'), DYN, 20, 'end')}</g>`;
         }
         $('ki-virus-a').setAttribute('opacity', vOp > .1 ? '1' : '0'); $('ki-virus-a').setAttribute('cx', f1(vx)); $('ki-virus-a').setAttribute('cy', f1(vy - CR - 14));
 
@@ -288,9 +294,13 @@ export default {
           /* kinesine-1: koppen op een microtubule, armen naar Nup358 (filament van de porie) en naar het capside */
           const k = step === 6 ? 0 : step === 7 ? ease(sub(p, .05, .35)) : 1 - ease(sub(p, .05, .3));   // verdwijnt vóór het capside
           if (k > .01) {
-            const bx = brk * CR * .5;
-            no += `<g opacity="${f1(k)}">${microtubule(PX + 150, 150, PX + 560, 270, 16)}
-              ${kinesineGreep(PX + 300, 230, 196, 1.5, '#b9a6ff', tt * 7, [[PX + 10 + CR * .75 + bx, 316 - CR * .35 - bx * .6], [PX + 116, 362]])}
+            const bx = brk * CR * .5, KS = 1.5, kp = opRail(KRAIL, .18, 1, KS);
+            /* de ene arm op de pentonbasis rechtsboven van het capside (volgt het brokstuk), de andere op de tip van een
+               cytoplasmatisch filament van de porie: dáár zit Nup358. De pijl toont waarheen de motor loopt. */
+            const [ckx, cky] = capsidHoek(PX + 10, 316, CR, 5);
+            no += `<g opacity="${f1(k)}">${microtubule(KRAIL.x0, KRAIL.y0, KRAIL.x1, KRAIL.y1, KRAIL.w)}
+              ${loopPijl(KRAIL, .45, .78, 1, '#b9a6ff', 14)}
+              ${kinesineGreep(kp.x, kp.y, kp.ang, KS, '#b9a6ff', tt * 7, [[ckx + bx, cky - bx * .6], npcFilament(PX, PY, S, 2, 1, 0, .1)])}
               ${txt(PX + 330, 120, T2('kinesine-1', 'kinesin-1'), '#b9a6ff', 22, 'start')}
               ${txt(PX + 300, 330, T2('vast aan Nup358', 'bound to Nup358'), '#b9a6ff', 20, 'start')}
               ${txt(PX + 300, 356, T2('én aan het capside', 'and to the capsid'), '#b9a6ff', 20, 'start')}</g>`;

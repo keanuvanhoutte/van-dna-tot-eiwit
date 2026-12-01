@@ -212,9 +212,11 @@ const scene = {
             // en TPP1; TPP1 houdt POT1 vast, dat het enkelstrengige 3'-uiteinde bindt; RAP1 zit op TRF2 (de Lange, Genes Dev 2005).
             const dimeer = (x, y, col, lab, op) => prot(x - 37, y, 40, 30, col, '', 20, op, '', 11) + prot(x + 37, y, 40, 30, col, '', 20, op, '', 12) + (op > .01 ? `<g opacity="${f1(op)}">${txt(x, y + 7, lab, '#fff', 20, 'middle', 700)}</g>` : '');   // homodimeer: twee halfjes
             m += dimeer(870, 490, C.prot2, 'TRF2', k(0)) + dimeer(1030, 490, C.prot, 'TRF1', k(0));
-            m += prot(760, 548, 62, 28, C.prot3, 'RAP1', 20, k(1));
-            m += prot(1000, 548, 112, 28, C.prot3, 'TIN2', 20, k(2));   // TIN2 raakt TRF2 én TRF1 tegelijk en houdt TPP1 vast (Srinivas et al., Cancers 2020, PMID 32121056, gelezen)
-            m += prot(1180, 492, 64, 28, C.prot3, 'TPP1', 20, k(3)) + prot(1290, 433, 76, 30, '#b07cf0', 'POT1', 21, k(3));   // POT1 op het enkelstrengige 3'-uiteinde, TPP1 tussen POT1 en TIN2
+            /* Elk contact overlapt een paar pixels: raken-op-een-punt leest als zweven. RAP1 en TIN2 schuiven tegen de
+               onderkant van de dimeren, TIN2 reikt door tot onder TPP1, en TPP1 is hoog genoeg om TIN2 én POT1 te raken. */
+            m += prot(760, 542, 62, 28, C.prot3, 'RAP1', 20, k(1));
+            m += prot(1008, 542, 120, 28, C.prot3, 'TIN2', 20, k(2));   // TIN2 raakt TRF2 én TRF1 tegelijk en houdt TPP1 vast (Srinivas et al., Cancers 2020, PMID 32121056, gelezen)
+            m += prot(1166, 488, 58, 32, C.prot3, 'TPP1', 20, k(3)) + prot(1290, 433, 76, 30, '#b07cf0', 'POT1', 21, k(3));   // POT1 op het enkelstrengige 3'-uiteinde, TPP1 tussen POT1 en TIN2
             m += tag(1036, 640, T2('shelterin (6 eiwitten; TRF1 en TRF2 elk als dimeer)', 'shelterin (6 proteins; TRF1 and TRF2 each as a dimer)'), C.text, 28, 'middle', sub(p, .55, .7));
           }
         } else place('tl-rta', -99, -99);

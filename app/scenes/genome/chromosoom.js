@@ -147,8 +147,15 @@ export default {
     }
     cen += `</g>`;
     cen += `<path d="${eiwitPad(1170, 546, 252, 24, 112, .05)}" fill="rgba(155,123,255,.35)" stroke="${C.prot}" stroke-width="3"/>` + txt(1170, 552, T2('kinetochoor', 'kinetochore'), '#fff', 18);
-    for (let i = 0; i < 7; i++) cen += `<line x1="${960 + i * 70}" y1="526" x2="${1000 + i * 55}" y2="466" stroke="#7fdc6a" stroke-width="7" stroke-linecap="round"/>`;
-    cen += txt(1480, 496, T2('microtubuli', 'microtubules'), '#7fdc6a', 18, 'end');
+    /* De vezels begonnen alle zeven op y = 526, terwijl de bovenrand van de ovale kinetochoorplaat naar de uiteinden toe
+       zakt: de buitenste twee zweefden er ~7 px boven. Nu wordt het aanhechtingspunt uit de ellips zelf berekend en
+       zakt elke vezel 7 px in de plaat, zodat ze er echt op vastzitten. */
+    for (let i = 0; i < 7; i++) {
+      const x = 960 + i * 70, d = (x - 1170) / 252;
+      const y = 546 - 24 * Math.sqrt(Math.max(0, 1 - d * d)) + 7;
+      cen += `<line x1="${x}" y1="${f1(y)}" x2="${1000 + i * 55}" y2="466" stroke="#7fdc6a" stroke-width="7" stroke-linecap="round"/>`;
+    }
+    cen += txt(1352, 462, T2('microtubuli', 'microtubules'), '#7fdc6a', 18, 'start');   // naast de top van de buitenste vezel, niet 150 px verderop
     cen += txt(1170, 650, T2('α-satelliet-DNA · CENP-A-nucleosomen (paars)', 'α-satellite DNA · CENP-A nucleosomes (purple)'), C.muted, 17);
 
     // ---- inzet telomeer ----
@@ -162,8 +169,10 @@ export default {
     tel += `<path d="M900,835 L1390,835" stroke="${C.dna2}" stroke-width="4"/>` + txt(1145, 870, T2('complementaire streng (CCCTAA)ₙ', 'complementary strand (CCCTAA)ₙ'), C.dna2, 13) +
       txt(890, 840, "3′", C.text, 15, 'end') + txt(1398, 840, "5′", C.text, 15, 'start');
     // telomerase op het uitstekende 3′-uiteinde (verlengt het met nieuwe TTAGGG-herhalingen)
-    tel += `<g id="cs-tert"><path d="${eiwitPad(1446, 774, 44, 15, 884, .07)}" fill="${C.prot}" stroke="#0a1224" stroke-width="1.5"/><path d="M1420,786 q10,-5 20,0 t20,0 t14,0" stroke="${C.rna}" stroke-width="2.2" fill="none"/>${txt(1446, 778, 'telomerase', '#0a1224', 13, 'middle', 700)}</g>`;   // lila eiwit (TERT) met oranje RNA-mal (hTR), zoals in de scène telomeren
-    tel += `<g id="cs-shel">${[960, 1100, 1240].map(x => `<path d="${eiwitPad(x, 778, 30, 13, 883, .07)}" fill="#c78bf0" opacity=".8"/>`).join('')}${txt(1330, 772, 'shelterin', '#c78bf0', 14, 'start')}</g>`;
+    /* telomerase en shelterin zaten precies tégen de bovenrand van de DNA-blokjes (y = 790) — dat leest als zweven;
+       ze zakken er nu een paar pixels in, zodat ze er zichtbaar op zitten. */
+    tel += `<g id="cs-tert"><path d="${eiwitPad(1446, 778, 44, 15, 884, .07)}" fill="${C.prot}" stroke="#0a1224" stroke-width="1.5"/><path d="M1420,790 q10,-5 20,0 t20,0 t14,0" stroke="${C.rna}" stroke-width="2.2" fill="none"/>${txt(1446, 782, 'telomerase', '#0a1224', 13, 'middle', 700)}</g>`;   // lila eiwit (TERT) met oranje RNA-mal (hTR), zoals in de scène telomeren
+    tel += `<g id="cs-shel">${[960, 1100, 1240].map(x => `<path d="${eiwitPad(x, 783, 30, 13, 883, .07)}" fill="#c78bf0" opacity=".8"/>`).join('')}${txt(1330, 772, 'shelterin', '#c78bf0', 14, 'start')}</g>`;
 
     // ---- condensinelussen op een arm ----
     let loops = '';

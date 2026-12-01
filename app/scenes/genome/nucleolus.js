@@ -118,12 +118,24 @@ export default {
       fc += `<circle cx="${x}" cy="${y}" r="38" fill="#9fb3d9"/>`;
       fc += `<path d="M${x - 30},${y + 8} C${x - 10},${y - 22} ${x + 10},${y + 24} ${x + 30},${y - 6}" stroke="${C.rrna}" stroke-width="4" fill="none"/>`;
     });
-    // acrocentrische chromosomen die met hun korte arm (NOR) in de nucleolus steken
-    const acro = [[['13'], 60, 250, 20], [['14'], 170, 150, 60], [['15'], 760, 330, 160], [['21'], 700, 700, 215], [['22'], 90, 650, -25]];
+    /* Acrocentrische chromosomen die met hun korte arm (de NOR, groene stippellijn) ín de nucleolus steken.
+     * De plaats wordt uit de nucleolusgeometrie berekend in plaats van geschat: de tip van de NOR ligt 40 px binnen
+     * de rand (ook onder de ±6 % golving van de contour) en de centromeer staat 30 px erbuiten, zodat de stippellijn
+     * de rand zichtbaar oversteekt en er niets zweeft. De hoek is de plaats op de rand; rechts liggen de panelen. */
+    const acroPlaats = hoek => {
+      const a = hoek * Math.PI / 180, vx = NRX * Math.cos(a), vy = NRY * Math.sin(a), Ru = Math.hypot(vx, vy);
+      const ux = vx / Ru, uy = vy / Ru;
+      return { x: NC[0] + ux * (Ru + 24), y: NC[1] + uy * (Ru + 24), ux, uy, rot: Math.atan2(uy, ux) * 180 / Math.PI };
+    };
+    /* hoeken zo gekozen dat elk chromosoom volledig in beeld blijft: rechts liggen de panelen, onderaan de kernenvelop */
+    const acro = [['13', 212], ['14', 232], ['15', 304], ['21', 318], ['22', 150]];
     let chr = '';
-    acro.forEach(([[n], x, y, rot]) => {
-      chr += `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-13" y="-11" width="120" height="22" rx="11" fill="${C.dna}"/><rect x="-13" y="-9" width="18" height="18" rx="9" fill="#27457e"/>` +
-        `<line x1="-14" y1="0" x2="-70" y2="0" stroke="${C.rrna}" stroke-width="4" stroke-dasharray="7 4"/>` + `</g>` + K(txt(x + Math.cos(rot * Math.PI / 180) * 70, y + Math.sin(rot * Math.PI / 180) * 70 + 34, n, C.dna2, 18, 'middle', 700));
+    acro.forEach(([n, hoek]) => {
+      const { x, y, ux, uy, rot } = acroPlaats(hoek);
+      chr += `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)})">` +
+        `<line x1="-14" y1="0" x2="-70" y2="0" stroke="${C.rrna}" stroke-width="4" stroke-dasharray="7 4"/>` +
+        `<rect x="-13" y="-11" width="92" height="22" rx="11" fill="${C.dna}"/><rect x="-13" y="-9" width="18" height="18" rx="9" fill="#27457e"/></g>` +
+        K(txt(x + ux * 50, y + uy * 50 + 34, n, C.dna2, 18, 'middle', 700));
     });
 
     // --- Miller-paneel ---
@@ -151,8 +163,9 @@ export default {
     pre += `<g id="nl-prod"></g>`;
     return svgOpen() + `
     <g id="nl-left">
-      <g id="nl-chr" data-node="chromosoom" data-color="${C.dna}" data-label="${T2('Acrocentrische chromosomen (NOR)', 'Acrocentric chromosomes (NOR)')}">${chr}<circle data-anchor="chromosoom" cx="420" cy="300" r="1" fill="none"/></g>
       ${nuc}${gc}${fc}
+      <!-- chromosomen ná de nucleolus: anders verdwijnt de groene NOR-stippellijn achter het lichaam waar ze net in steekt -->
+      <g id="nl-chr" data-node="chromosoom" data-color="${C.dna}" data-label="${T2('Acrocentrische chromosomen (NOR)', 'Acrocentric chromosomes (NOR)')}">${chr}<circle data-anchor="chromosoom" cx="420" cy="300" r="1" fill="none"/></g>
       <g id="nl-lab"></g>
       <g id="nl-zoom"><rect x="${FCS[1][0] - 60}" y="${FCS[1][1] - 60}" width="120" height="120" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/>
       <path d="M${FCS[1][0] + 60},${FCS[1][1] - 60} L720,90 M${FCS[1][0] + 60},${FCS[1][1] + 60} L720,420" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 5" opacity=".4"/></g>

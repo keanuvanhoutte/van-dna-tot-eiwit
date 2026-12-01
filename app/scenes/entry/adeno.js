@@ -1,6 +1,6 @@
 import { C, L, T2, svgOpen, pill, txt, cam, sub, ease, lerp, clamp, f1 } from '../../kit.js';
 import { blaasje, membraanPts, kernEnvelop, ptsCirkel, eiwit, polII } from '../../bio.js';
-import { capsid, viralGenome, padPts, knopPts, ptsPad, blaasjeOpen, car, integrin, triskelion, microtubule, motor, kinesineGreep, linDNA, capsidBreuk, npc, PINK, FIBRE } from './_bits.js';
+import { capsid, viralGenome, padPts, knopPts, ptsPad, blaasjeOpen, car, integrin, triskelion, microtubule, motor, kinesineGreep, opRail, loopPijl, capsidHoek, npcFilament, linDNA, capsidBreuk, npc, PINK, FIBRE } from './_bits.js';
 
 /* Hoofdstuk 2 van het verhaal: het adenovirus (HAdV-C5) hecht aan een epitheelcel en wordt opgenomen.
  * Coördinaten: membraan horizontaal op y = MEM, extracellulair erboven, cytosol eronder.
@@ -12,6 +12,12 @@ const MEM = 300, PX = 1080;           // y van het plasmamembraan, x van de opna
 const AX = 390, AY = 430, AR = 150;  // anatomie-inzet links (buiten de cel)
 const VR = 48;                       // straal van het capside op de route
 const KR = 90;                       // straal van de klathrinekuil / het blaasje (virus + vezels passen erin)
+/* Aanhechten moet raken: de onderste vezel van het capside wijst recht naar beneden (hoekpunt k = 1, lokaal (0, R)),
+ * dus staat er één CAR recht onder, op x = PX, en zinkt de knop ~5 px in zijn D1-kop. Reken: CAR staat op (PX, MEM-8)
+ * met s = 1.5 en zijn bovenste Ig-domein op lokaal y = -36 ± 8.5, dus de kop reikt tot y ≈ 224. De knop zit op
+ * vy + VR + fib (= vy + 92) met straal 4.8, dus vy = 224 + 5 - 96.8 ≈ 133. De tweede CAR staat vrij, ver genoeg van
+ * de integrines (die op ±68 staan en tot x ≈ ±92 reiken) om er niet tegenaan te lopen. */
+const VY2 = 133, CARX = [0, -120], KNOPY = VY2 + VR + 44;   // y van de knop die op CAR rust
 const NUC = [1250, 1250, 509];       // kern (cx, cy, r = middenlijn van de kernenvelop) — de porie ligt op die cirkel
 const PORE = [1120, 758];
 const MT0 = [985, 505];               // begin van de microtubule: onder het opengebroken endosoom (niet erdoor)
@@ -223,10 +229,10 @@ export default {
         const intOn = step >= 3 ? (step === 3 ? ease(sub(p, .1, .45)) : 1) : 0;
         if (step >= 2 && step <= 5) {
           const at = (sK, fn, on) => { const [x, y, a] = opKnop(sK, -8, kn, los); return `<g opacity="${f1(on)}" transform="rotate(${f1(a)} ${f1(x)} ${f1(y)})">${fn(x, y)}</g>`; };
-          for (const dx of [-30, 30]) rec += at(dx, (x, y) => car(x, y, -1, 1.5), carOn);
+          for (const dx of CARX) rec += at(dx, (x, y) => car(x, y, -1, 1.5), carOn);
           for (const dx of [-68, 68]) rec += at(dx, (x, y) => integrin(x, y - 2, 1.5), intOn);
           if (step === 2) rec += `<g opacity="${f1(ease(sub(p, .55, .8)))}">${txt(PX + 250, MEM - 60, 'CAR', '#9fe3d0', 26)}
-            <line x1="${PX + 200}" y1="${MEM - 56}" x2="${PX + 48}" y2="${MEM - 46}" stroke="#9fe3d0" stroke-width="2"/>
+            <line x1="${PX + 200}" y1="${MEM - 56}" x2="${PX + 15}" y2="${MEM - 58}" stroke="#9fe3d0" stroke-width="2"/>
             ${txt(PX + 270, MEM - 28, T2('(aanhechting)', '(attachment)'), C.muted, 20)}</g>`;
           if (step === 3) rec += `<g opacity="${f1(ease(sub(p, .45, .8)))}">${txt(PX + 180, MEM - 160, T2('αvβ3 / αvβ5-integrine', 'αvβ3 / αvβ5 integrin'), '#ffd166', 21)}
             <line x1="${PX + 180}" y1="${MEM - 150}" x2="${PX + 78}" y2="${MEM - 56}" stroke="#ffd166" stroke-width="2"/>
@@ -257,15 +263,22 @@ export default {
         $('ad-clath').innerHTML = cl;
 
         /* ── het virus op de route ────────────────────────── */
-        let vx = PX, vy = 140, bend = 0, missing = [], fib = 44;
+        let vx = PX, vy = VY2, bend = 0, missing = [], fib = 44;
         let vR = VR, gOp = 0;
         if (step === 2) {
           // het grote capside uit de inzet (stap 0–1) krimpt en vliegt in een boog naar de opnameplaats: nooit een leeg beeld
           const u = ease(sub(p, 0, .5));
-          vx = lerp(AX, PX, u); vy = lerp(AY, 140, u) - Math.sin(Math.PI * u) * 120;
+          vx = lerp(AX, PX, u); vy = lerp(AY, VY2, u) - Math.sin(Math.PI * u) * 120;
           vR = lerp(AR, VR, u); fib = lerp(AR * .82, 44, u); gOp = 1 - ease(sub(p, .1, .45));
         }
-        else if (step === 3) { vy = lerp(140, 196, ease(sub(p, .2, .8))); bend = 5 * ease(sub(p, .3, .9)); }
+        else if (step === 3) {
+          vy = lerp(VY2, 196, ease(sub(p, .2, .8))); bend = 5 * ease(sub(p, .3, .9));
+          /* De knop van de onderste vezel blijft op dezelfde CAR-kop staan terwijl het capside erheen zakt: die ene
+             vezel wordt dus korter (vooraanzicht van een vezel die wegbuigt), de andere vijf blijven 44 lang. Zonder
+             dit stak de vezel dwars door CAR heen en eindigde de knop zwevend in het membraan. */
+          const fk = Math.max(0, KNOPY - vy - VR);
+          fib = k => k === 1 ? fk : 44;
+        }
         else if (step === 4) { vy = Math.max(lerp(196, MEM - KR + 40, ease(sub(p, 0, .2))), MEM + KR * (2 * kn - 1)); bend = 8; fib = lerp(44, 30, ease(p)); missing = p > .5 ? [1, 4] : []; }
         else if (step === 5) { vy = los ? los[1] : MEM + KR * (2 * kn - 1); bend = 8; fib = 26; missing = [1, 4]; }
         else if (step >= 6) { fib = 20; missing = [0, 1, 3, 4]; }
@@ -308,10 +321,13 @@ export default {
             <line x1="${PX + 94}" y1="440" x2="${PX + 78}" y2="436" stroke="#ff9d5c" stroke-width="2"/></g>`;
           const dk = ease(sub(p, .3, .95));
           if (dk > .02) {
-            const u = ease(clamp((p - .3) / .7));
-            const mx = lerp(1012, PORE[0] + 22, u), my = lerp(528, PORE[1] - 90, u);
-            const ang = Math.atan2(PORE[1] - 70 - MT0[1], PORE[0] + 20 - MT0[0]) * 180 / Math.PI;
-            no += `<g opacity="${f1(dk)}">${motor(mx, my, ang, 1.5, C.prot, tt * 6)}
+            /* dyneïne loopt mét zijn koppen op de microtubule (opRail) en houdt met zijn staart de bovenrand van het
+               capside vast; het capside zelf rijdt over dezelfde rail, dus de motor staat er net achter. */
+            const DR = { x0: MT0[0], y0: MT0[1], x1: PORE[0] + 20, y1: PORE[1] - 70, w: 16 }, DS = 1.5;
+            /* ver genoeg achter het capside dat béide voeten op het zichtbare stuk rail staan (het capside bedekt de rail) */
+            const du = clamp((vx - DR.x0) / (DR.x1 - DR.x0)), dp = opRail(DR, Math.max(.06, du - .4), -1, DS);
+            const [d3x, d3y] = capsidHoek(vx, vy, vR, 3, 14), [d4x, d4y] = capsidHoek(vx, vy, vR, 4, 14);
+            no += `<g opacity="${f1(dk)}">${kinesineGreep(dp.x, dp.y, dp.ang, DS, C.prot, tt * 6, [[(d3x + d4x) / 2, (d3y + d4y) / 2]])}
               ${txt(860, 700, T2('dyneïne over microtubuli', 'dynein along microtubules'), C.prot, 23)}</g>`;
           }
         }
@@ -320,10 +336,21 @@ export default {
           no += `<g opacity="${f1(k1 * (1 - ease(sub(p, .45, .6))))}">${txt(890, PORE[1] - 155, 'hexon ↔ Nup214', C.prot, 22)}
             <line x1="${890}" y1="${PORE[1] - 146}" x2="${PORE[0] - 46}" y2="${PORE[1] - 86}" stroke="${C.prot}" stroke-width="2"/></g>
             <g opacity="${f1(k1)}">
-            ${txt(1330, PORE[1] - 290, T2('kinesine-1 trekt de jas open', 'kinesin-1 pulls the coat apart'), '#b9a6ff', 22)}
-            <line x1="1300" y1="${PORE[1] - 240}" x2="${PORE[0] + 150}" y2="${PORE[1] - 190}" stroke="#b9a6ff" stroke-width="2"/>
-            ${microtubule(PORE[0] + 60, PORE[1] - 250, PORE[0] + 330, PORE[1] - 150, 14)}
-            ${kinesineGreep(PORE[0] + 150, PORE[1] - 186, 200, 1.3, '#b9a6ff', tt * 6, [[PORE[0] + 30, PORE[1] - 118], [PORE[0] + 52, PORE[1] - 76]])}</g>`;
+            ${(() => {
+              /* kinesine-1 staat met zijn koppen op een microtubule (opRail), houdt met de ene arm een Nup358-filament van
+                 de porie vast en met de andere het capside, en loopt naar het plus-eind (van de kern wég): dát trekt de jas
+                 open. De arm op het capside volgt het brokstuk rechtsboven als dat weggaat. */
+              const KM = { x0: PORE[0] + 110, y0: PORE[1] - 218, x1: PORE[0] + 440, y1: PORE[1] - 328, w: 14 };
+              const KS = 1.3, kp = opRail(KM, .25, 1, KS);
+              const bk = ease(sub(p, .45, .8)), bd = vR * .5 * bk;             // brokstuk 1 schuift [1,-.6] × bd weg
+              const [c4x, c4y] = capsidHoek(vx, vy, vR, 4, 14), [c5x, c5y] = capsidHoek(vx, vy, vR, 5, 14);
+              const grijp = [(c4x + c5x) / 2 + bd, (c4y + c5y) / 2 - bd * .6];  // midden van het vlak tussen hoek 4 en 5
+              return `${microtubule(KM.x0, KM.y0, KM.x1, KM.y1, KM.w)}
+                ${loopPijl(KM, .45, .78, 1, '#b9a6ff', 14)}
+                ${kinesineGreep(kp.x, kp.y, kp.ang, KS, '#b9a6ff', tt * 6, [grijp, npcFilament(PORE[0], PORE[1], .9, 2, 1, PROT, .15)])}
+                ${txt(1610, PORE[1] - 110, T2('kinesine-1 trekt de jas open', 'kinesin-1 pulls the coat apart'), '#b9a6ff', 22, 'end')}
+                <line x1="1252" y1="${PORE[1] - 117}" x2="${f1(kp.x + 10)}" y2="${f1(kp.y + 26)}" stroke="#b9a6ff" stroke-width="1.8" stroke-dasharray="5 5" opacity=".7"/>`;
+            })()}</g>`;
           no += `<g opacity="${f1(k2 * (1 - ease(sub(p, .65, .8))))}">${txt(1400, PORE[1] + 130, T2('DNA + proteïne VII → kern', 'DNA + protein VII → nucleus'), PINK, 22)}</g>`;
           /* het DNA verlaat de opengebroken jas als één draad door de porie de kern in (zelfde verhaal als in kernimport) */
           const th = ease(sub(p, .45, .7)), thOp = 1 - ease(sub(p, .78, .92));

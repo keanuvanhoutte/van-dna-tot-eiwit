@@ -1,10 +1,12 @@
 import { C, L, T2, svgOpen, pill, txt, cam, sub, ease, lerp, clamp, f1 } from '../../kit.js';
 import { blaasje, membraanPts, ptsLijn, ribosoomKlein, eiwit, vATPase, bioDefs } from '../../bio.js';
-import { capsid, viralGenome, knopPts, ptsPad, blaasjeOpen, triskelion, lnpParticle, car, PINK, FIBRE, LIP } from './_bits.js';
+import { capsid, viralGenome, knopPts, ptsPad, blaasjeOpen, triskelion, lnpParticle, car, microtubule, kinesineGreep, opRail, capsidHoek, PINK, FIBRE, LIP } from './_bits.js';
 import { btn } from '../prot/_fate.js';
 
 /* Hoofdstuk 3: van klathrine-put tot endosomale ontsnapping (of afbraak in het lysosoom). */
 const MEM = 170, PX = 520;
+/* rail van de laatste stap: het capside hangt er met een dyneïne ónder, dus de rail ligt schuin erboven. */
+const RAIL8 = { x0: 680, y0: 455, x1: 380, y1: 594, w: 14 };
 const KR = 120;                // straal van de klathrinekuil / het nieuwe blaasje (virus + LNP passen erin)
 const EE = [650, 440, 108];    // vroeg endosoom
 const LE = [900, 605, 126];    // laat endosoom
@@ -96,10 +98,11 @@ export default {
     <g id="en-rec"></g>
     <g id="en-vatp"></g>
 
-    <g id="en-mt" opacity="0"><!-- stap 9: microtubulus, het spoor waarlangs het capside naar de kernporie reist -->
-      <line x1="770" y1="533" x2="470" y2="672" stroke="#7c8aa8" stroke-width="10" stroke-linecap="round" opacity=".6"/>
-      <line x1="770" y1="533" x2="470" y2="672" stroke="#b4c0da" stroke-width="2" stroke-dasharray="7 5" opacity=".8"/>
-      ${txt(700, 628, T2('microtubulus', 'microtubule'), '#9aa6c2', 20)}
+    <!-- laatste stap: de microtubulus waarlangs het capside naar de kernporie reist. De rail liep vroeger dwars door het
+         capside heen en er was geen motor; nu ligt ze ernaast (RAIL8) en hangt het capside eraan via een dyneïne. -->
+    <g id="en-mt" opacity="0">
+      ${microtubule(RAIL8.x0, RAIL8.y0, RAIL8.x1, RAIL8.y1, RAIL8.w)}
+      ${txt(560, 462, T2('microtubulus', 'microtubule'), '#9aa6c2', 20, 'end')}
     </g>
     <g data-node="adeno" data-color="${PINK}" data-label="${T2('Adenovirus-capside', 'Adenovirus capsid')}">
       <g id="en-virus"></g><circle id="en-virus-a" data-anchor="adeno" cx="${PX}" cy="250" r="1" fill="none"/>
@@ -251,8 +254,19 @@ export default {
         if (step === 8) { const u = ease(sub(p, .15, .85)); vx = lerp(LE[0] - LE[2] - 95, 560, u); vy = lerp(LE[1] - 30, 630, u); }
         const vOp = 1;                       // het ontsnapte virus blijft in beeld (het wordt niet afgebroken)
         $('en-virus').innerHTML = `<g transform="translate(${f1(vx)} ${f1(vy)})" opacity="${f1(vOp)}">${capsid(VR, { fibre: VR / 2, missing: [1, 4], op: 1 })}</g>`;
+        /* dyneïne op de rail dat het capside draagt: het verschijnt pas als het capside de microtubulus bereikt heeft,
+           anders zou het naar vracht grijpen die er nog niet is. opRail zet de koppen op de wand van de rail. */
+        const dynK = step === 8 ? ease(sub(p, .72, .9)) : 0;
+        if (dynK > .01) {
+          const dp = opRail(RAIL8, clamp((RAIL8.x0 - vx) / (RAIL8.x0 - RAIL8.x1)), -1, 1.1);
+          $('en-virus').innerHTML += `<g opacity="${f1(dynK)}">${kinesineGreep(dp.x, dp.y, dp.ang, 1.1, C.prot, t / 1000 * 6, [capsidHoek(vx, vy, VR, 5)])}</g>`;
+        }
         const inVes = los && (step < 5 || (step === 5 && esc < .3));   // binnen het blaasje: label links naast het blaasje, niet op het membraan
-        $('en-virus-a').setAttribute('cx', f1(inVes ? cx - cr - 85 : vx)); $('en-virus-a').setAttribute('cy', f1(inVes ? cy : vy - 60));
+        /* op de rail staat het naamkaartje anders boven het capside, dwars over de dyneïne heen: dan rechtsonder */
+        const opRail8 = step === 8 && p > .6;
+        $('en-virus-a').setAttribute('data-pos', opRail8 ? 'below' : '');
+        $('en-virus-a').setAttribute('cx', f1(inVes ? cx - cr - 85 : opRail8 ? vx + 64 : vx));
+        $('en-virus-a').setAttribute('cy', f1(inVes ? cy : opRail8 ? vy + 44 : vy - 60));
 
         let [lx, ly] = vrachtXY(1);
         if (step >= 7) { lx = cx + cr * .3; ly = cy; }

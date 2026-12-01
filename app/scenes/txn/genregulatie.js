@@ -154,22 +154,24 @@ export default {
       for (let i = -2; i <= 2; i++) s += `<line x1="${cx + i * 20}" y1="${cy + 12 - i * 6}" x2="${cx + i * 20}" y2="${cy + 34 - i * 6}" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>`;
       s += txt(cx, y0 + 30, T2('herkenningshelix in de grote groef', 'recognition helix in the major groove'), C.text, 16);
       s += txt(cx, y0 + H - 18, T2('H-bruggen met randen van basenparen', 'H-bonds to base-pair edges'), C.muted, 14);
+      /* vier motieven. De herkenningshelices lagen net naast de groef (HTH, zinkvinger) of sneden er dwars doorheen
+         (bZIP, bHLH); ze liggen nu in de bovenste streng, zoals de bijschriften beloven. */
       // vier motieven
       const mx = [480, 660], my = [255, 377];
       const helix = (x, y, w, rot, col = C.danger) => `<rect x="${f1(x - w / 2)}" y="${f1(y - 8)}" width="${w}" height="16" rx="8" fill="${col}" fill-opacity=".85" transform="rotate(${rot} ${f1(x)} ${f1(y)})"/>`;
       const dna = (x, y) => `<line x1="${x - 70}" y1="${y}" x2="${x + 70}" y2="${y}" stroke="${C.dna}" stroke-width="7" opacity=".7"/><line x1="${x - 70}" y1="${y + 10}" x2="${x + 70}" y2="${y + 10}" stroke="${C.dna2}" stroke-width="5" opacity=".6"/>`;
       // HTH
-      s += dna(mx[0], my[0] + 16) + helix(mx[0] - 24, my[0] - 26, 50, -35, '#ff9d6b') + `<path d="M${mx[0] - 4},${my[0] - 40} q12,-6 14,12" stroke="#fff" stroke-width="2" fill="none"/>` + helix(mx[0] + 12, my[0] + 4, 60, 0);
+      s += dna(mx[0], my[0] + 16) + helix(mx[0] - 24, my[0] - 26, 50, -35, '#ff9d6b') + `<path d="M${mx[0] - 4},${my[0] - 40} q12,-6 14,12" stroke="#fff" stroke-width="2" fill="none"/>` + helix(mx[0] + 12, my[0] + 10, 60, 0);
       s += txt(mx[0], my[0] + 46, 'helix-turn-helix', C.text, 14);
       // zinkvinger
-      s += dna(mx[1], my[0] + 16) + `<path d="M${mx[1] - 40},${my[0] - 30} l18,24 l18,-24" stroke="#ffc247" stroke-width="7" fill="none" stroke-linejoin="round"/>` + helix(mx[1] + 26, my[0] + 0, 56, -10) +
+      s += dna(mx[1], my[0] + 16) + `<path d="M${mx[1] - 40},${my[0] - 30} l18,24 l18,-24" stroke="#ffc247" stroke-width="7" fill="none" stroke-linejoin="round"/>` + helix(mx[1] + 26, my[0] + 10, 56, -10) +
         `<circle cx="${mx[1] - 2}" cy="${my[0] - 26}" r="9" fill="#9fb3c8" stroke="#fff"/><text x="${mx[1] - 2}" y="${my[0] - 22.5}" font-size="9" text-anchor="middle" font-family="Inter" font-weight="800" fill="#0a1224">Zn</text>`;
       s += txt(mx[1], my[0] + 46, T2('zinkvinger (Cys₂His₂)', 'zinc finger (Cys₂His₂)'), C.text, 14);
       // leucinerits
-      s += dna(mx[0], my[1] + 16) + helix(mx[0] - 22, my[1] - 6, 64, 60) + helix(mx[0] + 22, my[1] - 6, 64, -60) + `<rect x="${mx[0] - 8}" y="${my[1] - 62}" width="16" height="36" rx="8" fill="#ff9d6b"/>`;
+      s += dna(mx[0], my[1] + 16) + helix(mx[0] - 22, my[1] - 15, 64, 60) + helix(mx[0] + 22, my[1] - 15, 64, -60) + `<rect x="${mx[0] - 8}" y="${my[1] - 62}" width="16" height="36" rx="8" fill="#ff9d6b"/>`;
       s += txt(mx[0], my[1] + 46, T2('leucinerits (bZIP)', 'leucine zipper (bZIP)'), C.text, 14);
       // bHLH
-      s += dna(mx[1], my[1] + 16) + helix(mx[1] - 24, my[1] - 2, 50, 70) + helix(mx[1] + 24, my[1] - 2, 50, -70) + helix(mx[1] - 24, my[1] - 44, 40, -20, '#ff9d6b') + helix(mx[1] + 24, my[1] - 44, 40, 20, '#ff9d6b');
+      s += dna(mx[1], my[1] + 16) + helix(mx[1] - 24, my[1] - 9, 50, 70) + helix(mx[1] + 24, my[1] - 9, 50, -70) + helix(mx[1] - 24, my[1] - 44, 40, -20, '#ff9d6b') + helix(mx[1] + 24, my[1] - 44, 40, 20, '#ff9d6b');
       s += txt(mx[1], my[1] + 46, T2('helix-loop-helix (bHLH)', 'helix-loop-helix (bHLH)'), C.text, 14);
       return s + '</g>';
     }

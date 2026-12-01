@@ -111,8 +111,9 @@ export default {
           const o = sub(p, .15, .35), cut = ease(sub(p, .55, .7));
           /* β-lactamase met zijn naam erboven (de rechterkant van het enzym is de actieve plaats). Een ampicilline schuift met zijn
              β-lactamring (vierkantje) in de actieve plaats, wordt daar opengeknipt en het geopende product komt vrij (rechtsonder);
-             daarna schuift een volgende ampicilline in het enzym. */
-          sd += `<g opacity="${f1(o)}">` + arrow(PX + 300, PY - 60, 975, 340, K.res, 4) + prot(1060, 330, 80, 52, K.res, 1, 8) + txt(1060, 264, 'β-lactamase', K.res, 22, 'middle', 700) +
+             daarna schuift een volgende ampicilline in het enzym.
+             De pijl naar het enzym eindigt op x = 992, d.w.z. ín het enzym (dat op x = 980 begint), niet 5 px ervoor. */
+          sd += `<g opacity="${f1(o)}">` + arrow(PX + 300, PY - 60, 992, 340, K.res, 4) + prot(1060, 330, 80, 52, K.res, 1, 8) + txt(1060, 264, 'β-lactamase', K.res, 22, 'middle', 700) +
             txt(1060, 420, T2('enzym van het bla-gen', 'enzyme from the bla gene'), C.muted, 21) + '</g>';
           const S0 = [1400, 250], DK = [1151, 330], PR0 = [1310, 440];
           const at = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];

@@ -13,17 +13,22 @@ const rad = a => a * Math.PI / 180;
 
 /* ── adenoviruscapside ──────────────────────────────────────────────
  * Icosaëder in silhouet = zeshoek; op elke zichtbare hoek een pentonbasis met vezel + knop.
- * o: { fibre, hexons, missing:[hoekindices zonder vezel], bend, op, lytic }                */
+ * o: { fibre, hexons, missing:[hoekindices zonder vezel], bend, op, lytic }
+ * fibre mag ook een functie k => lengte zijn: dan heeft elke hoek zijn eigen vezellengte. Dat is nodig zodra één
+ * vezel met zijn knop op een receptor staat en het capside daarnaar toe zakt — die ene vezel moet korter worden
+ * (vooraanzicht van een vezel die wegbuigt) terwijl de andere vijf hun lengte houden. Lengte 0 = de knop valt
+ * samen met de pentonbasis, die er daarna overheen wordt getekend. */
 export function capsid(R, o = {}) {
   const fl = o.fibre ?? R * .9, op = o.op ?? 1, bend = o.bend ?? 0;
+  const flAt = typeof fl === 'function' ? fl : () => fl;
   const miss = o.missing ?? [];
   const V = k => [Math.cos(rad(k * 60 + 30)) * R, Math.sin(rad(k * 60 + 30)) * R];
   let s = `<g opacity="${f1(op)}">`;
   for (let k = 0; k < 6; k++) {
     if (miss.includes(k)) continue;
-    const [x, y] = V(k), n = Math.hypot(x, y), ux = x / n, uy = y / n;
-    const mx = x + ux * fl * .5 - uy * bend, my = y + uy * fl * .5 + ux * bend;
-    const ex = x + ux * fl - uy * bend * 1.6, ey = y + uy * fl + ux * bend * 1.6;
+    const [x, y] = V(k), n = Math.hypot(x, y), ux = x / n, uy = y / n, fk = flAt(k);
+    const mx = x + ux * fk * .5 - uy * bend, my = y + uy * fk * .5 + ux * bend;
+    const ex = x + ux * fk - uy * bend * 1.6, ey = y + uy * fk + ux * bend * 1.6;
     s += `<path d="M${f1(x)},${f1(y)} Q${f1(mx)},${f1(my)} ${f1(ex)},${f1(ey)}" stroke="${FIBRE}" stroke-width="${f1(Math.max(2, R * .05))}" fill="none" stroke-linecap="round"/>`;
     s += `<circle cx="${f1(ex)}" cy="${f1(ey)}" r="${f1(Math.max(3, R * .1))}" fill="${FIBRE}"/>`;
   }
@@ -228,6 +233,42 @@ export function microtubule(x0, y0, x1, y1, w = 14, col = '#7c8aa8') {
     <line x1="0" y1="${f1(-w / 2)}" x2="${f1(L)}" y2="${f1(-w / 2)}" stroke="${col}" stroke-width="1.5" opacity=".8"/>
     <line x1="0" y1="${f1(w / 2)}" x2="${f1(L)}" y2="${f1(w / 2)}" stroke="${col}" stroke-width="1.5" opacity=".8"/></g>`;
 }
+/* Een motor hoort met zijn voetzolen op de wand van zijn rail te staan — niet ernaast en niet erdoorheen.
+ * rail = {x0,y0,x1,y1,w}: dezelfde getallen als aan microtubule() gegeven. u = plaats langs de rail (0..1),
+ * zijde = +1/-1 (aan welke kant van de rail de motor staat), s = schaal waarmee motor()/kinesineGreep() tekent.
+ * Geeft {x, y, ang} zodat de koppen (lokaal y = 23, ry 5 → 28 diep) in de wand bijten en de staart van de rail af wijst.
+ * 25 in plaats van 28: een kop die de wand enkel ráákt, leest alsnog als zwevend; een motor die bindt, zinkt er wat in. */
+export function opRail({ x0, y0, x1, y1, w = 14 }, u, zijde = 1, s = 1) {
+  const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1;
+  const nx = -dy / L * zijde, ny = dx / L * zijde;                       // normaal: van de rail naar de motor toe
+  const cx = x0 + dx * u + nx * w / 2, cy = y0 + dy * u + ny * w / 2;    // raakpunt op de wand
+  return { x: cx + nx * 25 * s, y: cy + ny * 25 * s, ang: Math.atan2(nx, -ny) * 180 / Math.PI };
+}
+
+/* Pijl náást de rail die toont welke kant de motor op loopt; zonder die richting is niet te zien dat hij trékt.
+ * u0 → u1 langs de rail, aan zijde, op afstand off van de wand. */
+export function loopPijl({ x0, y0, x1, y1, w = 14 }, u0, u1, zijde = 1, col = C.prot, off = 14, op = .9) {
+  const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+  const nx = -uy * zijde, ny = ux * zijde, d = w / 2 + off, k = 13, sg = u1 > u0 ? 1 : -1;
+  const ax = x0 + dx * u0 + nx * d, ay = y0 + dy * u0 + ny * d;
+  const bx = x0 + dx * u1 + nx * d, by = y0 + dy * u1 + ny * d;
+  const hx = ux * sg, hy = uy * sg;
+  return `<g opacity="${f1(op)}"><line x1="${f1(ax)}" y1="${f1(ay)}" x2="${f1(bx - hx * k * .7)}" y2="${f1(by - hy * k * .7)}" stroke="${col}" stroke-width="4" stroke-linecap="round"/>
+    <path d="M${f1(bx)},${f1(by)} L${f1(bx - hx * k + nx * k * .5)},${f1(by - hy * k + ny * k * .5)} L${f1(bx - hx * k - nx * k * .5)},${f1(by - hy * k - ny * k * .5)} z" fill="${col}"/></g>`;
+}
+
+/* Hoekpunt k (pentonbasis) van een capside dat op (x,y) met straal R en rotatie rot staat: een arm die hier eindigt,
+ * raakt het capside echt in plaats van ernaast te stoppen. Het midden van twee buurhoeken ligt op de rand (een vlak). */
+export const capsidHoek = (x, y, R, k, rot = 0) => [x + Math.cos(rad(k * 60 + 30 + rot)) * R, y + Math.sin(rad(k * 60 + 30 + rot)) * R];
+
+/* Punt op een cytoplasmatisch filament van npc(x,y,s) — dáár zit Nup358. i = 0..2 (binnen → buiten), zijde = -1/+1,
+ * rot = dezelfde rotatie (graden) waarmee de scène de porie draait, t = 0 (voet, bij de ring) … 1 (tip).
+ * Een capside dat op de porie dokt, bedekt de tips; kies dan een lage t, anders lijkt de arm het capside te pakken. */
+export function npcFilament(x, y, s = 1, i = 0, zijde = 1, rot = 0, t = 1) {
+  const lx = zijde * (40 + i * 14 + 4 * t) * s, ly = (-40 - 48 * t) * s, a = rad(rot), c = Math.cos(a), sn = Math.sin(a);
+  return [x + lx * c - ly * sn, y + lx * sn + ly * c];
+}
+
 /* motoreiwit dat over een microtubule loopt (dyneïne/kinesine): twee poten + staart naar de vracht */
 export function motor(x, y, ang = 0, s = 1, col = C.prot, phase = 0, flip = 1) {
   const l1 = Math.sin(phase) * 9, l2 = Math.sin(phase + Math.PI) * 9;
