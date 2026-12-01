@@ -620,7 +620,7 @@ function placeLabels() {
     lb.onmouseenter = () => hoverNode(node, true);
     lb.onmouseleave = () => hoverNode(node, false);
     labelsEl.append(lb);
-    labelItems.push({ lb, anchor });
+    labelItems.push({ lb, anchor, el });
   }
   updateLabels();
   $('hotBtn').hidden = !hotEls.length;
@@ -692,23 +692,35 @@ function updateLabels() {
    * 3D-labels). Zachter dan de figuur zelf (vierkantswortel) en begrensd, zodat ze leesbaar blijven en niet alles bedekken. */
   const ks = current.svg ? Math.max(.7, Math.min(1.35, Math.sqrt(FULL[2] / camNow[2]))) : 1;
   const words = figWords(), placed = [];
-  for (const { lb, anchor } of labelItems) {
-    const r = anchor.getBoundingClientRect();
-    const off = r.width === 0 && r.height === 0 || r.right < s.left || r.left > s.right || r.bottom < s.top + 40 * z || r.top > s.bottom - 120 * z || !visible(anchor);
+  const top = s.top + 40 * z, bot = s.bottom - 120 * z;   // boven: knoppenrij; onder: de uitleg bij de stap
+  const B = (bot - s.top) / z;
+  const inView = r => !(r.width === 0 && r.height === 0 || r.right < s.left || r.left > s.right || r.bottom < top || r.top > bot);
+  for (const { lb, anchor, el } of labelItems) {
+    let r = anchor.getBoundingClientRect(), ok = inView(r) && visible(anchor);
+    /* vast ankerpunt buiten beeld (bv. onderkant van het celmembraan achter de uitleg), maar het onderdeel zelf is wel te
+     * zien: dan het zichtbare deel van het onderdeel als anker, zodat het kaartje elders langs het onderdeel komt */
+    if (!ok && anchor !== el && visible(el)) {
+      const e = el.getBoundingClientRect();
+      if (inView(e)) { r = { left: Math.max(e.left, s.left), right: Math.min(e.right, s.right), top: Math.max(e.top, top), bottom: Math.min(e.bottom, bot) }; ok = true; }
+    }
+    const off = !ok;
     lb.style.display = off ? 'none' : '';
     if (off) continue;
     if (lb.__k !== ks) { lb.__k = ks; lb.style.transformOrigin = '50% 50%'; lb.style.transform = 'translate(-50%, -50%)' + (ks !== 1 ? ` scale(${ks.toFixed(3)})` : ''); }
     const w0 = lb.__w || (lb.__w = lb.offsetWidth), h0 = lb.__h || (lb.__h = lb.offsetHeight), w = w0 * ks, h = h0 * ks;   // maat één keer meten (tekst verandert niet)
     /* kandidaat-plekken, allemaal vlak tegen het onderdeel: eerst de gewone plek (erboven, of eronder bij data-pos="below"),
-     * dan wat opzij geschoven, de andere kant, links en rechts ernaast. Het eerste plekje zonder woord of ander kaartje wint;
+     * dan wat opzij geschoven, de andere kant, links en rechts ernaast, en pas daarna een of twee rijen verder van het
+     * onderdeel af (drukke plekken). Het eerste plekje zonder woord of ander kaartje wint;
      * een vrij plekje van het vorige beeld blijft staan (geen gespring tijdens het afspelen). */
     const x0 = (r.left - s.left) / z, x1 = (r.right - s.left) / z, y0 = (r.top - s.top) / z, y1 = (r.bottom - s.top) / z, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
     const up = y0 - G - h / 2, down = y1 + G + h / 2, dxs = [0, -.55 * w, .55 * w, -w, w];
     const rows = anchor.dataset.pos === 'below' ? [down, up] : [up, down];
-    const cands = [...dxs.map(d => [cx + d, rows[0]]), ...dxs.map(d => [cx + d, rows[1]]), [x0 - G - w / 2, cy], [x1 + G + w / 2, cy],
-      [cx, rows[0] + (rows[0] < cy ? -1 : 1) * (h + 4)], [cx, rows[1] + (rows[1] < cy ? -1 : 1) * (h + 4)]]
+    const out = (y, k) => y + (y < cy ? -1 : 1) * (h + 4) * k;   // k rijen verder van het onderdeel af
+    const sx = [x0 - G - w / 2, x1 + G + w / 2], sy = [cy, cy - h - 4, cy + h + 4];
+    const cands = [...dxs.map(d => [cx + d, rows[0]]), ...dxs.map(d => [cx + d, rows[1]]), ...sy.flatMap(y => sx.map(x => [x, y])),
+      ...[1, 2].flatMap(k => [...dxs.map(d => [cx + d, out(rows[0], k)]), ...dxs.map(d => [cx + d, out(rows[1], k)])])]
       .map(([x, y]) => [Math.max(w / 2 + M, Math.min(W - w / 2 - M, x)), Math.max(h / 2 + M, Math.min(H - h / 2 - M, y))]);
-    const cost = ([x, y]) => { const b = [x - w / 2, y - h / 2, x + w / 2, y + h / 2]; let c = 0; for (const o of words) c += overlap(b, o); for (const o of placed) c += 3 * overlap(b, o); return c; };
+    const cost = ([x, y]) => { const b = [x - w / 2 - 2, y - h / 2 - 2, x + w / 2 + 2, y + h / 2 + 2];   /* 2 px lucht rond het kaartje */ let c = 3 * w * Math.max(0, b[3] - B); for (const o of words) c += overlap(b, o); for (const o of placed) c += 3 * overlap(b, o); return c; };   // B: niet achter de uitleg onderaan
     let best = lb.__ci != null && lb.__ci < cands.length && cost(cands[lb.__ci]) === 0 ? lb.__ci : -1;
     if (best < 0) { let bc = Infinity; for (let i = 0; i < cands.length; i++) { const c = cost(cands[i]); if (c < bc) { bc = c; best = i; if (!c) break; } } }
     lb.__ci = best;
