@@ -665,16 +665,22 @@ function updateHot() {
 /* CSS-zoom op brede schermen (shared/theme.css): getBoundingClientRect/clientX zijn in beeldpixels, style-posities in CSS-pixels */
 const zoomF = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
 /* woorden in de figuur (zichtbaar, minstens 2 tekens: losse letters van een DNA-ladder tellen niet): daar mag geen kaartje
- * over komen. In stage-CSS-pixels [links, boven, rechts, onder]; hoogstens om de 150 ms opnieuw opgemeten. */
-let wordBoxes = [], wordsAt = 0;
-function figWords(s, z) {
-  const now = performance.now(); if (now - wordsAt < 150) return wordBoxes;
-  wordsAt = now; wordBoxes = [];
+ * over komen. In stage-CSS-pixels [links, boven, rechts, onder]; hoogstens om de 150 ms opnieuw opgemeten.
+ * Opmeten gebeurt NA dit beeld (microtaak): tijdens het afspelen zet de scène haar teksten elk beeld opnieuw en de
+ * vervanging per niveau (easyWatch) volgt pas daarna, dus nu meten zou de oude, vaak kortere tekst geven. */
+let wordBoxes = [], wordsAt = 0, wordsQ = false;
+function measureWords() {
+  wordsQ = false; wordsAt = performance.now(); if (!current) return;
+  const s = stage.getBoundingClientRect(), z = zoomF(), out = [];
   for (const t of [...current.root.querySelectorAll('text'), ...stage.querySelectorAll('.lab3d > div')]) {
     if (t.textContent.replace(/\s/g, '').length < 2) continue;
     const r = t.getBoundingClientRect(); if (!r.width || !r.height || r.right < s.left || r.left > s.right || r.bottom < s.top || r.top > s.bottom || !visible(t)) continue;
-    wordBoxes.push([(r.left - s.left) / z, (r.top - s.top) / z, (r.right - s.left) / z, (r.bottom - s.top) / z]);
+    out.push([(r.left - s.left) / z, (r.top - s.top) / z, (r.right - s.left) / z, (r.bottom - s.top) / z]);
   }
+  wordBoxes = out; labelsDirty = true;
+}
+function figWords() {
+  if (!wordsQ && performance.now() - wordsAt >= 150) { wordsQ = true; queueMicrotask(measureWords); }
   return wordBoxes;
 }
 const overlap = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
@@ -685,7 +691,7 @@ function updateLabels() {
   /* naamkaartjes schalen mee met de camera: zoomt de stap in, dan worden ze groter, bij uitzoomen weer kleiner (zoals de
    * 3D-labels). Zachter dan de figuur zelf (vierkantswortel) en begrensd, zodat ze leesbaar blijven en niet alles bedekken. */
   const ks = current.svg ? Math.max(.7, Math.min(1.35, Math.sqrt(FULL[2] / camNow[2]))) : 1;
-  const words = figWords(s, z), placed = [];
+  const words = figWords(), placed = [];
   for (const { lb, anchor } of labelItems) {
     const r = anchor.getBoundingClientRect();
     const off = r.width === 0 && r.height === 0 || r.right < s.left || r.left > s.right || r.bottom < s.top + 40 * z || r.top > s.bottom - 120 * z || !visible(anchor);
