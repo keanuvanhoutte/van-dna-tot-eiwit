@@ -11,6 +11,8 @@ import { LINKS } from '../shared/links.js';
 import { L, lang, langSwitch } from '../shared/i18n.js';
 import { makeSearch } from '../shared/search.js';
 import { mountMap } from '../shared/contentmap.js';
+import { tel } from '../shared/teller.js';
+tel('/over', 'Over de app');
 import { VERIF } from './over-data.js';
 
 const $ = id => document.getElementById(id);

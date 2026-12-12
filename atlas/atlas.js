@@ -9,6 +9,8 @@ import { baseSVG, sugarSVG } from './base2d.js';
 import { pdbUrl, rcsbEntryUrl } from '../shared/pdb.js';
 import { lang, L, setLang } from '../shared/i18n.js';
 import { rank } from '../shared/level.js';
+import { tel } from '../shared/teller.js';
+tel('/3d-bibliotheek', '3D-bibliotheek');
 import { NODES, title as nodeTitle } from '../shared/content.js';
 import { ENTRIES, FILTERS, PRESETS } from './entries.js';
 import { preparePdb, analyse, orient, parentBase, LIGNAME, IONLABEL } from './analyse.js';

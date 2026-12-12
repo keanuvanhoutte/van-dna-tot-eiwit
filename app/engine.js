@@ -25,6 +25,7 @@ import { LABELS, LEGEND } from '../shared/simple/labels.js';
 import { SEC_LABELS } from '../shared/simple/labels-sec.js';
 import { PRO_LABELS, PRO_STEPS, PRO_DETAILS, PRO_GLOSS, PRO_BRIDGE, PRO_META, PRO_PATTERNS } from '../shared/pro/index.js';   // hoger onderwijs: vaktaal-laag
 import { STEP_LEVEL } from '../shared/levels.js';
+import { tel } from '../shared/teller.js';
 import { LOOK } from './look3d.js';
 import { NAV } from './kit3d.js';
 import { keyBold, whyBold } from '../shared/howkeys.js';   // 'Zo werkt het' en 'Waarom belangrijk': kernwoorden in het vet
@@ -246,6 +247,8 @@ function stepText(st) {
 /* een stap van de volledige knoop (bv. uit de zoekfunctie) → de dichtstbijzijnde getoonde stap op dit niveau */
 const shownIndex = i => { let k = 0; current.steps.forEach((s, j) => { if ((s._i ?? j) <= i) k = j; }); return k; };
 const hasScene = id => !!SCENES[id];
+/* bezoekersteller (shared/teller.js): elke geopende animatie, met de Nederlandse titel zodat NL en EN samen tellen */
+const telScene = id => tel('/animatie/' + id, SCENES[id]?.title?.nl ?? SCENES[id]?.title ?? id);
 /* overgangszin naar het volgende hoofdstuk; op niveau hoger de vaktaalversie (shared/pro/misc.js) */
 /* titel van een scène; op niveau hoger de vaktaalversie (shared/pro/, meta.title) */
 const sceneTitle = id => (rank >= 3 && PRO_META[id]?.title) || SCENES[id]?.title;
@@ -1069,6 +1072,7 @@ async function go(id, box, dir = 'in', push = true, back = false) {
   labelsEl.classList.toggle('hide', !showLabels && !hotOn);
   requestAnimationFrame(placeLabels);
   history.replaceState(null, '', `?scene=${id}&story=${line}`);
+  telScene(id);
 }
 
 /* ---------- terugknop naast de figuur: terug naar de vorige figuur, bij de stap waar je was ("terugspoelen") ----------
@@ -1449,6 +1453,7 @@ const fromId = q.get('from');
 if (fromId && hasScene(fromId) && fromId !== startId) trail = [fromId];
 if (startId) {
   current = build(startId);
+  tel('niveau/' + level, 'Niveau: ' + level, true); tel('taal/' + lang, 'Taal: ' + lang, true); telScene(startId);
   setLine(lineFor(startId));
   const ci = STORY_IDS.indexOf(startId); if (ci >= 0) lastChapter = ci;
   /* geen hoofdstuk van de lijn (bv. via een link of de zoekbalk op de startpagina): het pad vanaf het hoofdstuk erbij zoeken */
