@@ -16,7 +16,7 @@ if (/\.github\.io$/.test(location.hostname)) location.replace('https://dogma-bio
 <link rel="stylesheet" href="shared/theme.css">
 <style>
   [hidden] { display: none !important; }
-  body { min-height: 100vh; margin: 0;
+  body { min-height: calc(100 * var(--vh)); margin: 0;
     background: radial-gradient(1100px 600px at 75% 10%, rgba(79,143,247,.18), transparent 60%),
                 radial-gradient(800px 500px at 0% 100%, rgba(155,123,255,.12), transparent 60%),
                 radial-gradient(700px 400px at 100% 100%, rgba(255,138,61,.08), transparent 60%), var(--bg); }
@@ -38,7 +38,7 @@ if (/\.github\.io$/.test(location.hostname)) location.replace('https://dogma-bio
   .btn:focus-visible { outline: 2px solid var(--accent); }
 
   /* ---- startscherm: links uitleg, rechts drie ingangen ---- */
-  .hero { display: grid; grid-template-columns: clamp(380px, 28vw, 560px) minmax(0, 1fr); gap: clamp(28px, 2.6vw, 56px); padding: 16px 0 28px; height: calc(100vh - 78px); min-height: 620px; box-sizing: border-box; }
+  .hero { display: grid; grid-template-columns: clamp(380px, 28vw, 560px) minmax(0, 1fr); gap: clamp(28px, 2.6vw, 56px); padding: 16px 0 28px; height: calc(calc(100 * var(--vh)) - 78px); min-height: 620px; box-sizing: border-box; }
   .intro { display: flex; flex-direction: column; gap: 22px; padding-top: 24px; min-width: 0; }
   h1 { margin: 0; font-size: clamp(50px, 4vw, 76px); line-height: 1; letter-spacing: -.04em; font-weight: 800; }
   h1 .grad { background: linear-gradient(90deg, #7cc4ff, #9b7bff 45%, #ff8a3d); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -61,7 +61,7 @@ if (/\.github\.io$/.test(location.hostname)) location.replace('https://dogma-bio
   .hsearch .sbx:hover input { border-color: var(--accent); background: radial-gradient(260px 60px at 20% 50%, rgba(124,196,255,.14), transparent 70%), rgba(20,30,56,.92); box-shadow: 0 8px 24px rgba(124,196,255,.14); }
   .hsearch .sbx:hover .mg { color: var(--accent); }
   /* de zoekbalk staat onderaan het scherm: resultaten openen naar boven */
-  .hsearch .sbx .dd { top: auto; bottom: calc(100% + 6px); width: min(620px, calc(100vw - 112px)); max-height: min(70vh, 620px); }
+  .hsearch .sbx .dd { top: auto; bottom: calc(100% + 6px); width: min(620px, calc(100vw - 112px)); max-height: min(calc(70 * var(--vh)), 620px); }
 
   /* hoofdverhalen en zijpaden staan naast elkaar; de zijpaden schuiven van rechts binnen */
   .stage { overflow: hidden; overflow: clip; min-height: 0;   /* clip: de browser mag dit vak niet zelf opzij scrollen (bv. bij focus) */ margin: -8px; padding: 8px; }

@@ -34,6 +34,8 @@ html, body { margin: 0; background: var(--bg); color: var(--text); font-family: 
 a { color: var(--accent); }
 
 /* Brede schermen (bv. 2560 breed op 100 %): alles mee vergroten zodat tekst en knoppen niet piepklein worden (zoals Windows-schaling) */
-@media (min-width: 2100px) { html { zoom: 1.25; } }
-@media (min-width: 2400px) { html { zoom: 1.4; } }
-@media (min-width: 3200px) { html { zoom: 1.8; } }
+/* --vh = 1 % van de echte schermhoogte, ook na zoom (100vh wordt anders mee vergroot en dan is het scherm te hoog). Gebruik calc(100 * var(--vh)) i.p.v. 100vh. */
+html { --vh: 1vh; }
+@media (min-width: 2100px) { html { zoom: 1.25; --vh: calc(1vh / 1.25); } }
+@media (min-width: 2400px) { html { zoom: 1.4; --vh: calc(1vh / 1.4); } }
+@media (min-width: 3200px) { html { zoom: 1.8; --vh: calc(1vh / 1.8); } }
