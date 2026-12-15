@@ -71,7 +71,7 @@ export default {
       ],
       facts: [['β2-adrenerge receptor (ADRB2)', '413 aa, 7 TM-helices (UniProt P07550)'], ['Structuur receptor + Gs', 'PDB 3SN6 (Rasmussen et al., 2011)'], ['Beweging helix 6 bij activatie', '≈ 14 Å naar buiten'],
         ['Gαs (GNAS)', '394 aa; bindt GDP (uit) of GTP (aan)'], ['PKA', 'R₂C₂; 4 cAMP maken 2 C vrij'], ['CREB-fosforylatie', 'Ser133 (isoform CREB-A, 341 aa; UniProt P16220 toont CREB-B, 327 aa: daar Ser119)'], ['CRE (consensus)', 'TGACGTCA']],
-      why: 'Dit is een tweede manier om een signaal tot in de kern te brengen, naast de EGF → MAPK-route van het hoofdverhaal. Vergelijk: bij EGF zetten kinasen (ERK) het serum-responselement (SRE) aan, hier zet PKA het CRE aan. Het FOS-gen heeft beide elementen in zijn promoter (SRE en CRE), dus ook cAMP kan FOS aanzetten. Ongeveer een derde van de goedgekeurde geneesmiddelen werkt via GPCR\'s, bv. β2-agonisten bij astma.',
+      why: 'Dit is een tweede manier om een signaal tot in de kern te brengen, naast de EGF → MAPK-route van verhaal 1. Vergelijk: bij EGF zetten kinasen (ERK) het serum-responselement (SRE) aan, hier zet PKA het CRE aan. Het FOS-gen heeft beide elementen in zijn promoter (SRE en CRE), dus ook cAMP kan FOS aanzetten. Ongeveer een derde van de goedgekeurde geneesmiddelen werkt via GPCR\'s, bv. β2-agonisten bij astma.',
     },
     en: {
       kort: 'Adrenaline binds a [[receptor|receptor]] in the membrane, which switches on a switch protein: the [[G protein|g-eiwit]]. The cell then makes the small messenger molecule cAMP. Through a [[kinase|kinase]], this finally switches on a gene in the nucleus.',
@@ -88,7 +88,7 @@ export default {
       ],
       facts: [['β2-adrenergic receptor (ADRB2)', '413 aa, 7 TM helices (UniProt P07550)'], ['Structure receptor + Gs', 'PDB 3SN6 (Rasmussen et al., 2011)'], ['Helix 6 movement on activation', '≈ 14 Å outward'],
         ['Gαs (GNAS)', '394 aa; binds GDP (off) or GTP (on)'], ['PKA', 'R₂C₂; 4 cAMP release 2 C'], ['CREB phosphorylation', 'Ser133 (isoform CREB-A, 341 aa; UniProt P16220 shows CREB-B, 327 aa: there Ser119)'], ['CRE (consensus)', 'TGACGTCA']],
-      why: 'This is a second way to bring a signal into the nucleus, next to the EGF → MAPK route of the main story. Compare: with EGF, kinases (ERK) switch on the serum response element (SRE); here PKA switches on the CRE. The FOS gene has both elements in its promoter (SRE and CRE), so cAMP can also switch FOS on. About a third of approved drugs act via GPCRs, e.g. β2 agonists in asthma.',
+      why: 'This is a second way to bring a signal into the nucleus, next to the EGF → MAPK route of story 1. Compare: with EGF, kinases (ERK) switch on the serum response element (SRE); here PKA switches on the CRE. The FOS gene has both elements in its promoter (SRE and CRE), so cAMP can also switch FOS on. About a third of approved drugs act via GPCRs, e.g. β2 agonists in asthma.',
     },
     sources: [
       { t: 'Alberts et al., Molecular Biology of the Cell (4e) — Signaling through G-Protein-Linked Cell-Surface Receptors (NCBI Bookshelf)', url: ALB('NBK26912') },

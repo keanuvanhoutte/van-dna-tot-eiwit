@@ -63,7 +63,7 @@ export default {
         'In de 20S-kern (α7β7β7α7) knippen β1 (caspase-achtig), β2 (trypsine-achtig) en β5 (chymotrypsine-achtig); de peptiden komen vrij en worden door peptidasen verder afgebroken.',
       ],
       facts: [['Ubiquitine', '76 aa, ≈ 8,6 kDa'], ['Enzymen bij de mens', '2 E1 · ~40 E2 · > 600 E3'], ['Klassiek afbraaksignaal', 'K48-keten van ≥ 4 ubiquitines (ook meerdere korte ketens werken)'], ['26S-proteasoom', '20S-kern + 1 of 2 × 19S; ≈ 2,5 MDa en ≈ 45 nm lang met twee kappen'], ['Peptiden uit het proteasoom', '≈ 3–22 aa'], ['Structuren', 'PDB 1UBQ (ubiquitine), 5GJR (humaan 26S)']],
-      why: 'Afbraak is even belangrijk als synthese: zo regelt de cel hoeveel van elk eiwit er is (bv. cyclines in de celcyclus), ruimt ze foute eiwitten op en levert ze peptiden voor antigeenpresentatie (MHC I). Het is het eindpunt van het hoofdverhaal: van gen tot eiwit tot afbraak en hergebruik van aminozuren.',
+      why: 'Afbraak is even belangrijk als synthese: zo regelt de cel hoeveel van elk eiwit er is (bv. cyclines in de celcyclus), ruimt ze foute eiwitten op en levert ze peptiden voor antigeenpresentatie (MHC I). Zo is de kringloop rond: van gen tot eiwit tot afbraak en hergebruik van aminozuren.',
     },
     en: {
       kort: 'Proteins that are damaged, misfolded or no longer needed get a label: a chain of the small protein [[ubiquitin|ubiquitine]]. The [[proteasome|proteasoom]], a shredding machine, recognises that label and cuts the protein into pieces. That way the amino acids can be reused.',
@@ -78,7 +78,7 @@ export default {
         'In the 20S core (α7β7β7α7) β1 (caspase-like), β2 (trypsin-like) and β5 (chymotrypsin-like) cut; the peptides are released and further degraded by peptidases.',
       ],
       facts: [['Ubiquitin', '76 aa, ≈ 8.6 kDa'], ['Enzymes in humans', '2 E1 · ~40 E2 · > 600 E3'], ['Classic degradation signal', 'K48 chain of ≥ 4 ubiquitins (several short chains also work)'], ['26S proteasome', '20S core + 1 or 2 × 19S; ≈ 2.5 MDa and ≈ 45 nm long with two caps'], ['Peptides from the proteasome', '≈ 3–22 aa'], ['Structures', 'PDB 1UBQ (ubiquitin), 5GJR (human 26S)']],
-      why: 'Degradation is as important as synthesis: it lets the cell control how much of each protein there is (e.g. cyclins in the cell cycle), clear faulty proteins and supply peptides for antigen presentation (MHC I). It is the end point of the main story: from gene to protein to degradation and reuse of amino acids.',
+      why: 'Degradation is as important as synthesis: it lets the cell control how much of each protein there is (e.g. cyclins in the cell cycle), clear faulty proteins and supply peptides for antigen presentation (MHC I). This completes the cycle: from gene to protein to degradation and reuse of amino acids.',
     },
     sources: [
       { t: 'Komander & Rape (2012) The ubiquitin code. Annu Rev Biochem 81:203 (PubMed)', url: 'https://pubmed.ncbi.nlm.nih.gov/22524316/' },

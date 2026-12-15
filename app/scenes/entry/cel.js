@@ -12,8 +12,8 @@ export default {
     en: 'The adenovirus (~90 nm) and the lipid nanoparticle (~100 nm) are greatly enlarged: in reality they are hundreds of times smaller than the cell. mRNA molecules and ribosomes are symbols; real numbers (millions of ribosomes) and sizes are not to scale. The cytoskeleton only shows microtubules radiating from the centrosome.' },
   /* overzicht: geen verhaal met inzoomen, enkel het hele beeld met een korte uitleg (stap 0) */
   overview: { step: 0, dur: 10000, title: { nl: 'Een menselijke cel', en: 'A human cell' },
-    text: { nl: 'Kies een route: een virus of mRNA-vaccin komt binnen, of een signaal zet een gen aan. Klik om in te zoomen.',
-            en: 'Choose a route: a virus or mRNA vaccine gets in, or a signal switches on a gene. Click to zoom in.' } },
+    text: { nl: 'Rechtsboven zet een signaal een gen aan (verhaal 1); linksboven brengt een virus DNA binnen (verhaal 2). Klik op een onderdeel om in te zoomen.',
+            en: 'Top right, a signal switches on a gene (story 1); top left, a virus brings in DNA (story 2). Click a part to zoom in.' } },
   parts: [
     { c: C.muted, t: { nl: 'extracellulair', en: 'extracellular' }, m: ['cytosol'], d: { nl: 'Buiten de celrand is het buiten de cel; binnen de rand zit het celvocht (cytosol) waarin alles drijft.', en: 'Outside the cell edge is outside the cell; inside the edge is the cell fluid (cytosol) in which everything floats.' },
       p: { nl: 'Extracellulaire ruimte en cytosol, gescheiden door het plasmamembraan.', en: 'Extracellular space and cytosol, separated by the plasma membrane.' } },

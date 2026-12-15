@@ -302,8 +302,8 @@ export default {
     // overzichtsscène: de engine toont één stap met de titel en tekst van def.overview
     cel: [
       { title: { nl: 'De humane cel', en: 'The human cell' },
-        text: { nl: 'Kies een route: virale infectie, een mRNA-vaccin of signaaltransductie naar genexpressie. Klik op een compartiment om in te zoomen.',
-                en: 'Choose a route: viral infection, an mRNA vaccine or signal transduction to gene expression. Click a compartment to zoom in.' } },
+        text: { nl: 'Rechtsboven: signaaltransductie naar genexpressie (verhaal 1). Linksboven: virale infectie met een dsDNA-virus (verhaal 2). Klik op een compartiment om in te zoomen.',
+                en: 'Top right: signal transduction to gene expression (story 1). Top left: viral infection by a dsDNA virus (story 2). Click a compartment to zoom in.' } },
       { title: { nl: 'Plasmamembraan en organellen', en: 'Plasma membrane and organelles' },
         text: { nl: 'Het plasmamembraan omsluit het cytosol. Daarin liggen membraanomsloten organellen, zoals de kern.',
                 en: 'The plasma membrane encloses the cytosol. In it lie membrane-bound organelles, such as the nucleus.' } },
@@ -667,7 +667,7 @@ export default {
       S('JAK–STAT: ISGF3 induceert ISG’s', 'JAK–STAT: ISGF3 induces ISGs',
         'Gefosforyleerd STAT1 en STAT2 vormen met IRF9 het complex ISGF3. Dat bindt in de kern ISRE-elementen en induceert honderden interferon-gestimuleerde genen.',
         'Phosphorylated STAT1 and STAT2 form the complex ISGF3 with IRF9. In the nucleus it binds ISRE elements and induces hundreds of interferon-stimulated genes.'),
-      S('Antivirale toestand, en het einde van het verhaal', 'Antiviral state, and the end of the story',
+      S('Antivirale toestand', 'Antiviral state',
         'ISG-producten, zoals Mx-eiwitten, remmen de virusvermenigvuldiging. Zo leidde cytosolisch virus-DNA tot een gesecreteerd eiwit.',
         'ISG products, such as Mx proteins, inhibit viral replication. So cytosolic viral DNA led to a secreted protein.'),
     ],
@@ -675,8 +675,8 @@ export default {
 
   details: {
     cel: {
-      nl: { kort: 'De menselijke cel waarin het hele verhaal zich afspeelt. In de kern schrijft RNA-polymerase II genen over naar [[mRNA|mrna]]; in het cytosol transleren [[ribosomen|ribosoom]] dat mRNA tot eiwitten.' },
-      en: { kort: 'The human cell in which the whole story takes place. In the nucleus RNA polymerase II transcribes genes into [[mRNA|mrna]]; in the cytosol [[ribosomes|ribosoom]] translate that mRNA into proteins.' },
+      nl: { kort: 'De menselijke cel waarin beide verhalen zich afspelen. In de kern schrijft RNA-polymerase II genen over naar [[mRNA|mrna]]; in het cytosol transleren [[ribosomen|ribosoom]] dat mRNA tot eiwitten.' },
+      en: { kort: 'The human cell in which both stories take place. In the nucleus RNA polymerase II transcribes genes into [[mRNA|mrna]]; in the cytosol [[ribosomes|ribosoom]] translate that mRNA into proteins.' },
     },
     virus: {
       nl: { kort: 'Een virion is een genoom (DNA of RNA) in een eiwitmantel, het [[capside|capside]], soms omgeven door een envelop. Het heeft geen ribosomen en geen eigen energievoorziening en is dus obligaat intracellulair: het gebruikt de machinerie van de gastheercel om zijn genen tot expressie te brengen.' },

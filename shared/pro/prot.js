@@ -544,9 +544,9 @@ export default {
       S('Proteolyse in de 20S-kern', 'Proteolysis in the 20S core',
         'In de 20S-kern klieven drie typen actieve plaatsen het substraat; er komen korte peptiden vrij.',
         'In the 20S core three types of active site cleave the substrate; short peptides are released.', ['proteolyse', 'proteolysis']),
-      S('Einde van het hoofdverhaal', 'End of the main story',
-        'Peptidasen breken de peptiden af tot aminozuren voor nieuwe eiwitsynthese. Verken nu de zijpaden via "Waar ben ik?".',
-        'Peptidases degrade the peptides to amino acids for new protein synthesis. Now explore the side paths via "Where am I?".'),
+      S('Recyclage van aminozuren', 'Recycling of amino acids',
+        'Peptidasen breken de peptiden af tot aminozuren voor nieuwe eiwitsynthese. Daarmee is de cyclus van synthese tot afbraak rond.',
+        'Peptidases degrade the peptides to amino acids for new protein synthesis. This completes the cycle from synthesis to degradation.'),
     ],
     chaperones: [
       S('Het risico op aggregatie', 'The risk of aggregation',

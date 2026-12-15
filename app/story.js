@@ -67,7 +67,7 @@ const VIRUS = [
     bridge: { nl: 'Dat was een eiwit van de cel zelf. Maar de cel maakt ook eiwitten van het virus: komen die ook naar buiten?', en: 'That was a protein of the cell itself. But the cell also makes proteins of the virus: do those come out as well?' } },
   /* 30-11-2026: het echte slot van het virusverhaal (nu verhaal 2): de eiwitten die buiten komen zijn van het virus zelf (lysis, ADP) */
   { id: 'adenouit', waar: BUITEN,
-    bridge: { nl: 'Einde van het hoofdverhaal: het virus-DNA kwam de kern binnen en eindigt als viruseiwitten buiten de cel. Verken nu de zijtakken of verhaal 1 via de kaart.', en: 'End of the main story: the viral DNA entered the nucleus and ends up as viral proteins outside the cell. Now explore the side paths or story 1 via the map.' } },
+    bridge: { nl: 'Einde van verhaal 2: het virus-DNA kwam de kern binnen en eindigt als viruseiwitten buiten de cel. Verken nu de zijtakken of verhaal 1 via de kaart.', en: 'End of story 2: the viral DNA entered the nucleus and ends up as viral proteins outside the cell. Now explore the side paths or story 1 via the map.' } },
 ];
 
 /* Verhaallijn 1: een signaalmolecule (EGF) zet een gen aan (FOS) → het eiwit c-Fos wordt gemaakt, gevouwen en afgebroken.

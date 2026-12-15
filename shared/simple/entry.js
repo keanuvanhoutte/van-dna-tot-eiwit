@@ -2,9 +2,9 @@
 export default {
   'cel': {
     hobby: {
-      kort: { nl: 'Dit is een cel van een mens: hier speelt het hele verhaal zich af. In de celkern ligt het DNA, het bouwplan. Daarbuiten bouwen kleine fabriekjes eiwitten volgens kopieën van dat plan.', en: 'This is a human cell: the whole story happens here. The nucleus holds the DNA, the building plan. Outside it, tiny factories build proteins from copies of that plan.' },
+      kort: { nl: 'Dit is een cel van een mens: hier spelen beide verhalen zich af. In de celkern ligt het DNA, het bouwplan. Daarbuiten bouwen kleine fabriekjes eiwitten volgens kopieën van dat plan.', en: 'This is a human cell: both stories happen here. The nucleus holds the DNA, the building plan. Outside it, tiny factories build proteins from copies of that plan.' },
       steps: {
-        0: { tag: ['cel', 'cell'], title: { nl: 'Een cel van een mens', en: 'A human cell' }, text: { nl: 'Kies een weg: een virus of vaccin komt binnen, of een signaal zet een gen aan. Klik om in te zoomen.', en: 'Pick a path: a virus or vaccine gets in, or a signal switches a gene on. Click to zoom in.' } },
+        0: { tag: ['cel', 'cell'], title: { nl: 'Een cel van een mens', en: 'A human cell' }, text: { nl: 'Rechtsboven zet een signaal een gen aan (verhaal 1). Linksboven brengt een virus DNA binnen (verhaal 2). Klik om in te zoomen.', en: 'Top right, a signal switches a gene on (story 1). Top left, a virus brings in DNA (story 2). Click to zoom in.' } },
       },
     },
     secundair: {
@@ -15,7 +15,7 @@ export default {
         [{ nl: 'ribosoom', en: 'ribosome' }, { nl: 'Deeltje dat mRNA leest en er een eiwit mee bouwt.', en: 'Particle that reads mRNA and uses it to build a protein.' }],
       ],
       steps: {
-        0: { tag: ['cel', 'cell'], title: { nl: 'Een menselijke cel', en: 'A human cell' }, text: { nl: 'Kies een route: een virus of mRNA-vaccin komt binnen, of een signaalmolecule zet een gen aan. Klik om in te zoomen.', en: 'Choose a route: a virus or mRNA vaccine enters, or a signalling molecule switches a gene on. Click to zoom in.' } },
+        0: { tag: ['cel', 'cell'], title: { nl: 'Een menselijke cel', en: 'A human cell' }, text: { nl: 'Rechtsboven zet een signaalmolecule een gen aan (verhaal 1). Linksboven brengt een virus DNA binnen (verhaal 2). Klik om in te zoomen.', en: 'Top right, a signalling molecule switches a gene on (story 1). Top left, a virus brings in DNA (story 2). Click to zoom in.' } },
       },
     },
   },

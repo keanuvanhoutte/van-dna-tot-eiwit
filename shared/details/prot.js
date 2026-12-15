@@ -69,7 +69,7 @@ export default {
         'Chaperones (bv. Hsp70, chaperonines zoals TRiC) beschermen blootliggende hydrofobe stukken en voorkomen aggregatie.',
       ],
       facts: [['Anfinsen-experiment', 'ribonuclease A vouwt spontaan terug na ontvouwing met ureum en β-mercaptoethanol'], ['Nobelprijs Anfinsen', '1972 (Scheikunde)'], ['Snelheid', 'µs (kleine domeinen) tot s'], ['Levinthal (gedachte-experiment)', '3¹⁰⁰ ≈ 5·10⁴⁷ conformaties voor 100 residuen met 3 standen'], ['Drijvende kracht', 'hydrofoob effect']],
-      why: 'Alleen een correct gevouwen eiwit werkt. Misvouwing kan leiden tot aggregatie en ziekte (bv. amyloïd). In het verhaal: de β-globineketen die uit het ribosoom komt, vouwt tot de globinevouw die in de volgende hoofdstukken (secundair → tertiair → quaternair) wordt ontleed.',
+      why: 'Alleen een correct gevouwen eiwit werkt. Misvouwing kan leiden tot aggregatie en ziekte (bv. amyloïd). Als voorbeeld gebruikt de app hier de β-globineketen: die vouwt tot de globinevouw die in de volgende hoofdstukken (secundair → tertiair → quaternair) wordt ontleed.',
     },
     en: {
       kort: 'A freshly made protein chain is still a floppy string. It usually folds by itself into one fixed 3D shape, with the water-avoiding [[amino acids|aminozuur]] inside. Only with that shape can the protein do its job.',
@@ -83,7 +83,7 @@ export default {
         'Chaperones (e.g. Hsp70, chaperonins such as TRiC) shield exposed hydrophobic stretches and prevent aggregation.',
       ],
       facts: [['Anfinsen experiment', 'ribonuclease A refolds spontaneously after unfolding with urea and β-mercaptoethanol'], ['Anfinsen Nobel Prize', '1972 (Chemistry)'], ['Speed', 'µs (small domains) to s'], ['Levinthal (thought experiment)', '3¹⁰⁰ ≈ 5·10⁴⁷ conformations for 100 residues with 3 states'], ['Driving force', 'hydrophobic effect']],
-      why: 'Only a correctly folded protein works. Misfolding can lead to aggregation and disease (e.g. amyloid). In the story: the β-globin chain leaving the ribosome folds into the globin fold that is taken apart in the next chapters (secondary → tertiary → quaternary).',
+      why: 'Only a correctly folded protein works. Misfolding can lead to aggregation and disease (e.g. amyloid). As an example the app uses the β-globin chain here: it folds into the globin fold that is taken apart in the next chapters (secondary → tertiary → quaternary).',
     },
     sources: [ANFINSEN, ANF_NOBEL, NOBEL72, DILL, ZWANZIG, KUBELKA, WAUDBY, CAMILLONI, OHGUSHI, HARTL, MAYER, GESTAUT, LAUDILL, { t: 'NASA WMAP — Age of the universe (13,77 miljard jaar)', url: 'https://map.gsfc.nasa.gov/universe/uni_age.html' }, ALBERTS],
   },

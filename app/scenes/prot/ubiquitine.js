@@ -63,8 +63,8 @@ export default {
       p: { nl: 'Katalytische β-subeenheden met een N-terminale Thr als nucleofiel (caspase-, trypsine- en chymotrypsine-achtige activiteit).', en: 'Catalytic β subunits with an N-terminal Thr as nucleophile (caspase-, trypsin- and chymotrypsin-like activity).' } },
     { c: C.chain, t: { nl: 'peptiden (~3–22 aa)', en: 'peptides (~3–22 aa)' }, m: ['aminozuren', 'amino acids'], d: { nl: 'Korte stukjes die uit de buis komen. Andere enzymen breken ze verder af tot losse bouwstenen voor nieuwe eiwitten.', en: 'Short pieces that come out of the tube. Other enzymes break them down further into single building blocks for new proteins.' },
       p: { nl: 'Peptiden van ~3–22 residuen, door cytosolische peptidasen verder afgebroken tot aminozuren (deels gebruikt voor MHC-I-presentatie).', en: 'Peptides of ~3–22 residues, degraded further to amino acids by cytosolic peptidases (partly used for MHC class I presentation).' } },
-    { c: C.text, t: { nl: 'Einde van het hoofdverhaal', en: 'End of the main story' }, m: ['Van gen tot eiwit tot afbraak.', 'From gene to protein to degradation.', 'Zijpaden: open “Waar ben ik?”', 'Side paths: open “Where am I?”'], d: { nl: 'Hier eindigt het verhaal van gen tot eiwit tot afbraak. Via ‘Waar ben ik?’ open je de zijpaden.', en: 'Here the story from gene to protein to breakdown ends. Through ‘Where am I?’ you open the side paths.' },
-      p: { nl: 'Afsluiting van de hoofdlijn; zijpaden via het overzichtsmenu.', en: 'End of the main line; side paths via the overview menu.' } },
+    { c: C.text, t: { nl: 'Van gen tot afbraak', en: 'From gene to breakdown' }, m: ['Van gen tot eiwit tot afbraak.', 'From gene to protein to degradation.', 'De bouwstenen gaan naar nieuwe eiwitten.', 'The building blocks go into new proteins.'], d: { nl: 'De kringloop is rond: van gen tot eiwit tot afbraak. De bouwstenen gaan naar nieuwe eiwitten.', en: 'The cycle is complete: from gene to protein to breakdown. The building blocks go into new proteins.' },
+      p: { nl: 'Afsluiting van de eiwitkringloop: van synthese tot proteasomale afbraak en hergebruik van aminozuren.', en: 'Completion of the protein cycle: from synthesis to proteasomal degradation and reuse of amino acids.' } },
   ],
   steps: [
     ST(7500, cam(880, 440, 1760), 'Elk eiwit wordt ooit afgebroken', 'Every protein is eventually broken down',
@@ -94,9 +94,9 @@ export default {
     ST(9000, cam(1310, 430, 1150), 'Knippen in de buis', 'Cutting inside the tube',
       'In de holle buis knippen drie soorten scharen het eiwit. Er komen korte stukjes (peptiden) vrij.',
       'Inside the hollow tube, three kinds of scissors cut the protein. Short pieces (peptides) come out.'),
-    ST(9500, cam(940, 450, 1880), 'Einde van het hoofdverhaal', 'End of the main story',
-      'Andere enzymen maken er losse aminozuren van, voor nieuwe eiwitten. Verken nu de zijpaden via "Waar ben ik?".',
-      'Other enzymes turn them into single amino acids for new proteins. Now explore the side paths via "Where am I?".'),
+    ST(9500, cam(940, 450, 1880), 'Alles wordt hergebruikt', 'Everything is reused',
+      'Andere enzymen maken er losse aminozuren van, voor nieuwe eiwitten. Zo is de kringloop rond: van gen tot eiwit tot afbraak.',
+      'Other enzymes turn them into single amino acids for new proteins. The cycle is complete: from gene to protein to breakdown.'),
   ],
   loop: false,
   svg() {
@@ -309,9 +309,9 @@ export default {
         if (step === 9) {
           const k = sub(p, .35, .6);
           end += panel(40, 110, 740, 200, { op: k, col: C.ok });
-          end += T(410, 172, T2('Einde van het hoofdverhaal', 'End of the main story'), { size: 38, col: C.ok, w: 800, op: k });
+          end += T(410, 172, T2('Van gen tot afbraak', 'From gene to breakdown'), { size: 38, col: C.ok, w: 800, op: k });
           end += TL(410, 228, [T2('Van gen tot eiwit tot afbraak.', 'From gene to protein to degradation.'),
-            T2('Zijpaden: open <tspan fill="#ffc247" font-weight="800">“Waar ben ik?”</tspan>', 'Side paths: open <tspan fill="#ffc247" font-weight="800">“Where am I?”</tspan>')], { size: 29, op: k, w: 500 });
+            T2('De bouwstenen gaan naar nieuwe eiwitten.', 'The building blocks go into new proteins.')], { size: 29, op: k, w: 500 });
           // (geen pijl meer: die wees naar een lege plek buiten de figuur; de knop 'Waar ben ik?' staat in de linkerbalk)
         }
         $('ub-end').innerHTML = end;

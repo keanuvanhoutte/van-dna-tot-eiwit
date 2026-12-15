@@ -125,7 +125,7 @@ const SCENE = {
     ST(9500, cam(1290, 400, 720), 'De buurcel maakt zich klaar', 'The neighbouring cell gets ready',
       'STAT1, STAT2 en IRF9 vormen samen ISGF3. Dat gaat naar de kern en zet honderden afweergenen aan.',
       'STAT1, STAT2 and IRF9 together form ISGF3. It goes to the nucleus and switches on hundreds of defence genes.'),
-    ST(8500, FULL, 'Gewaarschuwd, en het einde van het verhaal', 'Warned, and the end of the story',
+    ST(8500, FULL, 'De buurcel is gewaarschuwd', 'The neighbouring cell is warned',
       'De buurcel maakt afweereiwitten die virussen hinderen. Zo leidde het virus-DNA tot een eiwit dat de cel verlaat.',
       'The neighbouring cell makes defence proteins that hinder viruses. So the viral DNA led to a protein that leaves the cell.'),
   ],
@@ -308,7 +308,7 @@ const SCENE = {
         if (step === 7) {
           const k = sub(p, .35, .6);
           let o = panel(620, 712, 870, 166, { col: C.ok, op: 1 });
-          o += T(1055, 752, T2('Verhaal 2 in één zin', 'Story 2 in one line'), { size: 26, col: C.ok, w: 800 });
+          o += T(1055, 752, T2('Dit hoofdstuk in één zin', 'This chapter in one line'), { size: 26, col: C.ok, w: 800 });
           const chainL = [['adenovirus', PINK], [T2('virus-DNA', 'viral DNA'), PINK], ['IRF3', IRF], ['IFN-β', IFN], [T2('buurcel beschermd', 'neighbour protected'), SHIELD]];
           const FS = 17, wOf = s => Math.max(40, s.replace(/<[^>]+>/g, '').length * FS * .62 + 22);
           const tot = chainL.reduce((a, [s]) => a + wOf(s), 0) + 30 * (chainL.length - 1);

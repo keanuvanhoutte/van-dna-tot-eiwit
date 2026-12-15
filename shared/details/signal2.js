@@ -21,7 +21,7 @@ export default {
       ],
       facts: [['EGF', '53 aa (UniProt P01133, rest 971–1023 van de voorloper)'], ['EGFR', '1210 aa incl. signaalpeptide (UniProt P00533)'], ['Grb2', '217 aa; SH3–SH2–SH3 (UniProt P62993)'],
         ['Stoichiometrie', '2 EGF : 2 EGFR'], ['Nummering Tyr', 'Tyr1068/1086 in de klassieke nummering = Tyr1092/1110 in UniProt'], ['3D', 'PDB 1IVO (EGF–EGFR), 2GS2 (kinasedimeer)']],
-      why: 'Receptortyrosinekinasen vertalen een signaal buiten de cel naar fosfotyrosines binnenin. In verhaallijn 1 is dit de eerste stap op weg naar het FOS-gen. EGFR is ook medisch belangrijk: mutaties of overexpressie komen voor bij o.a. longkanker, en kinaseremmers (zoals gefitinib) en antilichamen (zoals cetuximab) zijn erop gericht.',
+      why: 'Receptortyrosinekinasen vertalen een signaal buiten de cel naar fosfotyrosines binnenin. In verhaal 1 is dit de eerste stap op weg naar het FOS-gen. EGFR is ook medisch belangrijk: mutaties of overexpressie komen voor bij o.a. longkanker, en kinaseremmers (zoals gefitinib) en antilichamen (zoals cetuximab) zijn erop gericht.',
     },
     en: {
       kort: 'This [[receptor|receptor]] in the membrane catches the growth factor EGF. Two receptors then pair up and put phosphate on each other’s tail ([[phosphorylation|fosforylatie]]). Proteins dock on those phosphates and pass the signal on to the switch Ras.',
@@ -63,7 +63,7 @@ export default {
       ],
       facts: [['Namen', 'Raf = MAPKKK · MEK = MAPKK · ERK = MAPK'], ['MEK1-activatie', 'fosfo-Ser218 + fosfo-Ser222'], ['ERK2-activatie', 'fosfo-Thr185 + fosfo-Tyr187 (TEY)'],
         ['Isovormen', 'H-, K-, N-Ras · A-, B-, C-Raf · MEK1/2 · ERK1/2'], ['RAS-mutaties bij kanker', '≈ 19 % van de kankerpatiënten (Prior et al., 2020)'], ['Typische RAS-hotspots', 'G12, G13, Q61']],
-      why: 'De Ras–MAPK-route is een van de belangrijkste routes voor celgroei en -deling. Mutante Ras-eiwitten (vooral op G12, G13 en Q61) worden slecht door GAP\'s uitgeschakeld of nemen sneller GTP op, en blijven zo veel vaker in de GTP-vorm: de route staat dan voortdurend aan. Daarom zijn Ras, Raf (bv. BRAF V600E) en MEK belangrijke doelwitten voor kankergeneesmiddelen. In verhaallijn 1 brengt ERK het signaal tot bij het FOS-gen.',
+      why: 'De Ras–MAPK-route is een van de belangrijkste routes voor celgroei en -deling. Mutante Ras-eiwitten (vooral op G12, G13 en Q61) worden slecht door GAP\'s uitgeschakeld of nemen sneller GTP op, en blijven zo veel vaker in de GTP-vorm: de route staat dan voortdurend aan. Daarom zijn Ras, Raf (bv. BRAF V600E) en MEK belangrijke doelwitten voor kankergeneesmiddelen. In verhaal 1 brengt ERK het signaal tot bij het FOS-gen.',
     },
     en: {
       kort: 'Ras is an on/off switch on the inner side of the membrane. Once on, it starts a chain reaction of three [[kinases|kinase]] that switch each other on and so amplify the signal. If a [[mutation|mutatie]] locks Ras on, this can contribute to cancer.',
@@ -107,7 +107,7 @@ export default {
       ],
       facts: [['CArG-box', 'CC(A/T)₆GG'], ['Ets-kern', 'GGA(A/T)'], ['AP-1-plaats (TRE)', 'TGA(C/G)TCA'], ['Ligging SRE', '≈ −300 t.o.v. de startplaats van FOS'],
         ['Elk-1', '428 aa; P-Ser383, P-Ser389 (UniProt P19419)'], ['SRF · c-Fos', '508 aa (P11831) · 380 aa (P01100)'], ['Halfwaardetijd FOS-mRNA', '≈ 10 min (gemeten 8,5–12,4 min)'], ['Halfwaardetijd c-Fos-eiwit', '≈ 1,5–2 u (afhankelijk van celtype)']],
-      why: 'Onmiddellijk-vroege genen zijn de eerste genen die op een groeisignaal reageren; hun producten (zoals c-Fos) zijn zelf transcriptiefactoren die een tweede golf van genen aanzetten. Zo wordt een kortstondig signaal omgezet in een langer durende verandering van genexpressie. In verhaallijn 1 volgen we nu het FOS-gen verder: promoter, transcriptie, processing, export en translatie tot het c-Fos-eiwit.',
+      why: 'Onmiddellijk-vroege genen zijn de eerste genen die op een groeisignaal reageren; hun producten (zoals c-Fos) zijn zelf transcriptiefactoren die een tweede golf van genen aanzetten. Zo wordt een kortstondig signaal omgezet in een langer durende verandering van genexpressie. In verhaal 1 volgen we nu het FOS-gen verder: promoter, transcriptie, processing, export en translatie tot het c-Fos-eiwit.',
     },
     en: {
       kort: 'FOS is a gene that switches on within minutes of a growth signal. The [[gene switches|transcriptiefactor]] it needs are already waiting on the DNA; ERK only has to give them a phosphate. The c-Fos protein then switches on a next wave of genes itself.',

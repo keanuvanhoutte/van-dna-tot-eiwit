@@ -3,12 +3,12 @@ export default {
 
   cel: {
     nl: {
-      kort: 'Dit is de menselijke cel waarin het hele verhaal zich afspeelt. In de kern ligt het DNA; daar wordt van een gen een kopie gemaakt, het [[mRNA|mrna]]. Buiten de kern lezen [[ribosomen|ribosoom]] die kopie en bouwen er eiwitten mee.',
+      kort: 'Dit is de menselijke cel waarin beide verhalen zich afspelen. In de kern ligt het DNA; daar wordt van een gen een kopie gemaakt, het [[mRNA|mrna]]. Buiten de kern lezen [[ribosomen|ribosoom]] die kopie en bouwen er eiwitten mee.',
       what: 'Het verhaal begint in een menselijke epitheelcel van ongeveer 20 µm. Het grootste deel van het genoom ligt in de celkern (5–10 µm), afgeschermd door een dubbele kernenvelop met kernporiën; mitochondriën hebben daarnaast hun eigen kleine genoom. Eiwitten worden gemaakt in het cytosol en aan het ruwe endoplasmatisch reticulum. Alles wat in deze app volgt — transcriptie, RNA-bewerking, translatie en vouwing — speelt zich in deze ene cel af.',
       how: [
         'Het plasmamembraan scheidt het cytosol van de buitenwereld en bepaalt wat binnenkomt.',
-        'Genetische informatie van buitenaf (een virus, een mRNA-nanodeeltje) wordt meestal via endocytose opgenomen.',
-        'DNA moet de kern in om afgelezen te worden; dat gaat via een kernporiecomplex.',
+        'Een signaal van buiten, zoals een groeifactor, bindt een receptor in het membraan; via een kettingreactie in het cytosol zet het een gen in de kern aan.',
+        'Erfelijk materiaal van buitenaf (een virus, een mRNA-nanodeeltje) wordt meestal via endocytose opgenomen; virus-DNA moet via een kernporiecomplex de kern in.',
         'In de kern schrijft RNA-polymerase II genen over naar pre-mRNA, dat meteen wordt bewerkt.',
         'Het rijpe mRNA verlaat de kern via dezelfde poriën en komt in het cytosol.',
         'Vrije ribosomen en ribosomen op het ruwe ER vertalen het mRNA naar een eiwitketen.',
@@ -19,12 +19,12 @@ export default {
       why: 'Alle schaalniveaus in deze app horen bij deze ene cel: van 20 µm (cel) via 120 nm (kernporie) en 25 nm (ribosoom) tot 0,34 nm (afstand tussen twee basenparen). Door telkens in te zoomen blijft duidelijk waar in de cel elke stap gebeurt.',
     },
     en: {
-      kort: 'This is the human cell in which the whole story takes place. The DNA lies in the nucleus, where a copy of a gene is made: the [[mRNA|mrna]]. Outside the nucleus, [[ribosomes|ribosoom]] read that copy and use it to build proteins.',
+      kort: 'This is the human cell in which both stories take place. The DNA lies in the nucleus, where a copy of a gene is made: the [[mRNA|mrna]]. Outside the nucleus, [[ribosomes|ribosoom]] read that copy and use it to build proteins.',
       what: 'The story starts in a human epithelial cell of about 20 µm. Most of the genome sits in the nucleus (5–10 µm), shielded by a double nuclear envelope with nuclear pores; mitochondria also carry their own small genome. Proteins are made in the cytosol and on the rough endoplasmic reticulum. Everything that follows in this app — transcription, RNA processing, translation and folding — happens inside this one cell.',
       how: [
         'The plasma membrane separates the cytosol from the outside world and controls what gets in.',
-        'Genetic information from outside (a virus, an mRNA nanoparticle) is usually taken up by endocytosis.',
-        'DNA has to reach the nucleus to be read, and does so through a nuclear pore complex.',
+        'A signal from outside, such as a growth factor, binds a receptor in the membrane; through a chain reaction in the cytosol it switches on a gene in the nucleus.',
+        'Genetic material from outside (a virus, an mRNA nanoparticle) is usually taken up by endocytosis; viral DNA has to enter the nucleus through a nuclear pore complex.',
         'In the nucleus RNA polymerase II copies genes into pre-mRNA, which is processed as it is made.',
         'The mature mRNA leaves the nucleus through the same pores and reaches the cytosol.',
         'Free ribosomes and ribosomes on the rough ER translate the mRNA into a protein chain.',
@@ -324,7 +324,7 @@ export default {
       facts: [['Enzym', 'integrase (bij HIV-1 in het intasoom als tetrameer)'], ['3′-processing', '2 nucleotiden per uiteinde weg → geconserveerde CA-3′'],
         ['Afstand tussen de insertiepunten', '5 bp bij HIV-1 (4 bp bij MLV)'], ['Gevolg', '5 bp duplicatie van gastheersequentie rond het provirus'],
         ['Gaten dichten', 'door herstelenzymen van de gastheer (welke precies is nog onduidelijk)'], ['Doelwitkeuze', 'LEDGF/p75 stuurt naar actieve genlichamen']],
-      why: 'Integratie verklaart waarom een hiv-infectie levenslang is, waarom er een latent reservoir bestaat, en waarom integraseremmers (bv. dolutegravir) zo\'n belangrijke medicijnklasse zijn. Het is ook precies het verschil met het adenovirus uit het hoofdverhaal, dat episomaal blijft.',
+      why: 'Integratie verklaart waarom een hiv-infectie levenslang is, waarom er een latent reservoir bestaat, en waarom integraseremmers (bv. dolutegravir) zo\'n belangrijke medicijnklasse zijn. Het is ook precies het verschil met het adenovirus uit verhaal 2, dat episomaal blijft.',
     },
     en: {
       kort: 'In integration, the viral enzyme [[integrase|integrase]] permanently inserts the viral DNA into one of the cell’s chromosomes. From then on the virus is a lasting part of the genome: it is read like an ordinary gene and copied at every cell division. That is why HIV infection is lifelong.',
@@ -342,7 +342,7 @@ export default {
       facts: [['Enzyme', 'integrase (a tetramer in the HIV-1 intasome)'], ['3′ processing', '2 nucleotides removed per end → conserved CA-3′'],
         ['Spacing of the insertion points', '5 bp for HIV-1 (4 bp for MLV)'], ['Consequence', '5 bp duplication of host sequence flanking the provirus'],
         ['Gap repair', 'by host repair enzymes (exactly which ones is still unclear)'], ['Target choice', 'LEDGF/p75 directs integration to active gene bodies']],
-      why: 'Integration explains why HIV infection is lifelong, why a latent reservoir exists, and why integrase inhibitors (e.g. dolutegravir) are such an important drug class. It is also precisely what distinguishes HIV from the adenovirus of the main story, which stays episomal.',
+      why: 'Integration explains why HIV infection is lifelong, why a latent reservoir exists, and why integrase inhibitors (e.g. dolutegravir) are such an important drug class. It is also precisely what distinguishes HIV from the adenovirus of story 2, which stays episomal.',
     },
     sources: [
       { t: 'Craigie & Bushman, HIV DNA Integration. Cold Spring Harb Perspect Med 2012;2:a006890', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3385939/' },
