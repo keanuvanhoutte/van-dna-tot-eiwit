@@ -1388,14 +1388,36 @@ function showIntro(force = false) {
   const ch = STORY[0], it = ch?.intro; if (!it) return false;
   if (!force) { try { if (sessionStorage.getItem(INTRO_KEY + line)) return false; sessionStorage.setItem(INTRO_KEY + line, '1'); } catch {} }
   const ln = LINES[line], [lab, ...rest] = L(ln.title).split(' · ');
-  const route = it.route.map((r, i) => `<span class="rstop${i === it.route.length - 1 ? ' end' : ''}">${esc(L(r))}</span>`).join('<i class="rarr" aria-hidden="true">→</i>');
-  $('cardbody').innerHTML = `<div class="ikind" style="--c:${lineColor(line)}">${esc(lab)}</div>
+  const T3 = (nl, en) => esc(L({ nl, en }));
+  /* route per fase, met de namen en kleuren van de verhaalbalk */
+  const groups = [];
+  it.route.forEach(r => { const g = groups[groups.length - 1]; if (g && g.ph === r.ph) g.stops.push(r); else groups.push({ ph: r.ph, stops: [r] }); });
+  const route = groups.map((g, gi) => `<div class="iph" style="--c:${phaseCol(g.ph)}"><span class="iphn">${esc(phaseName(g.ph))}</span>
+      <div class="istops">${g.stops.map((r, i) => `<span class="rstop${gi === groups.length - 1 && i === g.stops.length - 1 ? ' end' : ''}">${esc(L(r))}</span>`).join('<i class="rarr" aria-hidden="true">→</i>')}</div></div>`)
+    .join('');
+  /* hoe het verder gaat: volgt de keuze onder ⚙ (Vanzelf verder) */
+  const play = prefs.play === 'all' ? T3('Het verhaal speelt vanzelf door, stap na stap en hoofdstuk na hoofdstuk.', 'The story plays on by itself, step by step and chapter by chapter.')
+    : prefs.play === 'chapter' ? T3('Elk hoofdstuk speelt tot het einde en wacht dan op jou.', 'Each chapter plays to the end and then waits for you.')
+    : T3('Elke stap herhaalt tot je zelf verder klikt.', 'Each step repeats until you click on yourself.');
+  const nxt = STORY[1] ? title(NODES[STORY[1].id]) : '';
+  const how = [
+    [`<span class="mk play">▶</span><span class="mk">⏸</span>`, `${play} ${T3('Met ⏸ zet je het stil.', 'Use ⏸ to pause it.')}`],
+    [`<span class="mk">‹</span><span class="mk">›</span>`, T3('Eén stap terug of verder, onderaan de animatie.', 'One step back or forward, below the animation.')],
+    [`<span class="mk next">${esc(V('nextShort'))} ›</span>`, T3('Rechtsonder: meteen naar het volgende hoofdstuk', 'Bottom right: straight to the next chapter') + (nxt ? ` (${T3('eerst', 'first')}: ${esc(nxt)}).` : '.')],
+    [`<span class="mk hot">👆</span>`, T3('Klik op wat oplicht om in te zoomen. ‹ Terug, linksboven in de figuur, brengt je terug.', 'Click what lights up to zoom in. ‹ Back, top left in the figure, takes you back.')],
+    [`<span class="mk">⚙</span>`, T3('Kies hoe ver het vanzelf doorspeelt en hoe lang je leestijd krijgt.', 'Choose how far it plays on by itself and how much reading time you get.')],
+    [`<span class="mk">🧭</span>`, T3('Deze kaart opnieuw openen: in de verhaalbalk links.', 'Open this card again: in the story bar on the left.')],
+  ];
+  $('cardbody').innerHTML = `<div class="ihead"><span class="ikind" style="--c:${lineColor(line)}">${esc(lab)}</span><span class="icount">${STORY.length} ${T3('hoofdstukken', 'chapters')}</span></div>
     <h2 class="ititle">${esc(rest.join(' · ') || lab)}</h2>
     <p class="itext">${esc(L(it.text))}</p>
-    <div class="ilabel">${esc(L({ nl: 'Wat je volgt', en: 'What you follow' }))}</div>
-    <div class="iroute">${route}</div>
-    <p class="ihint">${esc(L({ nl: 'Links in de verhaalbalk zie je altijd in welke fase je zit.', en: 'The story bar on the left always shows which phase you are in.' }))}</p>
-    <button class="btn istart" id="iStart" type="button">${esc(L({ nl: 'Start het verhaal ▶', en: 'Start the story ▶' }))}</button>`;
+    <div class="icols">
+      <section><div class="ilabel">${T3('Wat je volgt', 'What you follow')}</div><div class="iroute">${route}</div>
+        <p class="ihint">${T3('Dezelfde fasen en kleuren zie je links in de verhaalbalk, met het hoofdstuk waarin je zit.', 'You see the same phases and colours in the story bar on the left, with the chapter you are in.')}</p></section>
+      <section><div class="ilabel">${T3('Zo ga je verder', 'How to move on')}</div>
+        <ul class="ihow">${how.map(([k, t]) => `<li><span class="mks">${k}</span><span>${t}</span></li>`).join('')}</ul></section>
+    </div>
+    <button class="btn istart" id="iStart" type="button">${T3('Start het verhaal ▶', 'Start the story ▶')}</button>`;
   introWas = playing; setPlaying(false);
   $('card').classList.add('show', 'intro');
   $('iStart').onclick = hideOverlays;

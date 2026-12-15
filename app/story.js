@@ -21,8 +21,9 @@ const VIRUS = [
     intro: {
       text: { nl: 'Een virus kan zelf geen eiwitten maken. Het brengt zijn gen binnen in de cel, en de cel leest dat gen alsof het van haarzelf is. Je volgt dus dezelfde weg van DNA naar eiwit, maar voor een vreemd gen.',
               en: 'A virus cannot make proteins by itself. It brings its gene into the cell, and the cell reads that gene as if it were its own. So you follow the same path from DNA to protein, but for a foreign gene.' },
-      route: [{ nl: 'Virus', en: 'Virus' }, { nl: 'Celwand', en: 'Cell surface' }, { nl: 'Kern', en: 'Nucleus' }, { nl: 'Gen van het virus gaat aan', en: 'Viral gene switches on' },
-              { nl: 'mRNA', en: 'mRNA' }, { nl: 'Ribosoom', en: 'Ribosome' }, { nl: 'Viruseiwit', en: 'Viral protein' }] },
+      route: [{ ph: 'entry', nl: 'Virus', en: 'Virus' }, { ph: 'entry', nl: 'Celwand', en: 'Cell surface' }, { ph: 'entry', nl: 'Kern', en: 'Nucleus' },
+              { ph: 'txn', nl: 'Gen van het virus gaat aan', en: 'Viral gene switches on' }, { ph: 'rna', nl: 'mRNA', en: 'mRNA' },
+              { ph: 'tl', nl: 'Ribosoom', en: 'Ribosome' }, { ph: 'prot', nl: 'Viruseiwit', en: 'Viral protein' }] },
     bridge: { nl: 'Een adenovirus hecht zich aan de cel en brengt zijn DNA binnen.', en: 'An adenovirus attaches to the cell and brings its DNA inside.' } },
   { id: 'adeno', waar: WAND,
     bridge: { nl: 'Eerst moet het virus door het plasmamembraan: via endocytose.', en: 'First the virus has to cross the plasma membrane: by endocytosis.' } },
@@ -77,8 +78,9 @@ const SIGNAAL = [
     intro: {
       text: { nl: 'Een signaal van buiten vraagt de cel om een eiwit te maken. Je volgt dat signaal van buiten de cel tot in de kern, waar een gen aangaat. Daar begint het werk van DNA naar eiwit.',
               en: 'A signal from outside asks the cell to make a protein. You follow that signal from outside the cell into the nucleus, where a gene switches on. That is where the work from DNA to protein begins.' },
-      route: [{ nl: 'Signaal', en: 'Signal' }, { nl: 'Receptor in de celwand', en: 'Receptor in the cell surface' }, { nl: 'Kern', en: 'Nucleus' }, { nl: 'Gen gaat aan', en: 'Gene switches on' },
-              { nl: 'mRNA', en: 'mRNA' }, { nl: 'Ribosoom', en: 'Ribosome' }, { nl: 'Eiwit', en: 'Protein' }] },
+      route: [{ ph: 'entry', nl: 'Signaal', en: 'Signal' }, { ph: 'entry', nl: 'Receptor in de celwand', en: 'Receptor in the cell surface' }, { ph: 'entry', nl: 'Kern', en: 'Nucleus' },
+              { ph: 'txn', nl: 'Gen gaat aan', en: 'Gene switches on' }, { ph: 'rna', nl: 'mRNA', en: 'mRNA' },
+              { ph: 'tl', nl: 'Ribosoom', en: 'Ribosome' }, { ph: 'prot', nl: 'Eiwit', en: 'Protein' }] },
     bridge: { nl: 'Een groeifactor komt aan bij de cel: een signaal van buitenaf.', en: 'A growth factor arrives at the cell: a signal from outside.' } },
   { id: 'signaal', waar: BUITEN,
     bridge: { nl: 'We volgen de groeifactor EGF: die bindt een receptortyrosinekinase.', en: 'We follow the growth factor EGF: it binds a receptor tyrosine kinase.' } },
