@@ -4,7 +4,7 @@ import { K, kinase, chip, pdot } from './rtk.js';
 import { eiwit, polII } from '../../bio.js';
 
 /*
- * Verhaallijn 2, hoofdstuk "srf": het serum-responselement (SRE) van het FOS-gen in de kern.
+ * Verhaallijn 1, hoofdstuk "srf": het serum-responselement (SRE) van het FOS-gen in de kern.
  * DNA horizontaal (y 560); links het SRE (Ets-plek + CArG-box), een breuk (≈ 300 bp), dan TATA, startplaats en het FOS-gen.
  */
 const DY = 560;

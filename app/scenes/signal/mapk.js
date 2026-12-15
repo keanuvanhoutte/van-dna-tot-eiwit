@@ -5,7 +5,7 @@ import { kernEnvelopLijn, kernporie, eiwit, tmHelix } from '../../bio.js';
 import { dna } from './_sig1.js';
 
 /*
- * Verhaallijn 2, hoofdstuk "mapk": Ras–Raf–MEK–ERK. Plasmamembraan boven (y 110–170), kernenvelop onder (y 715–750).
+ * Verhaallijn 1, hoofdstuk "mapk": Ras–Raf–MEK–ERK. Plasmamembraan boven (y 110–170), kernenvelop onder (y 715–750).
  */
 const MT = 110, MB = 170, NO = 715, NI = 750;           // plasmamembraan · buitenste/binnenste kernmembraan
 const PORES = [1000, 1200, 1400], PW = 40;              // kernporiën (halve opening)

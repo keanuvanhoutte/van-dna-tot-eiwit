@@ -152,7 +152,7 @@ export function mountMap(host, o) {
   const allKeys = [...MAIN_KEYS, ...SIDE_KEYS].filter(k => LINES[k]);
   const stopsOf = k => LINES[k].chapters.filter(c => NODES[c.id]).map(c => c.id);
   const inLines = id => allKeys.flatMap(k => { const i = stopsOf(k).indexOf(id); return i < 0 ? [] : [[k, i + 1]]; });
-  /* "Verhaal 1 · Een virus brengt DNA binnen" → label "Verhaal 1", naam "Een virus brengt DNA binnen" */
+  /* "Verhaal 1 · Van signaal tot eiwit" → label "Verhaal 1", naam "Van signaal tot eiwit" */
   const parts = k => { const t = L(LINES[k].title), i = t.indexOf(' · '); return i < 0 ? ['', t] : [t.slice(0, i), t.slice(i + 3)]; };
   const shortName = k => L(LINES[k].short ?? LINES[k].title);
   const branchesAt = id => SIDE_KEYS.filter(k => LINES[k]?.from === id);

@@ -3,12 +3,12 @@ import { T, smooth, tag, arrowDefs, arr, phos, spark, PHOS } from '../prot/_b_ki
 import { membraanLijn, eiwit, eiwitPad, tmHelix } from '../../bio.js';
 
 /*
- * Verhaallijn 2, hoofdstuk "rtk": EGF activeert de EGF-receptor (EGFR/ErbB1).
+ * Verhaallijn 1, hoofdstuk "rtk": EGF activeert de EGF-receptor (EGFR/ErbB1).
  * Buiten de cel boven, cytosol onder; het plasmamembraan loopt horizontaal (y 400–470).
  * De tekenhulpjes hieronder worden ook gebruikt door mapk.js en srf.js.
  */
 
-/* kleuren verhaallijn 2 (vaste betekenis in rtk, mapk en srf) */
+/* kleuren verhaallijn 1 (vaste betekenis in rtk, mapk en srf) */
 export const K = {
   egf: '#7fdc6a', rec: '#9b7bff', grb: '#4fd1c5', sos: '#e58cff', ras: '#f2c14e', raf: '#ff9a4d', mek: '#ff7eb6', erk: '#5fd3e6',
   gtp: '#5fd3e6', gdp: '#8a93a8', atp: '#5fd3e6',   // ATP/GTP: vaste energiekleur (ATPC)

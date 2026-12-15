@@ -1,5 +1,5 @@
 /*
- * Gedeelde tekenhulpjes voor de scènes signaal, gpcr en steroid (verhaallijn 2).
+ * Gedeelde tekenhulpjes voor de scènes signaal, gpcr en steroid (verhaallijn 1).
  * Tijdlijn: alle beweging is een functie van g = stap + p (0..aantal stappen). Zo sluit het eindbeeld van stap i
  * (g = i + 1) vanzelf aan op het beginbeeld van stap i + 1.
  */

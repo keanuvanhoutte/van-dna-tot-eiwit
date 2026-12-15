@@ -1,4 +1,4 @@
-/* Scènes voor verhaallijn 2 (een signaalmolecule zet een gen aan) — zie app/SCENES.md */
+/* Scènes voor verhaallijn 1 (een signaalmolecule zet een gen aan) — zie app/SCENES.md */
 import signaal from './signaal.js';
 import gpcr from './gpcr.js';
 import steroid from './steroid.js';
