@@ -3,6 +3,8 @@ export default {
   nl: {
     'viraal DNA / adenovirus': 'DNA van het virus / virus',
     'lipidenanodeeltje': 'vetbolletje',
+    'groeisignaal (EGF)': 'groeisignaal',
+    'EGF-receptor': 'ontvanger in de celrand',
     'kern-DNA': 'DNA in de celkern',
     'ribosomen': 'eiwitfabriekjes',
     'kernporiën': 'kernpoortjes',
@@ -410,6 +412,8 @@ export default {
   en: {
     'viral DNA / adenovirus': 'virus DNA / virus',
     'lipid nanoparticle': 'fat bubble',
+    'growth signal (EGF)': 'growth signal',
+    'EGF receptor': 'receptor in the cell edge',
     'nuclear DNA': 'DNA in the nucleus',
     'ribosomes': 'protein factories',
     'nuclear pores': 'nucleus gates',

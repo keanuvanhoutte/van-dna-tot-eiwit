@@ -6,10 +6,12 @@ export default {
   title: { nl: 'Menselijke cel', en: 'Human cell' },
   scale: '≈ 20 µm', time: { nl: 'minuten – uren', en: 'minutes – hours' },
   org: { nl: 'menselijke epitheelcel', en: 'human epithelial cell' },
-  legend: [[C.tdna, { nl: 'viraal DNA / adenovirus', en: 'viral DNA / adenovirus' }], ['#e8c27a', { nl: 'lipidenanodeeltje', en: 'lipid nanoparticle' }], [C.dna, { nl: 'kern-DNA', en: 'nuclear DNA' }], [C.rna, 'mRNA'], [C.rrna, { nl: 'ribosomen', en: 'ribosomes' }], ['#9db4d8', { nl: 'kernporiën', en: 'nuclear pores' }], [C.mem, { nl: 'membranen', en: 'membranes' }], ['#78c8a0', 'mitochondrion'], ['#ff6b6b', { nl: 'lysosoom', en: 'lysosome' }], ['#d7b46a', 'Golgi']],
+  /* volgorde = verhaal 1 (signaal), verhaal 2 (virus), dan de kern van het verhaal; hobby ziet de eerste 4, secundair de eerste 6 */
+  legend: [['#5fd3e6', { nl: 'groeisignaal (EGF)', en: 'growth signal (EGF)' }], [C.tdna, { nl: 'viraal DNA / adenovirus', en: 'viral DNA / adenovirus' }], [C.dna, { nl: 'kern-DNA', en: 'nuclear DNA' }], [C.rna, 'mRNA'],
+    [C.prot, { nl: 'EGF-receptor', en: 'EGF receptor' }], ['#e8c27a', { nl: 'lipidenanodeeltje', en: 'lipid nanoparticle' }], [C.rrna, { nl: 'ribosomen', en: 'ribosomes' }], ['#9db4d8', { nl: 'kernporiën', en: 'nuclear pores' }], [C.mem, { nl: 'membranen', en: 'membranes' }], ['#78c8a0', 'mitochondrion'], ['#ff6b6b', { nl: 'lysosoom', en: 'lysosome' }], ['#d7b46a', 'Golgi']],
   simplified: {
-    nl: 'Het adenovirus (~90 nm) en het lipidenanodeeltje (~100 nm) zijn sterk vergroot: in werkelijkheid zijn ze honderden keren kleiner dan de cel. mRNA-moleculen en ribosomen zijn symbolen; echte aantallen (miljoenen ribosomen) en groottes zijn niet op schaal. Het cytoskelet toont enkel microtubuli vanuit het centrosoom.',
-    en: 'The adenovirus (~90 nm) and the lipid nanoparticle (~100 nm) are greatly enlarged: in reality they are hundreds of times smaller than the cell. mRNA molecules and ribosomes are symbols; real numbers (millions of ribosomes) and sizes are not to scale. The cytoskeleton only shows microtubules radiating from the centrosome.' },
+    nl: 'Het adenovirus (~90 nm) en het lipidenanodeeltje (~100 nm) zijn sterk vergroot: in werkelijkheid zijn ze honderden keren kleiner dan de cel. Nog veel sterker vergroot zijn het groeisignaal EGF, een klein eiwit, en zijn ontvangers, de EGF-receptoren. mRNA-moleculen en ribosomen zijn symbolen; echte aantallen (miljoenen ribosomen) en groottes zijn niet op schaal. Het cytoskelet toont enkel microtubuli vanuit het centrosoom.',
+    en: 'The adenovirus (~90 nm) and the lipid nanoparticle (~100 nm) are greatly enlarged: in reality they are hundreds of times smaller than the cell. The growth signal EGF, a small protein, and its receptors are enlarged even more. mRNA molecules and ribosomes are symbols; real numbers (millions of ribosomes) and sizes are not to scale. The cytoskeleton only shows microtubules radiating from the centrosome.' },
   /* overzicht: geen verhaal met inzoomen, enkel het hele beeld met een korte uitleg (stap 0) */
   overview: { step: 0, dur: 10000, title: { nl: 'Een menselijke cel', en: 'A human cell' },
     text: { nl: 'Rechtsboven zet een signaal een gen aan (verhaal 1); linksboven brengt een virus DNA binnen (verhaal 2). Klik op een onderdeel om in te zoomen.',
@@ -55,9 +57,9 @@ export default {
       text: { nl: 'Een membraan omsluit de celvloeistof. Daarin liggen de organellen, de ‘orgaantjes’ van de cel, zoals de kern.', en: 'A membrane encloses the cell fluid. In it lie the organelles, the cell’s ‘little organs’, such as the nucleus.' } },
     { dur: 8000, cam: cam(330, 480, 820), title: { nl: 'Erfelijke informatie komt binnen', en: 'Genetic information gets in' },
       text: { nl: 'Een virus brengt DNA binnen (boven), een mRNA-vaccin brengt mRNA (onder). De cel slokt beide op in een blaasje.', en: 'A virus brings in DNA (top), an mRNA vaccine brings in mRNA (bottom). The cell swallows both in a small bubble.' } },
-    { dur: 8000, cam: cam(440, 350, 720), title: { nl: 'Route 1: DNA naar de kern', en: 'Route 1: DNA to the nucleus' },
+    { dur: 8000, cam: cam(440, 350, 720), title: { nl: 'Virus-DNA naar de kern', en: 'Viral DNA to the nucleus' },
       text: { nl: 'Het virus ontsnapt uit het blaasje en reist langs ‘sporen’ in de cel naar de kern. Daar wordt zijn DNA gelezen.', en: 'The virus escapes the bubble and travels along ‘tracks’ in the cell to the nucleus. There its DNA is read.' } },
-    { dur: 7000, cam: cam(460, 660, 720), title: { nl: 'Route 2: mRNA meteen naar de ribosomen', en: 'Route 2: mRNA straight to the ribosomes' },
+    { dur: 7000, cam: cam(460, 660, 720), title: { nl: 'Vaccin-mRNA meteen naar de ribosomen', en: 'Vaccine mRNA straight to the ribosomes' },
       text: { nl: 'Het mRNA van het vaccin hoeft niet naar de kern: ribosomen lezen het meteen en maken er eiwit van.', en: 'The vaccine mRNA does not need the nucleus: ribosomes read it straight away and make protein from it.' } },
     { dur: 7000, cam: cam(790, 470, 640), title: { nl: 'In de kern ligt het DNA', en: 'The DNA lies in the nucleus' },
       text: { nl: 'In de kern wordt van een gen een RNA-kopie gemaakt. Klik op de kern om in te zoomen.', en: 'In the nucleus, an RNA copy is made of a gene. Click the nucleus to zoom in.' } },
