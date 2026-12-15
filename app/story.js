@@ -1,8 +1,11 @@
 /*
- * De rode draad: hoofdstukken van de verhaallijnen (menselijke cel). Verhaal 1: route via een adenovirus; verhaal 2: een signaalmolecule.
+ * De rode draad: hoofdstukken van de verhaallijnen (menselijke cel). Verhaal 1: een signaalmolecule; verhaal 2: route via een adenovirus.
+ * (15-12-2026: volgorde omgedraaid: het signaalverhaal gaat over het eigen DNA van de cel en sluit zo het best aan op 'van DNA tot eiwit'.)
  * Elk hoofdstuk = een scène (knoop-id).
  *   bridge = één zin over het VOLGENDE hoofdstuk; komt niet in beeld, enkel als tooltip bij de knop "Volgend: …".
  *   waar   = waar in de cel dit hoofdstuk zich afspeelt (getoond in de verhaalbalk links).
+ *   intro  = (enkel 1ste hoofdstuk) kaart bij de start van het verhaal: waar het heen gaat, de hele route als één lijn.
+ *   note   = korte zichtbare melding bij de start van dit hoofdstuk (het kantelpunt: hier begint het werk van DNA naar eiwit).
  * Zijtakken (replicatie, herstel, RNA-soorten, …) hangen aan deze lijn via de knoppen in de scènes en het zijpaneel.
  * De verpakking van het DNA (kernoverzicht, chromatine, nucleosoom, dubbelhelix) zit niet in deze lijn: dat onderbreekt het verhaal van
  * het virus. Je komt er via "uitzoomen", de kaart of het zijpad epigenetica.
@@ -11,8 +14,15 @@ const BUITEN = { nl: 'buiten de cel', en: 'outside the cell' }, CYTO = { nl: 'in
   KERN = { nl: 'in de celkern', en: 'in the nucleus' }, WAND = { nl: 'aan de celwand', en: 'at the cell surface' },
   PORIE = { nl: 'aan de kernporie', en: 'at the nuclear pore' }, ER = { nl: 'in het ER', en: 'in the ER' },
   GOLGI = { nl: 'Golgi → celmembraan', en: 'Golgi → cell membrane' };
+/* Verhaallijn 2: een adenovirus brengt een gen binnen; de cel leest het alsof het van haarzelf is en maakt de viruseiwitten. */
+const KANTEL = { nl: 'Nu begint het eigenlijke werk: van DNA naar eiwit.', en: 'Now the real work begins: from DNA to protein.' };
 const VIRUS = [
   { id: 'cel', waar: BUITEN,
+    intro: {
+      text: { nl: 'Een virus kan zelf geen eiwitten maken. Het brengt zijn gen binnen in de cel, en de cel leest dat gen alsof het van haarzelf is. Je volgt dus dezelfde weg van DNA naar eiwit, maar voor een vreemd gen.',
+              en: 'A virus cannot make proteins by itself. It brings its gene into the cell, and the cell reads that gene as if it were its own. So you follow the same path from DNA to protein, but for a foreign gene.' },
+      route: [{ nl: 'Virus', en: 'Virus' }, { nl: 'Celwand', en: 'Cell surface' }, { nl: 'Kern', en: 'Nucleus' }, { nl: 'Gen van het virus gaat aan', en: 'Viral gene switches on' },
+              { nl: 'mRNA', en: 'mRNA' }, { nl: 'Ribosoom', en: 'Ribosome' }, { nl: 'Viruseiwit', en: 'Viral protein' }] },
     bridge: { nl: 'Een adenovirus hecht zich aan de cel en brengt zijn DNA binnen.', en: 'An adenovirus attaches to the cell and brings its DNA inside.' } },
   { id: 'adeno', waar: WAND,
     bridge: { nl: 'Eerst moet het virus door het plasmamembraan: via endocytose.', en: 'First the virus has to cross the plasma membrane: by endocytosis.' } },
@@ -21,6 +31,7 @@ const VIRUS = [
   { id: 'kernimport', waar: PORIE,
     bridge: { nl: 'Het virus-DNA ligt in de kern. Om er iets mee te doen, moet een gen eerst aangezet worden.', en: 'The viral DNA is in the nucleus. To do anything with it, a gene first has to be switched on.' } },
   { id: 'genregulatie', waar: KERN,
+    note: { nl: 'Het virus-DNA ligt in de kern. ' + KANTEL.nl, en: 'The viral DNA is in the nucleus. ' + KANTEL.en },
     bridge: { nl: 'Aan de promoter wordt de transcriptiemachine opgebouwd.', en: 'The transcription machinery is assembled at the promoter.' } },
   { id: 'promoter', waar: KERN,
     bridge: { nl: 'RNA-polymerase II vertrekt en schrijft het gen af naar RNA.', en: 'RNA polymerase II takes off and copies the gene into RNA.' } },
@@ -54,15 +65,20 @@ const VIRUS = [
   /* 30-11-2026: eigen slotanimatie: de besmette cel stuurt interferon-β naar buiten */
   { id: 'ifnb', waar: BUITEN,
     bridge: { nl: 'Dat was een eiwit van de cel zelf. Maar de cel maakt ook eiwitten van het virus: komen die ook naar buiten?', en: 'That was a protein of the cell itself. But the cell also makes proteins of the virus: do those come out as well?' } },
-  /* 30-11-2026: het echte slot van verhaal 1: de eiwitten die buiten komen zijn van het virus zelf (lysis, ADP) */
+  /* 30-11-2026: het echte slot van het virusverhaal (nu verhaal 2): de eiwitten die buiten komen zijn van het virus zelf (lysis, ADP) */
   { id: 'adenouit', waar: BUITEN,
-    bridge: { nl: 'Einde van het hoofdverhaal: het virus-DNA kwam de kern binnen en eindigt als viruseiwitten buiten de cel. Verken nu de zijtakken of verhaal 2 via de kaart.', en: 'End of the main story: the viral DNA entered the nucleus and ends up as viral proteins outside the cell. Now explore the side paths or story 2 via the map.' } },
+    bridge: { nl: 'Einde van het hoofdverhaal: het virus-DNA kwam de kern binnen en eindigt als viruseiwitten buiten de cel. Verken nu de zijtakken of verhaal 1 via de kaart.', en: 'End of the main story: the viral DNA entered the nucleus and ends up as viral proteins outside the cell. Now explore the side paths or story 1 via the map.' } },
 ];
 
-/* Verhaallijn 2: een signaalmolecule (EGF) zet een gen aan (FOS) → het eiwit c-Fos wordt gemaakt, gevouwen en afgebroken.
- * Vanaf 'promoter' volgt ze dezelfde scènes als verhaal 1; de overgangszinnen zijn aangepast aan dit verhaal. */
+/* Verhaallijn 1: een signaalmolecule (EGF) zet een gen aan (FOS) → het eiwit c-Fos wordt gemaakt, gevouwen en afgebroken.
+ * Vanaf 'promoter' volgt ze dezelfde scènes als het virusverhaal; de overgangszinnen zijn aangepast aan dit verhaal. */
 const SIGNAAL = [
   { id: 'cel', waar: BUITEN,
+    intro: {
+      text: { nl: 'Een signaal van buiten vraagt de cel om een eiwit te maken. Je volgt dat signaal van buiten de cel tot in de kern, waar een gen aangaat. Daar begint het werk van DNA naar eiwit.',
+              en: 'A signal from outside asks the cell to make a protein. You follow that signal from outside the cell into the nucleus, where a gene switches on. That is where the work from DNA to protein begins.' },
+      route: [{ nl: 'Signaal', en: 'Signal' }, { nl: 'Receptor in de celwand', en: 'Receptor in the cell surface' }, { nl: 'Kern', en: 'Nucleus' }, { nl: 'Gen gaat aan', en: 'Gene switches on' },
+              { nl: 'mRNA', en: 'mRNA' }, { nl: 'Ribosoom', en: 'Ribosome' }, { nl: 'Eiwit', en: 'Protein' }] },
     bridge: { nl: 'Een groeifactor komt aan bij de cel: een signaal van buitenaf.', en: 'A growth factor arrives at the cell: a signal from outside.' } },
   { id: 'signaal', waar: BUITEN,
     bridge: { nl: 'We volgen de groeifactor EGF: die bindt een receptortyrosinekinase.', en: 'We follow the growth factor EGF: it binds a receptor tyrosine kinase.' } },
@@ -71,6 +87,7 @@ const SIGNAAL = [
   { id: 'mapk', waar: CYTO,
     bridge: { nl: 'Actief ERK is in de kern en helpt een gen aanzetten.', en: 'Active ERK is in the nucleus and helps switch on a gene.' } },
   { id: 'srf', waar: KERN,
+    note: { nl: 'Het signaal is in de kern. ' + KANTEL.nl, en: 'The signal has reached the nucleus. ' + KANTEL.en },
     bridge: { nl: 'Aan de promoter van FOS wordt de transcriptiemachine opgebouwd.', en: 'The transcription machinery is assembled at the FOS promoter.' } },
   { id: 'promoter', waar: KERN,
     bridge: { nl: 'RNA-polymerase II vertrekt en schrijft FOS af naar RNA.', en: 'RNA polymerase II takes off and copies FOS into RNA.' } },
@@ -96,14 +113,14 @@ const SIGNAAL = [
     bridge: { nl: 'In de kern zet c-Fos samen met c-Jun (als AP-1) een tweede golf genen aan, zoals MMP-1. Daarna moet c-Fos weer weg: een signaal mag niet blijven duren.', en: 'In the nucleus, c-Fos together with c-Jun (as AP-1) switches on a second wave of genes, such as MMP-1. Then c-Fos has to go: a signal must not last forever.' } },
   { id: 'ubiquitine', waar: CYTO,
     bridge: { nl: 'MMP-1 moet de cel uit: het begint met een signaalpeptide en gaat al tijdens zijn aanmaak het ER in.', en: 'MMP-1 has to leave the cell: it starts with a signal peptide and enters the ER while it is being made.' } },
-  /* 28-11-2026: verhaal 2 eindigt met een eiwit dat de cel verlaat: MMP-1, een doelgen van AP-1 (c-Fos/c-Jun) dat uitgescheiden wordt
+  /* 28-11-2026: het signaalverhaal (nu verhaal 1) eindigt met een eiwit dat de cel verlaat: MMP-1, een doelgen van AP-1 (c-Fos/c-Jun) dat uitgescheiden wordt
    * (Vincenti & Brinckerhoff 2002, PMC128926; UniProt P03956: signaalpeptide 1–19, 'Secreted') */
   { id: 'er', waar: ER,
     bridge: { nl: 'Vanuit het ER reist MMP-1 in blaasjes via het Golgi-apparaat naar buiten, waar het collageen afbreekt.', en: 'From the ER, MMP-1 travels in vesicles via the Golgi apparatus to the outside, where it breaks down collagen.' } },
   { id: 'golgi', waar: GOLGI,
     bridge: { nl: 'Buiten de cel: wat doet MMP-1 daar?', en: 'Outside the cell: what does MMP-1 do there?' } },
   { id: 'mmp1', waar: BUITEN,
-    bridge: { nl: 'Einde van verhaal 2: het signaal heeft geleid tot een eiwit dat buiten de cel werkt. Verken nu de zijtakken of verhaal 1 via de kaart.', en: 'End of story 2: the signal has led to a protein that works outside the cell. Now explore the side paths or story 1 via the map.' } },
+    bridge: { nl: 'Einde van verhaal 1: het signaal heeft geleid tot een eiwit dat buiten de cel werkt. Verken nu de zijtakken of verhaal 2 via de kaart.', en: 'End of story 1: the signal has led to a protein that works outside the cell. Now explore the side paths or story 2 via the map.' } },
 ];
 
 /* Verhaallijn 3 (POC 04-11-2026): een bacteriecel (E. coli) als tweede leermodel. Zie docs/bacterie-schema.md.
@@ -212,11 +229,12 @@ const RNALOT = [
 ];
 
 /* Alle verhaallijnen. De engine kiest er één (?story=… of de laatst gekozen) en kan wisselen.
- * from: hoofdstuk van verhaal 1 waar een zijpad op aansluit (getoond op de startpagina).
+ * from: hoofdstuk van een hoofdverhaal waar een zijpad op aansluit (getoond op de startpagina).
  * side: true = zijpad (in de kaart apart gegroepeerd; geen automatische overschakeling vanuit een andere lijn). */
 export const LINES = {
-  virus: { chapters: VIRUS, title: { nl: 'Verhaal 1 · Een virus brengt DNA binnen', en: 'Story 1 · A virus brings in DNA' }, short: { nl: 'Verhaal 1', en: 'Story 1' } },
-  signaal: { chapters: SIGNAAL, title: { nl: 'Verhaal 2 · Een signaal zet een gen aan', en: 'Story 2 · A signal switches on a gene' }, short: { nl: 'Verhaal 2', en: 'Story 2' } },
+  signaal: { chapters: SIGNAAL, title: { nl: 'Verhaal 1 · Van signaal tot eiwit', en: 'Story 1 · From signal to protein' }, short: { nl: 'Verhaal 1', en: 'Story 1' },
+    phases: { entry: { nl: 'Signaal', en: 'Signal' } } },   // er komt niets binnen: het signaal bindt buiten op een receptor
+  virus: { chapters: VIRUS, title: { nl: 'Verhaal 2 · Een virus laat de cel zijn eiwitten maken', en: 'Story 2 · A virus makes the cell build its proteins' }, short: { nl: 'Verhaal 2', en: 'Story 2' } },
   bacterie: { chapters: BACTERIE, title: { nl: 'Bacterie · Van DNA tot eiwit in E. coli', en: 'Bacterium · From DNA to protein in E. coli' }, short: { nl: 'Bacterie', en: 'Bacterium' } },
   herstel: { chapters: HERSTEL, side: true, from: 'genregulatie', title: { nl: 'Zijpad · DNA kopiëren en herstellen', en: 'Side path · Copying and repairing DNA' }, short: { nl: 'Zijpad replicatie', en: 'Side path replication' } },
   targeting: { chapters: EIWITLOT, side: true, from: 'translatie', title: { nl: 'Zijpad · Waar een eiwit heen gaat en hoe het verdwijnt', en: 'Side path · Where a protein goes and how it is removed' }, short: { nl: 'Zijpad eiwitlot', en: 'Side path protein fate' } },
@@ -228,5 +246,5 @@ export const LINES = {
 export const LINE_KEYS = Object.keys(LINES);
 export const MAIN_KEYS = LINE_KEYS.filter(k => !LINES[k].side), SIDE_KEYS = LINE_KEYS.filter(k => LINES[k].side);
 /* standaardlijn (voor oudere code en tools) */
-export const STORY = VIRUS;
+export const STORY = SIGNAAL;
 export const STORY_IDS = STORY.map(c => c.id);

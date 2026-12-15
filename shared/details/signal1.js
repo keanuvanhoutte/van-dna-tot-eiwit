@@ -1,4 +1,4 @@
-/* Uitleg verhaallijn 2 (signalen): signaal, gpcr, steroid — zie app/SCENES.md */
+/* Uitleg verhaallijn 1 (signalen): signaal, gpcr, steroid — zie app/SCENES.md */
 const ALB = id => `https://www.ncbi.nlm.nih.gov/books/${id}/`;
 const UNI = id => `https://www.uniprot.org/uniprotkb/${id}/entry`;
 
@@ -20,7 +20,7 @@ export default {
       facts: [['Signaal → receptor', 'specifiek; alleen cellen met de receptor reageren'], ['Hydrofiel (EGF, adrenaline)', 'receptor op het celoppervlak'], ['Lipofiel (cortisol)', 'receptor in de cel (kernreceptor)'],
         ['EGF', '53 aminozuren (UniProt P01133)'], ['Adrenaline', 'catecholamine uit het bijniermerg (afgeleid van tyrosine)'], ['Cortisol', 'steroïdhormoon uit de bijnierschors (afgeleid van cholesterol)'],
         ['GPCR\'s in het menselijk genoom', '≈ 800 (grootste familie van membraanreceptoren)']],
-      why: 'Dit is het begin van verhaal 2: een signaal van buiten zet een gen aan. We volgen EGF: via de EGF-receptor en de Ras–MAPK-cascade gaat het onmiddellijk-vroege gen FOS aan, en het eiwit dat we uiteindelijk maken is c-Fos. De zijpaden (GPCR/cAMP en de kernreceptor) tonen dat er meer dan één manier is om een signaal tot in de kern te krijgen.',
+      why: 'Dit is het begin van verhaal 1: een signaal van buiten zet een gen aan. We volgen EGF: via de EGF-receptor en de Ras–MAPK-cascade gaat het onmiddellijk-vroege gen FOS aan, en het eiwit dat we uiteindelijk maken is c-Fos. De zijpaden (GPCR/cAMP en de kernreceptor) tonen dat er meer dan één manier is om een signaal tot in de kern te krijgen.',
     },
     en: {
       kort: 'Cells send each other messages with signal molecules, such as hormones. A cell only responds if it has the matching [[receptor|receptor]]. Some signals bind on the outside of the cell; fat-soluble ones pass through the membrane.',
@@ -38,7 +38,7 @@ export default {
       facts: [['Signal → receptor', 'specific; only cells with the receptor respond'], ['Hydrophilic (EGF, adrenaline)', 'cell-surface receptor'], ['Lipophilic (cortisol)', 'intracellular receptor (nuclear receptor)'],
         ['EGF', '53 amino acids (UniProt P01133)'], ['Adrenaline', 'catecholamine from the adrenal medulla (derived from tyrosine)'], ['Cortisol', 'steroid hormone from the adrenal cortex (derived from cholesterol)'],
         ['GPCRs in the human genome', '≈ 800 (largest family of membrane receptors)']],
-      why: 'This is the start of story 2: a signal from outside switches on a gene. We follow EGF: via the EGF receptor and the Ras–MAPK cascade the immediate early gene FOS is switched on, and the protein we finally make is c-Fos. The side paths (GPCR/cAMP and the nuclear receptor) show that there is more than one way to get a signal into the nucleus.',
+      why: 'This is the start of story 1: a signal from outside switches on a gene. We follow EGF: via the EGF receptor and the Ras–MAPK cascade the immediate early gene FOS is switched on, and the protein we finally make is c-Fos. The side paths (GPCR/cAMP and the nuclear receptor) show that there is more than one way to get a signal into the nucleus.',
     },
     sources: [
       { t: 'Alberts et al., Molecular Biology of the Cell (4e) — General Principles of Cell Communication (NCBI Bookshelf)', url: ALB('NBK26813') },

@@ -4,7 +4,7 @@ import { eiwit, membraanPts, ptsLijn, blaasje, cisterne, ribosoomKlein, kernEnve
 import { capsid, FIBRE, PINK } from './_bits.js';
 
 /*
- * Verhaallijn 1, slothoofdstuk "adenouit" (30-11-2026): het eiwit dat de cel verlaat is deze keer van het virus zelf.
+ * Verhaallijn 2, slothoofdstuk "adenouit" (30-11-2026): het eiwit dat de cel verlaat is deze keer van het virus zelf.
  * De besmette cel maakt de late viruseiwitten, bouwt er in de kern nieuwe viruspartikels mee, en één viraal eiwit (ADP)
  * reist net als een eigen eiwit via ER en Golgi — het komt in het kernmembraan terecht en versnelt het barsten van de cel.
  * Links de kern met het virale DNA, rechtsonder ER en Golgi, plasmamembraan op x = MX; rechts van MX is het buiten de cel.
@@ -117,7 +117,7 @@ const SCENE = {
     ST(9500, FULL, 'De cel barst, het virus komt vrij', 'The cell bursts, the virus comes free',
       'ADP laat de cel sneller kapotgaan. De cel scheurt open en de nieuwe partikels komen naar buiten: eiwitten van het virus zelf.',
       'ADP makes the cell break down sooner. The cell tears open and the new particles come out: proteins of the virus itself.'),
-    ST(8500, FULL, 'Einde van verhaal 1', 'End of story 1',
+    ST(8500, FULL, 'Einde van verhaal 2', 'End of story 2',
       'Het virus-DNA kwam de kern binnen en eindigt als eiwitten buiten de cel — maar het zijn eiwitten van het virus, niet van de cel.',
       'The viral DNA entered the nucleus and ends up as proteins outside the cell — but they are proteins of the virus, not of the cell.'),
   ],
@@ -326,7 +326,7 @@ const SCENE = {
         if (step === 7) {
           const k = sub(p, .35, .6);
           let o = `<rect x="624" y="52" width="936" height="176" rx="18" fill="#0b1326" opacity=".93"/>` + panel(624, 52, 936, 176, { col: C.ok, op: 1 });
-          o += T(1092, 94, T2('Verhaal 1 in één zin', 'Story 1 in one line'), { size: 26, col: C.ok, w: 800 });
+          o += T(1092, 94, T2('Verhaal 2 in één zin', 'Story 2 in one line'), { size: 26, col: C.ok, w: 800 });
           const chainL = [['adenovirus', PINK], [T2('virus-DNA in de kern', 'viral DNA in the nucleus'), PINK], [T2('late eiwitten', 'late proteins'), HEX], [T2('nieuwe partikels', 'new particles'), PINK], [T2('de cel barst', 'the cell bursts'), ADPC]];
           const FS = 15, wOf = str => Math.max(40, str.replace(/<[^>]+>/g, '').length * FS * .66 + 20);
           const tot = chainL.reduce((a, [str]) => a + wOf(str), 0) + 22 * (chainL.length - 1);

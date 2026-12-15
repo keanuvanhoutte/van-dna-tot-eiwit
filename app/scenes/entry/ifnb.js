@@ -4,7 +4,7 @@ import { eiwit, membraanPts, ptsLijn, blaasje, cisterne, ribosoomKlein, kernEnve
 import { capsid, PINK } from './_bits.js';
 
 /*
- * Verhaallijn 1, slothoofdstuk "ifnb" (30-11-2026): de besmette cel merkt het adenovirus-DNA op en stuurt interferon-β naar buiten,
+ * Verhaallijn 2, slothoofdstuk "ifnb" (30-11-2026): de besmette cel merkt het adenovirus-DNA op en stuurt interferon-β naar buiten,
  * dat een buurcel waarschuwt. Links de besmette cel (kern, ER, Golgi), plasmamembraan op x = MX1; midden de ruimte buiten de cellen;
  * rechts een buurcel (membraan op x = MX2) met de IFN-receptor en een eigen kern.
  * Bronnen: Lam, Stein & Falck-Pedersen 2014 (J Virol 88:974) en Lam & Falck-Pedersen 2014 (J Virol 88:14426): cGAS → cGAMP → STING → TBK1 → IRF3 bij adenovirus;
@@ -308,7 +308,7 @@ const SCENE = {
         if (step === 7) {
           const k = sub(p, .35, .6);
           let o = panel(620, 712, 870, 166, { col: C.ok, op: 1 });
-          o += T(1055, 752, T2('Verhaal 1 in één zin', 'Story 1 in one line'), { size: 26, col: C.ok, w: 800 });
+          o += T(1055, 752, T2('Verhaal 2 in één zin', 'Story 2 in one line'), { size: 26, col: C.ok, w: 800 });
           const chainL = [['adenovirus', PINK], [T2('virus-DNA', 'viral DNA'), PINK], ['IRF3', IRF], ['IFN-β', IFN], [T2('buurcel beschermd', 'neighbour protected'), SHIELD]];
           const FS = 17, wOf = s => Math.max(40, s.replace(/<[^>]+>/g, '').length * FS * .62 + 22);
           const tot = chainL.reduce((a, [s]) => a + wOf(s), 0) + 30 * (chainL.length - 1);

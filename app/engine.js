@@ -36,7 +36,7 @@ let line = (() => {
   const u = new URLSearchParams(location.search).get('story');
   if (LINES[u]) { try { localStorage.setItem(LINE_KEY, u); } catch {} return u; }
   try { const v = localStorage.getItem(LINE_KEY); if (LINES[v]) return v; } catch {}
-  return 'virus';
+  return 'signaal';   // verhaal 1 (15-12-2026: het signaalverhaal staat voorop)
 })();
 let STORY = LINES[line].chapters, STORY_IDS = STORY.map(c => c.id);
 function setLine(k) {
@@ -990,7 +990,7 @@ async function go(id, box, dir = 'in', push = true, back = false) {
   if (current && id === current.id) return showSelf();
   LOOK.reset();                                   // cartoon/bollen: elke figuur begint weer met haar eigen standaard
   real3d.close();
-  busy = true; hideOverlays(); labelsEl.classList.add('hide'); $('nextCh').classList.remove('show'); $('bBack').hidden = true; stage.classList.remove('hasback');
+  busy = true; hideOverlays(); hideNote(); labelsEl.classList.add('hide'); $('nextCh').classList.remove('show'); $('bBack').hidden = true; stage.classList.remove('hasback');
   const old = current;
   let nxt;
   try { nxt = build(id); } catch (e) {
@@ -1073,6 +1073,7 @@ async function go(id, box, dir = 'in', push = true, back = false) {
   requestAnimationFrame(placeLabels);
   history.replaceState(null, '', `?scene=${id}&story=${line}`);
   telScene(id);
+  if (dir !== 'out' && !back) { if (ci === 0) showIntro(); else if (ci > 0) showNote(STORY[ci]); }
 }
 
 /* ---------- terugknop naast de figuur: terug naar de vorige figuur, bij de stap waar je was ("terugspoelen") ----------
@@ -1132,7 +1133,7 @@ function phasesOf() {
   return out;
 }
 const phaseCol = st => PHASE[st]?.c ?? 'var(--accent)';
-const phaseName = st => PHASE[st] ? L(PHASE[st]) : (stageTitle(STAGES.find(s => s.id === st) ?? { t: st, en: st }));
+const phaseName = st => LINES[line].phases?.[st] ? L(LINES[line].phases[st]) : PHASE[st] ? L(PHASE[st]) : (stageTitle(STAGES.find(s => s.id === st) ?? { t: st, en: st }));
 let railOpenPh = null, railKey = '';
 function renderRail() {
   const ci = STORY_IDS.indexOf(current.id), here = ci >= 0 ? ci : lastChapter, ln = LINES[line];
@@ -1156,7 +1157,7 @@ function renderRail() {
     const me = id === current.id, nmj = NODES[id] ? title(NODES[id]) : L(sceneTitle(id)) ?? id;
     return `<button class="rch jump ${me ? 'cur' : ''}" ${me ? '' : `data-go="${id}"`}><i>↪</i>${esc(nmj)}</button>${me ? steps() : ''}`;
   }).join('');
-  let h = '';
+  let h = STORY[0]?.intro ? `<button class="rintro" id="railIntro" type="button">🧭 ${esc(L({ nl: 'Waar gaat dit verhaal heen?', en: 'Where does this story go?' }))}</button>` : '';
   if (ci < 0) {
     const deep = Math.max(1, trail.length - 1);
     h += `<div class="rnote">${V('jumpFrom')} ${lastChapter + 1} · ${deep} ${L(deep === 1 ? { nl: 'niveau dieper', en: 'level deeper' } : { nl: 'niveaus dieper', en: 'levels deeper' })}<button data-back="1">${V('backTo')} ${lastChapter + 1}</button></div>`;
@@ -1186,6 +1187,7 @@ function renderRail() {
   $('railList').querySelectorAll('.rst').forEach(b => b.onclick = () => gotoStep(+b.dataset.i));
   $('railList').querySelectorAll('.rph').forEach(b => b.onclick = () => { const gi = +b.dataset.g; railOpenPh.has(gi) ? railOpenPh.delete(gi) : railOpenPh.add(gi); renderRail(); onStep(stepInfo(t).step); });
   $('railList').querySelector('[data-back]')?.addEventListener('click', () => chapterGo(lastChapter));
+  $('railIntro')?.addEventListener('click', () => showIntro(true));
 }
 /* Waar ben ik? Kruimelpad = [gekleurde lijn] › hoofdstuk N › zijsprong › … (lange paden ingekort in het midden) */
 function renderCrumbs() {
@@ -1373,7 +1375,48 @@ function chipGo(id) {
 }
 
 /* ---------- kaart en conceptkaart ---------- */
-function hideOverlays() { $('card').classList.remove('show'); $('map').classList.remove('show'); }
+function hideOverlays() {
+  $('card').classList.remove('show'); $('map').classList.remove('show'); $('card').classList.remove('intro');
+  if (introWas !== null) { const w = introWas; introWas = null; if (w) setPlaying(true); }   // startkaart dicht: verder spelen zoals voordien
+}
+/* ---------- startkaart van een verhaal (story.js: intro op het 1ste hoofdstuk) ----------
+ * Bij de start van een hoofdverhaal: waar gaat dit verhaal heen? De hele route als één lijn, zodat je onderweg weet dat
+ * alles naar een eiwit leidt. Eén keer per verhaal per tabblad; daarna kan het via de verhaalbalk opnieuw. */
+let introWas = null;
+const INTRO_KEY = 'dogma-intro-';
+function showIntro(force = false) {
+  const ch = STORY[0], it = ch?.intro; if (!it) return false;
+  if (!force) { try { if (sessionStorage.getItem(INTRO_KEY + line)) return false; sessionStorage.setItem(INTRO_KEY + line, '1'); } catch {} }
+  const ln = LINES[line], [lab, ...rest] = L(ln.title).split(' · ');
+  const route = it.route.map((r, i) => `<span class="rstop${i === it.route.length - 1 ? ' end' : ''}">${esc(L(r))}</span>`).join('<i class="rarr" aria-hidden="true">→</i>');
+  $('cardbody').innerHTML = `<div class="ikind" style="--c:${lineColor(line)}">${esc(lab)}</div>
+    <h2 class="ititle">${esc(rest.join(' · ') || lab)}</h2>
+    <p class="itext">${esc(L(it.text))}</p>
+    <div class="ilabel">${esc(L({ nl: 'Wat je volgt', en: 'What you follow' }))}</div>
+    <div class="iroute">${route}</div>
+    <p class="ihint">${esc(L({ nl: 'Links in de verhaalbalk zie je altijd in welke fase je zit.', en: 'The story bar on the left always shows which phase you are in.' }))}</p>
+    <button class="btn istart" id="iStart" type="button">${esc(L({ nl: 'Start het verhaal ▶', en: 'Start the story ▶' }))}</button>`;
+  introWas = playing; setPlaying(false);
+  $('card').classList.add('show', 'intro');
+  $('iStart').onclick = hideOverlays;
+  setTimeout(() => $('iStart')?.focus(), 50);
+  return true;
+}
+/* kantelpunt (story.js: note): een korte regel bovenaan in het uitlegvak, zolang je in dat hoofdstuk bent (de figuur blijft vrij).
+ * Staat het uitlegvak verborgen of ingeklapt, dan als melding bovenaan die vanzelf verdwijnt. */
+function hideNote() { $('capNote')?.remove(); $('storynote')?.classList.remove('show'); }
+function showNote(ch) {
+  hideNote(); if (!ch?.note) return;
+  const cap = $('caption');
+  if (cap && cap.offsetParent && !cap.classList.contains('folded') && !cap.classList.contains('float')) {
+    const n = document.createElement('div'); n.id = 'capNote'; n.className = 'capnote'; n.setAttribute('role', 'status');
+    n.textContent = L(ch.note); cap.insertBefore(n, $('capMeta')); return;
+  }
+  let el = $('storynote');
+  if (!el) { el = document.createElement('div'); el.id = 'storynote'; el.className = 'toast info storynote'; el.setAttribute('role', 'status'); document.body.append(el); }
+  el.textContent = L(ch.note); el.classList.add('show');
+  clearTimeout(showNote.h); showNote.h = setTimeout(() => el.classList.remove('show'), 8000);
+}
 ['card', 'map'].forEach(k => $(k).addEventListener('click', e => { if (e.target === $(k)) hideOverlays(); }));
 function showCard(id) {
   const n = NODES[id]; if (!n) return;
@@ -1469,6 +1512,7 @@ if (startId) {
   render(); drawTicks(); renderBack();
   playStep(stepInfo(t).step);
   if (q.has('freeze')) setPlaying(false); else scheduleWarm();
+  if (!q.has('step') && !q.has('t') && !q.has('freeze')) { if (ci === 0) showIntro(); else if (ci > 0) showNote(STORY[ci]); }
   const boot = $('boot'); if (boot) { boot.classList.add('gone'); setTimeout(() => boot.remove(), 500); }
   requestAnimationFrame(placeLabels);
 }

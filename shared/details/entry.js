@@ -100,7 +100,7 @@ export default {
       facts: [['Capside', '≈ 90 nm, 240 hexonen + 12 pentonbasissen'], ['Genoom', 'lineair dsDNA van ≈ 36 kb, verpakt met proteïne VII'],
         ['Aanhechting', 'vezelknop ↔ CAR'], ['Opname', 'penton-RGD ↔ αvβ3/αvβ5-integrine → klathrine-endocytose'],
         ['Endosomale ontsnapping', 'proteïne VI (amfipathische helix)'], ['Docking aan de porie', 'hexon ↔ Nup214']],
-      why: 'Dit is hoofdstuk 2 van het hoofdverhaal: het adenovirus levert vreemd DNA af op precies de plaats waar het eigen genoom van de cel ligt. Omdat het genoom episomaal blijft en toch door Pol II wordt afgelezen, is het een perfecte gids voor de rest van het verhaal — én de reden waarom adenovirale vectoren in gentherapie en vaccins gebruikt worden.',
+      why: 'Dit is hoofdstuk 2 van verhaal 2: het adenovirus levert vreemd DNA af op precies de plaats waar het eigen genoom van de cel ligt. Omdat het genoom episomaal blijft en toch door Pol II wordt afgelezen, is het een perfecte gids voor de rest van het verhaal — én de reden waarom adenovirale vectoren in gentherapie en vaccins gebruikt worden.',
     },
     en: {
       kort: 'Adenovirus causes, among other things, respiratory infections and carries DNA as its genetic material. It enters the cell in a vesicle, escapes and delivers its DNA into the nucleus through a [[nuclear pore|kernporie]]. There the cell reads the viral genes as if they were its own, which is why it is also used in vaccines and gene therapy.',
@@ -118,7 +118,7 @@ export default {
       facts: [['Capsid', '≈ 90 nm, 240 hexons + 12 penton bases'], ['Genome', 'linear dsDNA of ≈ 36 kb, packaged with protein VII'],
         ['Attachment', 'fibre knob ↔ CAR'], ['Uptake', 'penton RGD ↔ αvβ3/αvβ5 integrin → clathrin endocytosis'],
         ['Endosomal escape', 'protein VI (amphipathic helix)'], ['Docking at the pore', 'hexon ↔ Nup214']],
-      why: 'This is chapter 2 of the main story: the adenovirus delivers foreign DNA exactly where the cell keeps its own genome. Because that genome stays episomal and is still read by Pol II, it is a perfect guide for the rest of the story — and the reason adenoviral vectors are used in gene therapy and vaccines.',
+      why: 'This is chapter 2 of story 2: the adenovirus delivers foreign DNA exactly where the cell keeps its own genome. Because that genome stays episomal and is still read by Pol II, it is a perfect guide for the rest of the story — and the reason adenoviral vectors are used in gene therapy and vaccines.',
     },
     sources: [
       { t: 'Kremer & Nemerow, Adenovirus Tales: From the Cell Surface to the Nuclear Pore Complex. PLoS Pathog 2015;11:e1004821', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4456001/' },
@@ -435,7 +435,7 @@ export default {
       { t: 'Möckl (2020) The emerging role of the mammalian glycocalyx in functional membrane organization and immune system regulation. Front Cell Dev Biol 8:253 (PMC7174505)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7174505/' },
     ],
   },
-  /* 30-11-2026: slot van verhaal 1 (scène app/scenes/entry/ifnb.js) */
+  /* 30-11-2026: slot van verhaal 2 (scène app/scenes/entry/ifnb.js) */
   ifnb: {
     nl: {
       kort: 'Een cel merkt het DNA van het virus op een plek waar het niet hoort. Ze zet dan een alarmgen aan en maakt interferon-β. Dat eiwit verlaat de cel via het ER en het Golgi en waarschuwt de buurcellen: die zetten hun afweer klaar.',
@@ -452,7 +452,7 @@ export default {
       facts: [['Gen · eiwit', 'IFNB1 · 187 aa, rijp 166 aa (UniProt P01574)'], ['Signaalpeptide', '1–21'], ['Zwavelbrug · suiker', 'Cys52–Cys162 · N-glycaan op Asn101'],
         ['Sensor bij adenovirus', 'cGAS → cGAMP → STING → TBK1 → IRF3'], ['Enhanceosoom', 'ATF-2/c-Jun + IRF-3/IRF-7 + NF-κB (8 eiwitten) + HMG I(Y)'],
         ['Receptor', 'IFNAR2 (hoge affiniteit) + IFNAR1'], ['Signaal binnen', 'JAK → STAT1 + STAT2 + IRF9 = ISGF3 → ISRE'], ['3D', 'PDB 1AU1 (IFN-β), 3SE4 (IFN-ω op IFNAR1 + IFNAR2)']],
-      why: 'Hier eindigt verhaal 1: vreemd DNA in de kern leidt tot een eiwit dat de cel verlaat. Interferon kreeg zijn naam omdat het met een virusinfectie ‘interfereert’. Met IFN-β waarschuwt een besmette cel haar buurcellen, die daardoor in een antivirale toestand komen.',
+      why: 'Hier eindigt verhaal 2: vreemd DNA in de kern leidt tot een eiwit dat de cel verlaat. Interferon kreeg zijn naam omdat het met een virusinfectie ‘interfereert’. Met IFN-β waarschuwt een besmette cel haar buurcellen, die daardoor in een antivirale toestand komen.',
     },
     en: {
       kort: 'A cell notices the virus’s DNA in a place where it does not belong. It then switches on an alarm gene and makes interferon-β. That protein leaves the cell via the ER and the Golgi and warns the neighbouring cells: they get their defences ready.',
@@ -469,7 +469,7 @@ export default {
       facts: [['Gene · protein', 'IFNB1 · 187 aa, mature 166 aa (UniProt P01574)'], ['Signal peptide', '1–21'], ['Disulfide · sugar', 'Cys52–Cys162 · N-glycan on Asn101'],
         ['Sensor for adenovirus', 'cGAS → cGAMP → STING → TBK1 → IRF3'], ['Enhanceosome', 'ATF-2/c-Jun + IRF-3/IRF-7 + NF-κB (8 proteins) + HMG I(Y)'],
         ['Receptor', 'IFNAR2 (high affinity) + IFNAR1'], ['Signal inside', 'JAK → STAT1 + STAT2 + IRF9 = ISGF3 → ISRE'], ['3D', 'PDB 1AU1 (IFN-β), 3SE4 (IFN-ω on IFNAR1 + IFNAR2)']],
-      why: 'This is where story 1 ends: foreign DNA in the nucleus leads to a protein that leaves the cell. Interferon got its name because it ‘interferes’ with a virus infection. With IFN-β an infected cell warns its neighbouring cells, which then enter an antiviral state.',
+      why: 'This is where story 2 ends: foreign DNA in the nucleus leads to a protein that leaves the cell. Interferon got its name because it ‘interferes’ with a virus infection. With IFN-β an infected cell warns its neighbouring cells, which then enter an antiviral state.',
     },
     sources: [{ t: 'UniProt P01574 — Interferon beta (IFNB1), mens: signaalpeptide 1–21, zwavelbrug 52–162, N-glycaan Asn101, uitgescheiden, IFNAR2/IFNAR1, JAK–STAT', url: 'https://www.uniprot.org/uniprotkb/P01574/entry' },
       { t: 'Lam, Stein & Falck-Pedersen (2014) Adenovirus detection by the cGAS/STING/TBK1 DNA sensing cascade. J Virol 88:974–981', url: 'https://pubmed.ncbi.nlm.nih.gov/24198409/' },
@@ -481,7 +481,7 @@ export default {
       { t: 'Thomas et al. (2011) Structural linkage between ligand discrimination and receptor activation by type I interferons. Cell 146:621 (PDB 3SE4)', url: 'https://www.rcsb.org/structure/3SE4' },
       { t: 'Schneider, Chevillotte & Rice (2014) Interferon-stimulated genes: a complex web of host defenses. Annu Rev Immunol 32:513 (PMC4313732): JAK–STAT, ISGF3, ISRE, honderden ISG’s, Mx, naam ‘interferon’, bijna elke cel maakt IFN-α/β', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4313732/' }],
   },
-  /* 30-11-2026: slot van verhaal 1 — de eiwitten die de besmette cel verlaten zijn van het virus zelf */
+  /* 30-11-2026: slot van verhaal 2 — de eiwitten die de besmette cel verlaten zijn van het virus zelf */
   adenouit: {
     nl: {
       kort: 'Laat in de besmetting maakt de cel bijna alleen nog eiwitten van het virus. In de kern worden daarmee nieuwe viruspartikels gebouwd. Eén viraal eiwit, ADP, reist via het ER en het Golgi naar het membraan rond de kern en laat de cel sneller kapotgaan. De cel barst, en de nieuwe partikels komen vrij: de eiwitten die buiten komen, zijn van het virus zelf.',
@@ -500,7 +500,7 @@ export default {
         ['Partikel', '240 hexonen (952 aa) + 12 pentonbasissen (571 aa) + vezels (581 aa)'], ['Helper', 'L4-100K (807 aa): hexon tot trimeren'],
         ['Schaar', 'adenain / L3-23K (204 aa): pVI, pVII, pIIIa, pVIII, L1 52/55K'], ['Vrijkomen', 'lysis van de cel; niet omhuld, dus geen knopvorming'],
         ['3D', 'PDB 6B1T (partikel), 1AVP (adenain), 9IVX (100K op hexon)']],
-      why: 'Hier eindigt verhaal 1 echt. Het vorige hoofdstuk toonde een eiwit van de cel zelf dat naar buiten gaat; hier zijn de eiwitten die de cel verlaten van het virus. Zo wordt ook zichtbaar dat niet elk eiwit langs ER en Golgi naar buiten gaat: het virus gebruikt die weg wel voor ADP, maar de nieuwe partikels komen pas vrij als de cel barst.',
+      why: 'Hier eindigt verhaal 2 echt. Het vorige hoofdstuk toonde een eiwit van de cel zelf dat naar buiten gaat; hier zijn de eiwitten die de cel verlaten van het virus. Zo wordt ook zichtbaar dat niet elk eiwit langs ER en Golgi naar buiten gaat: het virus gebruikt die weg wel voor ADP, maar de nieuwe partikels komen pas vrij als de cel barst.',
     },
     en: {
       kort: 'Late in infection the cell makes almost nothing but proteins of the virus. With those, new virus particles are built in the nucleus. One viral protein, ADP, travels via the ER and the Golgi to the membrane around the nucleus and makes the cell break down sooner. The cell bursts and the new particles come free: the proteins that come out belong to the virus itself.',
@@ -519,7 +519,7 @@ export default {
         ['Particle', '240 hexons (952 aa) + 12 penton bases (571 aa) + fibres (581 aa)'], ['Helper', 'L4-100K (807 aa): hexon into trimers'],
         ['Scissors', 'adenain / L3-23K (204 aa): pVI, pVII, pIIIa, pVIII, L1 52/55K'], ['Release', 'lysis of the cell; non-enveloped, so no budding'],
         ['3D', 'PDB 6B1T (particle), 1AVP (adenain), 9IVX (100K on hexon)']],
-      why: 'This is where story 1 really ends. The previous chapter showed a protein of the cell itself going outside; here the proteins that leave the cell belong to the virus. It also makes visible that not every protein leaves via the ER and Golgi: the virus does use that route for ADP, but the new particles only come free when the cell bursts.',
+      why: 'This is where story 2 really ends. The previous chapter showed a protein of the cell itself going outside; here the proteins that leave the cell belong to the virus. It also makes visible that not every protein leaves via the ER and Golgi: the virus does use that route for ADP, but the new particles only come free when the cell bursts.',
     },
     sources: [{ t: 'UniProt P24935 — Adenovirus death protein (E3-11.6K), HAdV-2: 101 aa, type I-membraaneiwit (1–40 buiten, 41–62 membraan, 63–101 staart), N-glycaan op Asn14, gepalmitoyleerde staart, eerst ER en Golgi en uiteindelijk kernmembraan, versnelt lysis en celdood', url: 'https://www.uniprot.org/uniprotkb/P24935/entry' },
       { t: 'Tollefson et al. (1996) The adenovirus death protein (E3-11.6K) is required at very late stages of infection for efficient cell lysis and release of adenovirus from infected cells. J Virol 70:2296–2306', url: 'https://pubmed.ncbi.nlm.nih.gov/8642656/' },

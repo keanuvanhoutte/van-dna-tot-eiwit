@@ -531,7 +531,7 @@ export default {
       },
     },
   },
-  /* 28-11-2026: MMP-1, slot van verhaal 2 */
+  /* 28-11-2026: MMP-1, slot van verhaal 1 */
   'mmp1': {
     hobby: {
       kort: { nl: 'Het signaal zet een gen aan voor een knip-eiwit dat buiten de cel werkt. Het eiwit gaat naar buiten, eerst nog op slot. Daarna knipt het de stevige vezels tussen de cellen door.', en: 'The signal switches on a gene for a cutting protein that works outside the cell. The protein goes outside, still locked at first. Then it cuts through the tough fibres between the cells.' },
@@ -564,7 +564,7 @@ export default {
       },
     },
   },
-  /* 30-11-2026: interferon-β, slot van verhaal 1 */
+  /* 30-11-2026: interferon-β, slot van verhaal 2 */
   'ifnb': {
     hobby: {
       kort: { nl: 'De cel merkt dat er vreemd DNA van een virus rondzwerft. Ze maakt dan een alarmeiwit (interferon) en stuurt het naar buiten. De cellen ernaast worden gewaarschuwd en zetten hun afweer klaar.', en: 'The cell notices foreign virus DNA floating around. It then makes an alarm protein (interferon) and sends it outside. The cells next door are warned and get their defences ready.' },
@@ -597,7 +597,7 @@ export default {
       },
     },
   },
-  /* 30-11-2026: het virus naar buiten, echte slot van verhaal 1 */
+  /* 30-11-2026: het virus naar buiten, echte slot van verhaal 2 */
   'adenouit': {
     hobby: {
       kort: { nl: 'Laat in de ziekte maakt de cel bijna alleen nog onderdelen van het virus. In de kern worden daar nieuwe virussen mee gebouwd. Eén eiwit van het virus laat de cel sneller kapotgaan. De cel barst open, en de nieuwe virussen komen naar buiten.', en: 'Late in the illness the cell makes almost nothing but parts of the virus. In the nucleus, new viruses are built with them. One protein of the virus makes the cell break down sooner. The cell bursts open, and the new viruses come out.' },
@@ -626,7 +626,7 @@ export default {
         3: { tag: ['assemblage', 'assembly'], title: { nl: 'Assemblage in de kern', en: 'Assembly in the nucleus' }, text: { nl: 'In de kern worden de capside-eiwitten rond het virale DNA samengebouwd. Een protease van het virus knipt daarna enkele eiwitten in het partikel bij; pas dan is het besmettelijk.', en: 'In the nucleus the capsid proteins are built together around the viral DNA. A protease of the virus then trims a few proteins inside the particle; only then is it infectious.' } },
         5: { tag: ['ER en Golgi', 'ER and Golgi'], title: { nl: 'Eén viraal eiwit volgt de secretieweg', en: 'One viral protein follows the secretory route' }, text: { nl: 'Dit virale eiwit wordt in het ER gemaakt, krijgt in het Golgi een suikerketen en komt daarna in het membraan rond de kern te zitten. Het blijft in dat membraan zitten en wordt dus niet uitgescheiden.', en: 'This viral protein is made in the ER, gets a sugar chain in the Golgi and then comes to sit in the membrane around the nucleus. It stays in that membrane and so is not secreted.' } },
         6: { tag: ['lysis', 'lysis'], title: { nl: 'De cel barst: lysis', en: 'The cell bursts: lysis' }, text: { nl: 'Dit eiwit versnelt het kapotgaan van de cel. Adenovirus heeft geen envelop en kan dus niet door knopvorming naar buiten; het komt vrij als de cel openbarst.', en: 'This protein speeds up the breakdown of the cell. Adenovirus has no envelope and so cannot get out by budding; it is released when the cell bursts open.' } },
-        7: { tag: ['einde', 'the end'], title: { nl: 'Einde van verhaal 1', en: 'End of story 1' }, text: { nl: 'Het virale DNA kwam de kern binnen en eindigt als eiwitten buiten de cel. Anders dan bij interferon-β zijn dat eiwitten van het virus zelf.', en: 'The viral DNA entered the nucleus and ends up as proteins outside the cell. Unlike with interferon-β these are proteins of the virus itself.' } },
+        7: { tag: ['einde', 'the end'], title: { nl: 'Einde van verhaal 2', en: 'End of story 2' }, text: { nl: 'Het virale DNA kwam de kern binnen en eindigt als eiwitten buiten de cel. Anders dan bij interferon-β zijn dat eiwitten van het virus zelf.', en: 'The viral DNA entered the nucleus and ends up as proteins outside the cell. Unlike with interferon-β these are proteins of the virus itself.' } },
       },
     },
   },

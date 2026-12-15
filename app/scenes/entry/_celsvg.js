@@ -137,7 +137,7 @@ export function sceneCel() {
       ${[0, 2.5].map(b => `<path d="M-10,0 q4,-6 8,0 t8,0 t8,0" stroke="${C.rna}" stroke-width="3" fill="none"><animateMotion dur="5s" begin="-${b}s" repeatCount="indefinite" path="${lPath}" rotate="auto"/></path>`).join('')}
       ${[[700, 692], [735, 707]].map(([x, y]) => ribosoomKlein(x, y, { s: .7, rot: 180 })).join('')}
     </g>
-    <!-- route 3 (verhaal 2): een signaalmolecule (groeifactor EGF) bindt een receptor in het membraan -->
+    <!-- route 3 (verhaal 1): een signaalmolecule (groeifactor EGF) bindt een receptor in het membraan -->
     <g data-node="signaal" data-color="${C.prot}" data-label="${L({ nl: 'Signaalmolecule (EGF)', en: 'Signal molecule (EGF)' })}">
       <circle data-anchor="signaal" cx="1350" cy="118" r="1" fill="none"/>
       <rect x="1235" y="110" width="200" height="130" fill="transparent"/>

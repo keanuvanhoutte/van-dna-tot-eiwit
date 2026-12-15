@@ -540,3 +540,21 @@ details.more .morebody > .sec:first-child { margin-top: 0; }
 .pall { all: unset; cursor: pointer; display: inline-block; margin: 10px 0 2px; font-size: 12px; color: var(--accent); text-decoration: underline dotted; text-underline-offset: 3px; }
 .pall:hover { color: var(--text); }
 .pall + .parts { margin-top: 6px; }
+
+/* startkaart van een verhaal (engine.js showIntro) en melding bij het kantelpunt (showNote) */
+.overlay.intro .cardbox { width: min(640px, 92%); padding: 26px 28px; }
+.ikind { display: inline-block; font: 600 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c); border: 1px solid var(--c); border-radius: 999px; padding: 3px 10px; }
+.ititle { margin: 10px 0 8px; font-size: 26px; }
+.itext { font-size: 16px; line-height: 1.6; color: #d6e3f7; margin: 0 0 16px; }
+.ilabel { font: 500 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.iroute { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; }
+.rstop { font-size: 14px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(124,196,255,.06); }
+.rstop.end { border-color: var(--chain); color: var(--chain); font-weight: 600; }
+.rarr { font-style: normal; color: var(--muted); }
+.ihint { font-size: 13px; color: var(--muted); margin: 16px 0 14px; }
+.istart { font-size: 15px; padding: 9px 18px; border-color: var(--accent); }
+.istart:hover, .istart:focus-visible { background: var(--accent); color: #070b16; }
+.rintro { all: unset; box-sizing: border-box; cursor: pointer; display: block; width: calc(100% - 20px); margin: 0 10px 8px; padding: 6px 9px; border-radius: 7px; border: 1px dashed var(--line); color: #d6e3f7; font-size: 12.5px; }
+.rintro:hover, .rintro:focus-visible { border-color: var(--accent); border-style: solid; color: var(--text); }
+.caption .capnote { margin: -2px auto 7px; padding: 5px 12px; width: fit-content; max-width: 100%; border-radius: 8px; background: rgba(124,196,255,.12); border: 1px solid rgba(124,196,255,.45); color: var(--text); font-size: 14px; font-weight: 600; }
+.toast.storynote { font-size: 15px; padding: 12px 20px; max-width: min(640px, 80vw); }

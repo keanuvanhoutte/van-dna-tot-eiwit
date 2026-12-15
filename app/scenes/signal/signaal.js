@@ -3,7 +3,7 @@ import { eiwit, tmHelix } from '../../bio.js';
 import { T, K, track, hot, bilayer, nucEnv, dna, mrna, egf, adr, cort, gpcr7, egfr, gAlpha, gBG, gr, grBound, hsp90, bead, cAMP, anchor,
   EGFC, ADRC, CORTC, GTPC, HSPC, GAC, GBC } from './_sig1.js';
 
-/* Verhaallijn 2, hoofdstuk 1: overzicht. Eerst de cel uit het hoofdstuk 'cel', dan inzoomen op het plasmamembraan.
+/* Verhaallijn 1, hoofdstuk 1: overzicht. Eerst de cel uit het hoofdstuk 'cel', dan inzoomen op het plasmamembraan.
  * Detailbeeld: membraan y 300–364, cytosol tot 746, kernenvelop y 760, DNA y 850. Kolommen: EGF/EGFR (x 330),
  * adrenaline/β2AR (x 800), cortisol/GR (x 1270). */
 const MY = 300, MH = 64, NY = 740, DY = 870;
@@ -109,7 +109,7 @@ export default {
       p: { nl: 'Algemeen schema van signaaltransductie: ligand, receptor, transductie met amplificatie, cellulaire respons.', en: 'General scheme of signal transduction: ligand, receptor, transduction with amplification, cellular response.' } },
     { c: C.dna, t: 'DNA', m: ['genen gaan aan → mRNA', 'genes switch on → mRNA'], d: { nl: 'De blauwe dubbele draad in de kern. Aan het eind gaan er genen aan en komt er mRNA (oranje) uit.', en: 'The blue double thread in the nucleus. At the end genes switch on and mRNA (orange) comes out.' },
       p: { nl: 'Genomisch DNA; geactiveerde transcriptiefactoren zetten transcriptie van doelgenen aan.', en: 'Genomic DNA; activated transcription factors switch on transcription of target genes.' } },
-    { c: EGFC, t: { nl: 'Verhaal 2 volgt EGF:', en: 'Story 2 follows EGF:' }, m: ['EGF → EGFR → Ras–MAPK', '→ gen FOS → eiwit c-Fos', '→ gene FOS → protein c-Fos'], d: { nl: 'Het verhaal gaat verder met de EGF-route: via een kettingreactie gaat het gen FOS aan, dat het eiwit c-Fos maakt.', en: 'The story continues with the EGF route: through a chain reaction the gene FOS switches on, which makes the protein c-Fos.' },
+    { c: EGFC, t: { nl: 'Verhaal 1 volgt EGF:', en: 'Story 1 follows EGF:' }, m: ['EGF → EGFR → Ras–MAPK', '→ gen FOS → eiwit c-Fos', '→ gene FOS → protein c-Fos'], d: { nl: 'Het verhaal gaat verder met de EGF-route: via een kettingreactie gaat het gen FOS aan, dat het eiwit c-Fos maakt.', en: 'The story continues with the EGF route: through a chain reaction the gene FOS switches on, which makes the protein c-Fos.' },
       p: { nl: 'EGF → EGFR → Ras–MAPK → ERK → Elk-1/SRF op het SRE → transcriptie van het vroege gen FOS.', en: 'EGF → EGFR → Ras–MAPK → ERK → Elk-1/SRF at the SRE → transcription of the immediate early gene FOS.' } },
   ],
   steps: [
@@ -305,7 +305,7 @@ export default {
         if (l6 > .01) lb += T(800, 960, T2('genen gaan aan → mRNA', 'genes switch on → mRNA'), { size: 28, col: C.rna, op: l6 });
         const l7 = K(g, 7.2, 7.55);
         if (l7 > .01) {
-          lb += T(410, 470, T2('Verhaal 2 volgt EGF:', 'Story 2 follows EGF:'), { size: 26, col: EGFC, anchor: 'start', op: l7, w: 700 });
+          lb += T(410, 470, T2('Verhaal 1 volgt EGF:', 'Story 1 follows EGF:'), { size: 26, col: EGFC, anchor: 'start', op: l7, w: 700 });
           lb += T(410, 508, 'EGF → EGFR → Ras–MAPK', { size: 26, col: C.text, anchor: 'start', op: l7 });
           lb += T(410, 546, T2('→ gen FOS → eiwit c-Fos', '→ gene FOS → protein c-Fos'), { size: 26, col: C.text, anchor: 'start', op: l7 });
         }

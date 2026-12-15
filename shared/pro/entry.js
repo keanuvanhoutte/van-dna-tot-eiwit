@@ -641,7 +641,7 @@ export default {
       S('Lysis en vrijgave', 'Lysis and release',
         'Adenovirus is niet omhuld: knopvorming of exocytose komt niet voor. ADP versnelt de lysis en de celdood; adp-mutanten repliceren normaal, maar lyseren trager, geven minder nakomelingvirus vrij en vormen kleine, langzaam groeiende plaques.',
         'Adenovirus is non-enveloped: budding or exocytosis does not occur. ADP accelerates lysis and cell death; adp mutants replicate normally but lyse more slowly, release less progeny virus and form small, slowly growing plaques.'),
-      S('Het slot van verhaal 1', 'The end of story 1',
+      S('Het slot van verhaal 2', 'The end of story 2',
         'Het episomale virale genoom in de kern leidt via de late transcriptie-eenheid tot virale eiwitten die de cel verlaten. In tegenstelling tot IFN-β in het vorige hoofdstuk zijn dat eiwitten van de pathogeen, en ze komen vrij door lysis in plaats van door exocytose.',
         'The episomal viral genome in the nucleus leads, through the late transcription unit, to viral proteins that leave the cell. Unlike IFN-β in the previous chapter these are proteins of the pathogen, and they are released by lysis rather than by exocytosis.'),
     ],

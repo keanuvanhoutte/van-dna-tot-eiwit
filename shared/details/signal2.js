@@ -1,4 +1,4 @@
-/* Uitleg verhaallijn 2 (signalen): rtk, mapk, srf — zie app/SCENES.md */
+/* Uitleg verhaallijn 1 (signalen): rtk, mapk, srf — zie app/SCENES.md */
 const ALB = 'https://www.ncbi.nlm.nih.gov/books/NBK26822/';
 const S_ALB = { t: 'Alberts et al., Molecular Biology of the Cell (4e) — Signaling through Enzyme-Linked Cell-Surface Receptors (NCBI Bookshelf)', url: ALB };
 const S_LEM = { t: 'Lemmon & Schlessinger (2010) Cell signaling by receptor tyrosine kinases. Cell 141:1117–1134', url: 'https://pubmed.ncbi.nlm.nih.gov/20602996/' };
@@ -21,7 +21,7 @@ export default {
       ],
       facts: [['EGF', '53 aa (UniProt P01133, rest 971–1023 van de voorloper)'], ['EGFR', '1210 aa incl. signaalpeptide (UniProt P00533)'], ['Grb2', '217 aa; SH3–SH2–SH3 (UniProt P62993)'],
         ['Stoichiometrie', '2 EGF : 2 EGFR'], ['Nummering Tyr', 'Tyr1068/1086 in de klassieke nummering = Tyr1092/1110 in UniProt'], ['3D', 'PDB 1IVO (EGF–EGFR), 2GS2 (kinasedimeer)']],
-      why: 'Receptortyrosinekinasen vertalen een signaal buiten de cel naar fosfotyrosines binnenin. In verhaallijn 2 is dit de eerste stap op weg naar het FOS-gen. EGFR is ook medisch belangrijk: mutaties of overexpressie komen voor bij o.a. longkanker, en kinaseremmers (zoals gefitinib) en antilichamen (zoals cetuximab) zijn erop gericht.',
+      why: 'Receptortyrosinekinasen vertalen een signaal buiten de cel naar fosfotyrosines binnenin. In verhaallijn 1 is dit de eerste stap op weg naar het FOS-gen. EGFR is ook medisch belangrijk: mutaties of overexpressie komen voor bij o.a. longkanker, en kinaseremmers (zoals gefitinib) en antilichamen (zoals cetuximab) zijn erop gericht.',
     },
     en: {
       kort: 'This [[receptor|receptor]] in the membrane catches the growth factor EGF. Two receptors then pair up and put phosphate on each other’s tail ([[phosphorylation|fosforylatie]]). Proteins dock on those phosphates and pass the signal on to the switch Ras.',
@@ -38,7 +38,7 @@ export default {
       ],
       facts: [['EGF', '53 aa (UniProt P01133, residues 971–1023 of the precursor)'], ['EGFR', '1210 aa incl. signal peptide (UniProt P00533)'], ['Grb2', '217 aa; SH3–SH2–SH3 (UniProt P62993)'],
         ['Stoichiometry', '2 EGF : 2 EGFR'], ['Tyr numbering', 'Tyr1068/1086 in the classical numbering = Tyr1092/1110 in UniProt'], ['3D', 'PDB 1IVO (EGF–EGFR), 2GS2 (kinase dimer)']],
-      why: 'Receptor tyrosine kinases translate a signal outside the cell into phosphotyrosines inside it. In story 2 this is the first step towards the FOS gene. EGFR is also medically important: mutations or overexpression occur in e.g. lung cancer, and kinase inhibitors (such as gefitinib) and antibodies (such as cetuximab) target it.',
+      why: 'Receptor tyrosine kinases translate a signal outside the cell into phosphotyrosines inside it. In story 1 this is the first step towards the FOS gene. EGFR is also medically important: mutations or overexpression occur in e.g. lung cancer, and kinase inhibitors (such as gefitinib) and antibodies (such as cetuximab) target it.',
     },
     sources: [S_ALB, S_LEM,
       { t: 'Ogiso et al. (2002) Crystal structure of the complex of human epidermal growth factor and receptor extracellular domains. Cell 110:775–787 (PDB 1IVO)', url: 'https://www.rcsb.org/structure/1IVO' },
@@ -63,7 +63,7 @@ export default {
       ],
       facts: [['Namen', 'Raf = MAPKKK · MEK = MAPKK · ERK = MAPK'], ['MEK1-activatie', 'fosfo-Ser218 + fosfo-Ser222'], ['ERK2-activatie', 'fosfo-Thr185 + fosfo-Tyr187 (TEY)'],
         ['Isovormen', 'H-, K-, N-Ras · A-, B-, C-Raf · MEK1/2 · ERK1/2'], ['RAS-mutaties bij kanker', '≈ 19 % van de kankerpatiënten (Prior et al., 2020)'], ['Typische RAS-hotspots', 'G12, G13, Q61']],
-      why: 'De Ras–MAPK-route is een van de belangrijkste routes voor celgroei en -deling. Mutante Ras-eiwitten (vooral op G12, G13 en Q61) worden slecht door GAP\'s uitgeschakeld of nemen sneller GTP op, en blijven zo veel vaker in de GTP-vorm: de route staat dan voortdurend aan. Daarom zijn Ras, Raf (bv. BRAF V600E) en MEK belangrijke doelwitten voor kankergeneesmiddelen. In verhaallijn 2 brengt ERK het signaal tot bij het FOS-gen.',
+      why: 'De Ras–MAPK-route is een van de belangrijkste routes voor celgroei en -deling. Mutante Ras-eiwitten (vooral op G12, G13 en Q61) worden slecht door GAP\'s uitgeschakeld of nemen sneller GTP op, en blijven zo veel vaker in de GTP-vorm: de route staat dan voortdurend aan. Daarom zijn Ras, Raf (bv. BRAF V600E) en MEK belangrijke doelwitten voor kankergeneesmiddelen. In verhaallijn 1 brengt ERK het signaal tot bij het FOS-gen.',
     },
     en: {
       kort: 'Ras is an on/off switch on the inner side of the membrane. Once on, it starts a chain reaction of three [[kinases|kinase]] that switch each other on and so amplify the signal. If a [[mutation|mutatie]] locks Ras on, this can contribute to cancer.',
@@ -80,7 +80,7 @@ export default {
       ],
       facts: [['Names', 'Raf = MAPKKK · MEK = MAPKK · ERK = MAPK'], ['MEK1 activation', 'phospho-Ser218 + phospho-Ser222'], ['ERK2 activation', 'phospho-Thr185 + phospho-Tyr187 (TEY)'],
         ['Isoforms', 'H-, K-, N-Ras · A-, B-, C-Raf · MEK1/2 · ERK1/2'], ['RAS mutations in cancer', '≈ 19% of cancer patients (Prior et al., 2020)'], ['Typical RAS hotspots', 'G12, G13, Q61']],
-      why: 'The Ras–MAPK pathway is one of the main pathways for cell growth and division. Mutant Ras proteins (mainly at G12, G13 and Q61) are poorly switched off by GAPs or load GTP faster, and so stay in the GTP-bound form far more often: the pathway is then constantly on. That is why Ras, Raf (e.g. BRAF V600E) and MEK are important targets for cancer drugs. In story 2, ERK carries the signal to the FOS gene.',
+      why: 'The Ras–MAPK pathway is one of the main pathways for cell growth and division. Mutant Ras proteins (mainly at G12, G13 and Q61) are poorly switched off by GAPs or load GTP faster, and so stay in the GTP-bound form far more often: the pathway is then constantly on. That is why Ras, Raf (e.g. BRAF V600E) and MEK are important targets for cancer drugs. In story 1, ERK carries the signal to the FOS gene.',
     },
     sources: [S_ALB, S_ROS, S_LEM,
       { t: 'Prior, Hood & Hartley (2020) The frequency of Ras mutations in cancer. Cancer Res 80:2969–2974 (≈ 19% of patients; mutants: faster nucleotide exchange and/or impaired GAP binding)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7367715/' },
@@ -107,7 +107,7 @@ export default {
       ],
       facts: [['CArG-box', 'CC(A/T)₆GG'], ['Ets-kern', 'GGA(A/T)'], ['AP-1-plaats (TRE)', 'TGA(C/G)TCA'], ['Ligging SRE', '≈ −300 t.o.v. de startplaats van FOS'],
         ['Elk-1', '428 aa; P-Ser383, P-Ser389 (UniProt P19419)'], ['SRF · c-Fos', '508 aa (P11831) · 380 aa (P01100)'], ['Halfwaardetijd FOS-mRNA', '≈ 10 min (gemeten 8,5–12,4 min)'], ['Halfwaardetijd c-Fos-eiwit', '≈ 1,5–2 u (afhankelijk van celtype)']],
-      why: 'Onmiddellijk-vroege genen zijn de eerste genen die op een groeisignaal reageren; hun producten (zoals c-Fos) zijn zelf transcriptiefactoren die een tweede golf van genen aanzetten. Zo wordt een kortstondig signaal omgezet in een langer durende verandering van genexpressie. In verhaallijn 2 volgen we nu het FOS-gen verder: promoter, transcriptie, processing, export en translatie tot het c-Fos-eiwit.',
+      why: 'Onmiddellijk-vroege genen zijn de eerste genen die op een groeisignaal reageren; hun producten (zoals c-Fos) zijn zelf transcriptiefactoren die een tweede golf van genen aanzetten. Zo wordt een kortstondig signaal omgezet in een langer durende verandering van genexpressie. In verhaallijn 1 volgen we nu het FOS-gen verder: promoter, transcriptie, processing, export en translatie tot het c-Fos-eiwit.',
     },
     en: {
       kort: 'FOS is a gene that switches on within minutes of a growth signal. The [[gene switches|transcriptiefactor]] it needs are already waiting on the DNA; ERK only has to give them a phosphate. The c-Fos protein then switches on a next wave of genes itself.',
@@ -126,7 +126,7 @@ export default {
       ],
       facts: [['CArG box', 'CC(A/T)₆GG'], ['Ets core', 'GGA(A/T)'], ['AP-1 site (TRE)', 'TGA(C/G)TCA'], ['SRE position', '≈ −300 relative to the FOS start site'],
         ['Elk-1', '428 aa; P-Ser383, P-Ser389 (UniProt P19419)'], ['SRF · c-Fos', '508 aa (P11831) · 380 aa (P01100)'], ['FOS mRNA half-life', '≈ 10 min (measured 8.5–12.4 min)'], ['c-Fos protein half-life', '≈ 1.5–2 h (cell-type dependent)']],
-      why: 'Immediate early genes are the first genes to respond to a growth signal; their products (such as c-Fos) are themselves transcription factors that switch on a second wave of genes. A brief signal is thus converted into a longer-lasting change in gene expression. In story 2 we now follow the FOS gene further: promoter, transcription, processing, export and translation up to the c-Fos protein.',
+      why: 'Immediate early genes are the first genes to respond to a growth signal; their products (such as c-Fos) are themselves transcription factors that switch on a second wave of genes. A brief signal is thus converted into a longer-lasting change in gene expression. In story 1 we now follow the FOS gene further: promoter, transcription, processing, export and translation up to the c-Fos protein.',
     },
     sources: [{ t: 'Vincenti & Brinckerhoff (2002) Transcriptional regulation of collagenase (MMP-1, MMP-13) genes in arthritis. Arthritis Res 4:157 (PMC128926)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC128926/' }, { t: 'UniProt P03956 — Interstitial collagenase (MMP1), mens: signaalpeptide 1–19, uitgescheiden', url: 'https://www.uniprot.org/uniprotkb/P03956/entry' }, S_ALB,
       { t: 'Treisman (1986) Identification of a protein-binding site that mediates transcriptional response of the c-fos gene to serum factors. Cell 46:567–574', url: 'https://pubmed.ncbi.nlm.nih.gov/3524858/' },
@@ -142,7 +142,7 @@ export default {
       { t: 'UniProt P19419 — ETS domain-containing protein Elk-1 (human)', url: 'https://www.uniprot.org/uniprotkb/P19419/entry' },
       { t: 'UniProt P01100 — Protein c-Fos (human)', url: 'https://www.uniprot.org/uniprotkb/P01100/entry' }],
   },
-  /* 28-11-2026: slot van verhaal 2 (scène app/scenes/signal/mmp1.js) */
+  /* 28-11-2026: slot van verhaal 1 (scène app/scenes/signal/mmp1.js) */
   mmp1: {
     nl: {
       kort: 'MMP-1 is een knipenzym dat buiten de cel werkt. Het gen wordt aangezet door c-Fos en c-Jun (AP-1). Het eiwit verlaat de cel via het ER en het Golgi, eerst nog op slot, en knipt daarna collageen: de stevige vezels van het steunweefsel tussen cellen.',

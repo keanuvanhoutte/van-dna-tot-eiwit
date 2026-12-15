@@ -93,15 +93,15 @@ if (/\.github\.io$/.test(location.hostname)) location.replace('https://dogma-bio
   a.story > b { font-size: 18px; }
   a.story span b { display: block; font-size: 15px; }
   a.story span span { font-size: 13px; }
-  a.story.s1 { background: rgba(255,138,61,.12); border: 1px solid rgba(255,138,61,.4); color: var(--text); }
-  a.story.s1 > b { color: #ff8a3d; }
+  a.story.s1 { background: rgba(127,220,106,.12); border: 1px solid rgba(127,220,106,.4); color: var(--text); }
+  a.story.s1 > b { color: #7fdc6a; }
   a.story.s1 span span { color: var(--muted); }
-  a.story.s1:hover { background: #ff8a3d; border-color: #ff8a3d; color: #070b16; }
+  a.story.s1:hover { background: #7fdc6a; border-color: #7fdc6a; color: #070b16; }
   a.story.s1:hover > b, a.story.s1:hover span span { color: #070b16; }
-  a.story.s2 { background: rgba(155,123,255,.14); border: 1px solid rgba(155,123,255,.4); color: var(--text); }
-  a.story.s2 > b { color: #9b7bff; }
+  a.story.s2 { background: rgba(255,138,61,.14); border: 1px solid rgba(255,138,61,.4); color: var(--text); }
+  a.story.s2 > b { color: #ff8a3d; }
   a.story.s2 span span { color: var(--muted); }
-  a.story.s2:hover { background: #9b7bff; border-color: #9b7bff; color: #070b16; }
+  a.story.s2:hover { background: #ff8a3d; border-color: #ff8a3d; color: #070b16; }
   a.story.s2:hover > b, a.story.s2:hover span span { color: #070b16; }
   a.story:focus-visible, a.door:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -187,11 +187,11 @@ if (/\.github\.io$/.test(location.hostname)) location.replace('https://dogma-bio
     <div class="stage"><div class="track" id="track">
     <div class="doors" id="doors">
       <div class="door human" style="--c:#ff8a3d">
-        <a class="pic" id="picHum" href="app/index.html?scene=cel&amp;story=virus" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 200 120"><ellipse cx="100" cy="60" rx="88" ry="52" fill="rgba(201,165,116,.08)" stroke="#c9a574" stroke-width="2"/><circle cx="92" cy="58" r="26" fill="rgba(79,143,247,.12)" stroke="#4f8ff7" stroke-width="2"/><circle cx="98" cy="54" r="7" fill="#9b7bff" opacity=".7"/><path d="M84 66c6-6 10 4 16-2" stroke="#9cc0ff" stroke-width="1.6" fill="none"/><ellipse cx="148" cy="44" rx="16" ry="8" fill="none" stroke="#2cc6a8" stroke-width="1.6"/><ellipse cx="146" cy="82" rx="12" ry="7" fill="none" stroke="#ff8a3d" stroke-width="1.6"/><circle cx="46" cy="78" r="4" fill="#2cc6a8"/><circle cx="130" cy="96" r="3" fill="#2cc6a8"/></svg></a>
+        <a class="pic" id="picHum" href="app/index.html?scene=cel&amp;story=signaal" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 200 120"><ellipse cx="100" cy="60" rx="88" ry="52" fill="rgba(201,165,116,.08)" stroke="#c9a574" stroke-width="2"/><circle cx="92" cy="58" r="26" fill="rgba(79,143,247,.12)" stroke="#4f8ff7" stroke-width="2"/><circle cx="98" cy="54" r="7" fill="#9b7bff" opacity=".7"/><path d="M84 66c6-6 10 4 16-2" stroke="#9cc0ff" stroke-width="1.6" fill="none"/><ellipse cx="148" cy="44" rx="16" ry="8" fill="none" stroke="#2cc6a8" stroke-width="1.6"/><ellipse cx="146" cy="82" rx="12" ry="7" fill="none" stroke="#ff8a3d" stroke-width="1.6"/><circle cx="46" cy="78" r="4" fill="#2cc6a8"/><circle cx="130" cy="96" r="3" fill="#2cc6a8"/></svg></a>
         <div class="bd">
           <h2 id="humT"></h2>
-          <a class="story s1" href="app/index.html?scene=cel&amp;story=virus"><b>▶</b><span><b id="st1t"></b><span id="st1p"></span></span></a>
-          <a class="story s2" href="app/index.html?scene=cel&amp;story=signaal"><b>▶</b><span><b id="st2t"></b><span id="st2p"></span></span></a>
+          <a class="story s1" href="app/index.html?scene=cel&amp;story=signaal"><b>▶</b><span><b id="st1t"></b><span id="st1p"></span></span></a>
+          <a class="story s2" href="app/index.html?scene=cel&amp;story=virus"><b>▶</b><span><b id="st2t"></b><span id="st2p"></span></span></a>
         </div>
       </div>
       <a class="door" href="app/index.html?scene=bcel&amp;story=bacterie" style="--c:#ff8f8f">
@@ -249,17 +249,17 @@ const T = {
   navBlue: { nl: 'Over de app', en: 'About the app' },
   h1a: { nl: 'Van DNA', en: 'From DNA' },
   h1b: { nl: 'tot eiwit', en: 'to protein' },
-  lead: { nl: '3D-animaties die stap voor stap tonen hoe een cel een gen omzet in een eiwit: van DNA tot op atoomniveau.',
-          en: '3D animations that show, step by step, how a cell turns a gene into a protein: from DNA down to atomic detail.' },
+  lead: { nl: '3D-animaties die stap voor stap tonen hoe een cel een gen omzet in een eiwit. Volg een signaal van buiten de cel tot het eiwit dat de cel als antwoord maakt.',
+          en: '3D animations that show, step by step, how a cell turns a gene into a protein. Follow a signal from outside the cell to the protein the cell makes in response.' },
   au1t: { nl: 'Lesgevers', en: 'Teachers' },
   au1p: { nl: 'Toon een proces in de klas en pauzeer waar je wil.', en: 'Show a process in class and pause wherever you like.' },
   au2t: { nl: 'Studenten', en: 'Students' },
   au2p: { nl: 'Herbekijk de leerstof, stap voor stap.', en: 'Review the course material, step by step.' },
   humT: { nl: 'Menselijke cel', en: 'Human cell' },
   st1t: { nl: 'Verhaal 1', en: 'Story 1' },
-  st1p: { nl: 'Een virus brengt DNA binnen', en: 'A virus brings in DNA' },
+  st1p: { nl: 'Van signaal tot eiwit', en: 'From signal to protein' },
   st2t: { nl: 'Verhaal 2', en: 'Story 2' },
-  st2p: { nl: 'Een signaal zet een gen aan', en: 'A signal switches on a gene' },
+  st2p: { nl: 'Een virus laat de cel zijn eiwitten maken', en: 'A virus makes the cell build its proteins' },
   bacTag: { nl: 'Zonder kern', en: 'No nucleus' },
   bacT: { nl: 'Bacteriecel', en: 'Bacterial cell' },
   atlTag: { nl: 'Zelf rondkijken', en: 'Explore yourself' },
@@ -294,15 +294,15 @@ const ch = { nl: 'hoofdstukken', en: 'chapters' };
 const nt = id => NODES[id] ? (lang === 'en' ? NODES[id].en : NODES[id].t) : id;
 /* aantal hoofdstukken/vormen als tooltip op de ingangen (rechtstreeks uit de inhoud) */
 const tip = (sel, n, unit) => { document.querySelector(sel).title = `${n} ${L(unit)}`; };
-tip('a.story.s1', LINES.virus.chapters.length, ch); tip('a.story.s2', LINES.signaal.chapters.length, ch);
+tip('a.story.s1', LINES.signaal.chapters.length, ch); tip('a.story.s2', LINES.virus.chapters.length, ch);
 tip('a.door[href*="bacterie"]', LINES.bacterie.chapters.length, ch); tip('a.door[href^="atlas"]', ENTRIES.length, { nl: 'vormen', en: 'shapes' });
-/* zijpaden: begin → midden → einde, en waar het aansluit op verhaal 1 */
+/* zijpaden: begin → midden → einde, en waar het aansluit op een hoofdverhaal */
 for (const a of document.querySelectorAll('a.side[data-line]')) {
   const l = LINES[a.dataset.line]; if (!l) continue;
   const c = l.chapters;
   a.querySelector('.rt').innerHTML = `<b>${L({ nl: 'Route', en: 'Route' })}</b>${nt(c[0].id)} → ${nt(c[Math.floor(c.length / 2)].id)} → ${nt(c[c.length - 1].id)}`;
-  /* waar sluit het zijpad aan: eerst verhaal 1, anders het eerste hoofdverhaal dat dat hoofdstuk bevat (bv. de bacterie) */
-  const host = ['virus', ...Object.keys(LINES).filter(k => k !== 'virus' && !LINES[k].side)].find(k => LINES[k].chapters.some(x => x.id === l.from));
+  /* waar sluit het zijpad aan: het eerste hoofdverhaal (in volgorde: verhaal 1, verhaal 2, bacterie) dat dat hoofdstuk bevat */
+  const host = Object.keys(LINES).filter(k => !LINES[k].side).find(k => LINES[k].chapters.some(x => x.id === l.from));
   const ci = host ? LINES[host].chapters.findIndex(x => x.id === l.from) : -1;
   if (ci >= 0) a.querySelector('.fr').innerHTML = `${L({ nl: 'Sluit aan bij', en: 'Joins' })} <b>${L(LINES[host].short)} · ${L({ nl: 'hoofdstuk', en: 'chapter' })} ${ci + 1}</b> (${nt(l.from)})`;
   a.querySelector('.n').textContent = `${c.length} ${L(ch)} →`;
