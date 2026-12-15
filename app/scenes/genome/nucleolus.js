@@ -1,6 +1,6 @@
 import { C, L, T2, svgOpen, txt, mono, pill, cam, FULL, sub, ease, lerp, clamp, f1, rng } from '../../kit.js';
 import { ST, panel, smooth } from './_a_kit.js';
-import { kernEnvelop, ptsBoog, eiwit } from '../../bio.js';
+import { kernEnvelop, ptsBoog, eiwit, hexMix } from '../../bio.js';
 
 /* K(): tekst die ook in het overzichtsbeeld (laatste stap) zichtbaar blijft */
 const K = h => h.replace('<text', '<text class="keep"');
@@ -9,8 +9,14 @@ const K = h => h.replace('<text', '<text class="keep"');
  * Nucleolus: FC/DFC/GC, rDNA-herhalingen op de 5 acrocentrische chromosomen, Pol I-"kerstbomen",
  * 47S pre-rRNA → 18S + 5.8S + 28S (+ 5S van Pol III), snoRNP-modificaties, assemblage en export van pre-40S/pre-60S.
  */
-const NC = [400, 450], NRX = 280, NRY = 250;
-const FCS = [[330, 370], [480, 400], [350, 540], [505, 545]];   // fibrillaire centra
+const NC = [400, 385], NRX = 250, NRY = 210;
+/* Eén fabriekseenheid (FC + DFC) per acrocentrisch chromosoom: het rDNA van de korte arm loopt de nucleolus in
+ * en ligt opgerold in het fibrillair centrum. [chromosoom, hoek op de rand, middelpunt van de eenheid] */
+const UNITS = [['13', 192, [312, 407]], ['14', 236, [312, 293]], ['15', 276, [431, 253]], ['21', 314, [541, 319]], ['22', 158, [352, 517]]];
+const FCS = UNITS.map(u => u[2]);
+const R_FC = 30, R_DFC = 50;
+/* kernenvelop onderaan: export van ribosoomdelen door de rechter porie, import van ribosoomeiwitten door de linker */
+const ENV = ptsBoog(40, 760, 370, 700, 700, 745, 40), PORE_EX = [420, 726], PORE_IN = [238, 733];
 const TREE = { x0: 790, x1: 1170, y: 300 };                     // één getranscribeerde eenheid in het Miller-paneel
 const PRE = { x0: 780, y: 610 };                                 // 47S-schema
 const SEG = [['5′ETS', 60, '#6b7a99'], ['18S', 170, C.rrna], ['ITS1', 60, '#6b7a99'], ['5.8S', 40, '#7fe0c8'], ['ITS2', 55, '#6b7a99'], ['28S', 290, '#1fa38a'], ['3′ETS', 35, '#6b7a99']];
@@ -71,10 +77,10 @@ export default {
       p: { nl: 'Kernenvelop met kernporiecomplex; scheidt nucleoplasma en cytoplasma.', en: 'Nuclear envelope with nuclear pore complex; separates nucleoplasm and cytoplasm.' } },
   ],
   steps: [
-    ST(7500, cam(420, 425, 1040), 'De nucleolus', 'The nucleolus',
+    ST(7500, cam(450, 392, 1320), 'De nucleolus', 'The nucleolus',
       'Het grootste lichaampje in de kern, zonder membraan. Hij vormt zich rond de genen voor het meeste ribosoom-RNA.',
       'The largest body in the nucleus, without a membrane. It forms around the genes for most ribosomal RNA.'),
-    ST(8000, cam(420, 450, 780), 'Drie zones in elkaar', 'Three zones, one inside the other',
+    ST(8000, cam(535, 400, 930), 'Drie zones in elkaar', 'Three zones, one inside the other',
       'De nucleolus heeft drie zones in elkaar. Het RNA ontstaat binnenin en schuift naar buiten terwijl het rijpt.',
       'The nucleolus has three zones nested inside each other. The RNA is made inside and moves outwards as it matures.'),
     ST(8000, cam(1155, 190, 960), 'Honderden kopieën van één gen', 'Hundreds of copies of one gene',
@@ -89,7 +95,7 @@ export default {
     ST(9000, cam(1160, 660, 980), 'Knippen en bouwen', 'Cutting and building',
       'De tussenstukken worden weggeknipt. De RNA’s gaan met ongeveer 80 eiwitten samen tot twee ribosoomdelen.',
       'The spacers are cut out. The RNAs join about 80 proteins to form two ribosome parts.'),
-    ST(8500, cam(420, 740, 700), 'De delen gaan de kern uit', 'The parts leave the nucleus',
+    ST(8500, cam(420, 665, 700), 'De delen gaan de kern uit', 'The parts leave the nucleus',
       'De twee ribosoomdelen verlaten de kern apart, via de kernporiën. Pas buiten de kern komen ze samen op een mRNA.',
       'The two ribosome parts leave the nucleus separately, through the nuclear pores. Only outside do they meet on an mRNA.'),
     ST(7000, FULL, 'Een ribosomenfabriek', 'A ribosome factory',
@@ -104,38 +110,53 @@ export default {
     for (let a = 0; a < 360; a += 20) { const k = 1 + (r() - .5) * .12; outline.push([NC[0] + NRX * k * Math.cos(a * Math.PI / 180), NC[1] + NRY * k * Math.sin(a * Math.PI / 180)]); }
     outline.push(outline[0], outline[1]);
     nuc += `<path d="${smooth(outline)}Z" fill="#2a3d63" stroke="#4d6aa0" stroke-width="3"/>`;
-    let gc = '';
-    for (let i = 0; i < 170; i++) {
-      const a = r() * 6.283, d = Math.sqrt(r()) * .92;
-      const x = NC[0] + NRX * d * Math.cos(a), y = NC[1] + NRY * d * Math.sin(a);
-      if (FCS.some(([fx, fy]) => Math.hypot(x - fx, y - fy) < 62)) continue;
-      gc += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(4 + r() * 3)}" fill="${C.rrna}" opacity="${f1(.35 + r() * .35)}"/>`;
-    }
-    let fc = '';
-    FCS.forEach(([x, y]) => {
-      fc += `<circle cx="${x}" cy="${y}" r="56" fill="#5a6f9e"/>`;
-      for (let i = 0; i < 26; i++) { const a = r() * 6.283, d = 44 + r() * 10; fc += `<circle cx="${f1(x + d * Math.cos(a))}" cy="${f1(y + d * Math.sin(a))}" r="2.2" fill="#c9d6f3" opacity=".7"/>`; }
-      fc += `<circle cx="${x}" cy="${y}" r="38" fill="#9fb3d9"/>`;
-      fc += `<path d="M${x - 30},${y + 8} C${x - 10},${y - 22} ${x + 10},${y + 24} ${x + 30},${y - 6}" stroke="${C.rrna}" stroke-width="4" fill="none"/>`;
-    });
-    /* Acrocentrische chromosomen die met hun korte arm (de NOR, groene stippellijn) ín de nucleolus steken.
-     * De plaats wordt uit de nucleolusgeometrie berekend in plaats van geschat: de tip van de NOR ligt 40 px binnen
-     * de rand (ook onder de ±6 % golving van de contour) en de centromeer staat 30 px erbuiten, zodat de stippellijn
-     * de rand zichtbaar oversteekt en er niets zweeft. De hoek is de plaats op de rand; rechts liggen de panelen. */
+    /* Acrocentrisch chromosoom net buiten de rand: lange q-arm naar buiten, centromeer, korte p-arm naar de nucleolus.
+     * Vanaf de p-arm loopt het rDNA (NOR, groen) als één doorlopende draad naar zijn eenheid en ligt daar opgerold
+     * in het fibrillair centrum: zo zie je dat de nucleolus rond deze genen gevormd wordt (niets zweeft). */
     const acroPlaats = hoek => {
       const a = hoek * Math.PI / 180, vx = NRX * Math.cos(a), vy = NRY * Math.sin(a), Ru = Math.hypot(vx, vy);
       const ux = vx / Ru, uy = vy / Ru;
-      return { x: NC[0] + ux * (Ru + 24), y: NC[1] + uy * (Ru + 24), ux, uy, rot: Math.atan2(uy, ux) * 180 / Math.PI };
+      return { x: NC[0] + ux * (Ru + 30), y: NC[1] + uy * (Ru + 30), ux, uy, rot: Math.atan2(uy, ux) * 180 / Math.PI };
     };
-    /* hoeken zo gekozen dat elk chromosoom volledig in beeld blijft: rechts liggen de panelen, onderaan de kernenvelop */
-    const acro = [['13', 212], ['14', 232], ['15', 304], ['21', 318], ['22', 150]];
-    let chr = '';
-    acro.forEach(([n, hoek]) => {
+    // korrels van het GC: pre-ribosomen, gelijkmatig verdeeld, niet op de eenheden of de rDNA-draden
+    const draden = UNITS.map(([, hoek, [cx, cy]]) => { const { x, y, ux, uy } = acroPlaats(hoek); return [x - ux * 16, y - uy * 16, cx, cy]; });
+    const opDraad = (px, py) => draden.some(([x0, y0, x1, y1]) => {
+      const dx = x1 - x0, dy = y1 - y0, t = clamp(((px - x0) * dx + (py - y0) * dy) / (dx * dx + dy * dy));
+      return Math.hypot(px - x0 - t * dx, py - y0 - t * dy) < 14;
+    });
+    let gc = '';
+    for (let gy = NC[1] - NRY; gy < NC[1] + NRY; gy += 22) for (let gx = NC[0] - NRX; gx < NC[0] + NRX; gx += 22) {
+      const x = gx + (r() - .5) * 14 + ((gy / 22) % 2) * 11, y = gy + (r() - .5) * 14;
+      if (((x - NC[0]) / (NRX * .9)) ** 2 + ((y - NC[1]) / (NRY * .9)) ** 2 > 1) continue;
+      if (FCS.some(([fx, fy]) => Math.hypot(x - fx, y - fy) < R_DFC + 9) || opDraad(x, y)) continue;
+      /* rijping: dicht bij een eenheid kleine, kale RNA-korrels; verder naar buiten groter en met eiwitten erop
+         (paars, rakend aan de korrel) — de fabriek werkt van binnen naar buiten */
+      const dd = Math.min(...FCS.map(([fx, fy]) => Math.hypot(x - fx, y - fy))) - R_DFC, m = clamp((dd - 6) / 95);
+      const rc = 3 + 3.2 * m;
+      gc += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(rc)}" fill="${hexMix('#8df0dc', '#1fa38a', m)}" opacity="${f1(.5 + .45 * m)}"/>`;
+    }
+    let fc = '', chr = '';
+    UNITS.forEach(([n, hoek, [cx, cy]]) => {
       const { x, y, ux, uy, rot } = acroPlaats(hoek);
+      // DFC-ring met jonge RNA-draadjes die van de FC-grens naar buiten wijzen (hier wordt het RNA gemaakt)
+      fc += `<circle cx="${cx}" cy="${cy}" r="${R_DFC}" fill="#5a6f9e"/>`;
+      for (let i = 0; i < 14; i++) {
+        const a = i / 14 * 6.283 + .15, l = 8 + (i % 2) * 4;
+        const x0 = cx + (R_FC + 1) * Math.cos(a), y0 = cy + (R_FC + 1) * Math.sin(a), x1 = cx + (R_FC + l) * Math.cos(a), y1 = cy + (R_FC + l) * Math.sin(a);
+        fc += `<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}" stroke="#bfeee2" stroke-width="2" stroke-linecap="round" opacity=".8"/>`;
+      }
+      fc += `<circle cx="${cx}" cy="${cy}" r="${R_FC}" fill="#9fb3d9"/>`;
+      // rDNA: van de p-arm naar de eenheid, dan als golvende lus (de herhalingen) rond in het FC
+      const px = x - ux * 16, py = y - uy * 16;
+      const a0 = Math.atan2(py - cy, px - cx), rr = 19, ring = [];
+      for (let k = 0; k <= 64; k++) { const a = a0 + k / 64 * 6.0; const rk = rr - 8 * k / 64; ring.push(`${f1(cx + rk * Math.cos(a))},${f1(cy + rk * Math.sin(a))}`); }
+      fc += `<path d="M${f1(px)},${f1(py)} L${ring.join(' L')}" stroke="${C.rrna}" stroke-width="4.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+      // chromosoom: p-arm (kort) – centromeer – q-arm (lang), in lokale coördinaten met +x naar buiten
       chr += `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)})">` +
-        `<line x1="-14" y1="0" x2="-70" y2="0" stroke="${C.rrna}" stroke-width="4" stroke-dasharray="7 4"/>` +
-        `<rect x="-13" y="-11" width="92" height="22" rx="11" fill="${C.dna}"/><rect x="-13" y="-9" width="18" height="18" rx="9" fill="#27457e"/></g>` +
-        K(txt(x + ux * 50, y + uy * 50 + 34, n, C.dna2, 18, 'middle', 700));
+        `<rect x="-17" y="-10" width="22" height="20" rx="10" fill="${C.dna}"/>` +
+        `<rect x="9" y="-12" width="66" height="24" rx="12" fill="${C.dna}"/>` +
+        `<circle cx="7" cy="0" r="6" fill="#27457e"/></g>` +
+        K(txt(x + ux * 40 + (uy > .3 ? -uy : uy) * 30, y + uy * 40 - (uy > .3 ? -ux : ux) * 30 + 7, n, C.dna2, 20, 'middle', 700));
     });
 
     // --- Miller-paneel ---
@@ -165,17 +186,17 @@ export default {
     <g id="nl-left">
       ${nuc}${gc}${fc}
       <!-- chromosomen ná de nucleolus: anders verdwijnt de groene NOR-stippellijn achter het lichaam waar ze net in steekt -->
-      <g id="nl-chr" data-node="chromosoom" data-color="${C.dna}" data-label="${T2('Acrocentrische chromosomen (NOR)', 'Acrocentric chromosomes (NOR)')}">${chr}<circle data-anchor="chromosoom" cx="420" cy="300" r="1" fill="none"/></g>
-      <g id="nl-lab"></g>
-      <g id="nl-zoom"><rect x="${FCS[1][0] - 60}" y="${FCS[1][1] - 60}" width="120" height="120" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/>
-      <path d="M${FCS[1][0] + 60},${FCS[1][1] - 60} L720,90 M${FCS[1][0] + 60},${FCS[1][1] + 60} L720,420" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 5" opacity=".4"/></g>
+      <g id="nl-chr" data-node="chromosoom" data-color="${C.dna}" data-label="${T2('Acrocentrische chromosomen (NOR)', 'Acrocentric chromosomes (NOR)')}">${chr}<circle data-anchor="chromosoom" cx="125" cy="295" r="1" fill="none"/></g>
+      <g id="nl-lab"></g><g id="nl-fun"></g>
+      <g id="nl-zoom"><rect x="${FCS[3][0] - 56}" y="${FCS[3][1] - 56}" width="112" height="112" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/>
+      <path d="M${FCS[3][0] + 56},${FCS[3][1] - 56} L720,90 M${FCS[3][0] + 56},${FCS[3][1] + 56} L720,420" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 5" opacity=".4"/></g>
     </g>
     <g id="nl-envelope">
-      <g data-node="kernimport" data-color="${C.prot}" data-nolabel>${kernEnvelop(ptsBoog(40, 838, 370, 777, 700, 822, 40), { closed: false, poriën: [.576], poreW: 58, w: 11, gap: 11, binnen: -1, s: 1.1 })}</g>
-      <g id="nl-envlab">${txt(560, 770, T2('kernenvelop · kernporie', 'nuclear envelope · pore'), C.muted, 15, 'start')}</g>
-      ${txt(140, 862, T2('cytoplasma ↓', 'cytoplasm ↓'), C.muted, 15)}
+      <g data-node="kernimport" data-color="${C.prot}" data-nolabel>${kernEnvelop(ENV, { closed: false, poriën: [.3, .576], poreW: 58, w: 11, gap: 11, binnen: -1, s: 1.1 })}</g>
+      <g id="nl-envlab">${txt(575, 700, T2('kernenvelop · kernporie', 'nuclear envelope · pore'), C.muted, 15, 'start')}</g>
+      ${txt(150, 800, T2('cytoplasma ↓', 'cytoplasm ↓'), C.muted, 15)}
     </g>
-    <g data-node="ribogenese" data-color="${C.rrna}" data-label="${T2('Ribosoombiogenese', 'Ribosome biogenesis')}"><g id="nl-exp"></g><circle data-anchor="ribogenese" cx="560" cy="640" r="1" fill="none"/></g>
+    <g data-node="ribogenese" data-color="${C.rrna}" data-label="${T2('Ribosoombiogenese', 'Ribosome biogenesis')}"><g id="nl-exp"></g><circle data-anchor="ribogenese" cx="130" cy="560" r="1" fill="none"/></g>
     <g data-node="polymerasen" data-color="${C.prot}" data-label="${T2('RNA-polymerase I', 'RNA polymerase I')}" data-nolabel id="nl-mil">${mil}<g id="nl-tree"></g></g>
     <g data-node="ribosoom" data-color="${C.rrna}" data-label="${T2('Ribosoom', 'Ribosome')}" id="nl-pre">${pre}<circle data-anchor="ribosoom" cx="1048" cy="800" r="1" fill="none"/></g>
     </svg>`;
@@ -188,17 +209,43 @@ export default {
         const { step, p } = s;
         // labels van de compartimenten
         const lop = step === 1 ? ease(sub(p, .1, .4)) : 0;   // in het overzicht staan de zones in de legende
-        const [fx, fy] = FCS[0], [gx, gy] = FCS[2];
-        /* zone-label: functie in gewone taal, de afkorting klein eronder */
-        const zone = (x, y, col, main, abbr) => `<rect x="${x - 112}" y="${y - 27}" width="224" height="54" rx="14" fill="${col}" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>`
-          + K(txt(x, y - 2, main, '#fff', 19, 'middle', 700)) + K(txt(x, y + 18, abbr, '#dfe7fb', 13, 'middle', 600));
+        /* zone-labels rechts naast de nucleolus (de panelen zijn hier nog verborgen), lijntje naar één eenheid */
+        const [ux0, uy0] = FCS[3];
+        const zone = (x, y, col, main, abbr) => `<rect x="${x - 150}" y="${y - 29}" width="300" height="58" rx="14" fill="${col}" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>`
+          + K(txt(x, y - 3, main, '#fff', 18, 'middle', 700)) + K(txt(x, y + 18, abbr, '#dfe7fb', 13, 'middle', 600));
+        const wijs = (x0, y0, x1, y1) => `<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${x1}" y2="${y1}" stroke="#fff" stroke-width="2"/><circle cx="${f1(x0)}" cy="${f1(y0)}" r="4" fill="#fff"/>`;
+        /* pijlen van binnen naar buiten (eenheid van chromosoom 13): het RNA ontstaat in het centrum en schuift naar buiten */
+        const [ax, ay] = FCS[4], pijl = a => { const c = Math.cos(a), s2 = Math.sin(a); return `<line x1="${f1(ax + (R_FC - 4) * c)}" y1="${f1(ay + (R_FC - 4) * s2)}" x2="${f1(ax + (R_DFC + 46) * c)}" y2="${f1(ay + (R_DFC + 46) * s2)}" stroke="#fff" stroke-width="3.5" marker-end="url(#arrow)"/>`; };
+        const fl = step === 1 ? ease(sub(p, .4, .9)) : 0;
         $('nl-lab').innerHTML = lop > .01 ? `<g opacity="${f1(lop)}">` +
-          `<line x1="${fx}" y1="${fy}" x2="200" y2="400" stroke="#fff" stroke-width="2"/><circle cx="${fx}" cy="${fy}" r="4" fill="#fff"/>` + zone(170, 400, '#6f82ad', T2('binnen: RNA maken', 'inside: making RNA'), T2('fibrillair centrum (FC)', 'fibrillar centre (FC)')) +
-          `<line x1="${gx - 47}" y1="${gy - 8}" x2="200" y2="520" stroke="#fff" stroke-width="2"/><circle cx="${gx - 47}" cy="${gy - 8}" r="4" fill="#fff"/>` + zone(170, 520, '#4a5d8a', T2('midden: bijwerken', 'middle: modifying'), T2('dicht fibrillair deel (DFC)', 'dense fibrillar part (DFC)')) +
-          `<line x1="590" y1="330" x2="640" y2="290" stroke="#fff" stroke-width="2"/><circle cx="590" cy="330" r="4" fill="#fff"/>` + zone(670, 262, '#2f4677', T2('buiten: in elkaar zetten', 'outside: assembling'), T2('granulair deel (GC)', 'granular part (GC)')) + '</g>' : '';
+          wijs(ux0 + 8, uy0 - 10, 690, 260) + zone(845, 260, '#6f82ad', T2('binnen: RNA maken', 'inside: making RNA'), T2('fibrillair centrum (FC)', 'fibrillar centre (FC)')) +
+          wijs(ux0 + 33, uy0 + 33, 690, 400) + zone(845, 400, '#4a5d8a', T2('midden: bijwerken', 'middle: modifying'), T2('dicht fibrillair deel (DFC)', 'dense fibrillar part (DFC)')) +
+          wijs(580, 470, 690, 540) + zone(845, 540, '#2f4677', T2('buiten: in elkaar zetten', 'outside: assembling'), T2('granulair deel (GC)', 'granular part (GC)')) +
+          `<g opacity="${f1(fl)}">${pijl(.15)}${pijl(-.6)}</g>` + '</g>' : '';
+        /* stap 1: de functie — wat gaat erin (rDNA, ribosoomeiwitten) en wat komt eruit (ribosoomdelen naar het cytoplasma) */
+        const fo0 = step === 0 ? ease(sub(p, .2, .45)) : 0;
+        if (fo0 > .01) {
+          const tag = (x, y, nr, main, x0, y0, w = 300) => `<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${x}" y2="${y}" stroke="#fff" stroke-width="2"/><circle cx="${f1(x0)}" cy="${f1(y0)}" r="4" fill="#fff"/>` +
+            `<rect x="${x - w / 2}" y="${y - 24}" width="${w}" height="48" rx="24" fill="#1b2a4a" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>` +
+            `<circle cx="${x - w / 2 + 26}" cy="${y}" r="15" fill="${C.rrna}"/>` + K(txt(x - w / 2 + 26, y + 6, nr, '#0a1224', 17, 'middle', 800)) + K(txt(x + 14, y + 6, main, '#fff', 18, 'middle', 700));
+          const sub60 = (x, y) => eiwit(x, y, 19, 13, '#1fa38a', { seed: 60, bumps: .08 }) + eiwit(x + 18, y - 9, 6, 5, C.prot, { seed: 6 }) + eiwit(x - 19, y + 5, 6, 5, C.prot, { seed: 7 });
+          const sub40 = (x, y) => eiwit(x, y, 13, 10, C.rrna, { seed: 40, bumps: .08 }) + eiwit(x + 12, y - 8, 5, 4, C.prot, { seed: 3 });
+          let fh = `<g opacity="${f1(fo0)}">`;
+          // uit: twee losse ribosoomdelen op weg naar de rechter porie
+          fh += sub60(452, 612) + sub40(430, 670);
+          fh += `<path d="M470,560 Q448,600 ${PORE_EX[0] + 2},${PORE_EX[1] - 22}" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="2 7" stroke-linecap="round" marker-end="url(#arrow)" opacity=".8"/>`;
+          // in: ribosoomeiwitten (gemaakt in het cytoplasma) door de linker porie naar de nucleolus
+          [[232, 776], [240, 734], [256, 692], [276, 650], [294, 610]].forEach(([x, y], k) => { fh += eiwit(x, y, 7, 6, C.prot, { seed: 30 + k }); });
+          fh += `<path d="M250,705 Q272,655 304,586" stroke="${C.prot}" stroke-width="3" fill="none" stroke-dasharray="2 7" stroke-linecap="round" marker-end="url(#arrow)" opacity=".9"/>`;
+          fh += tag(850, 250, '1', T2('ribosoom-RNA maken', 'making ribosomal RNA'), FCS[3][0] + 10, FCS[3][1] - 8) +
+            tag(850, 420, '2', T2('eiwitten erbij: bouwen', 'adding proteins: building'), 575, 455) +
+            tag(800, 620, '3', T2('ribosoomdelen naar buiten', 'ribosome parts go out'), 470, 612) +
+            tag(60, 668, '+', T2('ribosoomeiwitten komen binnen', 'ribosomal proteins come in'), 262, 680, 350);
+          $('nl-fun').innerHTML = fh + '</g>';
+        } else $('nl-fun').innerHTML = '';
         // niet-centrale delen ver genoeg dimmen (< 0,3) zodat wat half buiten de camera valt niet als afgesneden figuur oogt
         $('nl-left').setAttribute('opacity', step === 4 || step === 5 ? 0 : step >= 2 && step <= 3 ? .2 : 1);   // bij het 47S-paneel geen resten van de kern links
-        $('nl-chr').setAttribute('opacity', step === 1 ? .2 : 1);
+        $('nl-chr').setAttribute('opacity', step === 1 || step === 6 ? .2 : 1);
         $('nl-envelope').setAttribute('opacity', step === 4 || step === 5 ? 0 : step >= 2 && step <= 3 ? .2 : 1);
         $('nl-envlab').setAttribute('opacity', step === 0 ? 0 : 1);   // in het overzicht valt dit label achter de ondertitel
         // panelen pas tonen als ze aan de beurt zijn (geen vaag spookpaneel op de achtergrond)
@@ -278,7 +325,7 @@ export default {
           const crm = [];
           [[0, 'pre-40S', 22, C.rrna, 365], [.35, 'pre-60S', 30, '#1fa38a', 475]].forEach(([d, n, rr0, c, xe]) => {
             const k = clamp((ek - d) / .6);
-            const pts = [[470, 640], [430, 730], [418, 803], [xe, 872]];   // na de porie uit elkaar
+            const pts = [[455, 575], [432, 660], [420, 726], [xe, 790]];   // na de porie uit elkaar
             const seg = Math.min(2.999, k * 3), i = Math.floor(seg), f = seg - i;
             const x = lerp(pts[i][0], pts[i + 1][0], f), y = lerp(pts[i][1], pts[i + 1][1], f);
             const lo = step === 7 ? 1 : clamp(1 - sub(k, .22, .3) + sub(k, .85, .95));   // naam niet tonen tijdens de doortocht door de porie (zou op het membraan staan)
@@ -290,7 +337,7 @@ export default {
           });
           /* label met een lijntje naar de CRM1 die nu een deeltje naar buiten brengt */
           const tg = crm.find(c => c[2] < .9) || crm[crm.length - 1];
-          if (step === 6 && tg) ex += `<g opacity="${f1(sub(p, .1, .25))}"><line x1="262" y1="738" x2="${f1(tg[0] - 8)}" y2="${f1(tg[1])}" stroke="${C.prot2}" stroke-width="2"/>${txt(250, 745, T2('exporteiwit (CRM1)', 'export protein (CRM1)'), C.prot2, 18, 'end', 700)}</g>`;
+          if (step === 6 && tg) ex += `<g opacity="${f1(sub(p, .1, .25))}"><line x1="262" y1="660" x2="${f1(tg[0] - 8)}" y2="${f1(tg[1])}" stroke="${C.prot2}" stroke-width="2"/>${txt(250, 667, T2('exporteiwit (CRM1)', 'export protein (CRM1)'), C.prot2, 18, 'end', 700)}</g>`;
         }
         $('nl-exp').innerHTML = ex;
         // overzicht (laatste stap): alleen de hoofdlabels blijven staan
