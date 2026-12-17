@@ -57,10 +57,14 @@ const VIRUS = [
   { id: 'ptm', waar: CYTO,
     bridge: { nl: 'Bijna elk eiwit wordt uiteindelijk ook weer afgebroken.', en: 'Almost every protein is eventually broken down again.' } },
   { id: 'ubiquitine', waar: CYTO,
-    bridge: { nl: 'Niet elk eiwit blijft in de cel. Eiwitten die naar buiten moeten, gaan al tijdens hun aanmaak het ER in.', en: 'Not every protein stays in the cell. Proteins that must go outside already enter the ER while they are being made.' } },
+    bridge: { nl: 'Waar gaat een nieuw eiwit heen? De meeste blijven in het cytosol; een adreslabel in de keten stuurt andere naar hun plek.', en: 'Where does a new protein go? Most stay in the cytosol; an address label in the chain sends others to their place.' } },
+  /* 17-12-2026 (feedback docent celbiologie): de ER-Golgi-route is één van meerdere routes; de meeste eiwitten worden op vrije ribosomen
+   * gemaakt en blijven in het cytosol of gaan naar kern, mitochondrion of peroxisoom (Uhlén et al. 2019, PubMed 31772123) */
+  { id: 'sortering', waar: CYTO,
+    bridge: { nl: 'We volgen één route: eiwitten met een signaalpeptide vooraan gaan al tijdens hun aanmaak het ER in, op weg naar buiten.', en: 'We follow one route: proteins with a signal peptide at the start enter the ER while they are being made, on their way out.' } },
   /* 28-11-2026: het hoofdverhaal eindigt met het eiwit dat de cel verlaat (secretie), niet enkel in het zijpad eiwitlot */
   { id: 'er', waar: ER,
-    bridge: { nl: 'Vanuit het ER reizen eiwitten in blaasjes via het Golgi-apparaat naar buiten.', en: 'From the ER, proteins travel in vesicles via the Golgi apparatus to the outside.' } },
+    bridge: { nl: 'Vanuit het ER reizen zulke eiwitten in blaasjes via het Golgi-apparaat naar buiten.', en: 'From the ER, such proteins travel in vesicles via the Golgi apparatus to the outside.' } },
   { id: 'golgi', waar: GOLGI,
     bridge: { nl: 'Buiten de cel: welk eiwit stuurt een besmette cel naar buiten, en waarom?', en: 'Outside the cell: which protein does an infected cell send out, and why?' } },
   /* 30-11-2026: eigen slotanimatie: de besmette cel stuurt interferon-β naar buiten */
@@ -114,7 +118,10 @@ const SIGNAAL = [
   { id: 'ptm', waar: CYTO,
     bridge: { nl: 'In de kern zet c-Fos samen met c-Jun (als AP-1) een tweede golf genen aan, zoals MMP-1. Daarna moet c-Fos weer weg: een signaal mag niet blijven duren.', en: 'In the nucleus, c-Fos together with c-Jun (as AP-1) switches on a second wave of genes, such as MMP-1. Then c-Fos has to go: a signal must not last forever.' } },
   { id: 'ubiquitine', waar: CYTO,
-    bridge: { nl: 'MMP-1 moet de cel uit: het begint met een signaalpeptide en gaat al tijdens zijn aanmaak het ER in.', en: 'MMP-1 has to leave the cell: it starts with a signal peptide and enters the ER while it is being made.' } },
+    bridge: { nl: 'c-Fos heeft een adreslabel voor de kern. Waar een eiwit heen gaat, hangt af van zo’n label in zijn keten.', en: 'c-Fos carries an address label for the nucleus. Where a protein goes depends on such a label in its chain.' } },
+  /* 17-12-2026: eerst het overzicht van de routes, dan de ER-Golgi-route van MMP-1 (één route van meerdere) */
+  { id: 'sortering', waar: CYTO,
+    bridge: { nl: 'MMP-1 volgt een andere route: het begint met een signaalpeptide en gaat daardoor al tijdens zijn aanmaak het ER in.', en: 'MMP-1 follows another route: it starts with a signal peptide and therefore enters the ER while it is being made.' } },
   /* 28-11-2026: het signaalverhaal (nu verhaal 1) eindigt met een eiwit dat de cel verlaat: MMP-1, een doelgen van AP-1 (c-Fos/c-Jun) dat uitgescheiden wordt
    * (Vincenti & Brinckerhoff 2002, PMC128926; UniProt P03956: signaalpeptide 1–19, 'Secreted') */
   { id: 'er', waar: ER,

@@ -94,7 +94,7 @@ export default {
     { dur: 8000, cam: FULL, title: { nl: 'Een suikerlabel stuurt het door naar het lysosoom', en: 'A sugar tag sends it on to the lysosome' },
       text: { nl: 'Sommige eiwitten gaan eerst naar het ER en het Golgi. Daar krijgen ze een suikerlabel voor het lysosoom.', en: 'Some proteins first go to the ER and the Golgi. There they get a sugar tag for the lysosome.' } },
     { dur: 8000, cam: FULL, title: { nl: 'Het label is het adres', en: 'The label is the address' },
-      text: { nl: 'Klik op een bestemming om te zien hoe het eiwit daar binnenkomt.', en: 'Click a destination to see how the protein gets in there.' } },
+      text: { nl: 'Er zijn dus meerdere routes; die naar het ER is er één van. Klik op een bestemming om te zien hoe het eiwit daar binnenkomt.', en: 'So there are several routes; the one to the ER is just one of them. Click a destination to see how the protein gets in there.' } },
   ],
   svg() {
     let rows = '';

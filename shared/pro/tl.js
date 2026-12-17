@@ -317,8 +317,8 @@ export default {
     ],
     er: [
       S('Cotranslationele targeting', 'Co-translational targeting',
-        'Een ribosoom synthetiseert albumine, een secretie-eiwit. Dat moet eerst het ER binnen, het membraannetwerk van de secretieroute.',
-        'A ribosome synthesises albumin, a secretory protein. It must first enter the ER, the membrane network of the secretory pathway.'),
+        'Een ribosoom synthetiseert albumine, een secretie-eiwit. Anders dan de meeste eiwitten, die cytosolisch blijven of posttranslationeel naar een organel gaan, moet het eerst het ER binnen.',
+        'A ribosome synthesises albumin, a secretory protein. Unlike most proteins, which stay cytosolic or go to an organelle post-translationally, it must first enter the ER.'),
       S('Het signaalpeptide', 'The signal peptide',
         'De eerste ≈ 18 aminozuren vormen een signaalpeptide, met centraal een hydrofobe kern.',
         'The first ≈ 18 amino acids form a signal peptide, with a central hydrophobic core.'),
@@ -387,8 +387,8 @@ export default {
       en: { kort: 'Selenocysteine and pyrrolysine are the 21st and 22nd genetically encoded amino acids. They are incorporated at a [[codon|codon]] that normally means stop (recoding): selenocysteine at UGA when an additional signal in the mRNA specifies it, pyrrolysine at UAG in a few microbes. The genetic code is therefore not entirely fixed.' },
     },
     er: {
-      nl: { kort: 'Secretie- en membraaneiwitten worden meestal cotranslationeel naar het ER gebracht. Een N-terminaal signaalpeptide wordt herkend door SRP, dat het [[ribosoom|ribosoom]] naar het Sec61-translocon in het ER-membraan leidt. Daar wordt de keten tijdens de synthese het ER-lumen in getransloceerd.' },
-      en: { kort: 'Secretory and membrane proteins are usually targeted to the ER co-translationally. An N-terminal signal peptide is recognised by SRP, which directs the [[ribosome|ribosoom]] to the Sec61 translocon in the ER membrane. There the chain is translocated into the ER lumen during synthesis.' },
+      nl: { kort: 'Secretie- en membraaneiwitten worden meestal cotranslationeel naar het ER gebracht. Een N-terminaal signaalpeptide wordt herkend door SRP, dat het [[ribosoom|ribosoom]] naar het Sec61-translocon in het ER-membraan leidt. Daar wordt de keten tijdens de synthese het ER-lumen in getransloceerd. De meeste eiwitten worden echter op vrije ribosomen gesynthetiseerd en blijven cytosolisch of worden posttranslationeel geïmporteerd in kern, mitochondrion of peroxisoom ([[eiwitsortering|sortering]]).' },
+      en: { kort: 'Secretory and membrane proteins are usually targeted to the ER co-translationally. An N-terminal signal peptide is recognised by SRP, which directs the [[ribosome|ribosoom]] to the Sec61 translocon in the ER membrane. There the chain is translocated into the ER lumen during synthesis. Most proteins, however, are synthesised on free ribosomes and stay cytosolic or are imported post-translationally into the nucleus, mitochondria or peroxisomes ([[protein sorting|sortering]]).' },
     },
   },
   meta: {},

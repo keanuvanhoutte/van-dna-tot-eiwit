@@ -61,7 +61,7 @@ export default {
       facts: [['ER signal', 'N-terminal, hydrophobic'], ['NLS', 'basic, may be internal'], ['Presequence', 'N-terminal, positive, amphipathic'], ['PTS1', 'C-terminal S-K-L'], ['Lysosome', 'mannose 6-phosphate (Golgi)']],
       why: 'A protein only works in the right place. Sorting errors cause diseases, such as I-cell disease (lysosomal enzymes without a tag) or the Zellweger spectrum (no working peroxisomes).',
     },
-    sources: [SHAO, LANGE, LU, JIANG, PFANNER, GOULD, RAPP, BRAULKE, MLREV, UNI_ALB],
+    sources: [SHAO, LANGE, LU, JIANG, PFANNER, GOULD, RAPP, BRAULKE, MLREV, UNI_ALB, { t: 'Uhlén et al. (2019) The human secretome. Sci Signal 12:eaaz0274 — ± een derde van de menselijke genen heeft een uitgescheiden of membraanvorm (PubMed)', url: 'https://pubmed.ncbi.nlm.nih.gov/31772123/' }],
   },
   membraan: {
     nl: {

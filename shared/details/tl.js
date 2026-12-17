@@ -354,7 +354,7 @@ export default {
 
   er: {
     nl: {
-      kort: 'Eiwitten die de cel uit moeten of in een membraan horen, gaan meestal al tijdens hun aanmaak het ER in, een netwerk van membranen. Een adreslabel vooraan het eiwit wordt herkend door een deeltje dat het [[ribosoom|ribosoom]] naar een kanaal in het ER brengt. Daar schuift de keten tijdens het maken het ER in.',
+      kort: 'Eiwitten die de cel uit moeten of in een membraan horen, gaan meestal al tijdens hun aanmaak het ER in, een netwerk van membranen. Een adreslabel vooraan het eiwit wordt herkend door een deeltje dat het [[ribosoom|ribosoom]] naar een kanaal in het ER brengt. Daar schuift de keten tijdens het maken het ER in. De meeste eiwitten hebben zo’n label niet: zij blijven in het cytosol of gaan naar de kern, het mitochondrion of het peroxisoom (zie [[eiwitsortering|sortering]]).',
       what: 'Eiwitten voor secretie, het plasmamembraan, lysosomen of het ER zelf worden al tijdens de translatie naar het ruw ER gebracht. Een N-terminaal signaalpeptide wordt herkend door het signal recognition particle (SRP), dat het ribosoom naar het Sec61-translocon leidt.',
       how: [
         'Het signaalpeptide (≈ 15–30 aa: positief n-gebied, hydrofobe kern, polaire knipplaats) komt uit de uitgangstunnel.',
@@ -368,7 +368,7 @@ export default {
       why: 'Ongeveer een derde van de menselijke eiwitten gaat via het ER (secretie- en membraaneiwitten). Het ER is ook de plaats van vouwing met chaperones, disulfidebruggen en kwaliteitscontrole voordat eiwitten naar het Golgi gaan.',
     },
     en: {
-      kort: 'Proteins that must leave the cell or belong in a membrane usually enter the ER, a network of membranes, while they are still being made. An address label at the front of the protein is recognised by a particle that brings the [[ribosome|ribosoom]] to a channel in the ER. There the chain threads into the ER as it is made.',
+      kort: 'Proteins that must leave the cell or belong in a membrane usually enter the ER, a network of membranes, while they are still being made. An address label at the front of the protein is recognised by a particle that brings the [[ribosome|ribosoom]] to a channel in the ER. There the chain threads into the ER as it is made. Most proteins have no such label: they stay in the cytosol or go to the nucleus, the mitochondrion or the peroxisome (see [[protein sorting|sortering]]).',
       what: 'Proteins destined for secretion, the plasma membrane, lysosomes or the ER itself are brought to the rough ER while they are still being translated. An N-terminal signal peptide is recognised by the signal recognition particle (SRP), which guides the ribosome to the Sec61 translocon.',
       how: [
         'The signal peptide (≈ 15–30 aa: positive n-region, hydrophobic core, polar cleavage region) emerges from the exit tunnel.',
@@ -381,6 +381,6 @@ export default {
       facts: [['Example', 'prepro-albumin: signal MKWVTFISLLFLFSSAYS (1–18), propeptide RGVFRR'], ['SRP', '7SL RNA (≈ 300 nt) + SRP9/14/19/54/68/72'], ['Translocon', 'Sec61αβγ (bacteria: SecYEG)'], ['N-glycosylation', 'OST, sequon N-X-S/T (X ≠ Pro)']],
       why: 'Roughly a third of human proteins go through the ER (secreted and membrane proteins). The ER is also where folding with chaperones, disulfide bond formation and quality control happen before proteins move on to the Golgi.',
     },
-    sources: [S.akopian, S.zhangSP, S.mohanty, S.uniAlb, S.brennan, S.albertsER],
+    sources: [S.akopian, S.zhangSP, S.mohanty, S.uniAlb, S.brennan, S.albertsER, { t: 'Uhlén et al. (2019) The human secretome. Sci Signal 12:eaaz0274 — ± een derde van de menselijke genen heeft een uitgescheiden of membraanvorm (PubMed)', url: 'https://pubmed.ncbi.nlm.nih.gov/31772123/' }],
   },
 };

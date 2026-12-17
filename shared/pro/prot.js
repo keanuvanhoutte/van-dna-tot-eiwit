@@ -727,8 +727,8 @@ export default {
         'Lysosomale enzymen gaan eerst via het ER en het Golgi; daar krijgen ze mannose-6-fosfaat als sorteersignaal.',
         'Lysosomal enzymes first pass through the ER and the Golgi, where they acquire mannose 6-phosphate as a sorting signal.', ['M6P', 'M6P']),
       S('Het sorteersignaal bepaalt de bestemming', 'The sorting signal determines the destination',
-        'Klik op een bestemming om het importmechanisme te bekijken.',
-        'Click a destination to see its import mechanism.', ['sorteersignalen', 'sorting signals']),
+        'De secretieroute via het ER is dus één van meerdere routes. Klik op een bestemming om het importmechanisme te bekijken.',
+        'The secretory pathway via the ER is thus one of several routes. Click a destination to see its import mechanism.', ['sorteersignalen', 'sorting signals']),
     ],
     membraan: [
       S('Het Sec61-translocon', 'The Sec61 translocon',
